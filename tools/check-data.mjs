@@ -249,6 +249,10 @@ function checkOksat() {
   ok(Array.isArray(manifest) && manifest.length > 0, 'OKSAT_MANIFEST is a non-empty array', 'OKSAT_MANIFEST missing/empty');
   if (!Array.isArray(manifest)) return;
 
+  // item.skoto / option.skoto: sk.oto note paths, checked against the snapshot (no network)
+  let skNotes = new Set();
+  try { skNotes = new Set(JSON.parse(fs.readFileSync(rel('tools/skoto-notes.json'), 'utf8')).notes || []); } catch { /* reported in the sk.oto section */ }
+
   const manifestFiles = new Set();
   for (const entry of manifest) {
     const tag = entry.slug || '<no slug>';
@@ -273,6 +277,9 @@ function checkOksat() {
     mod.ITEMS.forEach((it, i) => {
       const where = `${tag}#${it.id || i}`;
       const type = it.type || 'mcq';
+      if (it.skoto !== undefined && !Array.isArray(it.skoto)) bad.push(`${where}: skoto must be an array`);
+      [].concat(it.skoto || [], (it.options || []).map((o) => o.skoto).filter((p) => p !== undefined))
+        .forEach((p) => { if (typeof p !== 'string' || !skNotes.has(p)) bad.push(`${where}: sk.oto note not in tools/skoto-notes.json: ${p}`); });
       if (type === 'recall') {
         if (typeof it.answer !== 'string' || !it.answer.trim()) bad.push(`${where}: recall missing answer`);
       } else {

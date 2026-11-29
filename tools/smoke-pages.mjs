@@ -88,6 +88,7 @@ export const PAGES = [
   { path: 'oksat.html', ready: (p) => wait(p, () => document.querySelectorAll('#modules .module-card').length > 0
     && document.querySelectorAll('#guides .module-card').length > 0) },
   { path: 'oksat-study.html?m=pediatrics', ready: oksatStudyReady },
+  { path: 'oksat-study.html?m=congenital-neck-masses', ready: oksatStudyReady },
   /* Interactive learning: the chapter rail built and the start chapter rendered; a content chapter loads its
      data file, its modules (each in its own frame) and draws sections. Behavior is tools/test-oksat-learn.mjs. */
   { path: 'oksat-learn.html?g=ar-crs-aerd', ready: (p) => wait(p, () => document.querySelectorAll('.lr-nav').length === 13

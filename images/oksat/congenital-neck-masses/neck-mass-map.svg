@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1b">
+  <title>Pediatric congenital neck masses by location (schematic)</title>
+  <desc>Two neck outlines with numbered sites. Front view, midline: 1 dermoid (submental or suprasternal), 2 thyroglossal duct cyst at the hyoid, 3 midline cervical cleft, 4 cervical teratoma; patient's left lower neck: 5 third or fourth pouch sinus. Left lateral view: 6 preauricular pit above the tragus, 7 first branchial cleft below the tragus toward the angle of the mandible, 8 second branchial cleft along the anterior border of the sternocleidomastoid, 9 plunging ranula in the submandibular space, 10 nontuberculous mycobacterial node with violaceous skin, 11 fibromatosis colli within the sternocleidomastoid, 12 macrocystic lymphatic malformation in the posterior triangle, 13 thymic cyst along the carotid sheath. A key lists each with its discriminating sign and next step.</desc>
+
+  <style>
+    .out{fill:#fbf9f5;stroke:#c9bda6;stroke-width:1.8}
+    .scm{fill:#c9826b;fill-opacity:.16;stroke:#b07360;stroke-width:1.1}
+    .bone{fill:none;stroke:#bfb29a;stroke-linecap:round}
+    .lab{font-size:13px;fill:#3d3a35}
+    .sm{font-size:12px;fill:#6b665d}
+    .hd{font-size:15px;font-weight:bold}
+    .k{font-size:12.5px;fill:#3d3a35}
+    .kn{font-size:13px;font-weight:bold}
+    .dev{fill:#2F5D8A}.vas{fill:#6B4C9A}.inf{fill:#C2621D}.neo{fill:#B03A2E}.not{fill:#8a847a}
+    .num{font-size:11.5px;font-weight:bold;fill:#ffffff;text-anchor:middle}
+  </style>
+
+  <rect width="1100" height="720" fill="#ffffff"/>
+  <text x="28" y="34" font-size="18" font-weight="bold">Where it sits narrows what it is</text>
+  <text x="28" y="56" font-size="13" fill="#555049">Pediatric neck masses by location. Schematic. Midline: thyroglossal, dermoid, cleft, teratoma. Lateral: branchial, lymphatic or vascular, nodes.</text>
+
+  <!-- ===== Front view ===== -->
+  <text x="40" y="96" class="hd">Front view</text>
+  <g transform="translate(20,96)">
+    <!-- jaw and neck outline -->
+        <path class="out" d="M100,150 C120,164 160,176 200,176 C240,176 280,164 300,150 L318,520 L82,520 Z"/>
+    <path d="M84,118 C120,154 160,172 200,174 C240,172 280,154 316,118" fill="none" stroke="#bfb29a" stroke-width="3"/>
+    <text x="200" y="110" class="sm" text-anchor="middle">mandible (jaw line)</text>
+    
+    <!-- SCMs -->
+    <path class="scm" d="M96,186 L118,182 L198,512 L176,516 Z"/>
+    <path class="scm" d="M304,186 L282,182 L202,512 L224,516 Z"/>
+    <!-- hyoid, thyroid cartilage, gland -->
+    <path class="bone" stroke-width="6" d="M164,226 C180,232 220,232 236,226"/>
+    <path d="M170,262 L200,300 L230,262" fill="none" stroke="#bfb29a" stroke-width="3"/>
+    <path d="M170,262 L230,262" stroke="#bfb29a" stroke-width="2"/>
+    <path d="M168,362 C150,340 150,396 176,402 C188,404 196,392 200,384 C204,392 212,404 224,402 C250,396 250,340 232,362 C220,374 208,378 200,376 C192,378 180,374 168,362 Z" fill="#f3d6d1" stroke="#c98d84" stroke-width="1.4"/>
+    <!-- clavicles and notch -->
+    <path class="bone" stroke-width="9" d="M30,508 C90,500 150,512 186,520"/>
+    <path class="bone" stroke-width="9" d="M214,520 C250,512 310,500 370,508"/>
+    <text x="200" y="540" class="sm" text-anchor="middle">suprasternal notch</text>
+    <text x="290" y="420" class="sm">patient's left</text>
+    <!-- midline cervical cleft: vertical skin strip -->
+    <path d="M200,420 L200,486" stroke="#2F5D8A" stroke-width="4" stroke-linecap="round"/>
+    <!-- sites -->
+    <g><circle cx="200" cy="198" r="11" class="dev"/><text x="200" y="202" class="num">1</text></g>
+    <g><circle cx="200" cy="496" r="11" class="dev"/><text x="200" y="500" class="num">1</text></g>
+    <g><circle cx="200" cy="244" r="11" class="dev"/><text x="200" y="248" class="num">2</text></g>
+    <g><circle cx="222" cy="452" r="11" class="dev"/><text x="222" y="456" class="num">3</text></g>
+    <g><ellipse cx="200" cy="330" rx="13" ry="13" class="neo"/><text x="200" y="334" class="num">4</text></g>
+    <g><circle cx="262" cy="386" r="11" class="dev"/><text x="262" y="390" class="num">5</text></g>
+    <text x="200" y="222" class="sm" text-anchor="middle">hyoid</text>
+  </g>
+
+  <!-- ===== Lateral view ===== -->
+  <text x="420" y="96" class="hd">Left lateral view</text>
+  <text x="420" y="114" class="sm">← anterior</text>
+  <g transform="translate(400,96)">
+    <!-- head/neck outline -->
+    <path class="out" d="M40,150 C70,190 110,206 150,214 C200,222 236,214 250,190 L262,40 L330,30 C370,40 384,90 372,150 C360,210 380,300 404,380 L420,520 L70,520 C76,420 82,330 90,250 C70,232 48,196 40,150 Z"/>
+    <!-- mandible -->
+    <path class="bone" stroke-width="7" d="M44,152 C90,200 160,216 240,206 Q262,202 264,180 L272,60"/>
+    <text x="120" y="196" class="sm">mandible</text>
+    <!-- ear -->
+    <path d="M318,58 C346,50 360,72 356,100 C352,126 338,140 322,134 C316,120 314,80 318,58 Z" fill="#f3ece0" stroke="#bfb29a" stroke-width="1.6"/>
+    <circle cx="322" cy="104" r="5" fill="#7a705f"/>
+    <text x="362" y="70" class="sm">ear</text>
+    <path d="M308,92 L316,94" stroke="#7a705f" stroke-width="3" stroke-linecap="round"/>
+    <text x="246" y="80" class="sm" text-anchor="end">tragus</text>
+    <path d="M250,78 L306,92" stroke="#a39d92" stroke-width="0.9"/>
+    <!-- SCM -->
+    <path class="scm" d="M318,150 L356,164 L196,518 L150,518 Z"/>
+    <text x="300" y="340" class="sm" fill="#8c5a48" transform="rotate(-66 300 340)">sternocleidomastoid</text>
+    <!-- trapezius border -->
+    <path d="M372,170 C380,260 396,380 418,512" fill="none" stroke="#c9bda6" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="392" y="300" class="sm" transform="rotate(80 392 300)">trapezius</text>
+    <!-- hyoid, larynx -->
+    <path class="bone" stroke-width="6" d="M110,262 L164,256"/>
+    <path d="M100,290 L150,286 L146,346 L104,350 Z" fill="none" stroke="#bfb29a" stroke-width="2"/>
+    <text x="170" y="264" class="sm">hyoid</text>
+    <text x="125" y="322" class="sm" text-anchor="middle">larynx</text>
+    <!-- clavicle -->
+    <path class="bone" stroke-width="9" d="M60,510 C200,500 320,502 430,488"/>
+    <text x="250" y="440" class="sm" fill="#6b665d">posterior</text>
+    <text x="250" y="454" class="sm" fill="#6b665d">triangle →</text>
+
+    <!-- sites -->
+    <g><circle cx="298" cy="74" r="11" class="not"/><text x="298" y="78" class="num">6</text></g>
+    <g><circle cx="278" cy="176" r="11" class="dev"/><text x="278" y="180" class="num">7</text></g>
+    <g><circle cx="236" cy="290" r="12" class="dev"/><text x="236" y="294" class="num">8</text></g>
+    <g><circle cx="126" cy="228" r="11" class="dev"/><text x="126" y="232" class="num">9</text></g>
+    <g><circle cx="190" cy="230" r="11" class="inf"/><text x="190" y="234" class="num">10</text></g>
+    <g><circle cx="246" cy="370" r="11" class="dev"/><text x="246" y="374" class="num">11</text></g>
+    <g><circle cx="330" cy="400" r="14" class="vas"/><text x="330" y="404" class="num">12</text></g>
+    <g><circle cx="176" cy="430" r="11" class="dev"/><text x="176" y="434" class="num">13</text></g>
+  </g>
+
+  <!-- ===== Key ===== -->
+  <g transform="translate(846,82)">
+    <rect x="-12" y="-6" width="250" height="618" rx="6" fill="#faf8f4" stroke="#e2ddd2"/>
+    <text x="0" y="14" class="kn">Key: sign → next step</text>
+    <g transform="translate(0,34)">
+      <circle cx="8" cy="0" r="6" class="dev"/><text x="20" y="4" class="sm">developmental</text>
+      <circle cx="118" cy="0" r="6" class="vas"/><text x="130" y="4" class="sm">malformation</text>
+      <circle cx="8" cy="18" r="6" class="inf"/><text x="20" y="22" class="sm">inflammatory</text>
+      <circle cx="118" cy="18" r="6" class="neo"/><text x="130" y="22" class="sm">neoplasm</text>
+      <circle cx="8" cy="36" r="6" class="not"/><text x="20" y="40" class="sm">minor anomaly (no mass)</text>
+    </g>
+    <g class="k">
+      <text x="0" y="90"><tspan class="kn">1</tspan> Dermoid: doughy, moves with skin,</text>
+      <text x="14" y="105">not tongue → simple excision</text>
+      <text x="0" y="128"><tspan class="kn">2</tspan> Thyroglossal cyst: at hyoid, rises</text>
+      <text x="14" y="143">on protrusion; US + thyroid → Sistrunk</text>
+      <text x="0" y="166"><tspan class="kn">3</tspan> Midline cervical cleft: lower</text>
+      <text x="14" y="181">midline skin lesion</text>
+      <text x="0" y="204"><tspan class="kn">4</tspan> Teratoma: newborn, large, calcified;</text>
+      <text x="14" y="219">airway → EXIT planning</text>
+      <text x="0" y="242"><tspan class="kn">5</tspan> 3rd/4th pouch: left, recurrent thyroid</text>
+      <text x="14" y="257">abscess → laryngoscopy, piriform</text>
+      <text x="0" y="280"><tspan class="kn">6</tspan> Preauricular pit: ABOVE tragus;</text>
+      <text x="14" y="295">hillocks of His, not branchial</text>
+      <text x="0" y="318"><tspan class="kn">7</tspan> 1st cleft: BELOW tragus to angle;</text>
+      <text x="14" y="333">EAC otorrhea → protect VII</text>
+      <text x="0" y="356"><tspan class="kn">8</tspan> 2nd cleft: anterior SCM border;</text>
+      <text x="14" y="371">most common branchial anomaly</text>
+      <text x="0" y="394"><tspan class="kn">9</tspan> Plunging ranula: through mylohyoid;</text>
+      <text x="14" y="409">→ remove the sublingual gland</text>
+      <text x="0" y="432"><tspan class="kn">10</tspan> NTM node: violaceous, little pain;</text>
+      <text x="18" y="447">→ excise, do not incise and drain</text>
+      <text x="0" y="470"><tspan class="kn">11</tspan> Fibromatosis colli: infant, firm</text>
+      <text x="18" y="485">mass IN the SCM → physiotherapy</text>
+      <text x="0" y="508"><tspan class="kn">12</tspan> Lymphatic malformation: soft,</text>
+      <text x="18" y="523">posterior triangle; macrocysts</text>
+      <text x="18" y="538">→ sclerotherapy</text>
+      <text x="0" y="561"><tspan class="kn">13</tspan> Thymic cyst: along the carotid</text>
+      <text x="18" y="576">sheath, angle of jaw to thoracic inlet</text>
+    </g>
+  </g>
+
+  <g transform="translate(28,652)">
+    <rect x="0" y="0" width="790" height="42" rx="6" fill="#fdf3f1" stroke="#ecccc6"/>
+    <text x="12" y="17" class="lab"><tspan font-weight="bold" fill="#B03A2E">Vascular anomalies ignore this map.</tspan> Hemangiomas and venous malformations can sit anywhere:</text>
+    <text x="12" y="33" class="lab">judge them by colour, compressibility and growth over time, not by site.</text>
+  </g>
+  <text x="28" y="712" font-size="11" fill="#8a847a">Sources: Quintanilla-Dieck and Penn 2018; Cummings Pediatric Otolaryngology 2021 ch. 23–25; KJ Lee 11e ch. 47; Cummings Review ch. 6.</text>
+</svg>

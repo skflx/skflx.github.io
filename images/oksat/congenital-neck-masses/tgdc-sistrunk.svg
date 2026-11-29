@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="1100" height="800" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1b">
+  <title>Thyroglossal duct: descent, cyst sites and the Sistrunk resection (schematic)</title>
+  <desc>Left: midsagittal schematic, anterior to the left. The thyroglossal duct runs from the foramen cecum on the tongue dorsum down through the tongue base, passes anterior to the hyoid body, loops up behind it, and descends in front of the thyroid cartilage to the pyramidal lobe and thyroid isthmus. Cysts can sit anywhere along the path; most sit at the hyoid. Ectopic (lingual) thyroid sits at the foramen cecum. Right: simple excision removes the cyst only and leaves the tract and its loop behind the hyoid, so recurrence is high (about 40 to 50 percent). The Sistrunk operation removes the cyst, the tract, the central hyoid body and a core of tongue-base muscle toward the foramen cecum in one piece, so recurrence is about 5 percent. A superior view of the hyoid shows the cuts medial to the lesser cornua.</desc>
+
+  <style>
+    .bone{fill:#efe9dc;stroke:#b9ab8f;stroke-width:1.6}
+    .soft{fill:#f6efe9;stroke:#d2bfb2;stroke-width:1.3}
+    .mus{fill:#ecd2c6;stroke:#c9a08f;stroke-width:1.2}
+    .thy{fill:#f0c9c2;stroke:#c48177;stroke-width:1.5}
+    .tract{fill:none;stroke:#B03A2E;stroke-width:3.2;stroke-dasharray:7 5;stroke-linecap:round}
+    .lab{font-size:13px;fill:#3d3a35}
+    .sm{font-size:12px;fill:#6b665d}
+    .hd{font-size:15px;font-weight:bold}
+    .ld{stroke:#a39d92;stroke-width:0.9;fill:none}
+    .sig{fill:#B03A2E}
+    .sci{fill:#2F5D8A}
+  </style>
+
+  <defs>
+    <!-- midsagittal anatomy, local coordinates, anterior to the left -->
+    <g id="anat">
+      <!-- skin profile: chin, submental, anterior neck -->
+      <path d="M18,288 C70,314 150,330 206,336 C212,380 214,470 218,600" fill="none" stroke="#c9b9a6" stroke-width="2"/>
+      <!-- mandible symphysis -->
+      <path class="bone" d="M30,196 L92,190 L100,282 C80,296 52,298 34,286 Z"/>
+      <!-- floor of mouth: geniohyoid / mylohyoid to hyoid -->
+      <path class="mus" d="M96,250 C160,262 220,280 268,290 L268,304 C214,300 158,288 98,276 Z"/>
+      <!-- tongue -->
+      <path class="soft" d="M88,184 C130,126 250,98 322,134 C360,154 372,206 362,262 C320,268 268,266 230,252 C170,234 128,214 96,206 Z"/>
+      <!-- epiglottis and vallecula -->
+      <path d="M368,270 C372,240 384,214 398,198" fill="none" stroke="#b9ab8f" stroke-width="5" stroke-linecap="round"/>
+      <!-- airway wall (posterior larynx / trachea back wall), faint -->
+      <path d="M404,206 C410,280 400,360 392,460 L392,600" fill="none" stroke="#d8d1c4" stroke-width="2"/>
+      <!-- hyoid body (cross-section) -->
+      <ellipse class="bone" cx="286" cy="304" rx="19" ry="12"/>
+      <!-- thyrohyoid membrane -->
+      <path d="M296,316 L306,348" stroke="#b4bbc5" stroke-width="3"/>
+      <!-- thyroid cartilage lamina at the prominence -->
+      <path class="bone" d="M300,348 L334,344 L338,432 L306,436 Z"/>
+      <!-- cricoid -->
+      <path class="bone" d="M310,448 L344,446 L352,476 L314,478 Z"/>
+      <!-- trachea -->
+      <g stroke="#cfc6b4" stroke-width="2" fill="none">
+        <path d="M318,484 L318,600 M360,484 L360,600"/>
+        <path d="M318,498 h42 M318,514 h42 M318,530 h42 M318,546 h42 M318,562 h42 M318,578 h42 M318,594 h42"/>
+      </g>
+      <!-- thyroid isthmus in front of trachea, pyramidal lobe rising -->
+      <ellipse class="thy" cx="310" cy="530" rx="20" ry="30"/>
+      <path class="thy" d="M302,506 C298,486 296,470 298,456 L306,456 C308,470 312,486 316,504 Z"/>
+    </g>
+
+    <!-- thyroglossal path: foramen cecum, anterior to hyoid, loop behind it, down to pyramidal lobe -->
+    <path id="duct" d="M304,122 C302,170 290,230 276,282 C270,300 266,314 272,322 C282,330 302,326 308,310 C312,298 306,288 298,292 C292,300 296,320 296,340 C294,380 292,420 298,456"/>
+  </defs>
+
+  <rect width="1100" height="800" fill="#ffffff"/>
+
+  <text x="28" y="34" font-size="18" font-weight="bold">Thyroglossal duct cyst: where it comes from, and why the hyoid comes out</text>
+  <text x="28" y="56" font-size="13" fill="#555049">Midsagittal view, anterior to the left. Schematic, not to scale.</text>
+
+  <!-- ================= LEFT PANEL ================= -->
+  <text x="28" y="92" class="hd">1 · The path of thyroid descent</text>
+  <g transform="translate(40,90)">
+    <use href="#anat"/>
+    <!-- lingual (ectopic) thyroid at the foramen cecum -->
+    <ellipse class="thy" cx="304" cy="130" rx="15" ry="9"/>
+    <!-- possible cyst sites, ghosted -->
+    <circle cx="292" cy="200" r="11" fill="#ffffff" stroke="#2F5D8A" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="276" cy="258" r="12" fill="#ffffff" stroke="#2F5D8A" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="290" cy="396" r="12" fill="#ffffff" stroke="#2F5D8A" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <!-- the duct -->
+    <use href="#duct" class="tract"/>
+    <!-- the typical cyst at the hyoid -->
+    <circle cx="254" cy="326" r="19" fill="#d7e4f0" stroke="#2F5D8A" stroke-width="2.2"/>
+    <!-- foramen cecum marker -->
+    <circle cx="304" cy="122" r="4.5" fill="#B03A2E"/>
+  </g>
+
+  <!-- left panel labels (panel origin 40,90) -->
+  <g class="lab">
+    <text x="420" y="196">foramen cecum</text>
+    <path d="M416,192 L350,212" class="ld"/>
+    <text x="420" y="226">lingual thyroid</text>
+    <text x="420" y="240" class="sm">(ectopic; may be the</text>
+    <text x="420" y="253" class="sm">only thyroid)</text>
+    <path d="M416,222 L360,220" class="ld"/>
+    <text x="120" y="214">tongue</text>
+    <text x="70" y="400" class="sm">mandible</text>
+    <path d="M100,392 L100,372" class="ld"/>
+    <text x="150" y="368" class="sm">floor of mouth</text>
+    <text x="456" y="300" class="sm">epiglottis</text>
+    <path d="M452,296 L436,300" class="ld"/>
+    <text x="420" y="390">hyoid body</text>
+    <path d="M416,386 L346,394" class="ld"/>
+    <text x="420" y="456">thyroid cartilage</text>
+    <path d="M416,452 L378,480" class="ld"/>
+    <text x="420" y="540">pyramidal lobe</text>
+    <path d="M416,536 L346,556" class="ld"/>
+    <text x="420" y="572" class="sm">cricoid</text>
+    <path d="M416,568 L392,556" class="ld"/>
+    <text x="420" y="618">thyroid isthmus</text>
+    <path d="M416,614 L372,620" class="ld"/>
+    <text x="420" y="664" class="sm">trachea</text>
+    <path d="M416,660 L400,660" class="ld"/>
+  </g>
+  <g>
+    <text x="40" y="440" class="lab" fill="#2F5D8A" font-weight="bold">Cyst at the hyoid:</text>
+    <text x="40" y="456" class="lab" fill="#2F5D8A">the most common site</text>
+    <path d="M178,438 L274,418" class="ld"/>
+    <text x="40" y="478" class="sm" fill="#2F5D8A">dashed circles: other cyst</text>
+    <text x="40" y="492" class="sm" fill="#2F5D8A">sites along the same path</text>
+    <text x="40" y="520" class="lab" fill="#B03A2E" font-weight="bold">Loop behind the hyoid</text>
+    <text x="40" y="536" class="sm">the tract passes in front of,</text>
+    <text x="40" y="550" class="sm">through, or behind the body:</text>
+    <text x="40" y="564" class="sm">leave the body and you leave tract.</text>
+    <path d="M196,518 L340,412" class="ld"/>
+  </g>
+
+  <!-- exam and pre-op box -->
+  <g transform="translate(28,712)">
+    <rect x="0" y="0" width="500" height="62" rx="6" fill="#faf8f4" stroke="#e2ddd2"/>
+    <text x="12" y="22" class="lab"><tspan font-weight="bold">Exam:</tspan> midline, rises with swallowing and tongue protrusion.</text>
+    <text x="12" y="44" class="lab"><tspan font-weight="bold">Before surgery:</tspan> ultrasound shows the cyst, the hyoid and a normal</text>
+    <text x="12" y="58" class="lab">thyroid in its bed. No normal thyroid: stop and work up ectopic thyroid.</text>
+  </g>
+
+  <!-- divider -->
+  <path d="M560,82 L560,780" stroke="#e2ddd2" stroke-width="1.2"/>
+
+  <!-- ================= RIGHT PANEL ================= -->
+  <text x="584" y="92" class="hd">2 · What each operation removes</text>
+
+  <!-- simple excision -->
+  <g transform="translate(578,196) scale(0.5)">
+    <use href="#anat"/>
+    <use href="#duct" fill="none" stroke="#B03A2E" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="254" cy="326" r="19" fill="#2F5D8A" fill-opacity="0.35" stroke="#2F5D8A" stroke-width="2.6"/>
+    <path d="M226,296 C214,320 222,352 248,356 C276,358 286,336 280,312" fill="none" stroke="#1d1d1b" stroke-width="2" stroke-dasharray="5 4"/>
+  </g>
+  <text x="584" y="132" class="lab" font-weight="bold">Simple excision (cyst only)</text>
+  <text x="584" y="150" class="sm">Tract and hyoid loop left behind (solid red).</text>
+  <text x="584" y="166" class="lab" fill="#B03A2E" font-weight="bold">Recurrence about 40 to 50%</text>
+
+  <!-- Sistrunk -->
+  <g transform="translate(830,196) scale(0.5)">
+    <use href="#anat"/>
+    <!-- en bloc envelope: tongue-base core, tract, central hyoid, cyst -->
+    <path d="M292,150 C320,170 318,236 312,276 C322,292 326,312 316,330 C300,350 274,352 248,348 C228,344 226,312 238,300 C254,284 270,266 276,240 C282,206 278,168 292,150 Z" fill="#2F5D8A" fill-opacity="0.28" stroke="#2F5D8A" stroke-width="2.4"/>
+    <use href="#duct" fill="none" stroke="#2F5D8A" stroke-width="3" stroke-dasharray="6 4"/>
+    <circle cx="254" cy="326" r="19" fill="#2F5D8A" fill-opacity="0.35" stroke="#2F5D8A" stroke-width="2.6"/>
+    <!-- hyoid cut lines -->
+    <path d="M268,284 L270,324 M304,284 L306,324" stroke="#1d1d1b" stroke-width="2.4"/>
+  </g>
+  <text x="840" y="132" class="lab" font-weight="bold">Sistrunk (en bloc, in continuity)</text>
+  <text x="840" y="150" class="sm">cyst + tract + central hyoid body</text>
+  <text x="840" y="166" class="sm">+ core of tongue base toward foramen cecum</text>
+  <text x="840" y="182" class="lab" fill="#2F5D8A" font-weight="bold">Recurrence about 5%</text>
+
+  <!-- hyoid superior view inset -->
+  <g transform="translate(610,560) scale(0.95)">
+    <text x="0" y="0" class="hd">3 · The hyoid cut, seen from above</text>
+    <!-- U-shaped hyoid, anterior at the bottom -->
+    <path d="M70,40 C110,110 160,130 230,130 C300,130 350,110 390,40" fill="none" stroke="#b9ab8f" stroke-width="14" stroke-linecap="round"/>
+    <!-- central segment removed -->
+    <path d="M196,128 C212,131 248,131 264,128" fill="none" stroke="#2F5D8A" stroke-width="14" stroke-linecap="butt" opacity="0.8"/>
+    <!-- cut lines -->
+    <path d="M196,112 L196,148 M264,112 L264,148" stroke="#1d1d1b" stroke-width="2.6"/>
+    <!-- lesser cornua -->
+    <circle cx="140" cy="112" r="7" fill="#efe9dc" stroke="#9c8f76" stroke-width="1.6"/>
+    <circle cx="320" cy="112" r="7" fill="#efe9dc" stroke="#9c8f76" stroke-width="1.6"/>
+    <text x="128" y="140" class="sm" text-anchor="end">lesser cornu</text>
+    <text x="332" y="140" class="sm" text-anchor="start">lesser cornu</text>
+    <text x="70" y="30" class="sm" text-anchor="middle">greater horn</text>
+    <text x="390" y="30" class="sm" text-anchor="middle">greater horn</text>
+    <text x="230" y="172" class="lab" text-anchor="middle" fill="#2F5D8A" font-weight="bold">central third to half of the body</text>
+    <text x="230" y="190" class="sm" text-anchor="middle">cuts stay medial to the lesser cornua; XII runs lateral</text>
+    <text x="230" y="212" class="sm" text-anchor="middle">anterior ↓</text>
+  </g>
+
+  <text x="1080" y="792" font-size="11" fill="#8a847a" text-anchor="end">Sources: Quintanilla-Dieck and Penn 2018; Cummings Pediatric Otolaryngology 2021 ch. 23; Cummings Review ch. 6.</text>
+</svg>

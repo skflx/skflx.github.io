@@ -1,14 +1,14 @@
 // ─────────────────────────────────────────────────────────────────────
-// MODULE · Pediatric OR Primer — Tubes, Tonsils & Neck
+// MODULE · Pediatric OR Primer — Tubes & Tonsils
 // Source: Pediatric Otolaryngology OR Day Study Guide (direct Q&A → MCQ)
 // Schema: { meta, DOMAINS, CONCEPTS, ITEMS }
 // ─────────────────────────────────────────────────────────────────────
 
 const meta = {
   id: 'ta-tubes',
-  title: 'Tubes, Tonsils\n& Neck',
+  title: 'Tubes & Tonsils',
   subtitle:
-    'Fifty-four MCQs across myringotomy and tubes, adeno-/tonsillectomy (extra- and intracapsular), Level II neck node excision, and the operative complications and case integrations that tie them together. Answers reveal the operative rationale; concept tags link related decisions across procedures.',
+    'Forty-seven MCQs across Tubes & Tonsils: myringotomy and tubes, adeno-/tonsillectomy (extra- and intracapsular), and the operative complications and case integrations that tie them together. Answers reveal the operative rationale; concept tags link related decisions across procedures.',
   kicker: 'Self-Assessment · Pediatric OR Primer',
   sources: ['Pediatric Otolaryngology OR Day Study Guide (Q&A adapted to MCQ)'],
 };
@@ -17,7 +17,6 @@ const DOMAINS = {
   foundations: { label: 'Foundations', color: '#8B6F47', hex: 'rgba(139,111,71,0.12)' },
   bmt: { label: 'Tubes & OME', color: '#7B6B85', hex: 'rgba(123,107,133,0.14)' },
   tonsillectomy: { label: 'Tonsillectomy', color: '#A0635E', hex: 'rgba(160,99,94,0.14)' },
-  neck: { label: 'Neck Node', color: '#2C5454', hex: 'rgba(44,84,84,0.14)' },
   complications: { label: 'Complications', color: '#7B7B4A', hex: 'rgba(123,123,74,0.14)' },
   cases: { label: 'Integration', color: '#8B4513', hex: 'rgba(139,69,19,0.14)' },
 };
@@ -33,6 +32,7 @@ const CONCEPTS = {
   'adenoid-anatomy': { label: 'Adenoid Anatomy', domain: 'foundations' },
   waldeyer: { label: 'Waldeyer Ring', domain: 'foundations' },
   'cranial-nerves': { label: 'Cranial Nerves', domain: 'foundations' },
+  carotid: { label: 'Carotid / IJV', domain: 'foundations' },
   imaging: { label: 'Imaging', domain: 'foundations' },
   workup: { label: 'Workup', domain: 'foundations' },
   // tubes / OME
@@ -53,20 +53,12 @@ const CONCEPTS = {
   regrowth: { label: 'Regrowth', domain: 'tonsillectomy' },
   'dissection-plane': { label: 'Dissection Plane', domain: 'tonsillectomy' },
   hemostasis: { label: 'Hemostasis', domain: 'tonsillectomy' },
-  // neck
-  'nodal-anatomy': { label: 'Nodal Anatomy', domain: 'neck' },
-  lymphadenitis: { label: 'Lymphadenitis', domain: 'neck' },
-  'node-malignancy': { label: 'Benign vs Malignant', domain: 'neck' },
-  'node-dissection': { label: 'Node Dissection', domain: 'neck' },
-  'spinal-accessory': { label: 'CN XI (SAN)', domain: 'neck' },
-  carotid: { label: 'Carotid / IJV', domain: 'neck' },
   // complications
   hemorrhage: { label: 'Hemorrhage', domain: 'complications' },
   VPI: { label: 'VPI', domain: 'complications' },
   dysphagia: { label: 'Dysphagia', domain: 'complications' },
   'tube-complications': { label: 'Tube Sequelae', domain: 'complications' },
   'airway-edema': { label: 'Airway Edema', domain: 'complications' },
-  horner: { label: 'Horner Syndrome', domain: 'complications' },
   // cases
   cases: { label: 'Clinical Cases', domain: 'cases' },
   anesthesia: { label: 'Anesthesia', domain: 'cases' },
@@ -671,119 +663,6 @@ const ITEMS = [
     brief: 'Intracapsular: lower bleeding/pain, ~10% regrowth risk; extracapsular: definitive with negligible regrowth but slightly higher hemorrhage — match to severity and bleeding risk.',
     detailed: 'Frame it plainly: intracapsular preserves the outer lining, cutting primary hemorrhage to ~0.3–0.5% and easing recovery, at the cost of ~10% regrowth (usually sub-original, fixable with a simpler revision). Extracapsular removes everything for a definitive result with negligible regrowth but ~1% primary / 2–4% secondary bleeding. Recommend intracapsular for mild OSA, younger children, or elevated bleeding risk; reserve extracapsular for moderate-to-severe OSA where complete relief matters most.',
     concepts: ['intracapsular', 'extracapsular', 'counseling'],
-  },
-  // ─────────────── NECK NODE ───────────────
-  {
-    id: 'q38',
-    section: 'Neck Node',
-    type: 'mcq',
-    stem: 'Cervical Level II is subdivided into IIa and IIb by which structure, and which nerve is the principal one at risk?',
-    options: [
-      { id: 'a', text: 'Divided by the internal jugular vein; the vagus nerve is at risk' },
-      { id: 'b', text: 'Divided by the spinal accessory nerve (CN XI); CN XI itself is the principal nerve at risk' },
-      { id: 'c', text: 'Divided by the omohyoid; the hypoglossal nerve is at risk' },
-      { id: 'd', text: 'Divided by the carotid bifurcation; the facial nerve is at risk' },
-    ],
-    correct: 'b',
-    brief: 'The spinal accessory nerve separates IIa (anterior) from IIb (posterior); CN XI is the key structure to identify and protect, with IIb dissection riskier.',
-    detailed: 'Level II (upper jugular) runs from skull base to the hyoid, bounded laterally by the SCM and medially toward the carotid/hyoglossus, with the posterior belly of digastric superiorly. The spinal accessory nerve (CN XI) divides IIa (anteromedial to the nerve) from IIb (posterolateral, behind the nerve) — IIb sits in the nerve\'s descending path and is higher-risk. Other structures in/near the field: internal jugular vein (lateral, drains the chain, with the facial vein entering superiorly), vagus within the carotid sheath, common/internal carotid medially, and hypoglossal (CN XII) crossing anterior to the ICA. Identify CN XI early before nodal dissection.',
-    concepts: ['nodal-anatomy', 'spinal-accessory', 'carotid'],
-  },
-  {
-    id: 'q39',
-    section: 'Neck Node',
-    type: 'mcq',
-    stem: 'A young child has chronic, calcified cervical nodes. Which infectious cause is most characteristic?',
-    options: [
-      { id: 'a', text: 'Acute Group A streptococcal lymphadenitis' },
-      { id: 'b', text: 'Nontuberculous (atypical) mycobacteria, with tuberculosis also classically calcifying' },
-      { id: 'c', text: 'Epstein–Barr virus mononucleosis' },
-      { id: 'd', text: 'Acute Staphylococcus aureus suppuration' },
-    ],
-    correct: 'b',
-    brief: 'Chronic, calcified, often painless nodes in young children suggest nontuberculous mycobacteria (or TB); acute suppurative causes are staph/strep.',
-    detailed: 'Calcification implies a chronic or healed granulomatous process. In children under ~5, nontuberculous mycobacteria (MAC, M. marinum) are the classic indolent cause — often a violaceous, minimally tender node that can fistulize; TB nodes characteristically calcify as well. Acute, tender, suppurative adenitis points to S. aureus or Group A strep, and EBV/CMV give reactive, non-calcified adenopathy. Other granulomatous/fungal causes (sarcoid, coccidioidomycosis, histoplasmosis) and treated lymphoma round out the calcified-node differential.',
-    concepts: ['lymphadenitis', 'imaging'],
-  },
-  {
-    id: 'q40',
-    section: 'Neck Node',
-    type: 'mcq',
-    stem: 'For a 16-year-old with a recurrent 1–1.5 cm calcified Level II node, which feature is reassuring, and what is the role of fine-needle aspiration (FNA)?',
-    options: [
-      { id: 'a', text: 'Rapid growth is reassuring; FNA is mandatory before any excision' },
-      { id: 'b', text: 'Calcification, small size, mobility, and recurrence favor a benign process; FNA is low-yield here, so excisional biopsy is both diagnostic and therapeutic' },
-      { id: 'c', text: 'Matted, fixed nodes are reassuring; FNA replaces excision' },
-      { id: 'd', text: 'Constitutional symptoms are reassuring; observation alone suffices' },
-    ],
-    correct: 'b',
-    brief: 'Calcified, small, mobile, recurrent nodes read as benign; FNA adds little for presumed benign recurrent adenitis, so excision provides both diagnosis and cure.',
-    detailed: 'Reassuring features are calcification, size in the 1–1.5 cm range, mobility, and a recurrent rather than progressive course. Red flags (absent here) are rapid enlargement, matted/fixed nodes, constitutional symptoms (fever, weight loss, night sweats), multi-level involvement, and very young age with a firm painless node. FNA is most useful when malignancy suspicion is meaningful and would change management; for presumed benign recurrent adenitis it is low-yield and may miss the target, so proceeding to excisional biopsy gives definitive pathology and removes the recurrent focus in one step.',
-    concepts: ['node-malignancy', 'workup', 'lymphadenitis'],
-  },
-  {
-    id: 'q41',
-    section: 'Neck Node',
-    type: 'mcq',
-    stem: 'Injury to the spinal accessory nerve during Level IIb dissection produces:',
-    options: [
-      { id: 'a', text: 'Tongue deviation and hemiatrophy' },
-      { id: 'b', text: 'Trapezius denervation: shoulder droop, impaired arm abduction above 90°, and lateral scapular winging' },
-      { id: 'c', text: 'Hoarseness and aspiration' },
-      { id: 'd', text: 'Miosis, ptosis, and anhidrosis' },
-    ],
-    correct: 'b',
-    brief: 'CN XI denervates trapezius; injury causes shoulder drop, weak abduction past 90°, and lateral scapular winging, not tongue or voice changes.',
-    detailed: 'The spinal accessory nerve supplies the trapezius (and SCM); injury gives shoulder droop, pain, weakness abducting the arm above 90°, and lateral winging of the scapula. Protect it by exposing the posterior SCM border and identifying the nerve (emerging near the junction of the upper and middle third) before nodal dissection, then using blunt instruments to separate the node, ligating small feeders individually rather than avulsing the node. If a node is densely adherent to CN XI, partial excision is safer than risking permanent palsy — and should be documented. Tongue deviation = CN XII, hoarseness = CN X/vagus, the Horner triad = sympathetic chain.',
-    concepts: ['spinal-accessory', 'cranial-nerves', 'dissection-plane'],
-  },
-  {
-    id: 'q42',
-    section: 'Neck Node',
-    type: 'mcq',
-    stem: 'If brisk bleeding is encountered from the internal jugular vein during node excision, the correct principle is:',
-    options: [
-      { id: 'a', text: 'Immediately attempt primary venous repair single-handed' },
-      { id: 'b', text: 'Direct pressure first; the IJV can be safely ligated unilaterally if needed, whereas a major carotid injury demands pressure plus vascular-surgery backup' },
-      { id: 'c', text: 'Ligate the common carotid to control the field' },
-      { id: 'd', text: 'Use blind monopolar cautery deep in the wound' },
-    ],
-    correct: 'b',
-    brief: 'Control with pressure; unilateral IJV ligation is tolerated via collateral drainage, but carotid injury is a call-for-help/maintain-pressure emergency, not a solo repair.',
-    detailed: 'For IJV bleeding: direct pressure, identify the source, then control tributaries (e.g., facial vein) or, if the vein is transected, ligate proximally and distally — unilateral IJV ligation is tolerated through the contralateral IJV, external jugular, and vertebral collaterals (bilateral ligation, by contrast, risks raised ICP/cerebral edema). Prefer bipolar near nerves/vessels over monopolar. A main carotid injury is beyond a junior solo repair: keep your hand on it (maintain pressure), call anesthesia and vascular surgery immediately, and buy time.',
-    concepts: ['carotid', 'node-dissection', 'hemostasis'],
-  },
-  {
-    id: 'q43',
-    section: 'Complications',
-    type: 'mcq',
-    stem: 'Why is Horner syndrome an unlikely complication of a Level II node excision?',
-    options: [
-      { id: 'a', text: 'The sympathetic chain is not located in the neck at all' },
-      { id: 'b', text: 'The cervical sympathetic chain lies deep along the carotid sheath lower in the neck; Horner implies dissection strayed too deep/low, outside Level IIa–IIb' },
-      { id: 'c', text: 'Horner only follows spinal accessory nerve injury' },
-      { id: 'd', text: 'Horner requires bilateral nodal dissection' },
-    ],
-    correct: 'b',
-    brief: 'Staying within Level IIa–IIb keeps you away from the deep cervical sympathetic chain; a post-op Horner suggests deeper/lower dissection than indicated.',
-    detailed: 'Horner syndrome (ipsilateral miosis, ptosis, anhidrosis) follows injury to the cervical sympathetic chain, which runs deep along the carotid sheath, lower in the neck than the Level II nodal field. A correctly bounded Level IIa–IIb excision should not reach it, so a new Horner sign post-op is a warning that dissection extended too deep or too low (toward the carotid sheath/lower levels), with concern for deeper injury. Knowing the boundaries of the indicated dissection — here a single-node excision, not a modified radical neck dissection — is itself the safeguard.',
-    concepts: ['horner', 'node-dissection', 'carotid'],
-  },
-  {
-    id: 'q44',
-    section: 'Neck Node',
-    type: 'mcq',
-    stem: 'Routine post-operative surveillance after a Level II node excision centers on:',
-    options: [
-      { id: 'a', text: 'Immediate post-op MRI for all patients' },
-      { id: 'b', text: 'Serial neurologic checks (shoulder/trapezius, tongue, voice, swallow), wound/hematoma assessment, and pathology review, with most nerve deficits resolving by ~3 months' },
-      { id: 'c', text: 'Lifelong annual CT regardless of pathology' },
-      { id: 'd', text: 'No follow-up once the patient leaves recovery' },
-    ],
-    correct: 'b',
-    brief: 'Watch for bleeding/hematoma and nerve injury (CN XI, XII, X), confirm pathology, and reassess at 1–2 weeks and ~3 months; persistent deficits at 3 months suggest permanent injury.',
-    detailed: 'Surveillance is clinical: assess shoulder elevation/abduction (CN XI), tongue protrusion (CN XII), voice and swallow (CN X), and the wound for hematoma — a neck hematoma can threaten the airway. Remove a drain at 24–48 h if placed, recheck the neuro exam at 1–2 weeks (delayed deficits from edema/hematoma), and review pathology to confirm the etiology. Most nerve injuries from edema/traction recover within 3 months; deficits persisting at 3 months suggest a permanent lesion. Routine imaging is reserved for suspected complication or recurrence.',
-    concepts: ['node-dissection', 'workup', 'cranial-nerves'],
   },
   // ─────────────── COMPLICATIONS ───────────────
   {

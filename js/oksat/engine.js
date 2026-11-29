@@ -61,6 +61,16 @@
 
   /* Render free-text fields, honoring `\n` as a line break (module data
      may carry lists / mini-tables). Single-line strings pass through. */
+  /* sk.oto note path -> published URL. Note-path subset of skotoSlug in learn.js (Quartz); notes never end in _index. */
+  const skotoHref = (p) => {
+    const sk = window.OKSAT_SKOTO;
+    if (!sk || !sk.live || !sk.base || typeof p !== 'string') return null;
+    const slug = p.normalize('NFC').split('/').map((seg) => seg.replace(/\s/g, '-').replace(/&/g, '-and-')
+      .replace(/%/g, '-percent').replace(/[?#<>:"|*]/g, '').toLowerCase()).join('/');
+    return sk.base + slug;
+  };
+  const skotoTitle = (p) => p.slice(p.lastIndexOf('/') + 1);
+
   const renderText = (s) => {
     const str = s == null ? '' : String(s);
     if (str.indexOf('\n') === -1) return str;
@@ -744,6 +754,18 @@
                 </div>` : null}
               <p style=${{ lineHeight: 1.6, color: C.text, fontSize: '15.5px' }}>${renderText(item.brief)}</p>
               ${item.reference ? html`<p className="ui-font" style=${{ marginTop: '0.6rem', fontSize: '0.72rem', color: C.textFaint }}>${item.reference}</p>` : null}
+              ${(() => {
+                const links = (item.skoto || []).map((p) => ({ p, tag: null }))
+                  .concat((item.options || []).filter((o) => o.skoto && o.id !== item.correct).map((o) => ({ p: o.skoto, tag: String(o.id).toUpperCase() })))
+                  .filter((l) => skotoHref(l.p));
+                if (!links.length) return null;
+                return html`<div className="ui-font" style=${{ marginTop: '0.75rem', fontSize: '0.8rem', color: C.textMuted }}>
+                  <div style=${{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 600, marginBottom: '0.3rem' }}>In sk.oto</div>
+                  <ul style=${{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                    ${links.map((l) => html`<li key=${l.p}>${l.tag ? html`<span style=${{ fontWeight: 600 }}>${'Choice ' + l.tag + ': '}</span>` : null}<a href=${skotoHref(l.p)} target="_blank" rel="noopener" style=${{ color: C.accent }}>${skotoTitle(l.p)}</a></li>`)}
+                  </ul>
+                </div>`;
+              })()}
             </div>
 
             ${item.detailed ? html`
