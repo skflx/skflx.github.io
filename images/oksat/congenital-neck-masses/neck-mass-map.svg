@@ -77,6 +77,8 @@
     <!-- hyoid, larynx -->
     <path class="bone" stroke-width="6" d="M110,262 L164,256"/>
     <path d="M100,290 L150,286 L146,346 L104,350 Z" fill="none" stroke="#bfb29a" stroke-width="2"/>
+    <text x="170" y="264" class="sm">hyoid</text>
+    <text x="125" y="322" class="sm" text-anchor="middle">larynx</text>
     <!-- clavicle -->
     <path class="bone" stroke-width="9" d="M60,510 C200,500 320,502 430,488"/>
     <text x="250" y="440" class="sm" fill="#6b665d">posterior</text>
@@ -102,6 +104,7 @@
       <circle cx="118" cy="0" r="6" class="vas"/><text x="130" y="4" class="sm">malformation</text>
       <circle cx="8" cy="18" r="6" class="inf"/><text x="20" y="22" class="sm">inflammatory</text>
       <circle cx="118" cy="18" r="6" class="neo"/><text x="130" y="22" class="sm">neoplasm</text>
+      <circle cx="8" cy="36" r="6" class="not"/><text x="20" y="40" class="sm">minor anomaly (no mass)</text>
     </g>
     <g class="k">
       <text x="0" y="90"><tspan class="kn">1</tspan> Dermoid: doughy, moves with skin,</text>
