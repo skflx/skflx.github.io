@@ -1080,7 +1080,7 @@ const ITEMS = [
     ],
     correct: 'b',
     brief: 'Chronic, calcified, often painless nodes in young children suggest nontuberculous mycobacteria (or TB); acute suppurative causes are staph/strep.',
-    detailed: 'Calcification implies a chronic or healed granulomatous process. In children under ~5, nontuberculous mycobacteria (MAC, M. marinum) are the classic indolent cause — often a violaceous, minimally tender node that can fistulize; TB nodes characteristically calcify as well. Acute, tender, suppurative adenitis points to S. aureus or Group A strep, and EBV/CMV give reactive, non-calcified adenopathy. Other granulomatous/fungal causes (sarcoid, coccidioidomycosis, histoplasmosis) and treated lymphoma round out the calcified-node differential.',
+    detailed: 'Calcification implies a chronic or healed granulomatous process. In children under ~5, nontuberculous mycobacteria (M. avium complex, M. scrofulaceum) are the classic indolent cause — often a violaceous, minimally tender node that can fistulize; TB nodes characteristically calcify as well. Acute, tender, suppurative adenitis points to S. aureus or Group A strep, and EBV/CMV give reactive, non-calcified adenopathy. Other granulomatous/fungal causes (sarcoid, coccidioidomycosis, histoplasmosis) and treated lymphoma round out the calcified-node differential.',
     concepts: ['node-workup', 'ntm-lymphadenitis'],
     skoto: ['Head_and_Neck/Nontuberculous mycobacterial lymphadenitis presents as a violaceous cervicofacial mass treated with complete surgical excision'],
   },

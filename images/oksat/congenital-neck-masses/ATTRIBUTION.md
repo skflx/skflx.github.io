@@ -18,8 +18,6 @@ All figures live in `images/oksat/congenital-neck-masses/`. Raster figures are r
 | `venous-malformation.jpg` | *Cummings Pediatric Otolaryngology* (2021) | Ch. 25, Fig. 25.28 | Third-party, used for education, owner decides |
 | `teratoma-histology.jpg` | *Cummings Pediatric Otolaryngology* (2021) | Ch. 26, Fig. 26.4 | Third-party, used for education, owner decides |
 | `tgdc-ultrasound.jpg` | Quintanilla-Dieck L, Penn EB. *Clin Perinatol* 2018;45:769–785 | Fig. 1 (p. 4) | Third-party, used for education, owner decides |
-| `sistrunk-incision.jpg` | Quintanilla-Dieck L, Penn EB. *Clin Perinatol* 2018;45:769–785 | Fig. 2 (p. 5) | Third-party, used for education, owner decides |
-| `dermoid-intraop.jpg` | Quintanilla-Dieck L, Penn EB. *Clin Perinatol* 2018;45:769–785 | Fig. 5 (p. 8) | Third-party, used for education, owner decides |
 | `dermoid-specimen.jpg` | Quintanilla-Dieck L, Penn EB. *Clin Perinatol* 2018;45:769–785 | Fig. 6 (p. 8) | Third-party, used for education, owner decides |
 
 ## Original SVG schematics
