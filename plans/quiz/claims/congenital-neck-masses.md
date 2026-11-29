@@ -1,0 +1,227 @@
+> Public copy: verbatim source quotes are removed (copyrighted textbooks). Each row keeps its source tag and locator. The full table with quotes, which `check_claims.py` verifies, is kept in the owner's private study-guide-test repo under `claims/`.
+
+# Congenital Neck Masses — Verified Claim Table
+
+## 1 Embryology and approach
+
+- Congenital head and neck masses are present at birth by definition, though diagnosis may occur later in life. | Q | p1
+- Only 5% of all pediatric neoplasms occur in the head and neck region. | Q | p1
+- Midline congenital neck masses include thyroglossal duct cysts, dermoid or epidermoid cysts, cervical clefts, and teratomas. | Q | p1
+- Lateral congenital neck masses are more likely to be branchial cleft anomalies, lymphatic or vascular malformations, or thyroid nodules. | Q | p1
+- Ultrasonography and MRI are the preferred imaging modalities for congenital neck lesions in children, whereas CT is restricted due to ionizing radiation. | Q | p2
+- Large fetal neck masses compressing the tracheoesophageal complex can impair fetal swallowing and cause polyhydramnios, airway obstruction, and preterm labor. | Q | p2
+- Fetal head and neck masses are initially diagnosed with prenatal ultrasound, with fetal MRI used to delineate specific anatomic findings for delivery planning. | Q | p2
+- The EXIT procedure provides time at delivery for airway management and neonatal resuscitation while the infant remains on placental oxygen support. | Q | p2
+- Maternal risks of an EXIT procedure include higher blood loss and increased postoperative wound complications compared with standard cesarean delivery. | Q | p2
+- In a retrospective series of 31 giant prenatally diagnosed neck masses, EXIT was performed successfully in 58% (18 of 31), mostly for lymphatic malformations and teratomas. | Q | p2
+- Doppler ultrasound identifies vascular flow and spectral waveforms that help differentiate among types of vascular anomalies. | Q | p3
+- MRI provides superior detail in soft tissues, lesional architecture, and vascularity without ionizing radiation, though younger children often require sedation. | P23 | ## Page 10
+- CT provides rapid cross-sectional imaging optimal for evaluating bony erosion, calcified lesions, and deep neck abscesses, though it carries ionizing radiation. | P23 | ## Page 9-10
+- In exceptionally lean patients, the superficial layer of cervical fascia may be very thin, leaving the spinal accessory nerve vulnerable during skin incision. | P23 | ## Page 1
+- The deep cervical fascia consists of superficial (investing), middle (pretracheal or visceral), and deep (prevertebral) layers, which together form the carotid sheath. | P23 | ## Page 1
+- Pharyngeal arches appear at 4 to 5 weeks of gestation; their outer surfaces and clefts are lined by ectoderm, while pouches are endodermal foregut outpouchings. | P23 | ## Page 1
+- The first pharyngeal cleft is the only cleft that normally forms an adult structure, contributing to the external auditory canal and outer tympanic membrane layer. | P23 | ## Page 2
+- The first pharyngeal arch (Meckel cartilage) is innervated by CN V2/V3 and forms the mandible, malleus (except manubrium), incus (except long process), and muscles of mastication. | P23 | ## Page 4
+- The second pharyngeal arch (Reichert cartilage) is innervated by CN VII and forms the styloid process, stylohyoid ligament, stapes suprastructure, lesser cornu, and superior hyoid body. | P23 | ## Page 4
+- The third pharyngeal arch is innervated by CN IX, gives rise to the stylopharyngeus muscle, and forms the inferior body and greater cornu of the hyoid bone. | P23 | ## Page 4
+- The fourth pharyngeal arch gives rise to the thyroid and cuneiform cartilages, cricothyroid and pharyngeal constrictor muscles (superior laryngeal nerve), and the aortic arch/right subclavian artery. | P23 | ## Page 5
+- The sixth pharyngeal arch gives rise to the cricoid, arytenoid, and corniculate cartilages, intrinsic laryngeal muscles via the recurrent laryngeal nerve, ductus arteriosus, and pulmonary artery roots. | P23 | ## Page 5
+- The first pharyngeal pouch forms the tubotympanic recess, giving rise to the middle ear, eustachian tube, and inner layer of the tympanic membrane. | P23 | ## Page 5
+- The second pharyngeal pouch forms the epithelial lining of the tonsillar fossa and palatine tonsil. | P23 | ## Page 5
+- The third pharyngeal pouch differentiates into the inferior parathyroid glands (superior portion) and the thymus (inferior portion). | P23 | ## Page 6
+- The fourth pharyngeal pouch forms the superior parathyroid glands, while neural crest cells infiltrating the ultimobranchial body become calcitonin-secreting parafollicular C cells. | P23 | ## Page 6
+- The anterior two-thirds of the tongue develops from first-arch lingual swellings and tuberculum impar (V3 sensation, CN VII chorda tympani taste), whereas the posterior third arises from arches 2–4 (CN IX, X). | P23 | ## Page 6
+- Ultrasound is the preferred initial imaging modality for most pediatric neck masses because it is low cost, avoids radiation, and requires no sedation. | P23 | ## Page 8
+- Ultrasound is inadequate for evaluating masses involving the pharynx, deep neck spaces, parapharyngeal space, or calcified/bony structures. | P23 | ## Page 9
+- Routine comprehensive laboratory panels are not recommended for evaluating pediatric neck masses because they rarely contribute to diagnosis in isolation. | P23 | ## Page 10
+- Fine-needle aspiration is useful for thyroid nodules and solid masses without calcification, but it is inadequate for diagnosing lymphoma, which requires core needle or operative biopsy for architecture. | P23 | ## Page 11
+- Core needle biopsy preserves tissue architecture for diagnosing lymphoma, though multiple passes checked for viable tissue are required. | P23 | ## Page 11
+- External branchial clefts are lined by ectoderm, internal pharyngeal pouches are lined by endoderm, and the fifth branchial arch degenerates during embryogenesis. | KJ | KJ Ch 47, lines 41427-41750
+- The first branchial (mandibular) arch forms the head of the malleus, short process and body of the incus, and tensor tympani tendon. | KJ | KJ Ch 47, lines 38876-38915
+- The second branchial (hyoid) arch forms the manubrium of the malleus, long process of the incus, stapes suprastructure, and stapedius tendon, whereas the stapes footplate derives from the otic capsule. | KJ | KJ Ch 47, lines 38876-38915
+- The third branchial arch gives rise to the glossopharyngeal nerve, internal and common carotid arteries, greater cornu and lower body of the hyoid, and stylopharyngeus muscle. | KJ | KJ Ch 47, lines 41427-41750
+- The fourth branchial arch forms the thyroid cartilage and the cricothyroid muscle innervated by the superior laryngeal nerve. | KJ | KJ Ch 47, lines 40457-40529
+- Evaluation of a neonatal airway neck mass such as a teratoma or vascular malformation includes CT imaging of the head, neck, and thorax. | CR6 | ## [p.131] PDF page 145
+
+## 2 Midline: thyroglossal duct cyst, dermoid/epidermoid, teratoma, cervical midline cleft
+
+- The thyroid gland begins forming in the third week in utero, descends around the developing hyoid bone, and the thyroglossal duct obliterates between weeks 5 and 8 of gestation. | Q | p2
+- The most common location for a thyroglossal duct cyst is adjacent to the hyoid bone (66%). | Q | p4
+- Thyroglossal duct cysts are the most common congenital pediatric neck mass, with two-thirds diagnosed before age 30 and over 50% clinically apparent before age 10. | Q | p4
+- On physical examination, thyroglossal duct cysts are best seen with neck extension and elevate with swallowing and tongue protrusion because of their hyoid attachment. | Q | p4
+- Ultrasonography is the best imaging modality for pediatric thyroglossal duct cysts because it delineates the cyst, its relationship to the hyoid, and the presence of a normal thyroid gland. | Q | p4
+- Confirming normal thyroid gland tissue preoperatively prevents inadvertent excision of a patient's sole functioning thyroid tissue or lingual thyroid. | Q | p4
+- Uncomplicated thyroglossal duct cysts appear on ultrasound with thin walls, anechoic or heterogeneous internal septations, and possible solid components, whereas infected cysts have thick walls. | Q | p4
+- Fewer than 1% of thyroglossal duct cysts develop malignancy, which is more common in adults but has been reported in children as young as 6 years old. | Q | p4
+- The Sistrunk procedure (1920) removes the thyroglossal duct cyst, any associated tract, and the middle portion of the hyoid bone; omitting hyoid resection causes high recurrence rates. | Q | p4
+- Ectopic thyroid tissue shows a 4:1 female-to-male predominance, occurs in 1:3000 to 1:10,000 individuals, and represents the only functional thyroid tissue in approximately 75% of cases. | Q | p9
+- A technetium-99m sodium thyroid scan determines whether an ectopic thyroid represents the patient's only functioning thyroid tissue. | Q | p10
+- Asymptomatic, euthyroid patients with ectopic thyroid require no treatment beyond surveillance, while thyroid hormone replacement may slowly shrink the mass and radioiodine ablation is avoided in children. | Q | p10
+- Preoperative thyroid function tests or nuclear medicine scans are no longer routinely obtained before thyroglossal duct cyst excision if ultrasound confirms a normal thyroid gland. | P23 | ## Page 12
+- Identification of differentiated thyroid carcinoma within a thyroglossal duct cyst carries a 6.6% risk of microcarcinoma in the normal-appearing thyroid gland, requiring lifelong thyroid monitoring rather than routine thyroidectomy. | P23 | ## Page 12
+- A 2015 review found a 46% recurrence rate after simple thyroglossal duct cyst excision compared with 5.8% after the modified Sistrunk procedure (omitting foramen cecum pharyngotomy). | P23 | ## Page 13
+- Ultrasound helps confirm a thyroglossal duct cyst and an orthotopic thyroid gland prior to surgery. | CR6 | ## [p.125] PDF page 139
+- Differentiated thyroid carcinoma arising within a thyroglossal duct cyst is rare and indolent, occurring in fewer than 1% of cases. | P23 | ## Page 12
+- Resecting the central hyoid bone reduces thyroglossal duct cyst recurrence from approximately 40% to 5%. | CR6 | ## [p.126] PDF page 140
+- A midline cystic mass within the base of the tongue on imaging is pathognomonic for a thyroglossal duct cyst. | CR12 | ## [p.278] PDF page 292
+- Preoperative neck ultrasound before thyroglossal duct cyst excision verifies an orthotopic thyroid gland so the sole functioning thyroid tissue is not removed. | KJ | KJ Ch 47, lines 41427-41750
+- During a Sistrunk procedure, the cyst, tract, and hyoid bone must remain in continuity rather than dissecting the superior cyst off the hyoid. | V-thyroglossal duct cysts | L23
+- When skeletonizing the hyoid bone during a Sistrunk procedure, a cuff of muscle is left attached to the central 1.0–1.5 cm where the tract passes. | V-thyroglossal duct cysts | L26
+- Keeping hyoid bone cuts and dissection medial to the lesser cornua keeps the Sistrunk procedure in the safe zone away from the hypoglossal nerves. | V-thyroglossal duct cysts | L47
+- Encountering bleeding from the ranine veins superior and lateral to the hyoid warns the surgeon of proximity to the hypoglossal nerve. | V-thyroglossal duct cysts | L84
+- Because the thyroglossal duct passes through the hyoid body in approximately 25% of cases, leaving hyoid remnants is a primary cause of recurrence. | V-Thyroglossal duct cyst - QA | L88
+- Because CN XII runs superficial to the hyoglossus and the lingual artery runs deep to it, lateral drift during Sistrunk dissection encounters CN XII before the lingual artery. | V-Thyroglossal duct cyst - QA | L117
+- Standard hyoid resection in a Sistrunk procedure removes the central one-third to one-half of the hyoid bone body. | V-Sistrunk procedure | L105
+- Proper Sistrunk technique achieves a 2–5% recurrence rate compared with 20–50% after simple excision. | V-Sistrunk procedure | L150
+- The distal remnant of the thyroglossal duct forms the pyramidal lobe of the thyroid gland. | Q | p4
+- Infected thyroglossal duct cysts show thick walls on ultrasound and may be hypoechoic in the presence of hemorrhage. | Q | p4
+- Patients with infected, draining thyroglossal duct sinuses have an increased risk of postoperative recurrence. | Q | p4
+- Failure of the thyroglossal duct to obliterate leaves residual epithelial rests along the thyroid descent path from the tongue base to the thyroid isthmus. | V-Thyroglossal duct cyst - QA | L13
+- Elevation with tongue protrusion is pathognomonic for a thyroglossal duct cyst because it reflects fibrous tethering to the foramen cecum, whereas thyroid nodules elevate only with swallowing. | V-Thyroglossal duct cyst - QA | L49
+- Preoperative confirmation of an orthotopic thyroid gland is mandatory because excising a thyroglossal duct cyst that contains the sole functioning thyroid tissue causes permanent hypothyroidism. | V-Thyroglossal duct cyst - QA | L55
+- Surgical excision of a suspected thyroglossal duct cyst is contraindicated when ectopic thyroid tissue within the mass represents the patient's only thyroid tissue. | V-Sistrunk procedure | L70
+- The Sistrunk procedure excises a thyroglossal duct cyst along with the central hyoid bone and a core of tissue extending to the base of the tongue. | V-Sistrunk procedure | L19
+- Epidermoid cysts are derived solely from ectoderm, whereas dermoid cysts are derived from both ectoderm and mesoderm and contain dermal derivatives such as hair follicles and sebaceous glands. | Q | p6
+- Dermoid cysts occur in 3 per 10,000 general pediatric patients; 40% are noted at birth, 70% are diagnosed by age 5, and 7% present in the head and neck (most commonly the outer third of the eyebrow). | Q | p6
+- In the neck, dermoid cysts most frequently arise in the parahyoid region (mimicking thyroglossal duct cysts) or in the suprasternal area. | Q | p6
+- Nasal dermoids are the most common midline head and neck dermoid (12.6% of head and neck dermal cysts), result from failed neuropore closure, and require imaging to rule out intracranial extension. | Q | p7
+- Dermoid cysts must be excised intact without rupturing the cyst wall or spilling contents, and any attached periosteum should be removed to prevent recurrence. | Q | p7
+- Unlike thyroglossal duct cysts, midline cervical dermoid cysts are treated with simple cystectomy rather than a Sistrunk procedure. | KJ | KJ Ch 47, lines 41427-41750
+- Multiple well-circumscribed T1-hyperintense fat globules within a floor-of-mouth cystic mass on MRI are pathognomonic for a dermoid cyst. | CR12 | ## [p.277] PDF page 291
+- Needle aspiration helps differentiate a dermoid cyst from a thyroglossal duct cyst because dermoids contain sebaceous material whereas TGDCs are fluid-filled. | CR6 | ## [p.125] PDF page 139
+- Teratomas contain all three embryonic germ layers (ectoderm, mesoderm, endoderm), and head and neck teratomas account for 2% to 5% of all germ cell neoplasms, with cervical teratomas being most common. | Q | p10
+- An epignathus is a teratoma attached to the palate via a stalk and represents the most common craniofacial teratoma in newborns. | Q | p10
+- Calcifications on radiologic imaging suggest a teratoma, and fetal MRI helps establish proximity to critical structures for prenatal EXIT planning. | Q | p10
+- Cervical teratomas carry a surgical mortality risk up to 15%, a 5% malignancy risk with increasing age at resection, and can be monitored for recurrence with alpha-fetoprotein levels. | Q | p10
+- Head and neck teratomas occur in 1 in 40,000 births, represent 2% to 9% of all teratomas, and are monitored with serum alpha-fetoprotein and beta-hCG. | P26 | ## Page 11
+- In head and neck teratomas, both mature and immature lesions are considered benign, and the degree of histologic maturity does not correlate with prognosis. | P26 | ## Page 12
+- Cervical clefts are included in the differential diagnosis of midline congenital neck masses alongside thyroglossal duct cysts, dermoids, and teratomas. | Q | p1
+- Nasal dermoids present as swelling over the nasal dorsum anywhere from the glabella to the nasal tip, often with a sinus punctum. | Q | p7
+- Even when malignant foci such as a yolk sac tumor are identified within a teratoma, prognosis is not necessarily worsened if complete resection is achieved. | P26 | ## Page 12
+
+## 3 Lateral: branchial anomalies
+
+- A branchial cyst has no communication with a body surface, a sinus communicates with one surface (skin or pharynx), and a fistula communicates with two body surfaces. | P23 | ## Page 11
+- Branchial cysts, sinuses, and fistulae classically course deep to derivatives of their own branchial arch and superficial to derivatives of the subsequent arch. | KJ | KJ Ch 47, lines 41427-41750
+- Preauricular cysts or sinuses occur anterior to the EAC and superior to the tragus due to incomplete fusion of the hillocks of His, whereas true first branchial cleft anomalies occur below the tragus. | P23 | ## Page 12
+- First branchial cleft anomalies constitute about 8% of cervical sinus tracts and cysts. | Q | p5
+- Work type I first branchial cleft anomalies are ectodermal duplications of the external auditory canal, open in the preauricular or postauricular region, and course lateral to the facial nerve. | Q | p5
+- Work type I first branchial cleft anomalies course lateral to the facial nerve and may pass beneath the tympanic annulus into the middle ear to attach to the umbo of the malleus. | KJ | KJ Ch 47, lines 41427-41750
+- Work type II first branchial cleft anomalies involve both ectoderm and mesoderm (containing skin adnexae and cartilage), lie in the anterior neck above the hyoid, and traverse the parotid gland. | Q | p5
+- Work type II first branchial cleft anomalies pass superficial (57%), deep (30%), or between (13%) branches of the facial nerve. | KJ | KJ Ch 47, lines 41427-41750
+- Excision of a first branchial cleft anomaly is performed via a parotidectomy incision (often requiring superficial parotidectomy for type II) to identify and preserve the facial nerve. | P23 | ## Page 12
+- Second branchial arch anomalies are the most common branchial anomaly, accounting for 90% to 95% of cervical branchial cysts. | Q | p5
+- Second branchial cleft fistula tracts begin at the anterior border of the SCM in the mid-lower neck, penetrate platysma, pass between the internal and external carotid arteries, course over CN IX and XII, and end in the palatine tonsillar fossa. | P23 | ## Page 12
+- Second branchial cleft tracts follow the anterior SCM border, pass deep to platysma, stylohyoid, and posterior digastric, superficial to CN IX and XII, and between the ECA and ICA to the tonsillar fossa. | KJ | KJ Ch 54, lines 51652-51771
+- On CT imaging, a second branchial cleft cyst classically appears as a unilocular cystic mass displacing the submandibular gland anteriorly and the sternocleidomastoid muscle posteriorly. | KJ | KJ Ch 54, lines 48837-48887
+- On imaging of a second branchial cleft anomaly, the sinus tract lies along the medial border of the cyst and can produce a characteristic "teat sign." | CR12 | ## [p.279] PDF page 293
+- During excision of second branchial cleft anomalies, surgeons should counsel patients regarding the potential need for multiple stair-step (stepladder) incisions to excise long fistula tracts. | P23 | ## Page 12
+- Third and fourth branchial arch anomalies are uncommon, comprising less than 2% of branchial arch anomalies. | Q | p6
+- Third branchial cleft tracts travel from the medial SCM lateral to the common carotid, medial/posterior to the ICA, over CN XII, under CN IX, and through the thyrohyoid membrane into the piriform sinus. | P23 | ## Page 12
+- Fourth branchial cleft fistulas theoretically track inferiorly around the right subclavian artery or left aortic arch, lateral to CN XII, inferior to the superior laryngeal nerve, and end in the piriform sinus apex. | P23 | ## Page 12
+- Third and fourth branchial anomalies are most commonly located on the left side and classically present in children as recurrent acute suppurative thyroiditis. | P23 | ## Page 12
+- Gas bubbles along the tract on imaging are diagnostic of a pyriform fossa (third/fourth branchial) anomaly, and direct laryngoscopy is essential prior to surgery to confirm the internal opening. | KJ | KJ Ch 47, lines 41427-41750
+- Management of third/fourth branchial anomalies includes direct laryngoscopy with endoscopic cauterization of the piriform sinus opening, while partial/hemithyroidectomy is needed in some open excisions (15% in one systematic review). | P23 | ## Page 12
+- Acute infections of branchial cleft anomalies are treated with antibiotics and incision/drainage if needed, with definitive surgical excision deferred until inflammation resolves. | P23 | ## Page 12
+- Branchial cleft cyst excision carries an approximate 3% baseline recurrence rate that increases up to 20% after prior surgery or infection. | V-Branchial cleft cysts | L18
+- Bilateral second branchial cleft pits should prompt screening for branchio-oto-renal (BOR) syndrome due to associated hearing loss and renal disease. | Q | p6
+- Branchio-oto-renal syndrome is caused by mutations in the EYA1 gene (chromosome 8q13) and less commonly the SIX-1 gene. | CR6 | ## [p.118] PDF page 132
+- Branchio-oto-renal syndrome presents with branchial cleft anomalies, preauricular pits, hearing loss (conductive, sensorineural, or mixed), and renal malformations; an audiogram is recommended in patients with a family history of branchial anomalies. | KJ | KJ Ch 47, lines 39349-39390
+- Acute superinfection of a second branchial cleft cyst during an upper respiratory infection can cause respiratory compromise, torticollis, or dysphagia. | Q | p6
+- Work type I first branchial cleft anomalies course lateral to the facial nerve and end in the external auditory canal. | V-Branchial cleft cysts | L27
+- Second branchial cleft tracts travel between the internal and external carotid arteries, superficial to CN IX and CN XII, and end in the tonsillar fossa. | V-Branchial cleft cysts | L27
+- Third branchial cleft tracts course deep to platysma, posterior to the internal carotid artery, between CN IX and CN XII, and superior to the superior laryngeal nerve to end in the pyriform sinus. | V-Branchial cleft cysts | L27
+- Fourth branchial cleft anomalies pass deep to the common carotid, loop around the aortic arch (left) or subclavian artery (right), run superficial to the recurrent laryngeal nerve, and end in the pyriform sinus. | V-Branchial cleft cysts | L27
+
+## 4 Vascular and lymphatic
+
+- Under the ISSVA classification, vascular anomalies are separated into vascular tumors and vascular malformations; most vascular malformations are present at birth and grow proportionately with the child. | P25 | ## Page 1
+- Vascular anomalies occur in up to 4.5% of children, and lymphatic malformations involve the head and neck 75% of the time. | Q | p12-p13
+- Lymphatic malformations are classified as macrocystic (cysts >2 cm in diameter), microcystic (cysts <2 cm), or mixed, and both forms can acutely enlarge with upper respiratory viral or bacterial infections. | Q | p13
+- On MRI, lymphatic malformations show nonenhancing muscle signal on T1-weighted images and high signal on T2-weighted images without feeding/draining vessels, often with fluid-fluid levels. | P25 | ## Page 10
+- On MRI, neck lymphangiomas show variable T1 and T2 signal intensities across cystic components and characteristically contain fluid-fluid levels. | CR12 | ## [p.281] PDF page 295
+- The de Serres staging system classifies head and neck lymphatic malformations as Stage 1 (unilateral infrahyoid), Stage 2 (unilateral suprahyoid), Stage 3 (unilateral supra/infrahyoid), Stage 4 (bilateral suprahyoid), and Stage 5 (bilateral supra/infrahyoid). | P25 | ## Page 11
+- Nonseptated, infrahyoid macrocystic lymphatic malformations in the posterior neck can resolve spontaneously without treatment. | P25 | ## Page 11
+- Low-stage macrocystic lymphatic malformations respond well to sclerotherapy or surgery, whereas high-stage suprahyoid lesions are difficult to treat and frequently cause macroglossia. | P25 | ## Page 1
+- Sclerotherapy agents for macrocystic lymphatic malformations include doxycycline, bleomycin, ethanol, sodium tetradecyl sulfate, and OK-432 (Picibanil). | Q | p13
+- OK-432 (Picibanil) has been used as a sclerosant for lymphatic malformations due to theoretically lower toxicity and scarring risks. | P25 | ## Page 12
+- For bilateral suprahyoid lymphatic malformations, delaying surgery and performing staged unilateral excision helps reduce the risk of permanent macroglossia. | P25 | ## Page 13
+- Sirolimus (an mTOR inhibitor) is a viable systemic option for suprahyoid microcystic lymphatic malformations with mucosal involvement and recurrent inflammation, carrying a 27% rate of blood/bone marrow toxicity. | P25 | ## Page 14
+- Venous malformations are the third most common head and neck vascular anomaly, present at birth as compressible blue/purple masses that expand with dependent positioning or the Valsalva maneuver. | Q | p12
+- Phleboliths are characteristic of venous malformations, feel firm on palpation, cause pain, and appear as calcifications on CT alongside T1-isointense/T2-hyperintense MRI signal and low-flow tubular channels on ultrasound. | Q | p12
+- Localized intravascular coagulation (LIC) should be suspected in large venous malformations with phleboliths and is detected by elevated D-dimers and low fibrinogen. | P25 | ## Page 15
+- Management of venous malformations is multimodal, combining sclerotherapy (often alcohol-based agents over up to 4 sessions), surgery, and Nd:YAG laser therapy for mucosal lesions. | Q | p12
+- Infantile hemangiomas are the most common vascular anomaly, seen in 4% to 10% of infants (and up to 30% of infants <1000 g), with 60% occurring in the head and neck. | Q | p11
+- Most infantile hemangiomas reach 80% of their potential size by 5 months of age, begin involuting around 12 months, and involute by 30% at 3 years and 50% at 5 years. | Q | p11
+- The cutaneous footprint of an infantile hemangioma is established by 4 months of life, with subsequent growth occurring in lesion thickness rather than surface area. | P25 | ## Page 4
+- GLUT-1 (glucose transporter protein type 1) is a specific endothelial marker positive in 97% of infantile hemangiomas, distinguishing them from other vascular tumors. | Q | p11
+- Oral propranolol (FDA-approved in 2008, typically dosed at 2 mg/kg/day divided TID) is the first-line medical therapy for infantile hemangiomas, though up to 50% still require a procedure eventually. | P25 | ## Page 9
+- Segmental facial infantile hemangiomas >5 cm require evaluation for PHACE syndrome (posterior fossa anomalies, hemangiomas, arterial anomalies, cardiac/aortic coarctation, eye anomalies, and sternal clefting) via head imaging, ophthalmology, and cardiac evaluation. | P25 | ## Page 5
+- Infantile hemangiomas in a "beard" distribution require airway evaluation for subglottic hemangioma, which classically presents with biphasic stridor in the left posterolateral subglottis. | CR6 | ## [p.124] PDF page 138
+- During bronchoscopy for suspected subglottic hemangioma, intubation prior to visualization should be avoided because the tube can compress and obscure the lesion. | KJ | KJ Ch 47, lines 40678-40769
+- Endoscopic CO2 or KTP laser ablation should be avoided in circumferential subglottic hemangiomas because of the high risk of subglottic stenosis. | KJ | KJ Ch 35, lines 30526-30676
+- Rapidly involuting congenital hemangiomas (RICHs) and noninvoluting congenital hemangiomas (NICHs) are high-flow tumors present at birth that are histologically similar to infantile hemangiomas but negative for GLUT-1. | P25 | ## Page 5
+- Medical therapy is ineffective for congenital hemangiomas; RICHs are usually observed, whereas NICHs may require laser or surgical excision. | P25 | ## Page 5
+- Risk factors for infantile hemangiomas include white race, low birth weight, prematurity, multiple gestations, placental abnormalities, and maternal amniocentesis or chorionic villus sampling. | Q | p11
+- Infantile hemangiomas follow three natural history stages—proliferative, involuting, and involuted—and GLUT-1-negative tumors do not follow this typical course. | Q | p11
+- Hemangiomas of infancy are absent at birth, proliferate until 9 to 10 months of age, and invariably involute over years. | P25 | ## Page 1
+- Rapidly involuting and noninvoluting congenital hemangiomas are histologically identical to infantile hemangiomas except that they lack GLUT-1 endothelial staining. | P25 | ## Page 1
+- Microcystic lymphatic malformations are commonly associated with mucosal disease, making complete surgical resection difficult. | Q | p13
+
+## 5 Other and inflammatory
+
+- Thymic cysts arise from the third branchial pouch along the thymopharyngeal duct (angle of mandible to thoracic inlet, adjacent to the carotid sheath), present in the first decade in two-thirds of patients, and require complete surgical excision. | Q | p9
+- Cervical bronchogenic cysts arise from anomalous foregut development, occur near the suprasternal notch or lower neck with possible mediastinal extension, and can present with dyspnea, dysphagia, or abscess. | Q | p9
+- Oral cavity foregut duplication cysts constitute 0.3% of all duplication cysts, can cause neonatal airway obstruction requiring an EXIT procedure, and are treated with surgical excision. | Q | p9
+- External laryngoceles present as compressible lateral neck masses that penetrate the thyrohyoid membrane. | KJ | KJ Ch 54, lines 51652-51771
+- Fibromatosis colli (congenital muscular torticollis) presents as a firm mass in the midportion of the sternocleidomastoid muscle and resolves in >90% of cases with urgent physiotherapy and home stretching. | KJ | KJ Ch 47, lines 41961-42000
+- Ranulas are mucus-filled floor-of-mouth pseudocysts arising most often from the sublingual glands; a simple ranula is confined to the floor of mouth, whereas a plunging ranula extends through the mylohyoid muscle into the neck. | P24 | ## Page 12
+- On MRI, ranulas are T1-hypointense and T2-hyperintense with peripheral wall enhancement, and FNA can confirm diagnosis by demonstrating amylase in the aspirated fluid. | CR12 | ## [p.274] PDF page 288
+- Plunging ranulas are treated with intraoral evacuation combined with ipsilateral sublingual gland excision (marsupialization has high recurrence); complete excision of the pseudocyst wall is unnecessary. | P24 | ## Page 13
+- Palpable cervical lymph nodes are found in 55% of children at well-child visits; acute viral lymphadenopathy (<4 weeks) is typically self-limited and regresses by 4 to 6 weeks. | P23 | ## Page 13
+- Infants under 1 year rarely have palpable lymph nodes >1 cm, whereas toddlers and school-age children frequently have normal palpable nodes up to 2 cm, especially in level II (jugulodigastric) and posterior cervical chains. | P23 | ## Page 8
+- Small suppurative lymph node abscesses (<2.2 cm) in clinically stable children may be treated with IV antibiotics, reserving incision and drainage for lack of improvement at 48 hours or deterioration. | P23 | ## Page 13
+- Nontuberculous mycobacterial (NTM) cervical lymphadenitis is most commonly caused by Mycobacterium avium complex, has a predilection for level II nodes, and classically causes violaceous discoloration of the overlying skin. | P23 | ## Page 13
+- In NTM cervical lymphadenitis, the PPD skin test is positive in only about 50% of patients (or shows 5–15 mm induration), so a negative PPD cannot rule out NTM. | P23 | ## Page 10
+- Complete surgical excision of all involved nodes is the curative treatment of choice for localized pediatric NTM lymphadenitis, whereas incision and drainage must be avoided due to risk of a chronically draining fistula. | KJ | KJ Ch 47, lines 41898-41942
+- When medical therapy is used for NTM cervical lymphadenitis, multidrug regimens (never single-drug therapy, which promotes resistance) are given for at least 6 to 12 months. | V-NTM Lymphadenitis | L95
+- Cat scratch disease (Bartonella henselae) is the most common cause of chronic cervical lymphadenopathy in children, is diagnosed by Bartonella antibody titers, is self-limited, and can be hastened with azithromycin. | P23 | ## Page 13
+- Approximately 12% to 15% of all pediatric malignancies present in the head and neck; lymphomas are the most common overall, followed by retinoblastoma, rhabdomyosarcoma, neuroblastoma, and thyroid cancer. | P26 | ## Page 1
+- Pediatric thyroid nodules carry a 25% malignancy rate compared with <10% in adults. | P26 | ## Page 1
+- Constitutional B symptoms in pediatric neck lymphoma include unexplained fever greater than 38.0°C for 3 consecutive days. | P26 | ## Page 3
+- Sonographic features favoring a malignant lymph node include round shape, loss of the fatty hilum, eccentric cortical thickening, abnormal vascularity, necrosis, or calcification. | V-NTM Lymphadenitis | L34
+- Rhabdomyosarcoma accounts for 50% to 70% of childhood sarcomas (embryonal 54% most common), favors parameningeal head and neck sites, presents with distant metastasis in 13%, and is associated with Li-Fraumeni, Beckwith-Wiedemann, and Costello syndromes. | Q | p13
+- Standardized cervical lymph node levels divide the neck into Levels IA, IB, IIA, IIB, III, IV, VA, VB, VI, and VII (Robbins classification). | P23 | ## Page 2
+- The jugulodigastric lymph node in level II is the primary drainage site for the palatine tonsils and is frequently 1.5 cm or larger in normal children. | P23 | ## Page 8
+- Mycobacterium avium complex (MAC) is the most frequent causative organism in NTM cervical lymphadenitis. | V-NTM Lymphadenitis | L96
+- NTM cervical lymphadenitis presents indolently with minimally tender nodes, violaceous skin, and minimal surrounding ultrasound inflammation, unlike acute, tender bacterial lymphadenitis. | V-NTM Lymphadenitis | L31
+- Complete surgical excision of all involved nodes is the primary treatment of choice for localized pediatric NTM lymphadenitis and offers a high cure rate. | V-NTM Lymphadenitis | L86
+- Single-drug antibiotic therapy for NTM lymphadenitis promotes resistance, so multidrug regimens should be directed by an infectious disease specialist. | P23 | ## Page 13
+- Fresh, unfixed tissue must be sent at biopsy for suspected pediatric lymphoma so the pathologist can divide tissue across required diagnostic assays. | P26 | ## Page 1
+- Lymphoma-associated cervical lymphadenopathy palpates firmer than reactive nodes and is classically described as rubbery. | P26 | ## Page 3
+- A painless neck mass is the most common presenting symptom of pediatric nasopharyngeal carcinoma, occurring in 70% to 90% of patients. | P26 | ## Page 15
+- Ranulas are mucus-filled floor-of-mouth swellings that most commonly arise from the sublingual glands. | P24 | ## Page 2
+- Large or recurrent plunging ranulas warrant a cervical incision to confirm the diagnosis, place a neck drain, and apply a pressure dressing. | P24 | ## Page 13
+- Ludwig's angina presents as bilateral, brawny submandibular induration representing cellulitis without pus formation. | V-Deep neck space infections | L247
+- Normal retropharyngeal soft tissue thickness follows the rule of 6s, measuring <6 mm at C2 and <22 mm at C6. | V-Deep neck space infections | L249
+- Trotter's triad (parapharyngeal mass with trismus, conductive hearing loss, and cranial nerve involvement) suggests malignancy. | V-Deep neck space infections | L251
+- A Bezold abscess is a mastoiditis complication extending into the neck via the digastric groove. | V-Deep neck space infections | L255
+
+## 6 Source conflicts
+
+- **Most common congenital neck mass**: Q states thyroglossal duct cysts are the most common congenital pediatric neck mass, whereas P23 lists branchial cleft cysts first among the most common congenital neck masses. | Q | p4
+- **Most common congenital neck mass (counter-claim)**: P23 states branchial cleft cysts, thyroglossal duct cysts, and dermoid cysts are the most common congenital neck masses. | P23 | ## Page 1
+- **Thyroid embryologic origin and timing**: Q states the thyroid starts forming in the third week from endoderm of the first and second pharyngeal pouches, whereas P23 states it begins at the foramen cecum around the fifth week (and KJ says 3–4 weeks at foramen cecum). | Q | p2
+- **Thyroid embryologic origin and timing (counter-claim)**: P23 states the thyroid begins at the foramen cecum of the posterior third of the tongue around the fifth week of development. | P23 | ## Page 6
+- **Work Type I and II first branchial cleft relationship to CN VII**: Q states Type I lesions are lateral to the facial nerve and Type II cysts are medial to the facial nerve, whereas KJ reports Type II passes superficial (57%), deep (30%), or between (13%) facial nerve branches and CR6 states both Type I and Type II may be medial or lateral. | Q | p5
+- **Work Type I and II first branchial cleft relationship to CN VII (counter-claim)**: CR6 states Work Type 1 first branchial anomalies may course either medially or laterally to the facial nerve. | CR6 | ## [p.123] PDF page 137
+- **Third and fourth branchial anomaly primary treatment**: Q's Best Practices and CR6 advocate endoscopic cauterization of the piriform sinus as first-line treatment, whereas Q's main text states fourth arch anomalies require ipsilateral hemithyroidectomy for complete excision. | CR6 | ## [p.123] PDF page 137
+- **Third and fourth branchial anomaly primary treatment (counter-claim)**: Q's main text states fourth arch anomalies require ipsilateral hemithyroidectomy for complete excision of the tract. | Q | p6
+- **Beard-distribution infantile hemangioma rate of subglottic involvement**: Q states up to 20% of patients with beard-distribution hemangiomas have a subglottic hemangioma, whereas KJ states 60% of beard-distribution hemangiomas have a subglottic lesion. | Q | p11
+- **Beard-distribution infantile hemangioma rate of subglottic involvement (counter-claim)**: KJ states 60% of hemangiomas in a beard distribution also have a subglottic lesion. | KJ | KJ Ch 47, lines 40678-40769
+- **Cutaneous hemangioma count triggering visceral/liver workup**: Q recommends abdominal imaging for patients with 5 or more cutaneous infantile hemangiomas, whereas KJ recommends suspecting visceral involvement with 3 or more cutaneous lesions. | Q | p11
+- **Cutaneous hemangioma count triggering visceral/liver workup (counter-claim)**: KJ recommends suspecting visceral involvement in patients with three or more cutaneous hemangiomas. | KJ | KJ Ch 54, lines 51866-51975
+- **Infantile hemangioma involution timeline**: Q states 30% of IHs involute by 3 years and 50% by 5 years (up to 10 years), KJ states 10% per year (50% by 5 years, 70% by 7 years), whereas CR6 states involution completes or partially occurs over 3 to 5 years. | CR6 | ## [p.124] PDF page 138
+- **Infantile hemangioma involution timeline (counter-claim)**: Q states approximately 30% of IHs are involuted by 3 years, 50% by 5 years, and involution can last up to 10 years of age. | Q | p11
+- **Sistrunk vs simple excision recurrence rates**: P23 cites 46% recurrence for simple excision vs 5.8% for modified Sistrunk, CR6 cites ~40% vs ~5%, and V cites ~50% (or 20–50%) vs 2–5%. | P23 | ## Page 13
+- **Sistrunk vs simple excision recurrence rates (counter-claim)**: V-Sistrunk procedure cites 2–5% recurrence with proper Sistrunk technique versus 20–50% with simple excision. | V-Sistrunk procedure | L150

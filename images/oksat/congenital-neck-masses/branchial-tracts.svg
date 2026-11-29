@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 810" width="1000" height="810" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1b">
+  <title>Branchial cleft and pouch tracts, left neck (schematic)</title>
+  <desc>Left lateral schematic of the neck, anterior to the left. Four tracts run from skin openings on or near the anterior border of the sternocleidomastoid to their internal openings. First cleft: from below the angle of the mandible through the parotid to the external auditory canal; its relation to the facial nerve varies. Second cleft: deep to the posterior belly of digastric, between the external carotid (superficial) and internal carotid (deep), superficial to the glossopharyngeal and hypoglossal nerves, ending in the tonsillar fossa. Third pouch: posterior (deep) to the internal carotid, superficial to the hypoglossal nerve, deep to the glossopharyngeal nerve, then medially through the thyrohyoid membrane above the internal branch of the superior laryngeal nerve into the piriform sinus. Fourth pouch: from the piriform apex below the internal branch of the superior laryngeal nerve, descending beside the thyroid; its loop under the aortic arch is dotted as theoretical. Solid lines are the lateral course, dashed lines the medial course.</desc>
+
+  <style>
+    .bone{fill:none;stroke:#bfb29a;stroke-linecap:round;stroke-linejoin:round}
+    .art{fill:none;stroke:#B03A2E;stroke-linecap:round}
+    .nrv{fill:none;stroke:#C29A1E;stroke-width:3.2;stroke-linecap:round}
+    .halo{fill:none;stroke:#ffffff;stroke-linecap:round;stroke-linejoin:round}
+    .t{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+    .t1{stroke:#6B4C9A}.t2{stroke:#2F5D8A}.t3{stroke:#2F6E6A}.t4{stroke:#C2621D}
+    .med{stroke-dasharray:9 6;stroke-width:3.6;opacity:.9}
+    .theo{stroke-dasharray:1.5 7;stroke-width:4}
+    .lab{font-size:13px;fill:#3d3a35}
+    .sm{font-size:12px;fill:#6b665d}
+    .nl{font-size:13px;fill:#8a6a0c;font-weight:bold}
+    .al{font-size:13px;fill:#8f2b22;font-weight:bold}
+    .ld{stroke:#a39d92;stroke-width:0.9;fill:none}
+  </style>
+
+  <defs>
+    <path id="cca" d="M500,690 L500,412"/>
+    <path id="ica" d="M506,412 C528,360 552,300 562,240 C570,190 576,150 584,112"/>
+    <path id="eca" d="M494,412 C470,372 458,332 466,290 C474,240 506,170 528,112"/>
+    <path id="ix"  d="M618,196 C596,240 560,262 520,270 C490,276 462,276 432,270"/>
+    <path id="xii" d="M640,200 C628,280 610,330 570,342 C530,352 470,350 430,352 C400,354 370,352 340,346"/>
+    <path id="sln" d="M546,250 C520,300 482,360 452,410"/>
+    <!-- tracts: L = lateral (solid), M = medial (dashed), T = theoretical (dotted) -->
+    <path id="t1"  d="M628,352 C640,320 648,282 652,250 C658,214 664,186 668,163"/>
+    <path id="t2L" d="M477,540 C474,500 472,460 470,430 C468,400 470,372 478,352 C490,330 512,300 516,262"/>
+    <path id="t2M" d="M516,262 C510,244 474,236 432,240"/>
+    <path id="t3L" d="M438,600 C470,560 506,520 528,470 C548,420 562,376 570,340 C576,316 582,290 584,262"/>
+    <path id="t3M" d="M584,262 C584,240 568,232 552,246 C528,268 494,330 470,368 C460,376 452,384 444,388"/>
+    <path id="t4M" d="M452,434 C460,470 468,520 466,570 C464,610 466,640 476,662"/>
+    <path id="t4T" d="M476,662 C486,726 540,742 574,718 C596,700 572,654 540,640"/>
+    <path id="t4L" d="M540,640 C504,634 450,646 406,650"/>
+    <clipPath id="c3x12"><circle cx="572" cy="338" r="13"/></clipPath>
+    <clipPath id="c12eca"><circle cx="462" cy="350" r="12"/></clipPath>
+    <clipPath id="c9eca"><circle cx="465" cy="275" r="11"/></clipPath>
+  </defs>
+
+  <rect width="1000" height="810" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="28" y="34" font-size="18" font-weight="bold">Branchial cleft and pouch tracts</text>
+  <text x="28" y="56" font-size="13" fill="#555049">Left neck, lateral view, anterior to the left. Schematic, not to scale.</text>
+  <text x="28" y="78" font-size="13.5">Rule: a tract runs <tspan font-weight="bold">deep</tspan> to the structures of its own arch and <tspan font-weight="bold">superficial</tspan> to those of the next arch.</text>
+  <text x="28" y="118" class="sm">← anterior</text>
+  <text x="704" y="118" class="sm">posterior →</text>
+
+  <!-- ================= context (deepest) ================= -->
+  <!-- mandible outline -->
+  <path d="M612,118 L652,118 L644,292 Q638,334 598,336 L334,356 L332,322 L596,302 Q608,300 609,282 Z" fill="#f4f1e9" stroke="#c9bda6" stroke-width="1.5"/>
+  <text x="340" y="342" class="sm">mandible</text>
+  <text x="648" y="352" class="sm">angle</text>
+
+  <!-- parotid -->
+  <path d="M624,128 C690,122 724,160 716,226 C708,284 676,316 640,312 C626,268 618,170 624,128 Z" fill="#f7efe0" stroke="#cfb88e" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="724" y="278" class="lab">parotid</text>
+
+  <!-- mastoid, EAC -->
+  <path d="M712,176 C744,172 760,196 748,230 C738,244 718,236 714,222 Z" fill="#efe9dc" stroke="#bfb29a" stroke-width="1.5"/>
+  <text x="764" y="214" class="lab">mastoid</text>
+  <circle cx="670" cy="150" r="13" fill="#ffffff" stroke="#7a705f" stroke-width="2.2"/>
+  <circle cx="670" cy="150" r="4.5" fill="#7a705f"/>
+  <text x="690" y="146" class="lab">external auditory canal</text>
+
+  <!-- trachea -->
+  <g stroke="#d7cfbf" stroke-width="2" fill="none">
+    <path d="M372,500 L372,690 M410,500 L410,690"/>
+    <path d="M372,516 h38 M372,534 h38 M372,552 h38 M372,570 h38 M372,588 h38 M372,606 h38 M372,624 h38 M372,642 h38 M372,660 h38 M372,678 h38"/>
+  </g>
+  <text x="366" y="712" class="sm" text-anchor="end">trachea</text>
+
+  <!-- thyrohyoid membrane + piriform sinus -->
+  <path d="M386,384 L480,374 L474,420 L368,424 Z" fill="#eef0f3" stroke="#b4bbc5" stroke-width="1"/>
+  <ellipse cx="446" cy="408" rx="20" ry="32" fill="#ffffff" fill-opacity="0.55" stroke="#5b6573" stroke-width="1.7" stroke-dasharray="4 3"/>
+  <!-- thyroid cartilage -->
+  <path d="M368,424 L474,420 L470,440 L442,500 L382,504 L364,468 Z" fill="#f4f0e8" stroke="#bfb29a" stroke-width="1.8"/>
+  <!-- hyoid -->
+  <path class="bone" stroke-width="9" d="M378,384 L494,372"/>
+  <!-- thyroid lobe -->
+  <ellipse cx="436" cy="552" rx="34" ry="50" fill="#f3d6d1" stroke="#c98d84" stroke-width="1.5" opacity="0.9"/>
+
+  <!-- clavicle and aortic arch -->
+  <path class="bone" stroke-width="11" d="M262,664 C420,652 600,654 800,632"/>
+  <text x="256" y="680" class="lab" text-anchor="end">clavicle</text>
+  <path d="M410,780 C430,716 500,696 566,704 C618,712 646,742 652,780" fill="none" stroke="#B03A2E" stroke-width="8" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.55"/>
+  <text x="404" y="772" class="sm" text-anchor="end">aortic arch (left), below the clavicle</text>
+
+  <!-- SCM: translucent strip, anterior border emphasised -->
+  <path d="M680,226 L736,244 L500,690 L380,690 Z" fill="#c9826b" fill-opacity="0.10" stroke="none"/>
+  <path d="M680,226 L380,690" fill="none" stroke="#a8705c" stroke-width="2.2"/>
+  <path d="M736,244 L500,690" fill="none" stroke="#d4b0a3" stroke-width="1.2"/>
+  <text x="566" y="560" class="lab" fill="#8c5a48" transform="rotate(-57 566 560)">sternocleidomastoid</text>
+
+  <!-- ================= deep layer ================= -->
+  <!-- vagus and internal SLN -->
+  <path d="M546,112 L546,690" fill="none" stroke="#C29A1E" stroke-width="2.2" opacity="0.7"/>
+  <use href="#sln" class="halo" stroke-width="6"/>
+  <use href="#sln" class="nrv" stroke-width="3"/>
+  <text x="392" y="452" class="nl" font-size="11">SLN</text>
+  <path d="M418,446 L450,412" class="ld"/>
+
+  <!-- fourth pouch -->
+  <use href="#t4M" class="t t4 med"/>
+  <use href="#t4T" class="t t4 theo"/>
+  <use href="#t4L" class="halo" stroke-width="10"/>
+  <use href="#t4L" class="t t4"/>
+
+  <!-- third pouch: medial limb first (deep to everything) -->
+  <use href="#t3M" class="t t3 med"/>
+  <use href="#t3L" class="halo" stroke-width="10"/>
+  <use href="#t3L" class="t t3"/>
+
+  <!-- CCA, ICA -->
+  <use href="#cca" class="halo" stroke-width="16"/>
+  <use href="#cca" class="art" stroke-width="11"/>
+  <use href="#ica" class="halo" stroke-width="13"/>
+  <use href="#ica" class="art" stroke-width="8"/>
+
+  <!-- IX (between ICA and ECA: over ICA) -->
+  <use href="#ix" class="halo" stroke-width="8"/>
+  <use href="#ix" class="nrv"/>
+  <!-- XII over ICA -->
+  <use href="#xii" class="halo" stroke-width="8"/>
+  <use href="#xii" class="nrv"/>
+  <!-- third pouch over XII at the crossing -->
+  <g clip-path="url(#c3x12)">
+    <use href="#t3L" class="halo" stroke-width="10"/>
+    <use href="#t3L" class="t t3"/>
+  </g>
+
+  <!-- second cleft: over ICA, IX, XII -->
+  <use href="#t2M" class="t t2 med"/>
+  <use href="#t2L" class="halo" stroke-width="10"/>
+  <use href="#t2L" class="t t2"/>
+
+  <!-- ECA over the second cleft -->
+  <use href="#eca" class="halo" stroke-width="13"/>
+  <use href="#eca" class="art" stroke-width="7.5"/>
+  <!-- XII over ECA (XII is lateral to both carotids) -->
+  <g clip-path="url(#c12eca)">
+    <use href="#xii" class="halo" stroke-width="8"/>
+    <use href="#xii" class="nrv"/>
+  </g>
+  <circle cx="500" cy="412" r="6" fill="#B03A2E"/>
+
+  <!-- posterior belly of digastric (superficial to IX, XII, carotids and the 2nd/3rd tracts) -->
+  <path d="M716,206 L470,370" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.8"/>
+  <path d="M716,206 L470,370" fill="none" stroke="#dcc1b1" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- first cleft and facial nerve -->
+  <use href="#t1" class="halo" stroke-width="10"/>
+  <use href="#t1" class="t t1"/>
+  <path d="M708,190 L684,204" class="halo" stroke-width="8"/>
+  <path d="M708,190 L684,204 M684,204 C672,192 660,176 648,160 M684,204 C668,204 652,202 636,198 M684,204 C672,222 660,236 644,248 M684,204 C682,232 676,262 664,284" class="nrv" stroke-width="2.8"/>
+  <circle cx="654" cy="222" r="19" fill="none" stroke="#6B4C9A" stroke-width="1.6" stroke-dasharray="3 3"/>
+
+  <!-- openings -->
+  <g stroke="#1d1d1b" stroke-width="1.6">
+    <circle cx="628" cy="352" r="6" fill="#6B4C9A"/>
+    <circle cx="477" cy="540" r="6" fill="#2F5D8A"/>
+    <circle cx="438" cy="600" r="6" fill="#2F6E6A"/>
+    <circle cx="406" cy="650" r="6" fill="#C2621D"/>
+  </g>
+  <circle cx="430" cy="240" r="14" fill="#ffffff" fill-opacity="0.6" stroke="#2F5D8A" stroke-width="1.7" stroke-dasharray="3 3"/>
+
+  <!-- ================= labels ================= -->
+  <text x="330" y="244" class="lab" text-anchor="end">tonsillar fossa</text>
+  <path d="M334,240 L414,240" class="ld"/>
+  <text x="330" y="270" class="nl" text-anchor="end">IX glossopharyngeal</text>
+  <path d="M334,266 L430,270" class="ld"/>
+  <text x="330" y="296" class="sm" text-anchor="end">internal SLN (from X)</text>
+  <path d="M334,292 L520,296" class="ld"/>
+  <text x="330" y="352" class="nl" text-anchor="end">XII hypoglossal</text>
+  <path d="M334,348 L340,348" class="ld"/>
+  <text x="330" y="384" class="lab" text-anchor="end">hyoid</text>
+  <path d="M334,380 L378,384" class="ld"/>
+  <text x="330" y="410" class="lab" text-anchor="end">piriform sinus</text>
+  <text x="330" y="424" class="sm" text-anchor="end">(medial, dashed outline)</text>
+  <path d="M334,406 L426,406" class="ld"/>
+  <text x="330" y="470" class="lab" text-anchor="end">thyroid cartilage</text>
+  <path d="M334,466 L366,466" class="ld"/>
+  <text x="330" y="556" class="lab" text-anchor="end">thyroid (left lobe)</text>
+  <path d="M334,552 L402,552" class="ld"/>
+
+  <text x="420" y="160" class="al">ECA</text>
+  <path d="M450,164 L496,186" class="ld"/>
+  <text x="604" y="404" class="al">ICA</text>
+  <path d="M600,400 L540,330" class="ld"/>
+  <text x="330" y="628" class="al" text-anchor="end">CCA</text>
+  <path d="M334,624 L494,624" class="ld"/>
+  <text x="552" y="600" class="nl">X</text>
+  <text x="694" y="186" class="nl">VII</text>
+  <text x="782" y="182" class="sm">posterior belly of digastric</text>
+  <path d="M780,178 L722,204" class="ld"/>
+
+  <!-- ================= legend ================= -->
+  <g transform="translate(772,334)">
+    <rect x="-10" y="-26" width="222" height="352" rx="6" fill="#faf8f4" stroke="#e2ddd2"/>
+    <text x="0" y="-6" font-size="13.5" font-weight="bold">Skin opening → inside</text>
+
+    <path d="M0,18 h28" class="t t1"/>
+    <text x="36" y="23" font-size="13" font-weight="bold" fill="#6B4C9A">1st cleft</text>
+    <text x="0" y="42" class="sm">below mandible angle → through</text>
+    <text x="0" y="57" class="sm">parotid → EAC. Relation to VII</text>
+    <text x="0" y="72" class="sm">varies (circle): find the nerve.</text>
+
+    <path d="M0,96 h28" class="t t2"/>
+    <text x="36" y="101" font-size="13" font-weight="bold" fill="#2F5D8A">2nd cleft (most common)</text>
+    <text x="0" y="120" class="sm">deep to digastric; between ECA</text>
+    <text x="0" y="135" class="sm">and ICA; over IX and XII →</text>
+    <text x="0" y="150" class="sm">tonsillar fossa</text>
+
+    <path d="M0,174 h28" class="t t3"/>
+    <text x="36" y="179" font-size="13" font-weight="bold" fill="#2F6E6A">3rd pouch</text>
+    <text x="0" y="198" class="sm">behind ICA; over XII, under IX;</text>
+    <text x="0" y="213" class="sm">thyrohyoid membrane ABOVE</text>
+    <text x="0" y="228" class="sm">internal SLN → piriform sinus</text>
+
+    <path d="M0,252 h28" class="t t4"/>
+    <text x="36" y="257" font-size="13" font-weight="bold" fill="#C2621D">4th pouch</text>
+    <text x="0" y="276" class="sm">piriform apex, BELOW internal</text>
+    <text x="0" y="291" class="sm">SLN → down beside the thyroid.</text>
+    <text x="0" y="306" class="sm">3rd and 4th: mostly left side.</text>
+
+  </g>
+  <g transform="translate(772,700)" class="sm">
+    <path d="M0,0 h28" stroke="#555049" stroke-width="4" stroke-linecap="round"/><text x="36" y="4">lateral course</text>
+    <path d="M0,20 h28" stroke="#555049" stroke-width="3.6" stroke-dasharray="9 6"/><text x="36" y="24">medial (deep) course</text>
+    <path d="M0,40 h28" stroke="#555049" stroke-width="4" stroke-dasharray="1.5 7" stroke-linecap="round"/><text x="36" y="44">theoretical loop</text>
+  </g>
+
+  <text x="28" y="800" font-size="11" fill="#8a847a">Sources: Cummings Pediatric Otolaryngology 2021, ch. 23; KJ Lee 11e, ch. 47 and 54; Quintanilla-Dieck and Penn, Clin Perinatol 2018.</text>
+</svg>
