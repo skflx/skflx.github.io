@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1100 770" width="1100" height="770" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Lymphatic malformation: cyst size decides treatment; de Serres stage predicts difficulty</title>
+  <defs>
+    <pattern id="micro" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#DCE7F2"/>
+      <circle cx="7" cy="7" r="5" fill="#F7FAFD" stroke="#2F5D8A" stroke-width="1"/>
+    </pattern>
+    <clipPath id="neckclip" clipPathUnits="userSpaceOnUse">
+      <path d="M32,62 Q60,80 88,62 L90,142 L116,156 L116,172 L4,172 L4,156 L30,142 Z"/>
+    </clipPath>
+    <g id="neck">
+      <ellipse cx="60" cy="38" rx="26" ry="30" fill="#F4F4F2" stroke="#8A8A85" stroke-width="1.5"/>
+      <path d="M32,62 Q60,80 88,62 L90,142 L116,156 L116,172 L4,172 L4,156 L30,142 Z" fill="none" stroke="#8A8A85" stroke-width="1.5"/>
+      <line x1="34" y1="96" x2="86" y2="96" stroke="#555" stroke-width="2.5"/>
+      <line x1="60" y1="62" x2="60" y2="172" stroke="#8A8A85" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="14" y="128" font-size="11" fill="#666">R</text>
+      <text x="100" y="128" font-size="11" fill="#666">L</text>
+    </g>
+  </defs>
+
+  <rect width="1100" height="770" fill="#FFFFFF"/>
+  <text x="40" y="44" font-size="24" font-weight="700" fill="#1F2328">Lymphatic malformation: cyst size picks the treatment, stage predicts how hard it will be</text>
+  <text x="40" y="70" font-size="14" fill="#555">Schematic. Not to scale. Slow-flow malformation; 75% involve the head and neck. MRI: T2 bright, T1 nonenhancing, no feeding vessels, fluid-fluid levels.</text>
+
+  <!-- ============ Panel 1: morphology ============ -->
+  <text x="40" y="112" font-size="17" font-weight="700" fill="#2F5D8A">1 · Morphology (cyst diameter)</text>
+
+  <!-- Macrocystic -->
+  <g transform="translate(40,130)">
+    <rect x="0" y="0" width="490" height="250" rx="10" fill="#FAFAF8" stroke="#D9D9D4"/>
+    <text x="18" y="30" font-size="16" font-weight="700" fill="#1F2328">Macrocystic</text>
+    <text x="18" y="50" font-size="13" fill="#555">cysts &gt; 2 cm, thin septa</text>
+    <!-- skin line and lesion -->
+    <line x1="18" y1="78" x2="220" y2="78" stroke="#B9A08A" stroke-width="3"/>
+    <text x="18" y="72" font-size="11" fill="#8A6F57">skin</text>
+    <path d="M40,92 C30,150 70,210 125,214 C185,218 215,165 206,118 C200,88 160,84 120,88 C85,90 48,82 40,92 Z" fill="#DCE7F2" stroke="#2F5D8A" stroke-width="2"/>
+    <circle cx="88" cy="140" r="38" fill="#F7FAFD" stroke="#2F5D8A" stroke-width="1.5"/>
+    <circle cx="158" cy="132" r="34" fill="#F7FAFD" stroke="#2F5D8A" stroke-width="1.5"/>
+    <circle cx="128" cy="188" r="22" fill="#F7FAFD" stroke="#2F5D8A" stroke-width="1.5"/>
+    <line x1="58" y1="160" x2="118" y2="160" stroke="#2F5D8A" stroke-width="1" opacity="0.6"/>
+    <text x="70" y="157" font-size="10" fill="#2F5D8A">fluid level</text>
+    <!-- treatment -->
+    <g font-size="13" fill="#1F2328">
+      <text x="240" y="96" font-weight="700" fill="#2F5D8A">Treat</text>
+      <text x="240" y="118">• Sclerotherapy: doxycycline, bleomycin,</text>
+      <text x="252" y="136">ethanol, sodium tetradecyl sulfate,</text>
+      <text x="252" y="154">OK-432</text>
+      <text x="240" y="176">• Or surgical excision (low stage)</text>
+      <text x="240" y="204" font-weight="700" fill="#B03A2E">Watch first:</text>
+      <text x="240" y="222">nonseptated, infrahyoid, posterior neck</text>
+      <text x="240" y="240">lesions can resolve on their own</text>
+    </g>
+  </g>
+
+  <!-- Microcystic -->
+  <g transform="translate(40,400)">
+    <rect x="0" y="0" width="490" height="260" rx="10" fill="#FAFAF8" stroke="#D9D9D4"/>
+    <text x="18" y="30" font-size="16" font-weight="700" fill="#1F2328">Microcystic</text>
+    <text x="18" y="50" font-size="13" fill="#555">cysts &lt; 2 cm, infiltrative</text>
+    <!-- mucosa line with lesion infiltrating -->
+    <line x1="18" y1="78" x2="220" y2="78" stroke="#C97A7A" stroke-width="3"/>
+    <text x="18" y="72" font-size="11" fill="#9A4F4F">mucosa (tongue, floor of mouth)</text>
+    <path d="M30,80 L60,80 L64,92 L80,80 L110,80 L116,96 L130,80 L170,80 L176,94 L190,80 L212,80 C214,140 190,206 130,214 C70,220 26,170 30,80 Z" fill="url(#micro)" stroke="#2F5D8A" stroke-width="2"/>
+    <text x="30" y="240" font-size="11" fill="#2F5D8A">no plane to normal tissue</text>
+    <g font-size="13" fill="#1F2328">
+      <text x="240" y="96" font-weight="700" fill="#2F5D8A">Treat</text>
+      <text x="240" y="118">• Complete resection is difficult;</text>
+      <text x="252" y="136">mucosal disease is common</text>
+      <text x="240" y="158">• Sirolimus (mTOR inhibitor) for</text>
+      <text x="252" y="176">suprahyoid, mucosal, recurrently</text>
+      <text x="252" y="194">inflamed disease; 27% blood or</text>
+      <text x="252" y="212">bone-marrow toxicity</text>
+      <text x="240" y="234">• Bilateral: staged, one side at a time</text>
+    </g>
+  </g>
+
+  <!-- ============ Panel 2: de Serres stage ============ -->
+  <text x="570" y="112" font-size="17" font-weight="700" fill="#2F5D8A">2 · de Serres stage (side, and level vs hyoid)</text>
+  <g transform="translate(570,130)">
+    <rect x="0" y="0" width="490" height="612" rx="10" fill="#FAFAF8" stroke="#D9D9D4"/>
+
+    <!-- legend for the icon -->
+    <g transform="translate(24,22)">
+      <use href="#neck" xlink:href="#neck"/>
+      <g font-size="12" fill="#1F2328">
+        <line x1="88" y1="96" x2="134" y2="96" stroke="#555" stroke-width="1"/>
+        <text x="140" y="100" font-weight="700">hyoid</text>
+        <text x="140" y="62" fill="#555">suprahyoid: floor of mouth,</text>
+        <text x="140" y="76" fill="#555">submandibular, tongue base</text>
+        <text x="140" y="124" fill="#555">infrahyoid: neck below</text>
+        <text x="140" y="138" fill="#555">the hyoid</text>
+        <rect x="320" y="70" width="16" height="16" fill="#9DBBD9" stroke="#2F5D8A"/>
+        <text x="342" y="83">lesion</text>
+        <text x="320" y="112" fill="#555">R / L = patient's</text>
+        <text x="320" y="126" fill="#555">right / left</text>
+      </g>
+    </g>
+
+    <!-- five stages -->
+    <g font-size="13" fill="#1F2328">
+      <!-- Stage 1: unilateral infrahyoid -->
+      <g transform="translate(10,190)">
+        <g transform="translate(15,0) scale(0.75)">        <g clip-path="url(#neckclip)"><rect x="60" y="96" width="60" height="46" fill="#9DBBD9"/></g>
+        <use href="#neck" xlink:href="#neck"/>
+        </g>
+        <g transform="translate(0,14)"><text x="60" y="134" text-anchor="middle" font-weight="700">Stage 1</text>
+        <text x="60" y="150" text-anchor="middle" font-size="11" fill="#555">unilateral</text>
+        <text x="60" y="164" text-anchor="middle" font-size="11" fill="#555">infrahyoid</text>
+</g>
+      </g>
+      <!-- Stage 2: unilateral suprahyoid -->
+      <g transform="translate(170,190)">
+        <g transform="translate(15,0) scale(0.75)">        <g clip-path="url(#neckclip)"><rect x="60" y="56" width="60" height="40" fill="#9DBBD9"/></g>
+        <use href="#neck" xlink:href="#neck"/>
+        </g>
+        <g transform="translate(0,14)"><text x="60" y="134" text-anchor="middle" font-weight="700">Stage 2</text>
+        <text x="60" y="150" text-anchor="middle" font-size="11" fill="#555">unilateral</text>
+        <text x="60" y="164" text-anchor="middle" font-size="11" fill="#555">suprahyoid</text>
+</g>
+      </g>
+      <!-- Stage 3: unilateral supra + infra -->
+      <g transform="translate(330,190)">
+        <g transform="translate(15,0) scale(0.75)">        <g clip-path="url(#neckclip)"><rect x="60" y="56" width="60" height="86" fill="#9DBBD9"/></g>
+        <use href="#neck" xlink:href="#neck"/>
+        </g>
+        <g transform="translate(0,14)"><text x="60" y="134" text-anchor="middle" font-weight="700">Stage 3</text>
+        <text x="60" y="150" text-anchor="middle" font-size="11" fill="#555">unilateral</text>
+        <text x="60" y="164" text-anchor="middle" font-size="11" fill="#555">supra + infrahyoid</text>
+</g>
+      </g>
+      <!-- Stage 4: bilateral suprahyoid -->
+      <g transform="translate(90,350)">
+        <g transform="translate(15,0) scale(0.75)">        <g clip-path="url(#neckclip)"><rect x="0" y="56" width="120" height="40" fill="#9DBBD9"/></g>
+        <use href="#neck" xlink:href="#neck"/>
+        </g>
+        <g transform="translate(0,14)"><text x="60" y="134" text-anchor="middle" font-weight="700">Stage 4</text>
+        <text x="60" y="150" text-anchor="middle" font-size="11" fill="#555">bilateral</text>
+        <text x="60" y="164" text-anchor="middle" font-size="11" fill="#555">suprahyoid</text>
+</g>
+      </g>
+      <!-- Stage 5: bilateral supra + infra -->
+      <g transform="translate(250,350)">
+        <g transform="translate(15,0) scale(0.75)">        <g clip-path="url(#neckclip)"><rect x="0" y="56" width="120" height="86" fill="#9DBBD9"/></g>
+        <use href="#neck" xlink:href="#neck"/>
+        </g>
+        <g transform="translate(0,14)"><text x="60" y="134" text-anchor="middle" font-weight="700">Stage 5</text>
+        <text x="60" y="150" text-anchor="middle" font-size="11" fill="#555">bilateral</text>
+        <text x="60" y="164" text-anchor="middle" font-size="11" fill="#555">supra + infrahyoid</text>
+</g>
+      </g>
+      </g>
+  </g>
+
+  <!-- bottom rule -->
+  <g transform="translate(40,690)">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#B03A2E"/></marker></defs>
+    <line x1="550" y1="-6" x2="1000" y2="-6" stroke="#B03A2E" stroke-width="2.5" marker-end="url(#ah)"/>
+    <text x="550" y="18" font-size="13" fill="#B03A2E" font-weight="700">Higher stage: harder to treat with any modality;</text><text x="550" y="36" font-size="13" fill="#B03A2E" font-weight="700">suprahyoid disease brings macroglossia</text>
+    <text x="0" y="56" font-size="12" fill="#666">Sources: Quintanilla-Dieck &amp; Penn 2018 p12-13; Cummings Pediatric ch. 25.</text>
+  </g>
+</svg>
