@@ -73,6 +73,7 @@ const ITEMS = [
     },
     {
         id: 'q2',
+        rev: 2,
         type: 'mcq',
         section: '1.1 Chronic OM, TM & ET Anatomy',
         stem: 'Following rapid bariatric weight loss, an adult develops autophony. What explains this symptom, and what is the primary Eustachian tube dilator?',
@@ -99,6 +100,7 @@ const ITEMS = [
     },
     {
         id: 'q4',
+        rev: 2,
         type: 'mcq',
         section: '1.2 Perforations & Retraction Pockets',
         stem: 'Two patients have 25% TM perforations: one anterior central, one posterior marginal. Which statement accurately predicts the posterior marginal perforation physiology and risk?',
@@ -115,6 +117,7 @@ const ITEMS = [
     },
     {
         id: 'q5',
+        rev: 2,
         type: 'mcq',
         section: '1.2 Perforations & Retraction Pockets',
         stem: 'On otomicroscopy, a thin atrophic pars tensa drapes onto the stapes head (myringostapedopexy) with good hearing and no otorrhea. Which management principle applies?',
@@ -179,6 +182,7 @@ const ITEMS = [
     },
     {
         id: 'q9',
+        rev: 2,
         type: 'mcq',
         section: '1.3 Tympanoplasty Techniques & Pitfalls',
         stem: 'In which two clinical scenarios should standard single-stage myringoplasty NOT be performed?',
@@ -186,7 +190,7 @@ const ITEMS = [
             { id: 'a', text: 'TM perforation in an only-hearing ear and a small dry central perforation' },
             { id: 'b', text: 'Large myringosclerosis plaques and a perforated drum with stapes fixation' },
             { id: 'c', text: 'Anterior perforation without a rim and a perforated drum with stapes fixation' },
-            { id: 'd', text: 'Only-hearing ear and stapes fixation with tympanosclerosis (staged)' },
+            { id: 'd', text: 'Only-hearing ear and stapes fixation with tympanosclerosis' },
         ],
         correct: 'd',
         brief: 'Myringoplasty is contraindicated in an only-hearing ear, and tympanosclerosis with stapes fixation and perforation must be staged (myringoplasty first, stapedotomy later).',
@@ -287,6 +291,7 @@ const ITEMS = [
     },
     {
         id: 'q16',
+        rev: 2,
         type: 'mcq',
         section: '2.3 Growth Pathways & Landmarks',
         stem: 'During surgery for anterior epitympanic cholesteatoma, the surgeon removes the bony septum suspended from the tegmen tympani (the cog) to clear the supratubal recess. Which neural structure is directly at risk on the medial wall of this space?',
@@ -313,6 +318,7 @@ const ITEMS = [
     },
     {
         id: 'q18',
+        rev: 2,
         type: 'mcq',
         section: '2.4 CT & Non-EPI DWI MRI',
         stem: 'On noncontrast coronal temporal bone CT, what finding distinguishes attic cholesteatoma from tympanosclerosis?',
@@ -329,6 +335,7 @@ const ITEMS = [
     },
     {
         id: 'q19',
+        rev: 2,
         type: 'mcq',
         section: '2.4 CT & Non-EPI DWI MRI',
         stem: 'Which MRI sequence and signal appearance best detect residual cholesteatoma after intact-canal-wall surgery?',
@@ -363,6 +370,7 @@ const ITEMS = [
     },
     {
         id: 'q21',
+        rev: 2,
         type: 'mcq',
         section: '3.1 Mastoid Landmarks & Recidivism',
         stem: 'During CWU mastoidectomy, a junior resident stops drilling at a smooth flat bony plate lateral to the antrum. What is this false bottom?',
@@ -379,6 +387,7 @@ const ITEMS = [
     },
     {
         id: 'q22',
+        rev: 2,
         type: 'mcq',
         section: '3.1 Mastoid Landmarks & Recidivism',
         stem: 'While performing a postauricular incision in an 18-month-old for mastoidectomy, what structure is uniquely at risk in the lower limb of the incision?',
@@ -443,14 +452,15 @@ const ITEMS = [
     },
     {
         id: 'q26',
+        rev: 2,
         type: 'mcq',
         section: '3.3 Second-Look & Surveillance',
         stem: 'Comparing postoperative CWU surveillance in a 6-year-old versus a 45-year-old, how does second-look timing compare?',
         options: [
             { id: 'a', text: 'Later in children, so the mastoid can finish pneumatizing before second-look surgery' },
             { id: 'b', text: 'Earlier in children (about 6 months) than adults (6–18 months)' },
-            { id: 'c', text: 'A negative 1-year non-EPI DWI ends the need for further otoscopic follow-up' },
-            { id: 'd', text: 'Second-look surgery is routine after CWD mastoidectomy but not after CWU' },
+            { id: 'c', text: 'The same 6–12 month postoperative interval applies in both adults and children' },
+            { id: 'd', text: 'Wait 6–18 months in the child, while adults are re-explored earlier at 6 months' },
         ],
         correct: 'b',
         brief: 'Second-look CWU timing is earlier in children (about 6 months) than in adults (6–18 months), and non-EPI DWI surveillance reduces the need for second-stage CWU procedures.',
@@ -469,6 +479,7 @@ const ITEMS = [
     },
     {
         id: 'q28',
+        rev: 2,
         type: 'mcq',
         section: '3.4 CWD Mechanics & Variants',
         stem: 'A patient referred for a chronically wet CWD cavity has pooled debris inferiorly behind a tall posterior ridge. Which quartet of technical errors explains a failed CWD cavity?',
@@ -485,6 +496,7 @@ const ITEMS = [
     },
     {
         id: 'q29',
+        rev: 2,
         type: 'mcq',
         section: '3.4 CWD Mechanics & Variants',
         stem: 'In a modified Bondy procedure for epitympanic cholesteatoma lateral to an intact ossicular chain, which material must be avoided medial to the malleus head and incus body?',
@@ -501,6 +513,7 @@ const ITEMS = [
     },
     {
         id: 'q30',
+        rev: 2,
         type: 'mcq',
         section: '3.4 CWD Mechanics & Variants',
         stem: 'How does mastoid and attic obliteration affect the 5-year revision rate in pediatric cholesteatoma surgery?',
@@ -517,6 +530,7 @@ const ITEMS = [
     },
     {
         id: 'q31',
+        rev: 2,
         type: 'mcq',
         section: '3.5 Ossiculoplasty & Hearing Rehab',
         stem: 'During second-stage surgery, a patient has a 3-mm distal incus erosion with an intact mobile stapes superstructure. Which reconstruction is preferred?',
@@ -533,6 +547,7 @@ const ITEMS = [
     },
     {
         id: 'q32',
+        rev: 2,
         type: 'mcq',
         section: '3.5 Ossiculoplasty & Hearing Rehab',
         stem: 'Parents of a 10-year-old ask about percutaneous bone-conduction devices (BCDs) if ossicular reconstruction fails. What complication profile characterizes pediatric percutaneous BCDs?',
@@ -549,18 +564,20 @@ const ITEMS = [
     },
     {
         id: 'q33',
+        rev: 2,
         type: 'recall',
         section: '3.5 Ossiculoplasty & Hearing Rehab',
         stem: 'State the air-bone gap thresholds for 256-Hz, 512-Hz, and 1024-Hz Rinne reversal, and how a stapes prosthesis crimped to the incus is adjusted over an intact mobile footplate.',
-        answer: '• Standard US board Rinne reversal thresholds: 256 Hz at ~15 dB ABG, 512 Hz at ~25 dB, and 1024 Hz at ~35 dB (suggesting ossicular involvement)\n• Shorten the prosthesis by 0.25 mm to account for the intact footplate',
+        answer: '• Rinne reversal thresholds: 256 Hz at ~15 dB ABG, 512 Hz at ~25 dB, and 1024 Hz at ~35 dB (suggesting ossicular involvement)\n• Shorten the prosthesis by 0.25 mm to account for the intact footplate',
         brief: 'Rinne reverses at ~15 dB ABG (256 Hz), ~25 dB (512 Hz), and ~35 dB (1024 Hz); shorten a crimped stapes prosthesis by 0.25 mm over an intact footplate.',
-        detailed: 'Standard US board thresholds for Rinne reversal are ~15 dB ABG at 256 Hz, ~25 dB at 512 Hz, and ~35 dB at 1024 Hz (pointing to ossicular involvement). When the stapes superstructure is absent with a mobile footplate, incus, and malleus, shorten an incus-crimped stapes prosthesis by 0.25 mm. If cholesteatoma involves the stapes arch, laser removal leaving a high anterior crus allows safe footplate dissection and future OCR. Caveat: Standard US board Rinne reversal thresholds (added — verify).\n\nPearl: Reversed 1024-Hz Rinne = suspect ossicular discontinuity; shorten a crimped prosthesis by 0.25 mm over an intact footplate. Discrepancy: Kirtane Ch. 17 gives 512 Hz >15 dB and 1024 Hz >25 dB.',
+        detailed: 'Rinne reversal thresholds are ~15 dB ABG at 256 Hz, ~25 dB at 512 Hz, and ~35 dB at 1024 Hz (pointing to ossicular involvement). When the stapes superstructure is absent with a mobile footplate, incus, and malleus, shorten an incus-crimped stapes prosthesis by 0.25 mm. If cholesteatoma involves the stapes arch, laser removal leaving a high anterior crus allows safe footplate dissection and future OCR. Caveat: Standard US board Rinne reversal thresholds (added — verify).\n\nPearl: Reversed 1024-Hz Rinne = suspect ossicular discontinuity; shorten a crimped prosthesis by 0.25 mm over an intact footplate. Discrepancy: Kirtane Ch. 17 gives 512 Hz >15 dB and 1024 Hz >25 dB.',
         concepts: ['ossiculoplasty-rehab'],
     },
 
     /* ---- 4 · Complications ---- */
     {
         id: 'q34',
+        rev: 2,
         type: 'mcq',
         section: '4.1 Mastoiditis & Petrous Apicitis',
         stem: 'A 1-year-old with acute coalescent mastoiditis develops a fluctuant postauricular subperiosteal abscess with tenderness over the fossa mastoidea. Through which anatomical route did pus reach the postauricular cortex?',
@@ -577,6 +594,7 @@ const ITEMS = [
     },
     {
         id: 'q35',
+        rev: 2,
         type: 'mcq',
         section: '4.1 Mastoiditis & Petrous Apicitis',
         stem: 'A 3-year-old with a cochlear implant presents with fever and a fluctuant postauricular subperiosteal abscess. What is the initial management?',
@@ -593,6 +611,7 @@ const ITEMS = [
     },
     {
         id: 'q36',
+        rev: 2,
         type: 'mcq',
         section: '4.2 Facial Nerve Complications',
         stem: 'During cortical mastoidectomy, which facial nerve segment and mechanism represent the classic iatrogenic injury?',
@@ -619,14 +638,15 @@ const ITEMS = [
     },
     {
         id: 'q38',
+        rev: 2,
         type: 'mcq',
         section: '4.3 Labyrinthine Fistula',
-        stem: 'A patient with chronic cholesteatoma has a poorly pneumatized mastoid and a preoperative CT read as "no otic capsule erosion." Which intraoperative facts are accurate?',
+        stem: 'A patient with chronic cholesteatoma has a poorly pneumatized mastoid and a preoperative CT read as "no otic capsule erosion." How should the surgeon approach the otic capsule intraoperatively?',
         options: [
-            { id: 'a', text: 'High-resolution CT is sensitive enough that a normal read excludes a fistula' },
-            { id: 'b', text: 'Poor pneumatization protects the otic capsule by walling off the mastoid antrum' },
-            { id: 'c', text: 'CT misses many fistulae, so presume one; 90% are lateral canal' },
-            { id: 'd', text: 'The posterior semicircular canal accounts for 90% of fistulae and spares CN VII' },
+            { id: 'a', text: 'Rely on the normal high-resolution CT read to exclude a labyrinthine fistula' },
+            { id: 'b', text: 'Assume poor pneumatization protected the otic capsule from bone erosion' },
+            { id: 'c', text: 'Presume a labyrinthine fistula until inspected directly' },
+            { id: 'd', text: 'Exclude a lateral canal fistula unless preoperative vertigo was reported' },
         ],
         correct: 'c',
         brief: 'Labyrinthine fistula occurs in 7–10% of cholesteatomas (90% lateral semicircular canal), is detected by CT in only 57–60% of cases, and frequently coexists with tympanic CN VII erosion.',
@@ -635,6 +655,7 @@ const ITEMS = [
     },
     {
         id: 'q39',
+        rev: 2,
         type: 'mcq',
         section: '4.3 Labyrinthine Fistula',
         stem: 'How is cholesteatoma matrix over a lateral semicircular canal fistula typically handled in open-cavity (CWD) versus closed-cavity (CWU) surgery?',
@@ -651,6 +672,7 @@ const ITEMS = [
     },
     {
         id: 'q40',
+        rev: 2,
         type: 'mcq',
         section: '4.4 Tegmen, Meningitis & LST',
         stem: 'A 6-year-old with acute-on-chronic mastoiditis develops spiking "picket fence" fevers and postauricular mastoid edema/tenderness (Griesinger sign). Which imaging finding confirms the diagnosis?',
@@ -677,6 +699,7 @@ const ITEMS = [
     },
     {
         id: 'q42',
+        rev: 2,
         type: 'mcq',
         section: '4.5 Otitic Hydrocephalus & Abscess',
         stem: 'Weeks after otogenic lateral sinus thrombosis, a child develops headache, diplopia from CN VI palsy, and bilateral papilledema. MRI shows non-enlarged ventricles, and CSF composition is normal despite high opening pressure. What is the diagnosis, and what finding triggers urgent surgical intervention?',
@@ -693,6 +716,7 @@ const ITEMS = [
     },
     {
         id: 'q43',
+        rev: 2,
         type: 'mcq',
         section: '4.5 Otitic Hydrocephalus & Abscess',
         stem: 'Which statement accurately describes the workup and management of suspected otogenic subdural empyema?',
@@ -713,10 +737,10 @@ const ITEMS = [
         section: '4.1 Mastoiditis & Petrous Apicitis',
         stem: 'An adult with chronic ear disease develops a tender neck swelling deep to the sternocleidomastoid muscle. Which abscess is this?',
         options: [
-            { id: 'a', text: 'Bezold abscess (medial mastoid tip cortex, medial to SCM)' },
-            { id: 'b', text: 'Citelli abscess (tracking posteriorly along the digastric muscle)' },
-            { id: 'c', text: 'Postauricular subperiosteal abscess (open cribriform channels)' },
-            { id: 'd', text: 'Parapharyngeal space abscess (tracking through the petrous apex)' },
+            { id: 'a', text: 'Bezold abscess' },
+            { id: 'b', text: 'Citelli abscess' },
+            { id: 'c', text: 'Postauricular subperiosteal abscess' },
+            { id: 'd', text: 'Parapharyngeal space abscess' },
         ],
         correct: 'a',
         brief: 'A Bezold abscess results from pus perforating the thin medial cortex of the mastoid tip and tracking medial to the sternocleidomastoid into the neck.',
@@ -727,7 +751,7 @@ const ITEMS = [
         id: 'q57',
         type: 'mcq',
         section: '4.1 Mastoiditis & Petrous Apicitis',
-        stem: 'A patient with chronic otorrhea develops retrobulbar pain and an ipsilateral lateral gaze palsy. What is the diagnosis?',
+        stem: 'A patient with chronic otorrhea develops retrobulbar pain and an ipsilateral lateral gaze palsy. What is the most likely diagnosis?',
         options: [
             { id: 'a', text: 'Otitic hydrocephalus (elevated ICP with CN VI palsy)' },
             { id: 'b', text: 'Lateral sinus thrombosis (Griesinger sign)' },
@@ -735,8 +759,8 @@ const ITEMS = [
             { id: 'd', text: 'Cavernous sinus thrombosis with abducens palsy' },
         ],
         correct: 'c',
-        brief: 'Persistent otorrhea, retrobulbar pain, and ipsilateral CN VI palsy (Gradenigo syndrome) indicate petrous apicitis.',
-        detailed: 'Gradenigo syndrome (diplopia from ipsilateral CN VI palsy, retrobulbar pain, persistent otorrhea) signals suppurative petrous apicitis. The anterior petrous apex is pneumatized in 10% of temporal bones (compared with 30% for the posterior petrous apex). Caveat: Cavernous sinus thrombosis distractor (added — verify).\n\nPearl: Otorrhea + retrobulbar pain + ipsilateral CN VI palsy = Gradenigo syndrome (petrous apicitis).',
+        brief: 'Persistent otorrhea, retrobulbar pain, and ipsilateral CN VI palsy (Gradenigo syndrome) point most likely to petrous apicitis; cavernous sinus thrombosis is a close differential that typically adds proptosis, chemosis, or multiple/bilateral cranial neuropathies.',
+        detailed: 'Gradenigo syndrome (diplopia from ipsilateral CN VI palsy, retrobulbar pain, persistent otorrhea) signals suppurative petrous apicitis, making petrous apicitis most likely. Cavernous sinus thrombosis is a close call because it can also cause abducens palsy and retro-orbital pain, but it typically presents with proptosis, chemosis, or multiple/bilateral cranial neuropathies (CN III, IV, V1/V2, VI). The anterior petrous apex is pneumatized in 10% of temporal bones (compared with 30% for the posterior petrous apex). Caveat: Cavernous sinus thrombosis differential and classic orbital/cranial nerve distinguishing features (added — verify).\n\nPearl: Otorrhea + retrobulbar pain + ipsilateral CN VI palsy = Gradenigo syndrome (petrous apicitis); proptosis, chemosis, or bilateral/multiple cranial neuropathies favor cavernous sinus thrombosis.',
         concepts: ['mastoiditis-apicitis'],
     },
     {
@@ -759,6 +783,7 @@ const ITEMS = [
     /* ---- 5 · Synthesis Cases ---- */
     {
         id: 'q44',
+        rev: 2,
         type: 'mcq',
         section: '5 · Synthesis Cases',
         stem: 'A 3-year-old girl with recurrent AOM since infancy has a left posterosuperior pars tensa retraction pocket that has deepened over 12 months, no otorrhea, a 15-dB air-bone gap, a normal right ear, and a reliable family. What explains why a child this age develops a deepening pars tensa pocket?',
@@ -770,11 +795,12 @@ const ITEMS = [
         ],
         correct: 'b',
         brief: 'Mesenchyme persists in the infant TM lamina propria (normally resorbed within months), impairing elastin maturation in an inflamed ear and predisposing to pars tensa retraction.',
-        detailed: 'In young children with recurrent otitis media, persistent mesenchyme in the TM lamina propria (normally resorbed within months) impairs elastin maturation, weakening the pars tensa so negative pressure draws a deepening retraction pocket. Unlike adults (pars flaccida predominance), pediatric pockets arise twice as often from the pars tensa (60% in Kirtane Ch. 18), and the infant/toddler ET is shorter and more horizontal than the 35-mm, 45-degree adult tube.\n\nPearl: Persistent lamina propria mesenchyme + inflammation weakens pediatric pars tensa elastin—driving early posterosuperior retraction.',
+        detailed: 'In young children with recurrent otitis media, persistent mesenchyme in the TM lamina propria (normally resorbed within months) impairs elastin maturation, weakening the pars tensa so negative pressure draws a deepening retraction pocket. Unlike adults (pars flaccida predominance), pediatric pockets arise ~1.5–2x higher from the pars tensa (60% in Kirtane Ch. 18; ~2x in Cummings Pediatric Ch. 16 pediatric series), and the infant/toddler ET is shorter and more horizontal than the 35-mm, 45-degree adult tube.\n\nPearl: Persistent lamina propria mesenchyme + inflammation weakens pediatric pars tensa elastin—driving early posterosuperior retraction.',
         concepts: ['case-retraction-cholesteatoma'],
     },
     {
         id: 'q45',
+        rev: 2,
         type: 'mcq',
         section: '5 · Synthesis Cases',
         stem: 'A 7-year-old girl with a history of a left posterosuperior pars tensa retraction pocket since age 3 now presents with fetid otorrhea, a keratin-filled pocket, new vertigo, and headache. What imaging is indicated now?',
@@ -791,6 +817,7 @@ const ITEMS = [
     },
     {
         id: 'q46',
+        rev: 2,
         type: 'mcq',
         section: '5 · Synthesis Cases',
         stem: 'A 7-year-old girl with a left pars tensa cholesteatoma undergoes staged CWU mastoidectomy with obliteration. A 6-month postoperative non-EPI DWI (HASTE) MRI shows a bright 4-mm focus in the middle ear. What is the next step?',
@@ -807,6 +834,7 @@ const ITEMS = [
     },
     {
         id: 'q47',
+        rev: 2,
         type: 'mcq',
         section: '5 · Synthesis Cases',
         stem: 'A 9-year-old girl with bilateral cholesteatoma and episodic vertigo has a reliable family, a preoperative CT read as "intact otic capsule," and a small, sclerotic left mastoid. Why is her small, sclerotic mastoid relevant to labyrinthine fistula risk?',
@@ -823,6 +851,7 @@ const ITEMS = [
     },
     {
         id: 'q48',
+        rev: 2,
         type: 'mcq',
         section: '5 · Synthesis Cases',
         stem: 'A 9-year-old girl with bilateral cholesteatoma, episodic vertigo, a reliable family, and a small sclerotic left mastoid is found at surgery to have a 4-mm lateral semicircular canal fistula under the matrix. Which canal-wall plan fits this child?',
@@ -849,6 +878,7 @@ const ITEMS = [
     },
     {
         id: 'q50',
+        rev: 2,
         type: 'mcq',
         section: '5 · Synthesis Cases',
         stem: 'An 18-month-old boy with a right cochlear implant presents with fever, a fluctuant postauricular swelling pushing the pinna laterally and inferiorly, tenderness over the fossa mastoidea, and CT showing breakdown of the mastoid air-cell septa. Which type of mastoiditis does the CT describe?',
@@ -865,6 +895,7 @@ const ITEMS = [
     },
     {
         id: 'q51',
+        rev: 2,
         type: 'mcq',
         section: '5 · Synthesis Cases',
         stem: 'On hospital day 5, an 18-month-old boy with acute coalescent mastoiditis develops spiking "picket fence" fevers and postauricular edema; contrast CT shows an empty delta sign. Beyond treating the lateral sinus thrombosis, what extra workup is specific to a child?',
@@ -881,22 +912,24 @@ const ITEMS = [
     },
     {
         id: 'q52',
+        rev: 2,
         type: 'mcq',
         section: '5 · Synthesis Cases',
-        stem: 'Suppose the 18-month-old boy with acute coalescent mastoiditis and a fluctuant postauricular subperiosteal abscess had no cochlear implant. What is standard care for his subperiosteal abscess?',
+        stem: 'Suppose the 18-month-old boy with acute coalescent mastoiditis and a fluctuant postauricular subperiosteal abscess had no cochlear implant and failed to improve after initial I&D, ventilation tube placement, and IV antibiotics. What definitive management is indicated?',
         options: [
-            { id: 'a', text: 'Early I&D, myringotomy tube, and IV antibiotics without mastoidectomy' },
+            { id: 'a', text: 'Repeat I&D, myringotomy tube, and IV antibiotics without mastoidectomy' },
             { id: 'b', text: 'Outpatient oral antibiotics and observation' },
             { id: 'c', text: 'IV ceftriaxone, ventilation tube, and cortical mastoidectomy' },
             { id: 'd', text: 'Cortical mastoidectomy with a ventilation tube and oral antibiotics only' },
         ],
         correct: 'c',
-        brief: 'Outside the cochlear-implant salvage setting, standard care for a pediatric subperiosteal mastoid abscess is IV ceftriaxone, ventilation tube placement, and cortical mastoidectomy.',
-        detailed: 'In a child with a cochlear implant, early I&D, myringotomy/tube, and IV antibiotics virtually always save the device without mastoidectomy. Outside the cochlear-implant setting, standard care for pediatric acute mastoiditis with a subperiosteal abscess is IV ceftriaxone, ventilation tube placement, and cortical mastoidectomy. Caveat: Non-implant pediatric subperiosteal abscess standard care from untagged brief §4.1 claim (added — verify).\n\nPearl: Cochlear implant + abscess -> early I&D, tube, IV antibiotics to save the implant; no implant + subperiosteal abscess -> IV ceftriaxone, tube, and cortical mastoidectomy.',
+        brief: 'When a non-cochlear-implant child with a subperiosteal mastoid abscess fails initial I&D, ventilation tube, and IV antibiotics, definitive care requires IV ceftriaxone, ventilation tube placement, and cortical mastoidectomy.',
+        detailed: 'In a child with a cochlear implant, early I&D, myringotomy/tube, and IV antibiotics virtually always save the device without mastoidectomy. Outside the cochlear-implant setting—especially when a subperiosteal abscess fails to improve after initial I&D, ventilation tube placement, and IV antibiotics—definitive care is IV ceftriaxone, ventilation tube placement, and cortical mastoidectomy. Caveat: Non-implant pediatric subperiosteal abscess standard care from untagged brief §4.1 claim (added — verify).\n\nPearl: Cochlear implant + abscess -> early I&D, tube, IV antibiotics to save the implant; no implant failing initial I&D/tube/IV antibiotics -> IV ceftriaxone, tube, and cortical mastoidectomy.',
         concepts: ['case-mastoiditis-complications'],
     },
     {
         id: 'q53',
+        rev: 2,
         type: 'mcq',
         section: '5 · Synthesis Cases',
         stem: 'A 4-year-old girl has a pearly white anterosuperior mass behind an intact TM, two AOMs at age 1, no otorrhea, no perforation, and no prior ear surgery; CT shows a small, underdeveloped mastoid. How should her small mastoid be interpreted?',
@@ -913,6 +946,7 @@ const ITEMS = [
     },
     {
         id: 'q54',
+        rev: 2,
         type: 'mcq',
         section: '5 · Synthesis Cases',
         stem: 'A 4-year-old girl with a congenital anterosuperior cholesteatoma misses follow-up and returns at age 7; the mass now extends into the epitympanum with ossicular involvement. What surgical approach fits?',

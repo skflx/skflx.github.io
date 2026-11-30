@@ -129,24 +129,48 @@
     // opens fresh, at the gate, and can be answered once per review; the first
     // attempt in `answers`/`firstCorrect` stays the locked, honest record.
     const [reviewAnswers, setReviewAnswers] = useState({});
+    const hasOwn = Object.prototype.hasOwnProperty;
+    // Items whose `rev` increased since they were last recorded are stale: clear
+    // their progress and SRS on load so rewritten items start fresh.
+    const getStaleIds = (storedRevs) => {
+      const revMap = storedRevs || {};
+      const stale = new Set();
+      ITEMS.forEach((q) => { if ((q.rev || 1) > (revMap[q.id] || 1)) stale.add(q.id); });
+      return stale;
+    };
     const readProgress = () => {
-      const p = load(PROGRESS_KEY, {}), fc = { ...(p.firstCorrect || {}) }, md = p.modes || {};
-      Object.keys(p.answers || {}).forEach((q) => { if (p.answers[q] === 'partial' && md[q] !== 'mcq') fc[q] = null; });
-      return { answers: p.answers || {}, firstCorrect: fc, modes: md };
+      const p = load(PROGRESS_KEY, {}) || {};
+      const answers = { ...(p.answers || {}) }, fc = { ...(p.firstCorrect || {}) }, md = { ...(p.modes || {}) }, revs = { ...(p.revs || {}) };
+      let dropped = false;
+      getStaleIds(revs).forEach((id) => {
+        if (hasOwn.call(answers, id) || hasOwn.call(fc, id) || hasOwn.call(md, id) || hasOwn.call(revs, id)) {
+          delete answers[id]; delete fc[id]; delete md[id]; delete revs[id];
+          dropped = true;
+        }
+      });
+      Object.keys(answers).forEach((q) => { if (answers[q] === 'partial' && md[q] !== 'mcq') fc[q] = null; });
+      return { answers, firstCorrect: fc, modes: md, revs, dropped };
     };
     // A self-graded partial is null (neither pass nor miss). Progress written
     // before that stored it as true; read those back as partial.
-    const [answers, setAnswers] = useState(() => readProgress().answers);
-    const [firstCorrect, setFirstCorrect] = useState(() => readProgress().firstCorrect);
-    const [modes, setModes] = useState(() => readProgress().modes);
-    // Items that left the module no longer count as due; the locked answer record is never touched.
+    const initProgRef = useRef(null);
+    if (!initProgRef.current) initProgRef.current = readProgress();
+    const [answers, setAnswers] = useState(() => initProgRef.current.answers);
+    const [firstCorrect, setFirstCorrect] = useState(() => initProgRef.current.firstCorrect);
+    const [modes, setModes] = useState(() => initProgRef.current.modes);
+    const [revs, setRevs] = useState(() => initProgRef.current.revs);
+    // Items that left the module (or were bumped to a newer `rev`) no longer count as due.
     const readSrs = () => {
-      const r = load(SRS_KEY, { v: 1, items: {} }), ids = new Set(ITEMS.map((q) => q.id));
+      const p = load(PROGRESS_KEY, {}) || {};
+      const stale = getStaleIds(p.revs);
+      const r = load(SRS_KEY, { v: 1, items: {} }) || { v: 1, items: {} }, ids = new Set(ITEMS.map((q) => q.id));
       const items = {};
-      Object.keys(r.items || {}).forEach((id) => { if (ids.has(id)) items[id] = r.items[id]; });
+      Object.keys(r.items || {}).forEach((id) => { if (ids.has(id) && !stale.has(id)) items[id] = r.items[id]; });
       return { ...r, items, dropped: Object.keys(items).length !== Object.keys(r.items || {}).length };
     };
-    const [srs, setSrs] = useState(() => { const { dropped, ...r } = readSrs(); return r; });
+    const initSrsRef = useRef(null);
+    if (!initSrsRef.current) initSrsRef.current = readSrs();
+    const [srs, setSrs] = useState(() => { const { dropped, ...r } = initSrsRef.current; return r; });
     const [showDetailed, setShowDetailed] = useState(false);
     const [revealed, setRevealed] = useState(false);   // recall path: answer shown, no choices
     const [choicesShown, setChoicesShown] = useState(false); // MCQ path: options revealed
@@ -157,6 +181,12 @@
     const [pending, setPending] = useState(null); // { qId, value, correct, box, mode }
     const pendingRef = useRef(null);
     pendingRef.current = pending;
+    const answersRef = useRef(answers); answersRef.current = answers;
+    const firstCorrectRef = useRef(firstCorrect); firstCorrectRef.current = firstCorrect;
+    const modesRef = useRef(modes); modesRef.current = modes;
+    const revsRef = useRef(revs); revsRef.current = revs;
+    const srsRef = useRef(srs); srsRef.current = srs;
+    const reviewAnswersRef = useRef(reviewAnswers); reviewAnswersRef.current = reviewAnswers;
     const cardRef = useRef(null);
 
     // Persist progress + SRS. `modes` records how each item was settled —
@@ -168,14 +198,18 @@
     const progSkipRef = useRef(false);
     const srsSkipRef = useRef(false);
     useEffect(() => {
-      if (!progMountedRef.current) { progMountedRef.current = true; return; }
+      if (!progMountedRef.current) {
+        progMountedRef.current = true;
+        if (initProgRef.current.dropped) save(PROGRESS_KEY, { v: 1, answers, firstCorrect, modes, revs, updated: new Date().toISOString() });
+        return;
+      }
       if (progSkipRef.current) { progSkipRef.current = false; return; }
-      save(PROGRESS_KEY, { v: 1, answers, firstCorrect, modes, updated: new Date().toISOString() });
-    }, [answers, firstCorrect, modes]);
+      save(PROGRESS_KEY, { v: 1, answers, firstCorrect, modes, revs, updated: new Date().toISOString() });
+    }, [answers, firstCorrect, modes, revs]);
     useEffect(() => {
       if (!srsMountedRef.current) {
         srsMountedRef.current = true;
-        if (readSrs().dropped) save(SRS_KEY, { ...srs, updated: new Date().toISOString() });
+        if (initSrsRef.current.dropped) save(SRS_KEY, { ...srs, updated: new Date().toISOString() });
         return;
       }
       if (srsSkipRef.current) { srsSkipRef.current = false; return; }
@@ -187,7 +221,7 @@
         if (e.key === PROGRESS_KEY) {
           const p = readProgress();
           progSkipRef.current = true;
-          setAnswers(p.answers); setFirstCorrect(p.firstCorrect); setModes(p.modes);
+          setAnswers(p.answers); setFirstCorrect(p.firstCorrect); setModes(p.modes); setRevs(p.revs);
         } else if (e.key === SRS_KEY) {
           const { dropped, ...r } = readSrs();
           srsSkipRef.current = true;
@@ -226,7 +260,18 @@
     const totalCorrect = Object.values(firstCorrect).filter((v) => v === true).length;
     const totalPartial = Object.keys(answers).filter((q) => firstCorrect[q] === null).length;
 
+    const nextSrsState = (prev, qId, correct, nextBox) => {
+      const cur = prev.items[qId] || { box: 1 };
+      let box;
+      if (typeof nextBox === 'function') box = nextBox(cur.box);
+      else if (typeof nextBox === 'number') box = nextBox;
+      else box = correct ? Math.min(cur.box + 1, 5) : 1;
+      box = Math.max(1, Math.min(box, 5));
+      return { ...prev, items: { ...prev.items, [qId]: { box, nextReview: addDays(today(), LEITNER_INTERVALS[box]) } } };
+    };
+
     const recordAnswer = (qId, value, correct, nextBox, mode) => {
+      const it = ITEMS.find((q) => q.id === qId);
       if (answers[qId]) {
         // Review attempt: once per due date; moves only the Leitner box.
         if (reviewAnswers[qId] || !isDue(qId)) return;
@@ -235,19 +280,11 @@
         setAnswers((prev) => ({ ...prev, [qId]: value }));
         setFirstCorrect((prev) => ({ ...prev, [qId]: correct }));
         if (mode) setModes((prev) => ({ ...prev, [qId]: mode }));
+        setRevs((prev) => ({ ...prev, [qId]: (it && it.rev) || 1 }));
       }
-      setSrs((prev) => {
-        const cur = prev.items[qId] || { box: 1 };
-        let box;
-        if (typeof nextBox === 'function') box = nextBox(cur.box);
-        else if (typeof nextBox === 'number') box = nextBox;
-        else box = correct ? Math.min(cur.box + 1, 5) : 1;
-        box = Math.max(1, Math.min(box, 5));
-        return { ...prev, items: { ...prev.items, [qId]: { box, nextReview: addDays(today(), LEITNER_INTERVALS[box]) } } };
-      });
+      setSrs((prev) => nextSrsState(prev, qId, correct, nextBox));
       // Derived concept-mastery layer (read by the hub's weak-concepts list).
       // Item-level SRS above is the scheduler; this is purely analytic.
-      const it = ITEMS.find((q) => q.id === qId);
       if (it && it.concepts.length) OKSATStore.recordConceptResult(slug, reviewer, it.concepts, correct);
     };
 
@@ -267,8 +304,41 @@
       const t = setTimeout(() => commitRef.current(), LOCK_MS);
       return () => clearTimeout(t);
     }, [pending]);
+    // Unload / tab-hide flush: write synchronously to localStorage because passive
+    // useEffect writers may never run during pagehide, then sync React state.
+    const flushRef = useRef(null);
+    flushRef.current = () => {
+      const p = pendingRef.current;
+      if (!p) return;
+      const curAnswers = answersRef.current;
+      const curFc = firstCorrectRef.current;
+      const curModes = modesRef.current;
+      const curRevs = revsRef.current;
+      const curSrs = srsRef.current;
+      const curRevAns = reviewAnswersRef.current;
+      const isReview = !!curAnswers[p.qId];
+      const s = curSrs.items[p.qId];
+      const due = !!(isReview && s && s.nextReview && s.nextReview <= today());
+      if (!isReview || (!curRevAns[p.qId] && due)) {
+        const nextSrs = nextSrsState(curSrs, p.qId, p.correct, p.box);
+        if (!isReview) {
+          const it = ITEMS.find((q) => q.id === p.qId);
+          const nextAnswers = { ...curAnswers, [p.qId]: p.value };
+          const nextFc = { ...curFc, [p.qId]: p.correct };
+          const nextModes = p.mode ? { ...curModes, [p.qId]: p.mode } : curModes;
+          const nextRevs = { ...curRevs, [p.qId]: (it && it.rev) || 1 };
+          save(PROGRESS_KEY, { v: 1, answers: nextAnswers, firstCorrect: nextFc, modes: nextModes, revs: nextRevs, updated: new Date().toISOString() });
+        }
+        save(SRS_KEY, { ...nextSrs, updated: new Date().toISOString() });
+      }
+      if (typeof ReactDOM !== 'undefined' && typeof ReactDOM.flushSync === 'function') {
+        ReactDOM.flushSync(() => commitRef.current());
+      } else {
+        commitRef.current();
+      }
+    };
     useEffect(() => {
-      const flush = () => commitRef.current();
+      const flush = () => flushRef.current && flushRef.current();
       const onVis = () => { if (document.visibilityState === 'hidden') flush(); };
       window.addEventListener('pagehide', flush);
       document.addEventListener('visibilitychange', onVis);
