@@ -764,17 +764,17 @@
             <div className="fade-up" style=${{ marginTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               <p className="ui-font" style=${{ fontSize: '0.82rem', lineHeight: 1.5, color: C.textMuted }}>Work out your answer from memory first, then reveal it — or open the choices if you'd rather pick.</p>
               <button className="ok-btn ok-btn--primary ok-btn--block" onClick=${onReveal}>
-                <${Eye} size=${15} /><span className="display-font" style=${{ fontWeight: 500, fontSize: '0.9rem' }}>Reveal answer</span>
+                <${Eye} size=${15} /><span className="display-font ok-btn-label">Reveal answer</span>
               </button>
               <button className="ok-btn ok-btn--block" onClick=${onShowChoices}>
-                <${Layers} size=${15} style=${{ color: C.ochre }} /><span className="display-font" style=${{ fontWeight: 500, fontSize: '0.9rem' }}>Show the choices</span>
+                <${Layers} size=${15} style=${{ color: C.ochre }} /><span className="display-font ok-btn-label">Show the choices</span>
               </button>
             </div>` : null}
 
           ${isRecall && !revealed && !answered ? html`
             <div style=${{ marginTop: '1.5rem' }}>
               <button className="ok-btn ok-btn--primary ok-btn--block" onClick=${onReveal}>
-                <${Eye} size=${15} /><span className="display-font" style=${{ fontWeight: 500, fontSize: '0.9rem' }}>Reveal answer</span>
+                <${Eye} size=${15} /><span className="display-font ok-btn-label">Reveal answer</span>
               </button>
             </div>` : null}
 
@@ -784,14 +784,14 @@
               <div style=${{ padding: '1rem', borderRadius: '10px', lineHeight: 1.6, backgroundColor: C.bg, border: '1px solid ' + C.borderSoft, borderLeft: '3px solid ' + C.accent, color: C.text, fontSize: '16px' }}>${renderText(revealAnswerText)}</div>
               ${!answered ? html`
                 <div style=${{ marginTop: '0.85rem' }}>
-                  <div className="display-font" style=${{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.textFaint, marginBottom: '0.45rem' }}>Did you know it?</div>
+                  <div className="display-font ok-eyebrow" style=${{ marginBottom: '0.45rem' }}>Did you know it?</div>
                   <div className="ok-grades">
                     ${RECALL_GRADES.map((g, i) => {
                       const picked = pendingValue === g.id;
                       return html`
                       <button key=${g.id} className="ok-btn ok-grade" aria-pressed=${picked} onClick=${() => onGrade(g)} style=${{ borderColor: C[g.color], color: picked ? C.surface : C[g.color], backgroundColor: picked ? C[g.color] : undefined, opacity: pendingValue != null && !picked ? 0.55 : 1 }}>
-                        <span className="display-font" style=${{ fontSize: '0.7rem', opacity: 0.6 }}>${i + 1}</span>
-                        <span className="display-font" style=${{ fontWeight: 600, fontSize: '0.85rem' }}>${g.label}</span>
+                        <span className="display-font ok-grade-num">${i + 1}</span>
+                        <span className="display-font ok-grade-label">${g.label}</span>
                       </button>`;
                     })}
                   </div>
@@ -858,7 +858,7 @@
 
             ${item.detailed ? html`
               <button className="ok-btn ok-btn--block" onClick=${() => setShowDetailed(!showDetailed)} style=${{ justifyContent: 'space-between' }}>
-                <span style=${{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><${Sparkles} size=${14} style=${{ color: C.ochre }} /><span className="display-font" style=${{ fontWeight: 500, fontSize: '0.9rem' }}>${showDetailed ? 'Hide detailed explanation' : 'Read detailed explanation'}</span></span>
+                <span style=${{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><${Sparkles} size=${14} style=${{ color: C.ochre }} /><span className="display-font ok-btn-label">${showDetailed ? 'Hide detailed explanation' : 'Read detailed explanation'}</span></span>
                 <${ChevronDown} size=${16} style=${{ color: C.textMuted, transform: showDetailed ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
               </button>` : null}
             ${item.detailed && showDetailed ? html`
@@ -891,9 +891,9 @@
           </div>` : null}
 
         <div style=${{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '1.5rem' }}>
-          <button className="ok-btn ok-btn--flex" onClick=${onPrev}><${ChevronLeft} size=${16} /><span className="display-font" style=${{ fontWeight: 500, fontSize: '0.9rem' }}>Prev</span></button>
+          <button className="ok-btn ok-btn--flex" onClick=${onPrev}><${ChevronLeft} size=${16} /><span className="display-font ok-btn-label">Prev</span></button>
           <button className="ok-btn" onClick=${onRandom} title="Random" aria-label="Random question"><${Shuffle} size=${16} style=${{ color: C.textMuted }} /></button>
-          <button className="ok-btn ok-btn--primary ok-btn--flex" onClick=${onNext}><span className="display-font" style=${{ fontWeight: 500, fontSize: '0.9rem' }}>${answered ? 'Next' : 'Skip'}</span><${ChevronRight} size=${16} /></button>
+          <button className="ok-btn ok-btn--primary ok-btn--flex" onClick=${onNext}><span className="display-font ok-btn-label">${answered ? 'Next' : 'Skip'}</span><${ChevronRight} size=${16} /></button>
         </div>
         ${(() => {
           const others = openCount - (answered ? 0 : 1);

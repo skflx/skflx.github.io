@@ -422,6 +422,10 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .ok-grades { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.5rem; }
 .ok-grades .ok-grade:nth-child(2) { margin-right: 0.75rem; }
 .ok-grade { flex-direction: column; align-items: flex-start; gap: 0.15rem; padding: 0.7rem 0.75rem; text-align: left; min-height: 52px; }
+.ok-grade-num { font-size: 0.7rem; opacity: 0.6; }
+.ok-grade-label { font-weight: 600; font-size: 0.85rem; }
+.ok-btn-label { font-weight: 500; font-size: 0.9rem; }
+.ok-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ok-text-faint); }
 @media (max-width: 520px) {
   .ok-grades { gap: 0.35rem; }
   .ok-grades .ok-grade:nth-child(2) { margin-right: 0.6rem; }
