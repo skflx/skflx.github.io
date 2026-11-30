@@ -105,7 +105,7 @@ the flashcard deck.
   `regions: [{g, poly}]`, `poly` a flat list of ≥ 3 x,y pairs in 0–100 percent.
   Find mode needs ≥ 3 regions per frame. The ear-anatomy CT frames are generated
   from UW label tips (one pointer region per tip, not a segmentation).
-  `g` must be a glossary id (`js/oksat/glossary.js`; forked from OLSB's glossary and merged back on reunification).
+  `g` must be a glossary id (`js/oksat/glossary.js`, the one glossary; the skull-base atlas links to it).
 - **`layers`**: one `base` plus ≥ 2 overlays of identical size, each with a
   unique `id` and a `label` read in an `aria-live` caption.
 - **`neighbors`**: `dirs` ⊆ `sup, inf, ant, post, lat, med`; defaults to every

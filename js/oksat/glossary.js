@@ -1,5 +1,9 @@
 /* =============================================================
-   js/oksat/glossary.js — Anatomy glossary for OKSAT guides.
+   js/oksat/glossary.js — the one anatomy glossary.
+
+   Read by the OKSAT guides here (window.OKSAT_ANATOMY) and by the
+   skull-base atlas's OLSB dioramas and CT pipeline (window.OLSB),
+   whose js/olsb/glossary.js is a link to this file. Edit it only here.
 
    One entry per anatomical id:
    the name and note, and `rel`, the structure's neighbours by
@@ -2501,5 +2505,5 @@
         }
     };
 
-    window.OKSAT_ANATOMY = { glossary: G, dioramas: [], ell: ell, spiral: spiral };
+    window.OKSAT_ANATOMY = window.OLSB = { glossary: G, dioramas: [], ell: ell, spiral: spiral };
 })();
