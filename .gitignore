@@ -24,8 +24,6 @@ bower_components/
 # Build Outputs
 dist/
 build/
-# ...except the vendored three.js module build (js/vendor/README.md): it is shipped, not generated
-!js/vendor/three-*/build/
 
 # Logs
 *.log
@@ -45,19 +43,5 @@ yarn-error.log*
 # Agent scratch directories (never committed)
 scratchpad*/
 
-# SSB pipeline drop zone: generated images and audits awaiting review (docs/ssb-imagegen.md)
-tools/ssb-pipeline/incoming/
-
-# Python bytecode (offline pipelines)
-__pycache__/
-
-# Python virtualenvs (offline pipelines)
-.venv/
-
 # Agent worktrees (harness-managed checkouts)
 .claude/worktrees/
-
-# Third-party atlas downloads for the temporal-bone pipeline (never committed)
-tools/tbone-pipeline/incoming/
-# intermediate pipeline results (rebuilt by the scripts)
-tools/tbone-pipeline/work/

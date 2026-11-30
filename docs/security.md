@@ -16,24 +16,15 @@ to protect: visitors (script injection on this origin), the owner's reputation
 2. **No inline script, no `on*=` handlers, no `javascript:` URLs.** Page logic
    lives in `js/*.js`; the pre-paint theme is `js/theme-boot.js`. JSON-LD data blocks are fine.
 3. **Same-origin scripts only.** Third-party code is vendored byte-for-byte into
-   `js/vendor/` with its SHA-384 pinned (`js/vendor/README.md`). That includes
-   three.js (0.186.1, for `ssb.html`), vendored with one patched import line per addon
-   and no import map (an import map would be an inline script). `type="module"`
-   scripts from same-origin files satisfy `script-src 'self'`; `tools/stamp-assets.mjs`
-   rejects bare or non-same-origin import specifiers in `js/ssb/`. Vendored three.js
-   contains no `eval`, `new Function`, workers or WebAssembly. SSB model packs stay
-   free of embedded textures (`img-src 'self'` blocks `blob:` images).
+   `js/vendor/` with its SHA-384 pinned (`js/vendor/README.md`).
 4. **`innerHTML` only with escaped data.** Anything that reaches markup goes through
    an `esc()`; anything from the URL (`location.search`, `location.hash`) goes through
    `textContent` or is matched against a known list first. The figure engine
    (`js/ascii3d.js`) builds its grid with `textContent`; its baked frames are escaped by `tools/ascii3d.mjs`.
 5. **`target="_blank"` carries `rel="noopener"`** (plus `noreferrer` on the one-pager).
 6. **Self-contained pages make no remote request at all:** `index.html`,
-   `cpt-search.html`, `airway-jeopardy.html`, `ssb.html`, `OLSB.html`. Their CSPs name
-   no remote origin. Exceptions, all same-origin or user-initiated:
-   - `OLSB.html`'s Real CT mode fetches `tbone/` only once the mode is entered; its CSP is unchanged. Its Web Worker is a stamped same-origin file, allowed by `script-src 'self'`.
-   - `ssb.html` reads its content with same-origin `fetch`, covered by `default-src 'self'`. Its citation links to DOI and PubMed are plain navigations built in `js/ssb/ui-panel.js` from validated ids, with `rel="noopener"`, and request nothing until clicked.
-   - The URL hash is untrusted. `js/ssb/state.js` matches it against the graph index; it never reaches markup.
+   `cpt-search.html`, `airway-jeopardy.html`, `hypocalcemia.html`, `search.html`,
+   `pdf-chapter-splitter.html`. Their CSPs name no remote origin.
 
 Changing any of these (a new CDN, loosening a CSP) is an owner decision (`docs/decisions.md` §7).
 

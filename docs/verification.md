@@ -12,9 +12,6 @@ node tools/test-oksat-engine.mjs   # answer lock, SRS, keyboard
 node tools/test-oksat-learn.mjs    # the learning viewer
 ```
 
-Frozen systems keep their own suites, run by hand when touched: `node tools/test-ssb.mjs [--only a,b]`
-and `node tools/ssb-content.mjs`.
-
 The browser suites need only Chromium; every page script is same-origin, so they run offline.
 
 **Real console error:** a `console.error`, `pageerror` or same-origin `requestfailed` that

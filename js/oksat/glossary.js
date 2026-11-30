@@ -1,21 +1,17 @@
 /* =============================================================
-   js/olsb/glossary.js — OLSB shared registry, loaded before the dioramas.
+   js/oksat/glossary.js — Anatomy glossary for OKSAT guides.
 
-   One entry per anatomical id, shared by every diorama that draws it:
-   the name and note shown in the panel, and `rel`, the structure's
-   neighbours by direction (sup/inf/ant/post/med/lat: "X lies <dir> to
-   this"). js/olsb/main.js adds the reverse of every relation, so each pair
-   is written once. A diorama structure takes its name from here unless
-   it sets its own short `label` for the drawing.
+   One entry per anatomical id:
+   the name and note, and `rel`, the structure's neighbours by
+   direction (sup/inf/ant/post/med/lat: "X lies <dir> to this").
+   Each pair is written once; readers add the reverse at runtime.
 
    Optional fields read by the OKSAT ear-anatomy guide (plan
-   2026-11-02, spec section 4.4); OLSB ignores them:
+   2026-11-02, spec section 4.4):
      syn     synonyms and eponyms, [string]
      supply  {n: [nerve ids], a: [artery ids]}, ids in this file
      origin  embryologic origin codes: arch1 arch2 arch4 cleft1
              pouch1 otic mesenchyme
-   Ids OLSB does not draw are allowed; its panel shows them as
-   disabled neighbours, and the geometry check skips them.
 
    Draft content: medical correctness is the owner's to verify
    (docs/decisions.md section 7).
@@ -2505,5 +2501,5 @@
         }
     };
 
-    window.OLSB = { glossary: G, dioramas: [], ell: ell, spiral: spiral };
+    window.OKSAT_ANATOMY = { glossary: G, dioramas: [], ell: ell, spiral: spiral };
 })();

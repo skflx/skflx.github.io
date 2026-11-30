@@ -7,9 +7,7 @@ changelog. Detail lives in the owning doc named under each heading. Last reviewe
 
 - **Owner vetting:** parent issue #412, one sub-issue per guide/module (and the Atlas). Live = listed with a
   Draft notice; vetted = claims verified page by page.
-- **SSB decision, Dec 15 (#421):** a useful tool by then, or SSB, OLSB 3D/CT and their data are retired.
 - **CV page (#422).** **Quiz prep** queue: #386.
-- **Other owner calls:** ZETA frame (#301, moot if SSB retires).
 - **Agent work:** OKSAT engine inline styles, incremental (#321).
 
 ---
@@ -168,50 +166,6 @@ the owner vets them. Source `tools/atlas/anatomy.json`, baked by `tools/atlas.mj
 
 ---
 
-## OLSB — middle ear & mastoid (`OLSB.html`)
-
-**Frozen** (owner, 2026-11-29): bug fixes, deletions and vetting edits only, until the owner unfreezes it. Target: `plans/2026-11-29-ssb-olsb-unify.md`.
-
-**State:** unlisted (`noindex`). Three modes: the 3D model (default), the 2D
-diagrams (the fallback without WebGL and every `#d=`/`#p=` link), and Real CT. Anatomy,
-notes and relations are draft (owner, `docs/decisions.md` §7). Architecture: `AGENTS.md`.
-Measured fit to the UW CT is poor; the envelope is an owner decision (`tools/olsb-ct-fit.mjs`, `js/olsb/volume.js`).
-
-**Next:** owner vetting of the anatomy, notes and relations, page by page; the ZETA frame decision (#301).
-
----
-
-## SSB — Sinus & Skull Base 3D (`ssb.html`)
-
-**Frozen** (owner, 2026-11-29): bug fixes, deletions and vetting edits only, until the owner unfreezes it. Target: `plans/2026-11-29-ssb-olsb-unify.md`.
-
-**State:** unlisted (only `atlas.html` links to it). Three stages: the Specimen (pick, tree and search identify structures), CT (labelled slices with UW's arrow tips as the reference) and the Scope (the endoscope, traversal; **on hold**, labelled so on its pill). The page loads only what the stages draw (`docs/ssb.md` §5, §6.1).
-
-**CT baseline:** `tools/ssb-pipeline/uw/frames-baseline.json` is the per-frame UW tip agreement of today's labels (`tools/ssb-frames.mjs`). Rerun after any relabel; rewrite it with `--baseline` only when the new labels are accepted.
-
-**Gaps, owner decisions needed:**
-- Vessels and nerves are tubes on the Specimen (`ssb/geometry/sweeps.json`). Radii are stated defaults except the petrous ICA, and most courses are inferred (`tools/ssb-pipeline/uw/sweeps.py`); the per-point status that says which was deleted with `sweeps.meta.json` in phase 2, so the panel states it in general terms only.
-- The UW ground truth the pipeline reads (`slices.json`, `labels.json`, `crosswalk.json`, `split.json`) is in `tools/ssb-pipeline/uw/reference/uw-sinusanatomy2/`, restored from b4b213c. `split.json` is the held-out tip division; `score.py split` rewrites it, and a rewrite is not checked against the committed file.
-- `ssb/geometry/stations.json` still carries `byState` (keys are dissection states that no longer exist), `overviews` and `uncovered`. `stations.py` writes only the `stations` table and solves no `byState`; `tools/test-ssb.mjs` still reads its ids. A regeneration that drops `byState` must first move its ids into `uncovered` or `overviews`, or the coverage check fails (owner call).
-- `content`: the procedure, hazard, principle and condition collections are still shown in the tree.
-- Picking: the opaque external nose and any opaque skin yield to what is behind them. On the 20 by 16 grid of the default view the nose was first over a structure on 10 of 59 visible points; it is now 0 (`tools/test-ssb.mjs`, "picks: ... skin"). A solid envelope still occludes.
-- Scope, unlabelled white patch (left of centre at the default pose, `#scope=R,30,0,0,0,30`): no tagged geometry is hit by its ray, and hiding the bone envelope does not remove it. Not identified and not labelled, so as not to label a guess; next step is to enumerate the visible meshes under that ray in the browser. Scope is on hold: not changed until the owner says so.
-
-**Next:** owner vetting (`node tools/ssb-content.mjs --queue`, #296). Status: #266.
-
----
-
-## Temporal bone reference volume (`tbone/`)
-
-**State:** internal reference data, loaded lazily by OLSB's Real CT mode and by the
-truth check. Draft until the owner verifies the anatomy. Scale is inferred (±10 %).
-OpenEar (CC BY 4.0, #244) is fetched and ingested locally only (git-ignored `incoming/`);
-nothing from it is committed. Method and limits: `tbone/README.md`. Spec `plans/2026-11-03-uw-temporal-bone-volume.md`.
-
-**Next:** frozen with OLSB. The ZETA frame placement (B4, #301) waits on the owner's accept; B5 and B6 (#244) wait on that.
-
----
-
 ## Archive (`archive/`)
 
 **State:** kept content, served by nothing (`archive/README.md`). Only the
@@ -223,4 +177,4 @@ temporal-bone seed set is owner-vetted.
 
 ## Verification
 
-**State:** `docs/verification.md`; CI runs the core list on every PR. SSB's suite is by hand while frozen.
+**State:** `docs/verification.md`; CI runs the core list on every PR.

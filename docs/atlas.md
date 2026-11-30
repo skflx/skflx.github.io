@@ -15,9 +15,8 @@ labels. Related structures light together as groups.
 ## Checks
 
 `tools/check-data.mjs` ("atlas and unlisted pages") fails on: a stale bake or invalid
-data; a missing `noindex` robots meta on `atlas.html`, `OLSB.html` or `ssb.html`; any link to
-`atlas.html` from a root page or a `js/` file other than `js/atlas.js`; any link to `OLSB.html`
-or `ssb.html` outside `atlas.html`.
+data; a missing `noindex` robots meta on `atlas.html`; or any link to
+`atlas.html` from a root page or a `js/` file other than `js/atlas.js`.
 
 ## Schema (`anatomy.json`)
 
@@ -73,9 +72,8 @@ page-level verification.
 
 **Frame.** `anatomy.json` `_frame`: mm from the centre of the sella, `a` anterior, `s` superior,
 Frankfort horizontal at `s = -20`; `px = 340 - 3.2a`, `py = 404 - 3.2s` (3.2 px per mm). The temporal
-bone is taken from the OLSB model (`js/olsb/volume.js`, oval-window origin, `y` anterior, `z`
-superior) projected onto the sagittal plane, with the oval window at `(-23, -24)`, so the atlas and
-OLSB cannot disagree on the ear.
+bone uses an oval-window origin (`y` anterior, `z` superior) projected onto the sagittal plane, with
+the oval window at `(-23, -24)`.
 
 | Landmark | Value (a, s mm) | Basis |
 |---|---|---|
@@ -83,17 +81,16 @@ OLSB cannot disagree on the ear.
 | Basion | (-24.5, -37.7) | S–Ba 45 mm, N–S–Ba 130° |
 | ANS / PNS | (72, -44) / (21, -46) | N–ANS 53 mm; palate 51 mm, parallel to FH |
 | Menton | (55, -114.5) | N–Me 123 mm (anterior face height) |
-| Porion | (-23, -20) | top of the EAC, on FH; the EAC and IAC superimpose (OLSB) |
+| Porion | (-23, -20) | top of the EAC, on FH; the EAC and IAC superimpose |
 | Skull | glabella–opisthocranion 188 mm; vertex 131 mm above FH | adult male head norms |
 | Cervical spine | C2–C7 bodies 14 mm, discs 5 mm; hyoid at C3–C4; cricoid at C6 | textbook levels |
 | Larynx | anterior commissure mid-thyroid (s -136); glottis 20 mm; trachea 18 mm AP; isthmus on rings 2–4 | textbook dimensions |
-| Ear | cochlea, vestibule, canals, ossicles, TM, EAC, sigmoid, jugular bulb, CN VII segments | OLSB coordinates, as drawn there |
+| Ear | cochlea, vestibule, canals, ossicles, TM, EAC, sigmoid, jugular bulb, CN VII segments | oval-window-origin temporal bone coordinates |
 
 Works: Standring S (ed). *Gray's Anatomy*, 42nd ed. Elsevier, 2020 (head and neck). Rhoton AL Jr.
 *Cranial Anatomy and Surgical Approaches*. Lippincott Williams & Wilkins, 2003 (posterior fossa,
 temporal bone, cranial base: the hemisection convention). Jacobson A, Jacobson RL (eds). *Radiographic
-Cephalometry*, 2nd ed. Quintessence, 2006 (S–N, N–S–Ba, face heights). The OLSB model's sources are
-in `js/olsb/volume.js`.
+Cephalometry*, 2nd ed. Quintessence, 2006 (S–N, N–S–Ba, face heights).
 
 **Schematic choices the owner must vet.**
 - The petrous window (radius 8.4 mm floor, hatched rim to 9.6 mm) is centred on the labyrinth. In a
@@ -101,7 +98,7 @@ in `js/olsb/volume.js`.
   window and hides most of the stapes. Window contents are clipped to the floor when authored, so
   the cochlear apex and outer mastoid cells are cut.
 - The window paints over the posterior edge of the clivus: a cut-away, not an occlusion error.
-- The cochlea is drawn side-on (three stacked turns), because OLSB's modiolar axis lies only about
+- The cochlea is drawn side-on (three stacked turns), because the modiolar axis lies only about
   31° out of the sagittal plane.
 - The lateral canal is widened to a narrow loop; projected exactly, it is a line.
 - The labyrinthine segment of CN VII is lifted about 0.9 mm so the geniculate genu reads; exactly

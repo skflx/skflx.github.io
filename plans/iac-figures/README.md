@@ -29,7 +29,7 @@ All figures are **schematic**: their captions say so.
   | Secondary text | `#555049` (12) | — |
 
 - **Regions**: every structure a reader can tap is one `<g data-g="<glossary id>">` holding its shape;
-  ids are from `js/olsb/glossary.js` (spec §4.3). **Labels** for a frame sit together in one
+  ids are from `js/oksat/glossary.js` (spec §4.3). **Labels** for a frame sit together in one
   `<g data-label="1">` (they hide in find mode). Leader lines belong to the label group.
 - **Orientation** is printed on every frame: a small compass at the bottom left (`x 30–110`, `y` near the
   bottom) with letters **A P S I M L** as the file states, plus the side (**Right ear** / **Left ear**).
