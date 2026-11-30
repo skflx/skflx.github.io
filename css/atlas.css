@@ -1,83 +1,128 @@
 /* =============================================================
    atlas.css — atlas.html: the baked SVG (tools/atlas.mjs) on
-   --atlas-* tissue tokens. Contract: plans/2026-10-28-figures-
-   eggs-atlas.md section 4.4, docs/atlas.md. No visible text: groups
-   are told apart by light, not labels (D6). Lit = .is-lit with --hue
-   set by js/atlas.js from OKSAT_SUBSPECIALTIES; the rest .is-dim.
+   --atlas-* tissue tokens, set as an engraved plate: ink linework
+   in a weight hierarchy over pale tissue tints, the cut surface
+   hatched, the airway knocked out to paper. Contract: plans/
+   2026-10-28-figures-eggs-atlas.md section 4.4, docs/atlas.md.
+   No visible text on the figure: groups are told apart by light,
+   not labels (D6). Lit = .is-lit with --hue set by js/atlas.js
+   from OKSAT_SUBSPECIALTIES; the rest .is-dim.
    ============================================================= */
 :root, html[data-theme="light"] {
-  --atlas-bone: #E2DCCB;
-  --atlas-cutbone: #D5CEB9;
-  --atlas-soft: #DDBFB5;
-  --atlas-mucosa: #E8C9C0;
-  --atlas-cartilage: #C4D4D9;
-  --atlas-nerve: #C9A227;
-  --atlas-vessel: #B0243A;
-  --atlas-air: #F6F5F0;
-  --atlas-line: #4A4F57;
-  --atlas-ghost: #A9ADB5;
-  --atlas-hatch: #8B8573;
+  --atlas-plate: #F7F6F1;      /* the plate sits a step lighter than the page */
+  --atlas-bone: #F1EBDA;
+  --atlas-cutbone: #ECE4CF;
+  --atlas-soft: #EEE2DA;
+  --atlas-mucosa: #E9CFC5;
+  --atlas-cartilage: #DCE5E6;
+  --atlas-nerve: #B8901C;
+  --atlas-vessel: #A51F35;
+  --atlas-air: #FDFCF8;
+  --atlas-line: #2C3037;
+  --atlas-line-soft: #7C808A;
+  --atlas-ghost: #B6B9BF;
+  --atlas-hatch: #9C927A;
   --atlas-lit-lift: 0%;
 }
 html[data-theme="dark"] {
-  --atlas-bone: #3C3B36;
-  --atlas-cutbone: #46443C;
-  --atlas-soft: #4E3A36;
-  --atlas-mucosa: #573F3A;
-  --atlas-cartilage: #34444A;
+  --atlas-plate: #121316;
+  --atlas-bone: #2E2C27;
+  --atlas-cutbone: #2A2823;
+  --atlas-soft: #1F2024;
+  --atlas-mucosa: #2A2427;
+  --atlas-cartilage: #1F292C;
   --atlas-nerve: #D9B13A;
   --atlas-vessel: #FF7A8A;
-  --atlas-air: #16181B;
-  --atlas-line: #A6AAB2;
-  --atlas-ghost: #4A4E57;
-  --atlas-hatch: #8B8573;
+  --atlas-air: #0B0C0E;
+  --atlas-line: #C9CBD0;
+  --atlas-line-soft: #6E737C;
+  --atlas-ghost: #3A3E45;
+  --atlas-hatch: #6F6855;
   --atlas-lit-lift: 45%;   /* subspecialty hues are dark-on-paper; lift them toward --ink on the dark ground */
 }
 
 .atlas-body { background: var(--bg); color: var(--ink); }
-.atlas { max-width: 76rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+.atlas-body ::selection { background: var(--ink); color: var(--bg); }
+.atlas { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 .at-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.at-stage { width: 100%; }
-.at-svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 6rem); }
+
+/* the plate: a ruled frame with an inner hairline, the caption under it */
+/* the plate shrinks to the figure so the whole head and the caption fit one screen (viewBox 760 x 1040) */
+.at-plate { margin: 0 auto; max-width: max(22rem, calc((100svh - 15rem) * 760 / 1040 + 5.5rem)); }
+.at-stage {
+  background: var(--atlas-plate);
+  border: 1px solid var(--rule-strong);
+  outline: 1px solid var(--rule);
+  outline-offset: -0.5rem;
+  padding: clamp(1rem, 4vw, 2.75rem) clamp(1rem, 4vw, 2.75rem) clamp(0.5rem, 2vw, 1.25rem);
+}
+.at-svg { display: block; width: 100%; height: auto; }
+
+.at-caption { padding: 0.85rem 0.25rem 0; }
+.at-title {
+  margin: 0;
+  font: 600 1.0625rem/1.3 var(--font-sans);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.at-plate-no {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-right: 0.75em;
+}
+.at-meta {
+  margin: 0.2rem 0 0;
+  font: 400 0.875rem/1.45 var(--font-sans);
+  color: var(--ink-muted);
+}
+.at-draft {
+  margin: 0.45rem 0 0;
+  font: 500 0.75rem/1.3 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--signal);
+}
 
 .at-hatch-bg { fill: var(--atlas-cutbone); }
-.at-hatch-line { stroke: var(--atlas-hatch); stroke-width: 1; }
+.at-hatch-line { stroke: var(--atlas-hatch); stroke-width: 0.9; }
 
-/* every shape: tissue fill, hairline outline that does not scale with the figure */
+/* every shape: tissue fill, an ink outline that does not scale with the figure */
 .at-shape {
   --f: var(--atlas-bone);
-  fill: var(--f); stroke: var(--atlas-line); stroke-width: 1.25;
+  fill: var(--f); stroke: var(--atlas-line); stroke-width: 1.1;
   vector-effect: non-scaling-stroke; stroke-linejoin: round;
 }
 .at-bone { --f: var(--atlas-bone); }
-.at-cutbone { fill: url(#at-hatch); }
-.at-soft { --f: var(--atlas-soft); }
-.at-mucosa { --f: var(--atlas-mucosa); }
+.at-cutbone { fill: url(#at-hatch); stroke-width: 1.4; }
+.at-soft { --f: var(--atlas-soft); stroke: var(--atlas-line-soft); stroke-width: 0.9; }
+.at-mucosa { --f: var(--atlas-mucosa); stroke: var(--atlas-line-soft); stroke-width: 0.9; }
 .at-cartilage { --f: var(--atlas-cartilage); }
-.at-air { --f: var(--atlas-air); }
-.at-nerve { fill: none; stroke: var(--atlas-nerve); stroke-width: 3; stroke-linecap: round; }
-.at-vessel { fill: none; stroke: var(--atlas-vessel); stroke-width: 3; stroke-linecap: round; }
-.at-brainghost { fill: none; stroke: var(--atlas-ghost); stroke-width: 1; }
-.at-skin { fill: none; stroke: var(--atlas-ghost); stroke-width: 1; }
-.at-dashed { stroke-dasharray: 7 6; }
+.at-air { --f: var(--atlas-air); stroke-width: 1; }
+.at-nerve { fill: none; stroke: var(--atlas-nerve); stroke-width: 2.25; stroke-linecap: round; }
+.at-vessel { fill: none; stroke: var(--atlas-vessel); stroke-width: 2.25; stroke-linecap: round; }
+.at-brainghost { fill: none; stroke: var(--atlas-ghost); stroke-width: 0.75; }
+.at-skin { fill: none; stroke: var(--atlas-ghost); stroke-width: 0.75; }
+.at-dashed { stroke-dasharray: 6 5; }
 .at-shape[data-shade="dome"] { filter: url(#at-dome); }
 .at-shape[data-shade="pit"] { filter: url(#at-pit); }
+/* the silhouette is the heaviest line on the plate */
+.at-shape[data-shape="body"] { stroke: var(--atlas-line); stroke-width: 1.75; }
 
 /* ghost layers and non-interactive groups never take the pointer */
 .at-group[aria-hidden="true"], .at-group[aria-hidden="true"] * { pointer-events: none; }
 .at-brainghost, .at-skin { pointer-events: none; }
 
-.at-group { cursor: default; outline: none; transition: opacity 160ms ease; }
+.at-group { cursor: default; outline: none; transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1); }
 .at-group[tabindex], .at-group[href] { cursor: pointer; }
-.at-group:focus-visible .at-shape { stroke: var(--signal-2); }
+.at-group:focus-visible .at-shape { stroke: var(--signal-2); stroke-width: 2.5; }
 
-.at-group.is-dim { opacity: 0.3; }
+.at-group.is-dim { opacity: 0.28; }
 .at-group.is-lit { --lit: color-mix(in srgb, var(--hue, var(--signal-2)), var(--ink) var(--atlas-lit-lift)); }
-.at-group.is-lit .at-shape { stroke: var(--lit); stroke-width: 3; }
+.at-group.is-lit .at-shape { stroke: var(--lit); stroke-width: 2.5; }
 .at-group.is-lit .at-shape:not(.at-cutbone):not(.at-nerve):not(.at-vessel):not(.at-brainghost):not(.at-skin) {
-  fill: color-mix(in srgb, var(--lit) 26%, var(--f));
+  fill: color-mix(in srgb, var(--lit) 34%, var(--f));
 }
-.at-group.is-lit .at-nerve, .at-group.is-lit .at-vessel { stroke-width: 4.5; }
+.at-group.is-lit .at-nerve, .at-group.is-lit .at-vessel { stroke-width: 4; }
 
 @media (prefers-reduced-motion: reduce) {
   .at-group { transition: none; }

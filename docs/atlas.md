@@ -47,6 +47,14 @@ data; a missing `noindex` robots meta on `atlas.html`; or any link to
 - No `<text>` and no `<title>`: `aria-label` serves screen readers; nothing is visible.
 - Coordinates round to 0.1 and output is deterministic, so a fresh bake never diffs.
 
+## Page
+
+The figure is set as an engraved plate (`css/atlas.css`): ink outlines in a weight hierarchy
+(silhouette heaviest, soft tissue and mucosa lightest) over pale tissue tints, cut bone hatched,
+airway knocked out to paper; dark mode is the same plate in light line on slate. The plate sizes
+itself so the whole figure and its caption (`<figcaption>`: plate title, view, Draft notice) fit one
+screen. The caption sits outside the SVG, so the figure itself stays label-free.
+
 ## Lighting (page contract)
 
 Hover or focus on a group adds `.is-lit`, sets `--hue` from `OKSAT_SUBSPECIALTIES`
