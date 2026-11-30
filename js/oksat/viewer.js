@@ -41,9 +41,9 @@
     OKSATPrefs.setCrumb(entry.title);
     document.title = entry.title + ' · OKSAT | skflx.MD';
     var s = document.createElement('script');
-    s.src = entry.data;
+    s.src = entry.data + (entry.v ? '?v=' + entry.v : '');
     s.onload = function () {
-        var mod = window.__MCQ_MODULE;
+        var mod = (window.OKSAT_MODULES && window.OKSAT_MODULES[entry.slug]) || window.__MCQ_MODULE;
         try { delete window.__MCQ_MODULE; } catch (e) { window.__MCQ_MODULE = undefined; }
         if (!mod) { notice('Module failed to load', 'The data for “' + entry.title + '” did not register correctly.'); return; }
         if (entry.draft === true && root.parentNode) {

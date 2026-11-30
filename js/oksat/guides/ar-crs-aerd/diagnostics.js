@@ -395,3 +395,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['ar-crs-aerd/diagnostics'] = window.__OKSAT_CHAPTER;

@@ -177,30 +177,11 @@
     }
 
     /* ---------- data loading ----------
-       Chapter files only assign window.__OKSAT_CHAPTER, so they load into this page, one at
-       a time (they share that global). Module files declare top-level `const meta, DOMAINS…`,
-       so two of them cannot share a page: each loads in its own throwaway same-origin frame,
-       is copied out as plain data, and the frame is discarded. */
+       Chapter files register into window.OKSAT_CHAPTERS['<slug>/<id>'] and set
+       window.__OKSAT_CHAPTER; module files wrap themselves in an IIFE, register
+       into window.OKSAT_MODULES[slug], and set window.__MCQ_MODULE. Both load in
+       the main document via queued <script> tags so globals never race. */
     let chain = Promise.resolve();
-    function inFrame(src) {
-        return new Promise((resolve, reject) => {
-            const f = document.createElement('iframe');
-            f.hidden = true;
-            f.setAttribute('aria-hidden', 'true');
-            f.tabIndex = -1;
-            document.body.appendChild(f);
-            const done = (fn, v) => { f.remove(); fn(v); };
-            const s = f.contentDocument.createElement('script');
-            s.src = src;
-            s.onload = () => {
-                let mod = null;
-                try { mod = JSON.parse(JSON.stringify(f.contentWindow.__MCQ_MODULE)); } catch (e) { /* unreadable */ }
-                mod ? done(resolve, mod) : done(reject, new Error('no data in ' + src));
-            };
-            s.onerror = () => done(reject, new Error('could not load ' + src));
-            f.contentDocument.body.appendChild(s);
-        });
-    }
     function inject(src, name) {
         return new Promise((resolve, reject) => {
             const s = document.createElement('script');
@@ -222,17 +203,31 @@
     }
     const chapterCache = {}, moduleCache = {};
     function getChapter(entry) {
+        const key = guide.slug + '/' + entry.id;
+        if (window.OKSAT_CHAPTERS && window.OKSAT_CHAPTERS[key]) {
+            return Promise.resolve(window.OKSAT_CHAPTERS[key]);
+        }
         if (!chapterCache[entry.id]) {
-            chapterCache[entry.id] = enqueue(entry.data, '__OKSAT_CHAPTER').catch((e) => { delete chapterCache[entry.id]; throw e; });
+            const src = entry.data + (entry.v ? '?v=' + entry.v : '');
+            chapterCache[entry.id] = enqueue(src, '__OKSAT_CHAPTER')
+                .then((v) => (window.OKSAT_CHAPTERS && window.OKSAT_CHAPTERS[key]) || v)
+                .catch((e) => { delete chapterCache[entry.id]; throw e; });
         }
         return chapterCache[entry.id];
     }
     function getModule(slug) {
         const entry = MODULES.filter((m) => m.slug === slug)[0];
         if (!entry) return Promise.resolve(null);
+        if (window.OKSAT_MODULES && window.OKSAT_MODULES[slug]) {
+            return Promise.resolve({ entry, mod: JSON.parse(JSON.stringify(window.OKSAT_MODULES[slug])) });
+        }
         if (!moduleCache[slug]) {
-            moduleCache[slug] = inFrame(entry.data)
-                .then((mod) => ({ entry, mod }))
+            const src = entry.data + (entry.v ? '?v=' + entry.v : '');
+            moduleCache[slug] = enqueue(src, '__MCQ_MODULE')
+                .then((v) => {
+                    const raw = (window.OKSAT_MODULES && window.OKSAT_MODULES[slug]) || v;
+                    return { entry, mod: JSON.parse(JSON.stringify(raw)) };
+                })
                 .catch((e) => { delete moduleCache[slug]; throw e; });
         }
         return moduleCache[slug];
@@ -528,6 +523,17 @@
         a.href = 'oksat-study.html?m=' + encodeURIComponent(m.entry.slug) + (c ? '&c=' + encodeURIComponent(c) : '');
         return a;
     }
+    function appendItemFeedback(wrap, m, item) {
+        if (!window.OKSATFeedback || typeof window.OKSATFeedback.itemBar !== 'function') return;
+        const fb = window.OKSATFeedback.itemBar({
+            surface: 'oksat-learn',
+            slug: m.entry.slug,
+            subspecialty: m.entry.subspecialty,
+            itemId: item.id,
+            title: m.entry.title + ' · ' + item.id,
+        });
+        if (fb) wrap.appendChild(fb);
+    }
     function itemCard(m, item, ref, ctx) {
         const saved = rec.practice[ref];
         const tag = tx('span', 'lr-label', m.entry.title + (item.section ? ' · ' + item.section : ''));
@@ -541,6 +547,7 @@
                 after: () => moduleLink(m, item),
             });
             wrap.appendChild(card);
+            appendItemFeedback(wrap, m, item);
             return wrap;
         }
         plain(item.stem).forEach((p) => wrap.appendChild(p));
@@ -602,6 +609,7 @@
         wrap.appendChild(optsBox);
         wrap.appendChild(result);
         if (saved) { open(); lock(saved.a); }
+        appendItemFeedback(wrap, m, item);
         return wrap;
     }
 
@@ -1210,6 +1218,16 @@
         const foot = h('footer', 'lr-secfoot');
         const drill = drillRow(sec);
         if (drill) foot.appendChild(drill);
+        if (window.OKSATFeedback && typeof window.OKSATFeedback.sectionBar === 'function') {
+            const fb = window.OKSATFeedback.sectionBar({
+                slug: guide.slug,
+                subspecialty: guide.subspecialty,
+                chapterId: entry.id,
+                sectionId: sec.id,
+                title: guide.title + ' · §' + (sec.n || '') + ' ' + sec.title,
+            });
+            if (fb) foot.appendChild(fb);
+        }
         const bar = h('div', 'lr-markbar');
         bar.appendChild(h('span', 'lr-hint'));
         const mark = btn('ok-btn ok-btn--sm lr-mark', 'Mark section done', () => {
@@ -1316,7 +1334,7 @@
             head.appendChild(dots);
         }
         art.appendChild(head);
-        if (entry.id === 'start' && guide.draft === true) art.appendChild(txt('p', 'ok-draft-note', 'Draft: this guide is still being built and checked. Content may change and is not yet verified by the owner; not a clinical reference.'));
+        if (entry.id === 'start' && (guide.draft === true || ch.review === 'draft')) art.appendChild(txt('p', 'ok-draft-note', 'Draft: this guide is still being built and checked. Content may change and is not yet verified by the owner; not a clinical reference.'));
         const split = sourcesOf(entry, ch);
         if (entry.id === 'start') {
             const go = startAction();

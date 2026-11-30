@@ -212,3 +212,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['cholesteatoma/complications'] = window.__OKSAT_CHAPTER;

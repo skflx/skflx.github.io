@@ -1,3 +1,4 @@
+(function () {
 /* =================================================================
    Temporal Bone Trauma
    OKSAT · Otology / Neurotology Module
@@ -441,3 +442,7 @@ Less common:
 ];
 
 window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };
+const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
+window.__MCQ_MODULE = __mod;
+(window.OKSAT_MODULES = window.OKSAT_MODULES || {})['temporal-bone-trauma'] = __mod;
+})();

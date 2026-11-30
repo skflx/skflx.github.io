@@ -318,3 +318,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['ear-anatomy/spaces'] = window.__OKSAT_CHAPTER;

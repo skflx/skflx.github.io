@@ -1,3 +1,4 @@
+(function () {
 /* =================================================================
    Mandible Fractures
    OKSAT · Facial Plastics & Recon Module
@@ -741,3 +742,7 @@ Long term:
 ];
 
 window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };
+const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
+window.__MCQ_MODULE = __mod;
+(window.OKSAT_MODULES = window.OKSAT_MODULES || {})['mandible-fractures'] = __mod;
+})();

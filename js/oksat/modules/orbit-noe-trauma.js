@@ -1,3 +1,4 @@
+(function () {
 /* =================================================================
    Orbital & Naso-Orbito-Ethmoid Trauma
    OKSAT · Facial Plastics & Recon Module
@@ -641,3 +642,7 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
 ];
 
 window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };
+const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
+window.__MCQ_MODULE = __mod;
+(window.OKSAT_MODULES = window.OKSAT_MODULES || {})['orbit-noe-trauma'] = __mod;
+})();

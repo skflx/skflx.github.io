@@ -560,3 +560,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['ar-crs-aerd/crs'] = window.__OKSAT_CHAPTER;

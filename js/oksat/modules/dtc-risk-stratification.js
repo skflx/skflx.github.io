@@ -1,3 +1,4 @@
+(function () {
 /* =============================================================
    Differentiated Thyroid Cancer — 2025 ATA Guidelines
    Socratic self-test (free-response / recall) on the operative
@@ -422,3 +423,7 @@ The reporting standard is moving toward counted angioinvasion specifically.`,
 ];
 
 window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };
+const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
+window.__MCQ_MODULE = __mod;
+(window.OKSAT_MODULES = window.OKSAT_MODULES || {})['dtc-risk-stratification'] = __mod;
+})();

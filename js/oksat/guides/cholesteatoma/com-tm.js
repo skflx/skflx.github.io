@@ -236,3 +236,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['cholesteatoma/com-tm'] = window.__OKSAT_CHAPTER;

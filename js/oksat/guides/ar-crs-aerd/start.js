@@ -97,3 +97,4 @@ window.__OKSAT_CHAPTER = {
         { t: 'p', x: 'Educational summary for residents; not a substitute for the primary documents or institutional protocols. Where a source statement conflicts with standard immunology or with another source, the conflict is flagged inline.' },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['ar-crs-aerd/start'] = window.__OKSAT_CHAPTER;
