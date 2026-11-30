@@ -1,3 +1,4 @@
+(function () {
 /* =================================================================
    AERD & Biologics
    OKSAT · Rhinology / Allergy Module
@@ -1035,3 +1036,7 @@ const ITEMS = [
 ];
 
 window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };
+const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
+window.__MCQ_MODULE = __mod;
+(window.OKSAT_MODULES = window.OKSAT_MODULES || {})['aerd-biologics'] = __mod;
+})();

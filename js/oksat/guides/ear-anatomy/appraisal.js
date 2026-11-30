@@ -122,3 +122,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['ear-anatomy/appraisal'] = window.__OKSAT_CHAPTER;

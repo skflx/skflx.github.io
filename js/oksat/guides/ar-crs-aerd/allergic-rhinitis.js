@@ -271,3 +271,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['ar-crs-aerd/allergic-rhinitis'] = window.__OKSAT_CHAPTER;

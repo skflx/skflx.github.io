@@ -133,3 +133,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['ear-anatomy/orientation'] = window.__OKSAT_CHAPTER;

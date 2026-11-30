@@ -1,3 +1,4 @@
+(function () {
 /* =================================================================
    Midface Fractures: Buttresses, Le Fort, Nasal, Zygomaticomaxillary
    OKSAT · Facial Plastics & Recon Module
@@ -676,3 +677,7 @@ Sutures: ZF, ZS, ZM`,
 ];
 
 window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };
+const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
+window.__MCQ_MODULE = __mod;
+(window.OKSAT_MODULES = window.OKSAT_MODULES || {})['midface-fractures'] = __mod;
+})();

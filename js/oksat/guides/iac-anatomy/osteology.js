@@ -242,3 +242,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['iac-anatomy/osteology'] = window.__OKSAT_CHAPTER;

@@ -1,3 +1,4 @@
+(function () {
 // ─────────────────────────────────────────────────────────────────────
 // MODULE · Congenital Neck Masses
 // Self-Assessment · Pediatric Otolaryngology
@@ -1378,3 +1379,7 @@ const ITEMS = [
 ];
 
 window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };
+const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
+window.__MCQ_MODULE = __mod;
+(window.OKSAT_MODULES = window.OKSAT_MODULES || {})['congenital-neck-masses'] = __mod;
+})();

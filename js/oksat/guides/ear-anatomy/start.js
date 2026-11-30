@@ -92,3 +92,4 @@ window.__OKSAT_CHAPTER = {
         { t: 'p', x: 'Educational summary for residents, not a substitute for the primary texts. Where sources disagree the text says so under **Source conflict**. Draft: the owner verifies.' },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['ear-anatomy/start'] = window.__OKSAT_CHAPTER;

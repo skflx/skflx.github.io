@@ -255,3 +255,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['iac-anatomy/approaches'] = window.__OKSAT_CHAPTER;

@@ -1,3 +1,4 @@
+(function () {
 /* =================================================================
    Facial Trauma: Evaluation, Lacerations & Airway
    OKSAT · Facial Plastics & Recon Module
@@ -493,3 +494,7 @@ Targeted: visual change, malocclusion, facial numbness, facial weakness, hearing
 ];
 
 window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };
+const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
+window.__MCQ_MODULE = __mod;
+(window.OKSAT_MODULES = window.OKSAT_MODULES || {})['facial-trauma-evaluation'] = __mod;
+})();

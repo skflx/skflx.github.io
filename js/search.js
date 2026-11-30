@@ -1,20 +1,18 @@
 /* =============================================================
    search.js — search.html: one box over the OKSAT question
-   modules and the CPT table. The index is built in memory on every
-   load (nothing persisted); hits are in match order, grouped by
-   corpus. Every piece of data reaches the DOM through textContent.
-   An empty box shows recent searches (sk_search_recent, this browser
-   only) and a few concepts to try, drawn from the loaded modules.
-
-   Module files declare top-level `const`s, so each loads in its own
-   hidden same-origin frame, is copied out as plain strings, and the
-   frame is discarded (the same pattern as js/oksat/learn.js).
+   modules and the CPT table. The index is fetched from
+   js/search-index.json on load (nothing persisted); hits are in
+   match order, grouped by corpus. Every piece of data reaches the
+   DOM through textContent. An empty box shows recent searches
+   (sk_search_recent, this browser only) and a few concepts to try,
+   drawn from the loaded modules.
    ============================================================= */
 (function () {
     'use strict';
 
     var DEBOUNCE = 150;   /* ms after the last keystroke */
     var CAP = 60;         /* rows drawn per group; the count still shows the total */
+    var INDEX_URL = 'js/search-index.json';
 
     var input = document.getElementById('srch-input');
     var statusEl = document.getElementById('srch-status');
@@ -45,95 +43,61 @@
         errorsEl.appendChild(p);
     }
 
-    /* ---------- CPT corpus: window.CPT_DB from js/cpt-data.js ---------- */
-    function buildCpt() {
-        if (!Array.isArray(window.CPT_DB)) {
+    /* ---------- CPT corpus: payload.cpt from js/search-index.json ---------- */
+    function buildCpt(rows) {
+        if (!Array.isArray(rows)) {
             notice('The CPT table did not load, so CPT codes are not searched.');
             return [];
         }
-        return window.CPT_DB.map(function (r, i) {
+        return rows.map(function (r, i) {
             return {
                 group: 'cpt',
-                label: 'CPT ' + String(r.code || ''),
+                label: 'CPT ' + String(r[0] || ''),
                 href: 'cpt-search.html#cpt-' + i,   /* cpt-search.js gives each row id cpt-<index> */
                 fields: [
-                    { name: 'code', text: String(r.code || '') },
-                    { name: 'procedure', text: String(r.desc || '') },
-                    { name: 'area', text: String(r.area || '') },
-                    { name: 'type', text: String(r.type || '') },
-                    { name: 'category', text: String(r.ki || '') + ' ' + String(r.cat || '') },
+                    { name: 'code', text: String(r[0] || '') },
+                    { name: 'procedure', text: String(r[1] || '') },
+                    { name: 'area', text: String(r[2] || '') },
+                    { name: 'type', text: String(r[3] || '') },
+                    { name: 'category', text: String(r[4] || '') + ' ' + String(r[5] || '') },
                 ],
             };
         });
     }
 
-    /* ---------- OKSAT corpus: module data read from a throwaway frame ---------- */
+    /* ---------- OKSAT corpus: payload.modules from js/search-index.json ---------- */
     function studyHref(slug, concept) {
         return 'oksat-study.html?m=' + encodeURIComponent(slug) + (concept ? '&c=' + encodeURIComponent(concept) : '');
     }
 
-    function oksatEntries(entry, mod) {
+    function oksatEntries(m) {
         var out = [];
-        var meta = mod.meta || {};
-        /* the module itself: its title (line breaks folded) and its kicker when it is short */
-        var mfields = [{ name: 'module', text: String(meta.title || entry.title).replace(/\s+/g, ' ') }];
-        if (meta.kicker && String(meta.kicker).length <= 60) mfields.push({ name: 'kicker', text: String(meta.kicker) });
-        out.push({ group: 'oksat', label: String(entry.title), href: studyHref(entry.slug), fields: mfields });
-        var concepts = mod.CONCEPTS || {};
-        Object.keys(concepts).forEach(function (id) {
-            var c = concepts[id];
-            if (!c || !c.label) return;
+        var mfields = [{ name: 'module', text: String(m.title || '').replace(/\s+/g, ' ') }];
+        if (m.kicker && String(m.kicker).length <= 60) mfields.push({ name: 'kicker', text: String(m.kicker) });
+        out.push({ group: 'oksat', label: String(m.title), href: studyHref(m.slug), fields: mfields });
+        (m.concepts || []).forEach(function (c) {
+            if (!c || !c[1]) return;
             out.push({
-                group: 'oksat', label: String(entry.title), href: studyHref(entry.slug, id),
-                fields: [{ name: 'concept', text: String(c.label) }],
+                group: 'oksat', label: String(m.title), href: studyHref(m.slug, c[0]),
+                fields: [{ name: 'concept', text: String(c[1]) }],
             });
         });
-        (mod.ITEMS || []).forEach(function (it) {
-            if (!it || !it.stem) return;
-            var concept = Array.isArray(it.concepts) && it.concepts.length ? String(it.concepts[0]) : null;
+        (m.items || []).forEach(function (it) {
+            if (!it || !it[2]) return;
             out.push({
-                group: 'oksat', label: String(entry.title), href: studyHref(entry.slug, concept),
-                fields: [{ name: 'question', text: String(it.stem) }],
+                group: 'oksat', label: String(m.title), href: studyHref(m.slug, it[1]),
+                fields: [{ name: 'question', text: String(it[2]) }],
             });
         });
         return out;
     }
 
-    function loadModule(entry) {
-        return new Promise(function (resolve, reject) {
-            var f = document.createElement('iframe');
-            f.hidden = true;
-            f.tabIndex = -1;
-            f.setAttribute('aria-hidden', 'true');
-            document.body.appendChild(f);
-            function finish(fn, v) { f.remove(); fn(v); }
-            var s = f.contentDocument.createElement('script');
-            s.src = entry.data;
-            s.onload = function () {
-                var mod = null;
-                try { mod = f.contentWindow.__MCQ_MODULE; } catch (e) { mod = null; }
-                if (!mod) { finish(reject, new Error('no data')); return; }
-                try { finish(resolve, oksatEntries(entry, mod)); } catch (e) { finish(reject, e); }
-            };
-            s.onerror = function () { finish(reject, new Error('could not load')); };
-            f.contentDocument.body.appendChild(s);
-        });
-    }
-
-    function loadOksat() {
-        var manifest = window.OKSAT_MANIFEST;
-        if (!Array.isArray(manifest)) {
+    function buildOksat(modules) {
+        if (!Array.isArray(modules)) {
             notice('The OKSAT question modules did not load, so they are not searched.');
-            return Promise.resolve([]);
+            return [];
         }
-        return Promise.all(manifest.map(function (entry) {
-            return loadModule(entry).catch(function () {
-                notice('“' + String(entry.title) + '” did not load, so it is not searched.');
-                return [];
-            });
-        })).then(function (lists) {
-            return [].concat.apply([], lists);
-        });
+        return [].concat.apply([], modules.map(oksatEntries));
     }
 
     /* ---------- matching: substring, case-insensitive, first matching field ---------- */
@@ -349,17 +313,25 @@
         }
     });
 
-    /* ---------- boot: CPT is synchronous, OKSAT modules load in parallel frames ---------- */
-    var cptIndex = buildCpt();
-    index = cptIndex;
+    /* ---------- boot: single fetch of js/search-index.json ---------- */
     drawStart(true);
 
-    loadOksat().then(function (oksat) {
-        index = oksat.concat(cptIndex);
-        ready = true;
-        document.documentElement.setAttribute('data-search', 'ready');
-        run();
-    });
+    fetch(INDEX_URL, { cache: 'no-cache', credentials: 'omit' })
+        .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
+        .then(function (payload) {
+            var oksat = buildOksat(payload && payload.modules);
+            var cptIndex = buildCpt(payload && payload.cpt);
+            index = oksat.concat(cptIndex);
+            ready = true;
+            document.documentElement.setAttribute('data-search', 'ready');
+            run();
+        })
+        .catch(function () {
+            notice('Could not load the search index.');
+            ready = true;
+            document.documentElement.setAttribute('data-search', 'ready');
+            run();
+        });
 
     input.focus();
 })();

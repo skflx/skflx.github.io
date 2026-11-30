@@ -282,3 +282,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['cholesteatoma/surgery'] = window.__OKSAT_CHAPTER;

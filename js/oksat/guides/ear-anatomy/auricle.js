@@ -222,3 +222,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['ear-anatomy/auricle'] = window.__OKSAT_CHAPTER;
