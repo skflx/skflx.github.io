@@ -50,7 +50,7 @@
     <script src="js/theme-boot.js?v=61b69b81"></script>
     <link rel="preload" href="fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/site.css?v=d5644344">
-    <link rel="stylesheet" href="css/onepager.css?v=c1a367fe">
+    <link rel="stylesheet" href="css/onepager.css?v=cd9fd5ca">
     <link rel="stylesheet" href="css/ascii3d.css?v=50a20a22">
     <link rel="stylesheet" href="css/egg.css?v=d785df12">
 </head>
@@ -62,7 +62,7 @@
         <nav class="op-nav" aria-label="Sections">
             <a class="site-navlink" href="#about">About</a>
             <a class="site-navlink" href="#tools">Tools</a>
-            <a class="site-navlink" href="#work">Work</a>
+            <a class="site-navlink" href="#work">Projects</a>
             <a class="site-navlink" href="#research">Research</a>
             <a class="site-navlink" href="#beyond">Off hours</a>
         </nav>
@@ -91,8 +91,8 @@
                 <ol>
                     <li><a href="#about"><span class="hi-no">01</span><span class="hi-title">About</span><span class="hi-note">the short version</span></a></li>
                     <li><a href="#tools"><span class="hi-no">02</span><span class="hi-title">Tools</span><span class="hi-note">built for residents</span></a>
-                        <span class="hi-tools"><a href="oksat.html">OKSAT</a><a href="cpt-search.html">CPT search</a><a href="hypocalcemia.html">Shindo Protocol</a><a href="airway-jeopardy.html">Airway Rounds</a></span></li>
-                    <li><a href="#work"><span class="hi-no">03</span><span class="hi-title">Clinical projects</span><span class="hi-note">what I build</span></a></li>
+                        <span class="hi-tools"><a href="oksat.html">QUIZ</a><a href="cpt-search.html">CPT</a><a href="hypocalcemia.html">SHINDO</a><a href="airway-jeopardy.html">AIRWAY</a></span></li>
+                    <li><a href="#work"><span class="hi-no">03</span><span class="hi-title">Past projects</span><span class="hi-note">what I&rsquo;ve built and taught</span></a></li>
                     <li><a href="#research"><span class="hi-no">04</span><span class="hi-title">Research</span><span class="hi-note">hearing science &amp; how surgeons learn</span></a></li>
                     <li><a href="#beyond"><span class="hi-no">05</span><span class="hi-title">Off hours</span><span class="hi-note">the rest of me</span></a></li>
                 </ol>
@@ -201,54 +201,36 @@
                 <h2 id="tools-h"><button type="button" class="block-toggle" aria-expanded="false" aria-controls="tools-body">Tools<span class="block-fold" aria-hidden="true"></span></button></h2>
                 <span class="block-note">built for residents</span>
             </header>
-            <ul class="rows block-body" id="tools-body">
-                <li><a class="row" href="oksat.html">
-                    <span class="row-key">OKSAT</span>
-                    <span class="row-main">
-                        <span class="row-title">OHNS Knowledge Self-Assessment</span>
-                        <span class="row-desc">Study modules where every question opens on recall: answer from memory and self-grade, or take the choices as a locked first attempt.</span>
-                    </span>
-                    <span class="row-go" aria-hidden="true">&rarr;</span>
+            <ul class="bento block-body" id="tools-body">
+                <li class="tile tile--lead"><a href="oksat.html">
+                    <span class="tile-key">QUIZ</span>
+                    <span class="tile-desc">Study questions and interactive learning modules. Spot an error or a gap? Use the feedback button inside any module.</span>
+                    <span class="tile-foot"><span class="tile-name">OKSAT</span><span class="tile-go" aria-hidden="true">&rarr;</span></span>
                 </a></li>
-                <li><a class="row" href="cpt-search.html">
-                    <span class="row-key">CPT</span>
-                    <span class="row-main">
-                        <span class="row-title">CPT Code Search</span>
-                        <span class="row-desc">Fast procedure-code lookup built for otolaryngology.</span>
-                    </span>
-                    <span class="row-go" aria-hidden="true">&rarr;</span>
+                <li class="tile"><a href="cpt-search.html">
+                    <span class="tile-key">CPT</span>
+                    <span class="tile-desc">Otolaryngology CPT codes, for quick case logging.</span>
+                    <span class="tile-foot"><span class="tile-name">CPT code search</span><span class="tile-go" aria-hidden="true">&rarr;</span></span>
                 </a></li>
-                <li><a class="row" href="hypocalcemia.html">
-                    <span class="row-key">CA</span>
-                    <span class="row-main">
-                        <span class="row-title">Shindo Protocol</span>
-                        <span class="row-desc">OHSU OTO-HNS postop hypocalcemia protocol after thyroid and parathyroid surgery. Enter PTH and calcium; get a plan citing the protocol line.</span>
-                    </span>
-                    <span class="row-go" aria-hidden="true">&rarr;</span>
+                <li class="tile"><a href="hypocalcemia.html">
+                    <span class="tile-key">SHINDO</span>
+                    <span class="tile-desc">Postoperative hypocalcemia protocol after thyroid and parathyroid surgery.</span>
+                    <span class="tile-foot"><span class="tile-name">Shindo Protocol</span><span class="tile-go" aria-hidden="true">&rarr;</span></span>
                 </a></li>
-                <li><a class="row" href="pdf-chapter-splitter.html">
-                    <span class="row-key">PDF</span>
-                    <span class="row-main">
-                        <span class="row-title">PDF Chapter Splitter</span>
-                        <span class="row-desc">Split a textbook PDF into chapters by its outline or your own page boundaries, then download them singly or as a ZIP. Lossless stream copy, entirely in your browser: nothing is uploaded.</span>
-                    </span>
-                    <span class="row-go" aria-hidden="true">&rarr;</span>
+                <li class="tile"><a href="pdf-chapter-splitter.html">
+                    <span class="tile-key">PDF</span>
+                    <span class="tile-desc">Split a large PDF into chapters automatically.</span>
+                    <span class="tile-foot"><span class="tile-name">PDF chapter splitter</span><span class="tile-go" aria-hidden="true">&rarr;</span></span>
                 </a></li>
-                <li><a class="row" href="airway-jeopardy.html">
-                    <span class="row-key">AIRWAY</span>
-                    <span class="row-main">
-                        <span class="row-title">Airway Rounds</span>
-                        <span class="row-desc">Team-based ENT and head &amp; neck airway quiz: Rounds, Jeopardy board, quick quiz, and browse over a 200-question bank. Runs with no network at all.</span>
-                    </span>
-                    <span class="row-go" aria-hidden="true">&rarr;</span>
+                <li class="tile"><a href="airway-jeopardy.html">
+                    <span class="tile-key">AIRWAY</span>
+                    <span class="tile-desc">Team-based head, neck and airway quiz, geared for nurses.</span>
+                    <span class="tile-foot"><span class="tile-name">Airway Rounds</span><span class="tile-go" aria-hidden="true">&rarr;</span></span>
                 </a></li>
-                <li><a class="row" href="https://skflx.github.io/ohns-wiki-skflx/">
-                    <span class="row-key">WIKI</span>
-                    <span class="row-main">
-                        <span class="row-title">sk.oto wiki</span>
-                        <span class="row-desc">The atomic notes behind OKSAT, linked by subspecialty.</span>
-                    </span>
-                    <span class="row-go" aria-hidden="true">&rarr;</span>
+                <li class="tile"><a href="https://skflx.github.io/ohns-wiki-skflx/">
+                    <span class="tile-key">WIKI</span>
+                    <span class="tile-desc">An actively curated, growing otolaryngology wiki. Suggest a note or send feedback to help advance FOAMed.</span>
+                    <span class="tile-foot"><span class="tile-name">sk.oto</span><span class="tile-go" aria-hidden="true">&rarr;</span></span>
                 </a></li>
             </ul>
         </section>
@@ -257,16 +239,15 @@
         <section class="block" id="work" aria-labelledby="work-h" data-fold>
             <header class="block-head">
                 <span class="block-no">03</span>
-                <h2 id="work-h"><button type="button" class="block-toggle" aria-expanded="false" aria-controls="work-body">Clinical projects<span class="block-fold" aria-hidden="true"></span></button></h2>
-                <span class="block-note">what I build</span>
+                <h2 id="work-h"><button type="button" class="block-toggle" aria-expanded="false" aria-controls="work-body">Past projects<span class="block-fold" aria-hidden="true"></span></button></h2>
+                <span class="block-note">what I&rsquo;ve built and taught</span>
             </header>
             <ol class="log block-body" id="work-body">
                 <li>
-                    <span class="log-when">2025&ndash;now</span>
+                    <span class="log-when">Residency</span>
                     <div class="log-main">
-                        <h3>Bimodal hearing research</h3>
-                        <p>Binaural pitch fusion as a pre-surgical predictor of bilateral CI candidacy.</p>
-                        <p class="log-award">2026 CORE Grant Resident Research Award</p>
+                        <h3>Bedside RN airway teaching</h3>
+                        <p>Head, neck and airway teaching for nurses at the bedside.</p>
                     </div>
                 </li>
                 <li>
@@ -303,7 +284,7 @@
             <div class="research block-body" id="research-body">
                 <p class="research-lede">My research sits at two poles: auditory neuroscience, with personal stakes, and surgical education, with theoretical ones. My published work spans H&amp;N oncology and craniofacial trauma; my active work is in CI outcomes and how trainees learn to operate.</p>
                 <dl class="areas">
-                    <div class="area area--active"><dt>Otology &amp; hearing sciences</dt><dd><span class="egg" data-egg="fusion" role="button" tabindex="0" aria-expanded="false" aria-controls="egg-fusion">Binaural pitch fusion</span> as a pre-surgical predictor of bilateral CI candidacy; CI outcomes in bimodal users.</dd></div>
+                    <div class="area area--active"><dt>Otology &amp; hearing sciences</dt><dd><span class="egg" data-egg="fusion" role="button" tabindex="0" aria-expanded="false" aria-controls="egg-fusion">Binaural pitch fusion</span> as a pre-surgical predictor of bilateral CI candidacy; CI outcomes in bimodal users.<span class="area-award">2026 CORE Grant Resident Research Award</span></dd></div>
                     <div class="area area--active"><dt>Surgical education</dt><dd>Live-streaming and automated feedback systems for training.</dd></div>
                     <div class="area"><dt>Head &amp; neck oncology</dt><dd>Complications, risk factors, and survival outcomes in cancer surgery.</dd></div>
                     <div class="area"><dt>Craniofacial trauma</dt><dd>Injury patterns in sports and factors associated with surgical outcomes.</dd></div>
