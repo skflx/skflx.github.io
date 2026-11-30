@@ -148,6 +148,7 @@
     function chip(body) {
         const parts = body.split('|');
         if (parts[0] === 'src') return txt('span', 'lr-src', parts.slice(1).join('|'));
+        if (parts[0] === 'vet') return txt('strong', 'ok-vet', parts.slice(1).join('|'));
         const tone = parts[1] === 'pos' || parts[1] === 'neg' ? parts[1] : 'neu';
         return h('span', 'lr-ev', [txt('i', '', parts[0]), txt('s', tone, parts.slice(2).join('|'))]);
     }

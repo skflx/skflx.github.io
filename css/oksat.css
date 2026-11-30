@@ -343,6 +343,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .module-draft { display: inline-block; white-space: nowrap; margin-left: 0.5rem; padding: 0 6px; border: 1px solid var(--ok-ochre); color: var(--ok-ochre); font-family: var(--ok-font-ui); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; vertical-align: 0.2em; line-height: 1.6; }
 .module-label span { white-space: nowrap; }
 .ok-draft-note { max-width: 46rem; margin: 1rem auto; padding: 0.6rem 0.9rem; border: 1px solid var(--ok-ochre); border-left-width: 4px; font-family: var(--ok-font-ui); font-size: 13px; line-height: 1.5; color: var(--ok-text); }
+.ok-vet { color: var(--ok-ochre); font-weight: 700; }
 
 /* Pending lock (js/oksat/engine.js LOCK_MS): a pick waits, undoable, before it
    becomes the first attempt. No feedback until it locks. */

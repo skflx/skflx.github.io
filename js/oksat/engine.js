@@ -71,11 +71,29 @@
   };
   const skotoTitle = (p) => p.slice(p.lastIndexOf('/') + 1);
 
+  const VET_RE = /\[\[vet\|([^\]]+)\]\]|((?:Discrepancy|Caveat|Owner review|To vet|Vet):[\s\S]*?)(?=\s+(?:Pearl|Application|Mechanism|Added teaching|Discrepancy|Caveat|Owner review|To vet|Vet):|$)/g;
+  const renderLine = (ln) => {
+    if (!ln) return ln;
+    VET_RE.lastIndex = 0;
+    let m = VET_RE.exec(ln);
+    if (!m) return ln;
+    const out = [];
+    let pos = 0;
+    while (m) {
+      if (m.index > pos) out.push(ln.slice(pos, m.index));
+      const body = m[1] !== undefined ? m[1] : m[2];
+      out.push(React.createElement('span', { key: 'v' + m.index, className: 'ok-vet' }, body));
+      pos = m.index + m[0].length;
+      m = VET_RE.exec(ln);
+    }
+    if (pos < ln.length) out.push(ln.slice(pos));
+    return out;
+  };
   const renderText = (s) => {
     const str = s == null ? '' : String(s);
-    if (str.indexOf('\n') === -1) return str;
+    if (str.indexOf('\n') === -1) return renderLine(str);
     return str.split('\n').map((ln, i) =>
-      React.createElement(React.Fragment, { key: i }, i ? React.createElement('br') : null, ln));
+      React.createElement(React.Fragment, { key: i }, i ? React.createElement('br') : null, renderLine(ln)));
   };
 
   /* Storage: the one adapter (js/oksat/store.js, loaded before this file;

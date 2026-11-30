@@ -7,7 +7,7 @@ The canonical operating manual for every coding agent in this repository (Claude
 **Goal: a quick, accurate, iterable teaching tool.** Smallest change that works; delete rather than keep.
 
 - **Owner** decides, vets medical content, merges to `master` (deploy). **Agents** do the task and open
-  one PR; they never make an anatomy or clinical call, set `verified`, or merge.
+  one PR ready for review by default (never `--draft` unless asked); they never make an anatomy or clinical call, set `verified`, or merge.
 - **One task = one issue = one PR** (`Closes #n`). A spec under `plans/` only when the task carries
   decisions or data others must read (`plans/README.md`). Content vetting: parent issue #412.
 - Detail: `docs/delegation.md`. Quiz topics: `.claude/skills/quiz-prep/SKILL.md`.
