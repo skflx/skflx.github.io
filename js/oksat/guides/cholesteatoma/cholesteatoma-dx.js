@@ -149,7 +149,7 @@ window.__OKSAT_CHAPTER = {
                 { t: 'check', id: 'c1', q: 'Contrast how posterior epitympanic and posterior mesotympanic cholesteatomas pass relative to the ossicular chain.', a: 'Posterior epitympanic penetrates lateral to the ossicles; posterior mesotympanic penetrates toward the mastoid medial to the ossicles.' },
                 { t: 'check', id: 'c2', q: 'What structure is the cog, and what neural structure lies on the medial wall of the anterior epitympanum (supratubal recess) beyond it?', a: 'A bony septum suspended from the tegmen tympani dividing anterior and posterior epitympanum; the geniculate ganglion, which may be dehiscent.' },
                 { t: 'check', id: 'c3', q: 'Why can a patient with complete incus erosion from cholesteatoma have minimal preoperative hearing loss?', a: 'The cholesteatoma mass transmits sound vibrations across the ossicular defect.' },
-                { t: 'practice', title: 'Apply it', refs: ['cholesteatoma:q16', 'cholesteatoma:q17', 'ear-anatomy:q61'] },
+                { t: 'practice', title: 'Apply it', refs: ['cholesteatoma:q16', 'cholesteatoma:q17', 'cholesteatoma:q58', 'ear-anatomy:q61'] },
             ],
             drill: [{ m: 'cholesteatoma', c: ['growth-pathways'] }],
         },

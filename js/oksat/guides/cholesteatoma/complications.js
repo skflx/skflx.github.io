@@ -64,7 +64,7 @@ window.__OKSAT_CHAPTER = {
                 { t: 'check', id: 'c1', q: 'Contrast where tenderness sits in acute coalescent mastoiditis in young children versus adults, and explain why infants get postauricular abscesses while adults get Bezold abscesses.', a: 'Fossa mastoidea near the antrum in children (open newborn cribriform channels lead to postauricular abscess) vs mastoid tip in adults (pus breaks through the thin medial tip cortex medial to SCM in Bezold abscess).' },
                 { t: 'check', id: 'c2', q: 'Name the triad of Gradenigo syndrome and the pneumatization rate of the anterior versus posterior petrous apex.', a: 'Diplopia (ipsilateral CN VI palsy), retrobulbar pain, and persistent otorrhea; anterior petrous apex 10% vs posterior 30%.' },
                 { t: 'check', id: 'c3', q: 'A toddler with a cochlear implant develops acute mastoiditis and a postauricular subperiosteal abscess. Must the implant be explanted immediately?', a: 'No; early I&D, myringotomy/ventilation tube, and IV antibiotics virtually always save the device.' },
-                { t: 'practice', title: 'Apply it', refs: ['cholesteatoma:q34', 'cholesteatoma:q35'] },
+                { t: 'practice', title: 'Apply it', refs: ['cholesteatoma:q34', 'cholesteatoma:q35', 'cholesteatoma:q56', 'cholesteatoma:q57'] },
             ],
             drill: [{ m: 'cholesteatoma', c: ['mastoiditis-apicitis'] }],
         },
