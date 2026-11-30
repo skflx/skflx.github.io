@@ -15,11 +15,11 @@
    missing stamp, so an edited CSS/JS file cannot ship unstamped.
 
    Covers <link href> and <script src> pointing into css/ or js/ in
-   every root *.html. Fonts, images and the module files that
-   js/oksat/viewer.js injects at runtime are not stamped. js/palette.js,
-   which js/site.js fetches at runtime, and the manifest.js / cpt-data.js
-   scripts that js/palette.js fetches at runtime, are stamped through marked
-   constants in js/palette.js and js/site.js (stampPalette, run before the HTML pass).
+   every root *.html. Fonts, images and the module/chapter files
+   (stamped via ?v= in js/oksat/manifest.js by tools/prep.mjs) are not
+   stamped here. js/palette.js, which js/site.js fetches at runtime, is
+   stamped through a marked constant in js/site.js (stampPalette, run
+   before the HTML pass).
 
    Usage:  node tools/stamp-assets.mjs           # rewrite stale stamps
            node tools/stamp-assets.mjs --check   # report only; exit 1 if stale
@@ -55,24 +55,13 @@ export function stampHtml(html) {
   return { html: out, stale };
 }
 
-function sha8(data) {
-  return crypto.createHash('sha256').update(data).digest('hex').slice(0, 8);
-}
-
 /* ---------------- palette.js (loaded by site.js, not by HTML) ---------------- */
 
-/* js/site.js fetches js/palette.js at runtime, and js/palette.js fetches
-   js/oksat/manifest.js and js/cpt-data.js at runtime, so the HTML pass cannot
-   stamp any of them. Each URL lives in a marked constant instead, rewritten
-   leaves-first: MANIFEST_V and CPT_V in js/palette.js first (which changes
-   palette.js's hash), then PALETTE_V in js/site.js (which changes site.js's
-   hash), BEFORE the HTML pass. */
+/* js/site.js fetches js/palette.js at runtime, so the HTML pass cannot
+   stamp it. PALETTE_V in js/site.js is rewritten to palette.js's own hash
+   BEFORE the HTML pass so site.js's updated hash reaches the pages. */
 const PALETTE_FILE = 'js/palette.js';
 const PALETTE_HOST = 'js/site.js';
-const PALETTE_DEPS = [
-  { name: 'MANIFEST_V', file: 'js/oksat/manifest.js' },
-  { name: 'CPT_V', file: 'js/cpt-data.js' },
-];
 
 function stampConstRe(name, file) {
   const esc = file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -95,18 +84,9 @@ export function stampPalette({ write = false } = {}) {
   const stale = [];
   const errors = [];
 
-  const palAbs = path.join(ROOT, PALETTE_FILE);
-  const palSrc = fs.readFileSync(palAbs, 'utf8');
-  let palNext = palSrc;
-  for (const dep of PALETTE_DEPS) {
-    palNext = applyConstStamp(palNext, PALETTE_FILE, dep.name, dep.file, hashOf(dep.file), { stale, errors });
-  }
-  if (errors.length) return { stale, errors };
-  if (write && palNext !== palSrc) fs.writeFileSync(palAbs, palNext);
-
   const siteAbs = path.join(ROOT, PALETTE_HOST);
   const siteSrc = fs.readFileSync(siteAbs, 'utf8');
-  const siteNext = applyConstStamp(siteSrc, PALETTE_HOST, 'PALETTE_V', PALETTE_FILE, sha8(palNext), { stale, errors });
+  const siteNext = applyConstStamp(siteSrc, PALETTE_HOST, 'PALETTE_V', PALETTE_FILE, hashOf(PALETTE_FILE), { stale, errors });
   if (errors.length) return { stale, errors };
   if (write && siteNext !== siteSrc) fs.writeFileSync(siteAbs, siteNext);
 

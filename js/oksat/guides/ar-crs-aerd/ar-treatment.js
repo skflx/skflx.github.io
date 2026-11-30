@@ -441,3 +441,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['ar-crs-aerd/ar-treatment'] = window.__OKSAT_CHAPTER;

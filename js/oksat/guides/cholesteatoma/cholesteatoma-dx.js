@@ -201,3 +201,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['cholesteatoma/cholesteatoma-dx'] = window.__OKSAT_CHAPTER;

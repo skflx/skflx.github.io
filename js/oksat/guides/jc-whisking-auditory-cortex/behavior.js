@@ -187,3 +187,4 @@ window.__OKSAT_CHAPTER = {
         },
     ],
 };
+(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['jc-whisking-auditory-cortex/behavior'] = window.__OKSAT_CHAPTER;

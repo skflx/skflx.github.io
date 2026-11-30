@@ -1,47 +1,46 @@
 # Quiz brief: <topic> (<faculty>, quiz <date>)
 
-One file per quiz, written by the orchestrator, read by the executor (`.claude/skills/quiz-prep/SKILL.md`).
-Everything the executor writes comes from here. Issue: #<n>.
+Blueprint for `.claude/skills/quiz-prep/SKILL.md`. Issue: #<n>. Target `<=250` lines total.
 
-## 1. Identity
+## 1. Identity & Mode
 
-- Guide slug and module slug: `<slug>` (permanent). Subspecialty: `<key of OKSAT_SUBSPECIALTIES>`.
-- Contrast axis, if any (e.g. child vs adult): where it appears (a table per chapter, paired cases).
-- Existing items to reuse by `practice` ref: `<module>:<id>`, …
+- Mode: `new-unit` | `guide-for-existing-module`
+- Slug: `<slug>` · Subspecialty: `<OKSAT_SUBSPECIALTIES key>` · Contrast axis: `<axis or none>`
+- Existing `practice` refs to reuse (never duplicate): `<module>:<id>`, ...
 
-## 2. Sources (ranked)
+## 2. Sources & Conflict Rulings
 
 | Tag | Source | Rank | Covers | Readable |
 |---|---|---|---|---|
-| S1 | faculty slides … | 1 | … | yes |
+| S1 | faculty slides ... | 1 | ... | yes |
 
-Conflicts: `S1 vs S2: <claim>; keyed to S1; shown as a "Source conflict" trap in §<n>.<m>`.
+- Conflicts: `S1 vs S2: <claim>; key to S1; "Source conflict" trap in §<k>.<m>`.
+- Range-synthesis rule (#406 item 10): synthesize overlapping numeric cutoffs into explicit clinical ranges or weight newer/higher-ranked guidelines rather than averaging; note discrepancies in `Discrepancy:` / `Source conflict`.
 
-## 3. Steps and Touch
+## 3. Touch List
 
-- **A:** `js/oksat/guides/<slug>/start.js`, chapters …; `js/oksat/modules/<slug>.js` (items for those
-  chapters); `js/oksat/manifest.js`; `js/oksat/terms.js`; `images/oksat/<slug>/`; `*.html` stamps.
-- **B:** the remaining chapters, the rest of the module (including cases); `README.md`, `docs/wip.md`.
+- **Single pass (`<=6` chapters and `<=75` items, default):** `js/oksat/guides/<slug>/*.js`, `js/oksat/modules/<slug>.js` (if `new-unit`), `js/oksat/manifest.js`, `js/oksat/terms.js`, `images/oksat/<slug>/`, `README.md`, `docs/wip.md`, `*.html` stamps.
+- **A/B split (only if `>6` chapters or `>75` items):** list A vs B files explicitly.
 
-## 4. Chapters
+## 4. Chapter & Section Blueprints
 
-### <k>. <chapter title>  (step A|B, ~<min> min, `src`: S1, S2)
+**Do NOT pre-write full prose paragraphs or 4 option strings in the brief.** Keep each section to terse tagged claims and item blueprints; executor drafts the prose and 4 options from these specs.
 
-TL;DR: 3 to 6 bullets.
+### <k>. <chapter title> (~<min> min, `src`: S1, S2)
 
-#### <k>.<m> <section title>  (concept `<key>`, `ref`: `<Folder>/<Note title>`)
+- TL;DR points (3–6 terse bullets).
 
-- Claims, each with its tag: `<claim> [S1 p. 12]`.
-- Blocks: table / cards / call (`pearl`, `trap`, `mech`, `hook`) / figure (file, credit, alt text).
-- Checks: `Q → A` (2 to 3).
-- Items (module, in order): `MCQ | recall`; stem idea; keyed answer; distractors and where they come from;
-  the pearl; any Discrepancy/Caveat. `practice` takes items <ids>.
+#### <k>.<m> <section title> (concept `<key>`, `ref`: `<Folder>/<Note title>`)
 
-## 5. Synthesis cases (step B)
+- Claims: `<terse fact> [S1 p. 12]`; ...
+- Visual / table / callout: `table (<cols>)` | `call (pearl|trap|mech|hook)` | `figure (<file>, <credit>)`
+- Checks (2–3): `Q -> A`
+- Items: `{ id, type: mcq|recall, scenario, key: <answer> [Tag], distractor_pool: [...] }` · `practice`: `[<refs>]`
 
-`case-<name>`: vignette with raw findings; Q1 interpret, Q2 integrate, Q3 choose; which one has the naive
-wrong answer.
+## 5. Synthesis Cases
+
+- `case-<name>`: vignette findings -> Q1 interpret, Q2 integrate, Q3 choose (name the naive-wrong trap).
 
 ## 6. Figures
 
-Per figure: file and source, or (owner-approved special case) the SVG geometry spec.
+- Per figure: `<filename>`, source/license, or owner-approved schematic/SVG geometry spec.

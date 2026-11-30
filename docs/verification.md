@@ -1,15 +1,22 @@
 # Verification
 
-Run before pushing; CI (`.github/workflows/ci.yml`) runs the same list on every PR.
+Run before pushing; CI (`.github/workflows/ci.yml`) runs `node tools/verify.mjs --full` on every PR.
 
 ```bash
-node tools/check-data.mjs          # data, security rules, asset stamps (deps-free, instant)
+node tools/verify.mjs              # changed-file mode: static checks + targeted browser smoke (~1–3s)
+node tools/verify.mjs --fast       # deps-free static checks only (<1s)
+node tools/verify.mjs --full       # all static checks + full Playwright suite (CI runs this)
+
+# Individual suites (can also be run standalone)
+node tools/check-data.mjs          # data, search index, security rules, asset stamps (deps-free)
 node tools/test-hypocalcemia.mjs   # the clinical protocol, every branch (deps-free)
 node tools/lint-oksat.mjs [slug]   # OKSAT modules
 node tools/lint-oksat-guide.mjs [slug]  # OKSAT guides
+node tools/feedback-worker/test-worker.mjs  # feedback Cloudflare Worker relay (deps-free)
 node tools/smoke-pages.mjs         # every page boots with zero real console errors
-node tools/test-oksat-engine.mjs   # answer lock, keyboard
+node tools/test-oksat-engine.mjs   # answer lock, keyboard, rich text & terms
 node tools/test-oksat-learn.mjs    # the learning viewer
+node tools/test-oksat-feedback.mjs # in-page feedback widget
 ```
 
 The browser suites need only Chromium; every page script is same-origin, so they run offline.

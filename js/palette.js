@@ -4,10 +4,9 @@
    and modules, the CPT table and the sk.oto wiki notes.
 
    Loaded by js/site.js on the first hotkey press, never before, and
-   it fetches nothing until then: the OKSAT manifest, the CPT table
-   and the wiki index each load on the first open, and only once.
-   The wiki index is ~7.6 MB, so it is read with force-cache and
-   kept as {slug, title, tags} only. A failed load degrades silently.
+   it fetches nothing until then: on the first open, a single
+   js/search-index.json fetch populates OKSAT, CPT and wiki notes.
+   A failed load degrades silently.
 
    Every piece of data reaches the DOM through textContent. Each href
    is built here from known parts and checked against a fixed set of
@@ -17,9 +16,7 @@
     'use strict';
 
     var WIKI_BASE = 'https://skflx.github.io/ohns-wiki-skflx/';
-    /* The index sits on the page's own origin (the wiki is published on the same host). A cross-origin
-       fetch would be refused by the pages' connect-src (default-src 'self'). */
-    var WIKI_INDEX = 'ohns-wiki-skflx/static/contentIndex.json';
+    var INDEX_URL = 'js/search-index.json';
     var CAP = 8;                         /* rows per group */
     var GROUP_ORDER = ['pages', 'oksat', 'cpt', 'wiki'];
     var GROUP_TITLE = {
@@ -44,9 +41,29 @@
     /* ---------- hrefs: only the known shapes pass ---------- */
     function safeHref(h) {
         if (typeof h !== 'string') return null;
-        if (h.indexOf(WIKI_BASE) === 0) return /^[A-Za-z0-9._~%\/-]+$/.test(h.slice(WIKI_BASE.length)) ? h : null;
+        if (h.indexOf(WIKI_BASE) === 0) return /^[A-Za-z0-9._~%\/,'()-]*$/.test(h.slice(WIKI_BASE.length)) ? h : null;
         if (PAGE_HREF.test(h) || OKSAT_HREF.test(h)) return h;
         return null;
+    }
+
+    function skotoSlug(notePath) {
+        var clean = String(notePath || '').replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
+        if (!clean) return '';
+        var segs = clean.normalize('NFC').split('/').map(function (seg) {
+            return seg.replace(/\s/g, '-')
+                .replace(/&/g, '-and-')
+                .replace(/%/g, '-percent')
+                .replace(/\?/g, '')
+                .replace(/#/g, '')
+                .replace(/[<>:"|*]/g, '')
+                .toLowerCase();
+        });
+        if (segs[segs.length - 1] === '_index') segs[segs.length - 1] = 'index';
+        if (segs.length >= 2 && segs[segs.length - 1] === segs[segs.length - 2]) segs[segs.length - 1] = 'index';
+        var slug = segs.join('/').replace(/\/$/, '');
+        if (slug === 'index') return '';
+        if (slug.slice(-6) === '/index') slug = slug.slice(0, -6);
+        return slug;
     }
 
     /* ---------- item model: { group, title, sub, href, tl, words, tg } ---------- */
@@ -73,88 +90,57 @@
         if (it) data.pages.push(it);
     });
 
-    /* ---------- lazy corpora ---------- */
-    /* manifest.js and cpt-data.js are fetched here, not in HTML: their ?v= stamps are rewritten by tools/stamp-assets.mjs */
-    var MANIFEST_V = 'dd7a41cb'; /* stamp:js/oksat/manifest.js */
-    var CPT_V = '8d7eaff2'; /* stamp:js/cpt-data.js */
+    /* ---------- lazy corpus ---------- */
     var loadStarted = false;
-    var wikiState = 'idle';   /* idle | loading | ready | failed */
+    var indexState = 'idle';   /* idle | loading | ready | failed */
 
-    function loadScript(src) {
-        return new Promise(function (resolve, reject) {
-            var s = document.createElement('script');
-            s.src = src;
-            s.onload = resolve;
-            s.onerror = function () { reject(new Error(src)); };
-            document.body.appendChild(s);
-        });
-    }
-
-    function buildOksat() {
-        var manifest = window.OKSAT_MANIFEST;
-        var guides = window.OKSAT_GUIDES;
-        var subs = window.OKSAT_SUBSPECIALTIES || {};
-        var out = [];
-        function subLabel(key) { return subs[key] && subs[key].label ? String(subs[key].label) : ''; }
-        if (Array.isArray(guides)) guides.forEach(function (g) {
-            if (!g || !g.slug) return;
-            var it = makeItem('oksat', g.title, 'OKSAT guide', 'oksat-learn.html?g=' + encodeURIComponent(g.slug), subLabel(g.subspecialty) + ' ' + (g.kicker || ''));
-            if (it) out.push(it);
-        });
-        if (Array.isArray(manifest)) manifest.forEach(function (m) {
-            if (!m || !m.slug) return;
-            var it = makeItem('oksat', m.title, 'OKSAT module', 'oksat-study.html?m=' + encodeURIComponent(m.slug), subLabel(m.subspecialty) + ' ' + (m.kicker || ''));
-            if (it) out.push(it);
-        });
-        data.oksat = out;
-    }
-
-    function loadOksat() {
-        var ready = Array.isArray(window.OKSAT_MANIFEST) ? Promise.resolve() : loadScript('js/oksat/manifest.js?v=' + MANIFEST_V);
-        return ready.then(buildOksat).catch(function () { data.oksat = []; });
-    }
-
-    function buildCpt() {
-        if (!Array.isArray(window.CPT_DB)) return;
-        var out = [];
-        window.CPT_DB.forEach(function (r, i) {
-            if (!r || !r.code) return;
-            /* cpt-search.js gives each row id cpt-<index> (the same convention search.js uses) */
-            var it = makeItem('cpt', String(r.code) + ' ' + String(r.desc || ''), 'CPT · ' + String(r.area || ''),
-                'cpt-search.html#cpt-' + i, [r.code, r.area, r.type, r.ki, r.cat].join(' '));
-            if (it) out.push(it);
-        });
-        data.cpt = out;
-    }
-
-    function loadCpt() {
-        var ready = Array.isArray(window.CPT_DB) ? Promise.resolve() : loadScript('js/cpt-data.js?v=' + CPT_V);
-        return ready.then(buildCpt).catch(function () { data.cpt = []; });
-    }
-
-    function loadWiki() {
-        wikiState = 'loading';
+    function loadIndex() {
+        indexState = 'loading';
         refresh();
-        var url = location.origin + '/' + WIKI_INDEX;
-        return fetch(url, { cache: 'force-cache', credentials: 'omit' })
+        return fetch(INDEX_URL, { cache: 'no-cache', credentials: 'omit' })
             .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
             .then(function (j) {
-                var out = [];
-                Object.keys(j).forEach(function (k) {
-                    var n = j[k];
-                    if (!n || typeof n.title !== 'string') return;
-                    var slug = typeof n.slug === 'string' ? n.slug : k;
-                    var it = makeItem('wiki', n.title, 'Wiki note', WIKI_BASE + encodeURI(slug),
-                        Array.isArray(n.tags) ? n.tags.join(' ') : '');
-                    if (it) out.push(it);
+                var oksatOut = [];
+                if (Array.isArray(j.guides)) j.guides.forEach(function (g) {
+                    if (!g || !g.slug) return;
+                    var it = makeItem('oksat', g.title, 'OKSAT guide', 'oksat-learn.html?g=' + encodeURIComponent(g.slug), (g.sub || '') + ' ' + (g.kicker || ''));
+                    if (it) oksatOut.push(it);
                 });
-                data.wiki = out;
-                wikiState = 'ready';
+                if (Array.isArray(j.modules)) j.modules.forEach(function (m) {
+                    if (!m || !m.slug) return;
+                    var it = makeItem('oksat', m.title, 'OKSAT module', 'oksat-study.html?m=' + encodeURIComponent(m.slug), (m.sub || '') + ' ' + (m.kicker || ''));
+                    if (it) oksatOut.push(it);
+                });
+                data.oksat = oksatOut;
+
+                var cptOut = [];
+                if (Array.isArray(j.cpt)) j.cpt.forEach(function (r, i) {
+                    if (!Array.isArray(r) || !r[0]) return;
+                    var it = makeItem('cpt', String(r[0]) + ' ' + String(r[1] || ''), 'CPT · ' + String(r[2] || ''),
+                        'cpt-search.html#cpt-' + i, [r[0], r[2], r[3], r[4], r[5]].join(' '));
+                    if (it) cptOut.push(it);
+                });
+                data.cpt = cptOut;
+
+                var wikiOut = [];
+                if (Array.isArray(j.wiki)) j.wiki.forEach(function (entry) {
+                    if (!Array.isArray(entry) || typeof entry[0] !== 'string') return;
+                    var p = entry[0];
+                    var title = p.indexOf('/') !== -1 ? p.slice(p.lastIndexOf('/') + 1) : p;
+                    var slug = skotoSlug(p);
+                    var it = makeItem('wiki', title, 'Wiki note', WIKI_BASE + encodeURI(slug), entry[1] || '');
+                    if (it) wikiOut.push(it);
+                });
+                data.wiki = wikiOut;
+
+                indexState = 'ready';
                 refresh();
             })
             .catch(function () {
+                data.oksat = [];
+                data.cpt = [];
                 data.wiki = [];
-                wikiState = 'failed';
+                indexState = 'failed';
                 refresh();
             });
     }
@@ -297,7 +283,7 @@
         var msg;
         if (!toks.length) msg = 'Type to find a page, guide, module, CPT code or wiki note.';
         else msg = total === 0 ? 'No matches.' : total + (total === 1 ? ' match' : ' matches');
-        if (wikiState === 'loading') msg = 'Loading wiki index… ' + msg;
+        if (indexState === 'loading') msg = 'Loading index… ' + msg;
         status.textContent = msg;
 
         active = -1;
@@ -341,9 +327,7 @@
         input.focus();
         if (!loadStarted) {
             loadStarted = true;
-            loadOksat().then(refresh);
-            loadCpt().then(refresh);
-            loadWiki();
+            loadIndex();
         }
     }
 

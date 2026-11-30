@@ -1,3 +1,4 @@
+(function () {
 /* =================================================================
    Normal Ear Anatomy: Outer and Middle Ear
    OKSAT · Otology Module
@@ -2085,3 +2086,7 @@ const ITEMS = [
 ];
 
 window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };
+const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
+window.__MCQ_MODULE = __mod;
+(window.OKSAT_MODULES = window.OKSAT_MODULES || {})['ear-anatomy'] = __mod;
+})();

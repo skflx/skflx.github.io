@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+'use strict';
+const fs = require('node:fs');
+
+const msgFile = process.argv[2];
+if (!msgFile) {
+    console.error('commit-msg: missing commit message file path.');
+    process.exit(1);
+}
+
+const raw = fs.readFileSync(msgFile, 'utf8');
+const allLines = raw.split(/\r?\n/);
+const scissor = allLines.findIndex((l) => /^#\s*-{8,}\s*>8\s*-{8,}\s*$/.test(l));
+const kept = scissor >= 0 ? allLines.slice(0, scissor) : allLines;
+const lines = kept.filter((l) => !l.startsWith('#'));
+while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
+
+const nonEmpty = lines.filter((l) => l.trim().length > 0);
+if (nonEmpty.length !== 1) {
+    console.error(`commit-msg: expected 1 non-empty line, got ${nonEmpty.length}.`);
+    process.exit(1);
+}
+
+const subject = nonEmpty[0];
+if (subject.length > 72) {
+    console.error(`commit-msg: subject line is ${subject.length} chars (max 72).`);
+    process.exit(1);
+}
+
+const FORBIDDEN = /Co-Authored-By:|claude\.ai|anthropic|gemini|openai|https?:\/\//i;
+if (FORBIDDEN.test(subject)) {
+    console.error('commit-msg: disallowed trailer, model name, or URL in commit message.');
+    process.exit(1);
+}

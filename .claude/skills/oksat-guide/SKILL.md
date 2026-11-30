@@ -50,14 +50,10 @@ room: predict first, then explain, then check.
    asks what an abbreviation stands for.
 7. **Wire** `drill` rows and `practice` refs to keys and ids that exist. `check-data` fails any that do not.
 8. **Register** the guide in `OKSAT_GUIDES` (`js/oksat/manifest.js`), with `draft: true`, then
-   `node tools/stamp-assets.mjs`.
+   `node tools/prep.mjs`.
 9. **Verify**, all of it:
    ```bash
-   node tools/check-data.mjs
-   node tools/lint-oksat.mjs                # every module, including any you touched
-   node tools/test-oksat-learn.mjs
-   node tools/test-oksat-engine.mjs
-   node tools/smoke-pages.mjs
+   node tools/verify.mjs --slug <slug>  # static checks + targeted smoke (or --full for all browser suites)
    ```
    Then read the chapters in both themes and at phone width (`tools/smoke-lib.mjs`; screenshots are the
    only proof the page teaches rather than merely loads).

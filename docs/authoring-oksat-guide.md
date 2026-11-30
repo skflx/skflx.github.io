@@ -22,7 +22,7 @@ stays honest.
 ## Add a guide
 
 1. Create `js/oksat/guides/<slug>/<chapter>.js` per chapter (kebab-case), each
-   ending with one line: `window.__OKSAT_CHAPTER = { … };`.
+   assigning `window.__OKSAT_CHAPTER = { … };` and `(window.OKSAT_CHAPTERS = window.OKSAT_CHAPTERS || {})['<slug>/<chapter>'] = window.__OKSAT_CHAPTER;`.
 2. Append one entry to `OKSAT_GUIDES` in `js/oksat/manifest.js`:
    ```js
    { slug: 'ar-crs-aerd', title: '…', kicker: 'Rhinology / Allergy',
@@ -35,9 +35,9 @@ stays honest.
    ```
    `accent` equals the subspecialty's hue in `OKSAT_SUBSPECIALTIES`; `sections`
    equals the file's `sections.length`; chapter `id` equals the filename.
-   `tools/check-data.mjs` enforces all three.
+   `node tools/prep.mjs` fills `sections` and `v`; `tools/check-data.mjs` enforces all four.
 3. Open `oksat-learn.html?g=<slug>[&c=<chapter>]#<section-id>`.
-4. `node tools/stamp-assets.mjs`, then the checks under Verification.
+4. `node tools/prep.mjs`, then `node tools/verify.mjs` (detail in `docs/verification.md`).
 
 The hub lists guides under **Interactive learning**, grouped by subspecialty.
 
@@ -123,7 +123,7 @@ the flashcard deck.
 - `draft: true` lists the entry with a **Draft: in progress** badge and a notice
   on the guide's Start-here chapter (or above the module). Every new entry is
   `draft: true` from the day it is built; only the owner removes it
-  (`docs/decisions.md` §9). Boolean only.
+  (`docs/decisions.md` §9). Boolean only. Per-chapter `review` is optional (`lint-oksat-guide.mjs` inherits `guide.draft ? 'draft' : 'verified'` when omitted).
 - Purpose-drawn figures are captioned schematic. Each open-licence raster (and
   any open-licence CT image) under `images/oksat/<slug>/` needs a row in
   `images/oksat/<slug>/ATTRIBUTION.md` (file, source URL, author, licence), and
@@ -154,7 +154,7 @@ marked, so a tap there keeps its own job. Module questions shown in place are ma
   digit (`Th17`), or lowercase into a capital (`eCRS`, `sIgE`) must be a `TERMS`
   key or `PLAIN`. Hyphenated words match their longest known run (`anti-IL-5Rα`
   → `IL-5Rα`); a lowercase plural finds its singular.
-- **No idle entries.** A term no guide uses fails; delete it.
+- **Unused entries** are reported as advisory (`node tools/prep.mjs --prune-terms` cleans them up intentionally).
 - **Expand only what a non-otolaryngologist may not know.** `TERMS` holds
   specialty vocabulary: disease names and procedures (CRSwNP, CCAD), specialty
   scores and tests (SNOT-22), sources and trials (EPOS), specialised immunology

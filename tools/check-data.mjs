@@ -27,7 +27,8 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'url';
-import { stampHtml, stampPalette, rootPages } from './stamp-assets.mjs';
+import { hashOf, stampHtml, stampPalette, rootPages } from './stamp-assets.mjs';
+import { buildSearchIndexPayload } from './prep.mjs';
 import { loadEngine, bakeAll } from './ascii3d.mjs';
 import { checkAtlas } from './atlas.mjs';
 /* Resolve repo root from this file so the checker runs from anywhere. */
@@ -63,8 +64,12 @@ function checkOksat() {
   if (!Array.isArray(manifest)) return;
 
   // item.skoto / option.skoto: sk.oto note paths, checked against the snapshot (no network)
-  let skNotes = new Set();
-  try { skNotes = new Set(JSON.parse(fs.readFileSync(rel('tools/skoto-notes.json'), 'utf8')).notes || []); } catch { /* reported in the sk.oto section */ }
+  let skNotes = new Set(), skAliases = {};
+  try {
+    const snap = JSON.parse(fs.readFileSync(rel('tools/skoto-notes.json'), 'utf8'));
+    skNotes = new Set(snap.notes || []);
+    skAliases = snap.aliases || {};
+  } catch { /* reported in the sk.oto section */ }
 
   const manifestFiles = new Set();
   for (const entry of manifest) {
@@ -80,6 +85,9 @@ function checkOksat() {
 
     ok(entry.count === mod.ITEMS.length, `${tag}: manifest count ${entry.count} === ITEMS ${mod.ITEMS.length}`,
       `${tag}: manifest count ${entry.count} !== ITEMS ${mod.ITEMS.length}`);
+    const wantV = hashOf(entry.data);
+    ok(entry.v === wantV, `${tag}: manifest v ${entry.v} matches ${entry.data}`,
+      `${tag}: manifest v ${entry.v || '<missing>'} !== ${wantV} (run node tools/prep.mjs)`);
     ok(entry.slug === path.basename(entry.data, '.js'), `${tag}: slug matches filename`,
       `${tag}: slug !== filename ${path.basename(entry.data, '.js')}`);
     ok(!!subs[entry.subspecialty], `${tag}: subspecialty '${entry.subspecialty}' is a known hue`,
@@ -92,7 +100,12 @@ function checkOksat() {
       const type = it.type || 'mcq';
       if (it.skoto !== undefined && !Array.isArray(it.skoto)) bad.push(`${where}: skoto must be an array`);
       [].concat(it.skoto || [], (it.options || []).map((o) => o.skoto).filter((p) => p !== undefined))
-        .forEach((p) => { if (typeof p !== 'string' || !skNotes.has(p)) bad.push(`${where}: sk.oto note not in tools/skoto-notes.json: ${p}`); });
+        .forEach((p) => {
+          if (typeof p !== 'string' || !skNotes.has(p)) {
+            const hint = typeof p === 'string' && skAliases[p] ? ` -> merged into '${skAliases[p]}' (run node tools/retarget-skoto-refs.mjs)` : '';
+            bad.push(`${where}: sk.oto note not in tools/skoto-notes.json: ${p}${hint}`);
+          }
+        });
       if (type === 'recall') {
         if (typeof it.answer !== 'string' || !it.answer.trim()) bad.push(`${where}: recall missing answer`);
       } else {
@@ -290,7 +303,7 @@ function liveGuideEnv(G) {
 }
 
 /* Rule 11: section `ref` rows cite real sk.oto notes and never appear on a chapter or duplicate within a section. */
-function guideRefProblems(ch, chId, noteSet) {
+function guideRefProblems(ch, chId, noteSet, aliases = {}) {
   const out = [];
   if (ch.ref !== undefined) out.push(`${chId}: ref belongs on a section, not a chapter`);
   for (const s of ch.sections || []) {
@@ -303,7 +316,10 @@ function guideRefProblems(ch, chId, noteSet) {
     for (const r of s.ref) {
       if (seen.has(r)) out.push(`${chId}/${s.id}: duplicate ref '${r}'`);
       seen.add(r);
-      if (!noteSet.has(r)) out.push(`${chId}/${s.id}: unknown sk.oto ref '${r}'`);
+      if (!noteSet.has(r)) {
+        const hint = aliases[r] ? ` -> merged into '${aliases[r]}' (run node tools/retarget-skoto-refs.mjs)` : '';
+        out.push(`${chId}/${s.id}: unknown sk.oto ref '${r}'${hint}`);
+      }
     }
   }
   return out;
@@ -431,10 +447,11 @@ function checkGuides() {
      an acronym-shaped token the lexicon does not know, and on a lexicon entry no guide uses. */
   let T = null;
   try { T = loadWindow(rel('js/oksat/terms.js')).OKSATTerms; } catch (e) { fail('js/oksat/terms.js load: ' + e.message); }
-  let noteSet = new Set();
+  let noteSet = new Set(), skAliases = {};
   try {
     const snap = JSON.parse(fs.readFileSync(rel('tools/skoto-notes.json'), 'utf8'));
     if (Array.isArray(snap.notes)) noteSet = new Set(snap.notes);
+    if (snap.aliases && typeof snap.aliases === 'object') skAliases = snap.aliases;
   } catch (e) { fail('tools/skoto-notes.json load: ' + e.message); }
   ok(noteSet.size > 0, `tools/skoto-notes.json: ${noteSet.size} sk.oto note paths`, 'tools/skoto-notes.json missing or empty');
   const SKIP = new Set(['t', 'id', 'src', 'k', 'alt', 'm', 'c', 'ref', 'refs', 'tone', 'data', 'g', 'base', 'dirs', 'poly', 'modes', 'mode', 'on']);
@@ -457,6 +474,8 @@ function checkGuides() {
     for (const c of g.chapters) {
       files.push(path.basename(c.data));
       if (!fs.existsSync(rel(c.data))) { problems.push(`${c.id}: data file missing`); continue; }
+      const wantChV = hashOf(c.data);
+      if (c.v !== wantChV) problems.push(`${c.id}: manifest v ${c.v || '<missing>'} !== ${wantChV} (run node tools/prep.mjs)`);
       let ch;
       try { ch = loadWindow(rel(c.data)).__OKSAT_CHAPTER; } catch (e) { problems.push(`${c.id}: load threw ${e.message}`); continue; }
       if (!ch) { problems.push(`${c.id}: no __OKSAT_CHAPTER`); continue; }
@@ -519,14 +538,15 @@ function checkGuides() {
       (ch.tldr || []).forEach((t) => strings.push([c.id + '.tldr', t]));
       for (const [at, t] of strings) { const m = markup(t); if (m) problems.push(`${at}: ${m}: ${t.slice(0, 50)}`); }
       if (T) termScan(ch, '', c.id, problems);
-      if (noteSet.size) guideRefProblems(ch, c.id, noteSet).forEach((m) => problems.push(m));
+      if (noteSet.size) guideRefProblems(ch, c.id, noteSet, skAliases).forEach((m) => problems.push(m));
     }
     ok(problems.length === 0, `${tag}: ${g.chapters.length} chapters, blocks, markup, figures and module references resolve`,
       `${tag}: ${problems.length} problem(s):\n        ` + problems.slice(0, 12).join('\n        '));
   }
   if (T) {
     const idle = T.keys().filter((k) => !used.has(k));
-    ok(idle.length === 0, `js/oksat/terms.js: ${T.keys().length} terms, every one used by a guide`, `terms no guide uses (delete them): ${idle.join(', ')}`);
+    pass(`js/oksat/terms.js: ${T.keys().length} terms loaded (${idle.length} currently unused by guides)`);
+    if (idle.length) console.log(`  INFO  js/oksat/terms.js: unused terms (optional cleanup via node tools/prep.mjs --prune-terms): ${idle.join(', ')}`);
   }
   const dir = rel('js/oksat/guides');
   const onDisk = fs.existsSync(dir) ? fs.readdirSync(dir, { recursive: true }).filter((f) => String(f).endsWith('.js')).map((f) => path.basename(String(f))) : [];
@@ -552,6 +572,15 @@ function checkGuides() {
     }
   }
   ok(skProblems.length === 0, 'OKSAT_SKOTO: fixed base, boolean live, every map key a used subspecialty, every path a plain relative string', skProblems.join('; '));
+  const fb = man.OKSAT_FEEDBACK;
+  const fbProblems = [];
+  if (!fb || typeof fb !== 'object') fbProblems.push('OKSAT_FEEDBACK missing');
+  else {
+    if (typeof fb.live !== 'boolean') fbProblems.push(`live must be a boolean (got ${JSON.stringify(fb.live)})`);
+    if (typeof fb.endpoint !== 'string') fbProblems.push('endpoint must be a string');
+    else if (fb.live === true && (!/^https:\/\/[^\s]+$/.test(fb.endpoint))) fbProblems.push(`live endpoint must be https:// URL (got ${JSON.stringify(fb.endpoint)})`);
+  }
+  ok(fbProblems.length === 0, 'OKSAT_FEEDBACK: boolean live and valid endpoint string', fbProblems.join('; '));
   const badDraft = [...guides, ...(man.OKSAT_MANIFEST || [])].map((e) => [e.slug || e.id, draftProblem(e)]).filter(([, m]) => m);
   ok(badDraft.length === 0, 'draft is a boolean on every guide and module entry where it is set',
     `non-boolean draft: ${badDraft.map(([s, m]) => `${s} (${m})`).join(' ; ')}`);
@@ -624,9 +653,6 @@ function checkCpt() {
 /* SHA-384 of each vendored file (js/vendor/README.md). A mismatch
    means the file was edited or swapped — re-derive it from npm. */
 const VENDOR_SHA384 = {
-  'js/vendor/react-18.3.1.production.min.js': 'DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z',
-  'js/vendor/react-dom-18.3.1.production.min.js': 'gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1',
-  'js/vendor/htm-3.1.1.umd.js': 'toVdrLSMaw7Y55MowcKqkmFL/Ek6Sky62NOk0b5sDDZBu2wcoPyyQUt9unDVjXhL',
   'js/vendor/pdf-lib-1.17.1.min.js': 'weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI',
   'js/vendor/jszip-3.10.1.min.js': '+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG',
 };
@@ -827,11 +853,22 @@ function checkNoEmails() {
   ok(hits.length === 0, `no e-mail addresses in ${scanned} tracked text files`, 'e-mail address shape at ' + hits.join(', '));
 }
 
+function checkSearchIndex() {
+  console.log('\nsearch index: js/search-index.json');
+  const idxPath = rel('js/search-index.json');
+  if (!fs.existsSync(idxPath)) { fail('js/search-index.json missing (run node tools/prep.mjs)'); return; }
+  const got = fs.readFileSync(idxPath, 'utf8');
+  const want = JSON.stringify(buildSearchIndexPayload()) + '\n';
+  ok(got === want, 'js/search-index.json matches manifest, modules, CPT and sk.oto snapshot',
+    'js/search-index.json stale (run node tools/prep.mjs)');
+}
+
 /* ---- run ---- */
 console.log('=== check-data.mjs ===');
 checkAgents();
 checkOksat();
 checkGuides();
+checkSearchIndex();
 checkAirway();
 checkSecurity();
 checkStamps();

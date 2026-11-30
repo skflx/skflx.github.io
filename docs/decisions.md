@@ -10,7 +10,7 @@ says **ASK THE OWNER** (§7). Companion docs: `docs/verification.md` (how to pro
 |---|---|---|---|
 | A new tool or utility page | `css/site.css` + a page `<style>` on its tokens | `js/theme-boot.js` in `<head>`, `js/site.js` at the end, logic in `js/<page>.js` | `cpt-search.html` |
 | A page that must work fully offline | as above; **zero remote requests**, CSP with no remote origin | as above | `airway-jeopardy.html` |
-| An OKSAT page | `css/oksat.css` (+ `css/oksat-learn.css` for the learning viewer) | `js/theme-boot.js` + the `js/oksat/*.js` stack; React and htm from `js/vendor/` on the question viewer only | `oksat.html`, `oksat-study.html`, `oksat-learn.html` |
+| An OKSAT page | `css/oksat.css` (+ `css/oksat-learn.css` for the learning viewer) | `js/theme-boot.js` + the `js/oksat/*.js` stack (vanilla JS, zero framework) | `oksat.html`, `oksat-study.html`, `oksat-learn.html` |
 
 Every new page also gets: the CSP `<meta>` from its closest precedent,
 `<link rel="icon" href="images/favicon.svg">`, stamped asset references
@@ -63,6 +63,7 @@ Key registry (`<rev>` = namespace code, `<slug>` = module, `<guide>` = guide slu
 | `oksat:progress:<slug>:<rev>` | `js/oksat/engine.js` | answers and firstCorrect |
 | `oksat:cmastery:<slug>:<rev>` | `js/oksat/store.js` (written by the engine) | concept mastery; the hub's Weak concepts list |
 | `oksat:learn:<guide>:<rev>` | `js/oksat/store.js` (`getLearn`/`saveLearn`), written by `js/oksat/learn.js` | guide record: sections done, grades, inline module answers, reading mode. Never a module's own progress |
+| `oksat:fb_who` | `js/oksat/feedback.js` | optional remembered name / PGY label for the in-page feedback bar |
 | `cpt-history`, `cpt-analytics` | `js/cpt-search.js` | recent searches and counts; predate the namespaces |
 | `sk_search_recent` | `js/search.js` | the last few queries opened from `search.html`, with scope and hit count; this browser only |
 
@@ -75,14 +76,14 @@ No credential keys remain. **Do not reintroduce a key field** without the owner 
 Schema and quality spec: `docs/authoring-oksat.md`. The rules that matter most:
 
 1. File `js/oksat/modules/<slug>.js`, kebab-case; **`slug` equals the filename** (checked).
-2. File ends with exactly `window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };`.
-3. One manifest entry in `js/oksat/manifest.js`, with **`count` === `ITEMS.length`** (checked)
+2. Wrap the file in an IIFE setting `window.__MCQ_MODULE = mod` and `window.OKSAT_MODULES['<slug>'] = mod` (where `mod = { meta, DOMAINS, CONCEPTS, ITEMS }`).
+3. One manifest entry in `js/oksat/manifest.js`, with **`count` === `ITEMS.length`** and **`v` === 8-char SHA-256** (populated by `node tools/prep.mjs`, checked)
    and `subspecialty` a key of `OKSAT_SUBSPECIALTIES`.
 4. Accent hue comes **only** from that subspecialty's entry in `OKSAT_SUBSPECIALTIES`; never invent
    a hex. A new subspecialty is an owner decision (§7).
 5. MCQ items need `correct` matching an option id; recall items need `answer` (both checked).
    The engine tolerates missing `DOMAINS` or `CONCEPTS`; the quality spec requires both.
-6. A new module comes back clean from `node tools/lint-oksat.mjs <slug>`. Recipe:
+6. Run `node tools/prep.mjs` and `node tools/verify.mjs --slug <slug>` (plus `node tools/lint-oksat.mjs <slug>`). Recipe:
    `.claude/skills/oksat-module/SKILL.md`.
 
 Modules are authored by hand; there is no generator.

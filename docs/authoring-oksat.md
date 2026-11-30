@@ -12,11 +12,16 @@ come back clean. The agent recipe (sources, figures, arc, cases) is
 ## Add a module
 
 1. **Create** `js/oksat/modules/<slug>.js` (kebab-case; `slug` = filename).
-2. **End the file** with exactly one line:
+2. **Wrap the file** in an IIFE registering both `window.__MCQ_MODULE` and `window.OKSAT_MODULES['<slug>']`:
    ```js
-   window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };
+   (function () {
+       /* ... meta, DOMAINS, CONCEPTS, ITEMS ... */
+       const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
+       window.__MCQ_MODULE = __mod;
+       (window.OKSAT_MODULES = window.OKSAT_MODULES || {})['<slug>'] = __mod;
+   })();
    ```
-3. **Append one entry** to `js/oksat/manifest.js` (fields below).
+3. **Append one entry** to `js/oksat/manifest.js` (fields below), then run `node tools/prep.mjs`.
 
 Preview: `python3 -m http.server`, then `oksat-study.html?m=<slug>`. A concept
 deep link adds `&c=<concept-key>`.
@@ -96,9 +101,7 @@ Self-grade (keys 1–4):
 
 ### Text and images
 
-`stem`, `answer`, `brief` and `detailed` honour `\n`. The engine renders plain
-text only: `**bold**`, `#` and backticks show literally; use `\n` and `• `.
-`lint-oksat` flags markdown.
+`stem`, `answer`, `brief` and `detailed` honour `\n` and `• ` bullets. The vanilla engine (`js/oksat/engine.js`) also parses `**bold**`, `*italic*`, `\*`, `[[src|…]]`, `[[vet|…]]`, and `js/oksat/terms.js` acronym popovers (`stem`, `answer`, `brief`, `detailed`, `distractorNotes`). `#` headings, backticks, and unbalanced markup are flagged by `lint-oksat` (which also flags raw `[K14]` / `[[src|…]]` leaks and longest-key giveaways on draft modules).
 
 Images live in `images/oksat/<slug>/`, as paths from the repo root. A labelled
 figure (classification panel, staging table) goes in `explanationImage`, not
