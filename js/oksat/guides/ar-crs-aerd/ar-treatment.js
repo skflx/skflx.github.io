@@ -169,7 +169,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['allergy-testing:q88', 'allergy-testing:q89'],
+                    refs: ['allergy-testing:q88'],
                 },
             ],
             drill: [
@@ -218,6 +218,11 @@ window.__OKSAT_CHAPTER = {
                     wide: 1,
                 },
                 { t: 'check', id: 'c1', q: 'Which avoidance measure earns a full recommendation in ICAR?', a: 'Occupational exposure avoidance/reduction. All the others are options.' },
+                {
+                    t: 'practice',
+                    title: 'Apply it',
+                    refs: ['allergy-testing:q89'],
+                },
             ],
             drill: [
                 {

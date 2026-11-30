@@ -80,11 +80,6 @@ window.__OKSAT_CHAPTER = {
                 },
                 { t: 'check', id: 'c1', q: 'Symptoms 5 days/week for 3 weeks, waking at night. Classify.', a: 'Intermittent (fewer than 4 consecutive weeks), moderate–severe (sleep disturbance).' },
                 { t: 'check', id: 'c2', q: 'List the four impairments that upgrade AR to moderate–severe.', a: 'Sleep disturbance; impairment of daily, leisure or sport activities; impairment of school or work; troublesome symptoms.' },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['allergy-testing:q94'],
-                },
             ],
             drill: [
                 {
@@ -108,11 +103,6 @@ window.__OKSAT_CHAPTER = {
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'Which test best confirms that a sensitization is clinically relevant?', a: 'Nasal allergen challenge (provocation), with PPV and NPV above 90%.' },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['allergy-testing:q87'],
-                },
             ],
             drill: [
                 {
@@ -215,7 +205,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['allergy-testing:q95'],
+                    refs: ['allergy-testing:q94'],
                 },
             ],
             drill: [
@@ -241,6 +231,11 @@ window.__OKSAT_CHAPTER = {
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'Which AR treatments does ICAR list as improving sleep disturbance?', a: 'Intranasal corticosteroids, oral antihistamines, montelukast, and allergen immunotherapy.' },
+                {
+                    t: 'practice',
+                    title: 'Apply it',
+                    refs: ['allergy-testing:q87'],
+                },
             ],
         },
         {
@@ -267,6 +262,11 @@ window.__OKSAT_CHAPTER = {
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'Preferred allergy test in a 6-year-old with suspected AR?', a: 'Skin prick testing.' },
+                {
+                    t: 'practice',
+                    title: 'Apply it',
+                    refs: ['allergy-testing:q95'],
+                },
             ],
         },
     ],

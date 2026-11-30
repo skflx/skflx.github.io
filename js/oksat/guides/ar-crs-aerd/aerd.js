@@ -137,11 +137,6 @@ window.__OKSAT_CHAPTER = {
                 },
                 { t: 'check', id: 'c1', q: 'Why does aspirin cause bronchospasm in AERD but celecoxib usually doesn\'t?', a: 'AERD PGE2 depends on COX-1. Blocking COX-1 removes the PGE2/EP2 brake on 5-LO and mast cells, releasing CysLTs and PGD2. Selective COX-2 inhibition spares that COX-1 PGE2.' },
                 { t: 'check', id: 'c2', q: 'Which cell type supplies LTC4 synthase for transcellular CysLT synthesis?', a: 'Platelets adherent to leukocytes (also mast cells and eosinophils).' },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['aerd-biologics:q3'],
-                },
             ],
             drill: [
                 {
@@ -187,7 +182,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['aerd-biologics:q15'],
+                    refs: ['aerd-biologics:q3'],
                 },
             ],
             drill: [
@@ -232,7 +227,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['aerd-biologics:q21'],
+                    refs: ['aerd-biologics:q15', 'aerd-biologics:q21'],
                 },
             ],
             drill: [

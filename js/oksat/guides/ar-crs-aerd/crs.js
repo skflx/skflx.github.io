@@ -106,7 +106,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['crs-ars:q15', 'crs-ars:q17'],
+                    refs: ['crs-ars:q17'],
                 },
             ],
             drill: [
@@ -151,7 +151,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['crs-ars:q16'],
+                    refs: ['crs-ars:q15'],
                 },
             ],
             drill: [
@@ -277,7 +277,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['crs-ars:q26', 'crs-ars:q28'],
+                    refs: ['crs-ars:q16', 'crs-ars:q28'],
                 },
             ],
             drill: [
@@ -359,11 +359,6 @@ window.__OKSAT_CHAPTER = {
                 },
                 { t: 'check', id: 'c1', q: 'State the four RAND/UCLA minimum criteria for ESS in CRSwNP.', a: 'LMS ≥1; ≥8 weeks INCS; plus a short systemic steroid course; post-treatment SNOT-22 ≥20.' },
                 { t: 'check', id: 'c2', q: 'What defines a “full FESS” in EPOS?', a: 'Anterior and posterior ethmoidectomy, middle meatal antrostomies, sphenoidotomy, and frontal opening such as Draf IIa.' },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['crs-ars:q32'],
-                },
             ],
             drill: [
                 {
@@ -444,7 +439,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['crs-ars:q41'],
+                    refs: ['crs-ars:q26', 'crs-ars:q41'],
                 },
             ],
             drill: [
@@ -524,7 +519,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['crs-ars:q44', 'crs-ars:q48'],
+                    refs: ['crs-ars:q32'],
                 },
             ],
             drill: [
@@ -553,7 +548,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['crs-ars:q37'],
+                    refs: ['crs-ars:q44', 'crs-ars:q48'],
                 },
             ],
             drill: [

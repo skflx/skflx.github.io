@@ -155,11 +155,6 @@ window.__OKSAT_CHAPTER = {
                 },
                 { t: 'check', id: 'c1', q: 'What makes a skin prick test positive, and when is it read?', a: 'Wheal ≥3 mm larger than the negative control, read at about 20 minutes.' },
                 { t: 'check', id: 'c2', q: 'Which three common drugs can be continued before SPT?', a: 'Leukotriene modifiers (montelukast), systemic corticosteroids, SSRIs.' },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['allergy-testing:q86'],
-                },
             ],
             drill: [
                 {
@@ -226,6 +221,11 @@ window.__OKSAT_CHAPTER = {
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'When does ICAR recommend serum sIgE over skin testing?', a: 'When the patient cannot undergo skin testing (e.g., can\'t stop antihistamines, extensive dermatitis, dermatographism).' },
+                {
+                    t: 'practice',
+                    title: 'Apply it',
+                    refs: ['allergy-testing:q86'],
+                },
             ],
             drill: [
                 {
@@ -385,11 +385,6 @@ window.__OKSAT_CHAPTER = {
                 },
                 { t: 'check', id: 'c1', q: 'Score a Lund–Mackay for one side with a fully opaque maxillary sinus, partially opaque anterior ethmoid, clear everything else, and blocked OMC.', a: 'Maxillary 2 + anterior ethmoid 1 + OMC 2 = 5 for that side.' },
                 { t: 'check', id: 'c2', q: 'Which vaccine responses test humoral function, and why two kinds?', a: 'Tetanus toxoid (protein, T-dependent) and pneumococcal polysaccharide (T-independent). Specific antibody deficiency can spare protein responses.' },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['crs-ars:q20'],
-                },
             ],
             drill: [
                 {
