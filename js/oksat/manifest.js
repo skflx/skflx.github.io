@@ -38,6 +38,7 @@ window.OKSAT_SKOTO = {
     rhinology:  'sinus/the-rhinology-and-skull-base-knowledge-graph-provides-a-structured-mastery-curriculum',
     fprs:       'fprs/the-fprs-knowledge-graph-provides-a-structured-mastery-curriculum',
     pediatrics: 'pediatrics/the-pediatric-otolaryngology-and-sleep-surgery-knowledge-graph-provides-a-structured-mastery-curriculum',
+    endocrine:  'head_and_neck/the-head-and-neck-oncology-knowledge-graph-provides-a-structured-mastery-curriculum',
   },
 };
 
