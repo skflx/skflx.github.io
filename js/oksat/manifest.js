@@ -220,7 +220,6 @@ window.OKSAT_MANIFEST = [
     subspecialty: 'otology',
     count: 147,
     accent: '#2F6E6A',
-    draft: true,
     desc: 'Auricle to petrous apex: canal, drum, tympanic cavity, ossicles, spaces and ventilation, Eustachian tube, mastoid, normal HRCT, the systems gathered, and the evidence behind the numbers; one concept per guide section.',
     data: 'js/oksat/modules/ear-anatomy.js',
   },
@@ -231,7 +230,6 @@ window.OKSAT_MANIFEST = [
     subspecialty: 'otology',
     count: 136,
     accent: '#2F6E6A',
-    draft: true,
     desc: 'The internal auditory canal from the bone out: six walls, fundus and crests, rotating nerves, arterial loops, imaging, surgical corridors, clinical correlations, cases and the evidence; one concept per guide section.',
     data: 'js/oksat/modules/iac-anatomy.js',
   },
@@ -242,7 +240,6 @@ window.OKSAT_MANIFEST = [
     subspecialty: 'otology',
     count: 58,
     accent: '#2F6E6A',
-    draft: true,
     desc: 'Chronic otitis media, tympanoplasty, congenital and acquired cholesteatoma, imaging, mastoidectomy, ossiculoplasty, and complications.',
     data: 'js/oksat/modules/cholesteatoma.js',
   },
@@ -281,7 +278,6 @@ window.OKSAT_GUIDES = [
     kicker: 'Otology / Neurotology',
     subspecialty: 'otology',
     accent: '#2F6E6A',
-    draft: true,
     desc: 'Auricle to petrous apex as a relational map: walls, neighbours, nerves and vessels where you meet them, read the way a surgeon explores.',
     chapters: [
       { id: 'start', short: 'Start here', data: 'js/oksat/guides/ear-anatomy/start.js' },
@@ -306,7 +302,6 @@ window.OKSAT_GUIDES = [
     kicker: 'Otology / Neurotology · Journal club',
     subspecialty: 'otology',
     accent: '#2F6E6A',
-    draft: true,
     desc: 'Zimmer-Harwood et al., J Neurosci 2026, read figure by figure: how whisking, body twitches and pupil dilation mark brain state in the mouse, how pure tones trigger the same whisk, and why auditory cortex neurons tell the two apart. Ends with an appraisal.',
     chapters: [
       { id: 'start', short: 'Start here', data: 'js/oksat/guides/jc-whisking-auditory-cortex/start.js' },
@@ -324,7 +319,6 @@ window.OKSAT_GUIDES = [
     kicker: 'Otology / Neurotology',
     subspecialty: 'otology',
     accent: '#2F6E6A',
-    draft: true,
     desc: 'The IAC from first principles: the bony box and its six walls, the fundus and its crests, the rotating nerves and end arteries, how to read it on CT and MRI, and how it looks from each surgical corridor.',
     chapters: [
       { id: 'start', short: 'Start here', data: 'js/oksat/guides/iac-anatomy/start.js' },
@@ -344,7 +338,6 @@ window.OKSAT_GUIDES = [
     kicker: 'Otology / Neurotology',
     subspecialty: 'otology',
     accent: '#2F6E6A',
-    draft: true,
     desc: 'Chronic otitis media, tympanoplasty, congenital and acquired cholesteatoma, imaging, mastoidectomy, ossiculoplasty, and complications—contrasting pediatric and adult management.',
     chapters: [
       { id: 'start', short: 'Start here', data: 'js/oksat/guides/cholesteatoma/start.js' },

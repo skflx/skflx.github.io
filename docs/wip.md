@@ -84,19 +84,18 @@ Interactive learning guides (`docs/authoring-oksat-guide.md`):
   re-read line by line. One cross-source
   difference is flagged in `allergy-testing` q95 (NARES eosinophil cutoff).
 - **Normal Ear Anatomy** (`ear-anatomy`, plan `plans/2026-11-02-ear-anatomy-guide.md`):
-  listed as **Draft**; removing the notice is the owner's call. Figures and CT slices
+  vetted and listed without a Draft notice. Figures and CT slices
   are credited in `images/oksat/ear-anatomy/ATTRIBUTION.md`. A region is a
   pointer at UW's label tip, not a segmentation.
 - **Whisking and auditory cortex** (`jc-whisking-auditory-cortex`, plan
-  `plans/2026-11-10-jc-whisking-auditory-cortex.md`): listed as **Draft**. Reads one
+  `plans/2026-11-10-jc-whisking-auditory-cortex.md`): vetted and listed without a Draft notice. Reads one
   open-access paper figure by figure, with cropped paper figures under CC BY 4.0
   (`images/oksat/jc-whisking-auditory-cortex/ATTRIBUTION.md`). No question module, so
   no drill rows.
-- **IAC anatomy** (`iac-anatomy`, plan `plans/2026-11-23-iac-anatomy-guide.md`, issue #326):
-  listed as **Draft**; every chapter and its companion module are built. Open: the wiring passes and
-  Sonnet reviews (#347–#352), then the owner's listing call (#353).
-- **Cholesteatoma & Chronic Ear** (`cholesteatoma`, brief `plans/quiz/2026-11-30-cholesteatoma-chronic-ear.md`, issue #385):
-  listed as **Draft**, with its companion module; textbook figures credited in `images/oksat/cholesteatoma/ATTRIBUTION.md`.
+- **IAC anatomy** (`iac-anatomy`, plan `plans/2026-11-23-iac-anatomy-guide.md`):
+  vetted and listed without a Draft notice; every chapter and its companion module are built.
+- **Cholesteatoma & Chronic Ear** (`cholesteatoma`, brief `plans/quiz/2026-11-30-cholesteatoma-chronic-ear.md`):
+  vetted and listed without a Draft notice, with its companion module; textbook figures credited in `images/oksat/cholesteatoma/ATTRIBUTION.md`.
 
 Question module without a guide: **Congenital neck masses** (`congenital-neck-masses`, brief
 `plans/quiz/2026-12-07-congenital-neck-masses.md`), listed as **Draft**.
