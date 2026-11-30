@@ -97,13 +97,14 @@ Goal: keep the site zippy. Every test, check, smoke entry and CI step that exist
 
 ### Phase 3 — Opus: review, git, GitHub
 - [ ] Review both diffs against this plan; publish the agy review artifact; **hold for owner OK**.
-- [ ] Push both branches; draft PR in each (atlas: `standalone` → `main`; main: `split-skull-base-atlas` → `master`) (main PR `Closes` nothing; references #421).
-- [ ] Issue migration (REST only: transfer needs GraphQL, which this environment refuses). For each of
+- [x] Push both branches; draft PR in each (atlas: `standalone` → `main`; main: `split-skull-base-atlas` → `master`) (main PR `Closes` nothing; references #421).
+- [x] Issue migration (REST only: transfer needs GraphQL, which this environment refuses). For each of
       **#421, #410, #301, #296, #266, #244**: create labels in the atlas repo; create the issue there with the
       same title and labels, body prefixed `Moved from skflx/skflx.github.io#N`, existing comments appended
       with author and date; then comment the new link on the original and close it `not_planned`.
       Stay: #412–#423 (vetting; #420 Atlas stays per D6), quiz prep, #321.
-- [ ] Repoint plan/doc references to the moved issue numbers in the atlas repo.
+- [x] Repoint plan/doc references to the moved issue numbers in the atlas repo.
+      Moved: #244→atlas#1, #266→#2, #296→#3, #301→#4, #410→#5, #421→#6.
 
 ## 5. Risks
 
