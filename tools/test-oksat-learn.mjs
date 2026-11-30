@@ -361,7 +361,7 @@ async function main() {
     const { context, page, errors } = await open(browser, base, 'oksat.html', seed);
     await page.waitForSelector('#guides .module-card', { timeout: 8000 });
     const t = await page.$eval('#guides .module-card[href*="ar-crs-aerd"]', (e) => e.textContent);
-    const dr = await page.$$eval('#guides .module-draft', (e) => e.map((x) => x.textContent));
+    const dr = await page.$$eval('#modules .module-draft, #guides .module-draft', (e) => e.map((x) => x.textContent));
     check('8-draft: the draft guide and module cards carry a Draft badge, the finished guide none', dr.length >= 1 && !/Draft/.test(t), JSON.stringify(dr));
     check('8a: the hub lists the guide under Interactive learning', /Allergic Rhinitis, CRS & AERD/.test(t) && /10 chapters/.test(t), t.slice(0, 120));
     check('8b: its meter counts sections marked done', /2 \/ 54 sections/.test(t) && /Resume/.test(t), t.slice(-80));
