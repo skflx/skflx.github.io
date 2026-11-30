@@ -12,7 +12,7 @@
    Usage:
      node tools/atlas.mjs bake      # rewrite the block (stdout if atlas.html is absent)
      node tools/atlas.mjs check     # exit 1 on a schema error or a stale block
-     node tools/atlas.mjs preview --out <png> [--theme dark] [--hover <group>]
+     node tools/atlas.mjs preview --out <png> [--theme dark] [--hover <group>] [--crop x,y,w,h]
 
    tools/check-data.mjs imports checkAtlas(). Output is
    deterministic (coordinates rounded to 0.1, fixed order) and
@@ -30,8 +30,12 @@ export const DATA = 'tools/atlas/anatomy.json';
 export const PAGE = 'atlas.html';
 const OPEN = '<!-- atlas:svg -->', CLOSE = '<!-- /atlas:svg -->';
 
-export const TISSUES = ['bone', 'cutbone', 'soft', 'mucosa', 'cartilage', 'nerve', 'vessel', 'air', 'brainghost', 'skin'];
-const SHADES = ['dome', 'pit'];
+export const TISSUES = ['skin', 'fat', 'soft', 'muscle', 'mucosa', 'cavity', 'air', 'bone', 'cutbone', 'cancellous',
+  'disc', 'cartilage', 'tooth', 'gland', 'brain', 'whitematter', 'cord', 'csf', 'sulcus', 'dura', 'nerve', 'vessel'];
+/* Open-line tissues: stroked, never filled, and never carry fibres. */
+const LINES = ['sulcus', 'dura', 'nerve', 'vessel'];
+/* Shaded tissues: a bounding-box gradient (hi, base, lo stops on --atlas-<tissue>[-hi|-lo]). */
+const SHADED = ['skin', 'soft', 'muscle', 'mucosa', 'cavity', 'air', 'bone', 'disc', 'cartilage', 'tooth', 'brain', 'whitematter', 'cord', 'csf'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const isNum = (n) => typeof n === 'number' && Number.isFinite(n);
@@ -86,7 +90,9 @@ export function validate(data) {
     if (typeof s.closed !== 'boolean') errs.push(`${at}: closed must be true or false`);
     if (!isNum(s.tension) || s.tension < 0 || s.tension > 1) errs.push(`${at}: tension must be 0..1`);
     if (!Number.isInteger(s.z)) errs.push(`${at}: z must be an integer`);
-    if (s.shade !== undefined && !SHADES.includes(s.shade)) errs.push(`${at}: shade must be dome or pit`);
+    if (s.fan !== undefined && !(s.fan && Array.isArray(s.fan.origin) && s.fan.origin.length === 2 && s.fan.origin.every(isNum) && Number.isInteger(s.fan.count) && s.fan.count > 1)) errs.push(`${at}: fan must be { origin: [x, y], count: int > 1 }`);
+    if (s.fibres !== undefined && !(s.fibres && isNum(s.fibres.angle) && isNum(s.fibres.gap) && s.fibres.gap >= 2)) errs.push(`${at}: fibres must be { angle: deg, gap: px >= 2 }`);
+    if ((s.fan || s.fibres) && (!s.closed || LINES.includes(s.tissue))) errs.push(`${at}: fan and fibres need a closed, filled shape`);
     if (s.dashed !== undefined && typeof s.dashed !== 'boolean') errs.push(`${at}: dashed must be true or false`);
   });
   return errs;
@@ -116,6 +122,50 @@ export function pathD(points, closed, tension) {
   return closed ? d + 'Z' : d;
 }
 
+/* Fibres: straight strokes clipped to their shape, so muscle reads by
+   direction. fan: from one origin to points evenly spaced (by length)
+   round the control polygon; fibres: parallel lines at angle, gap px
+   apart, across the shape's box. Deterministic: no randomness. */
+export function fibreD(s) {
+  const P = s.points, n = P.length, segs = [];
+  if (s.fan) {
+    const len = [], tot = P.reduce((t, p, i) => { const q = P[(i + 1) % n]; const l = Math.hypot(q[0] - p[0], q[1] - p[1]); len.push(l); return t + l; }, 0);
+    for (let k = 0; k < s.fan.count; k++) {
+      let d = (k + 0.5) * tot / s.fan.count, i = 0;
+      while (d > len[i]) d -= len[i++];
+      const p = P[i], q = P[(i + 1) % n], t = len[i] ? d / len[i] : 0;
+      segs.push([s.fan.origin, [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]]);
+    }
+  } else {
+    const a = s.fibres.angle * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux;
+    const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const r = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / 2 + 2;
+    for (let o = -r + (r % s.fibres.gap); o <= r; o += s.fibres.gap) {
+      const mx = cx + nx * o, my = cy + ny * o;
+      segs.push([[mx - ux * r, my - uy * r], [mx + ux * r, my + uy * r]]);
+    }
+  }
+  return segs.map(([p, q]) => `M${pt(p)}L${pt(q)}`).join('');
+}
+
+/* Paint servers the CSS names: shading gradients (stop colours are
+   classes on tokens, so a theme flip re-colours them), and the
+   cancellous, fat and gland textures. Baked with the figure so the
+   preview and the page draw the same thing. */
+const DEFS = [
+  '<defs>',
+  ...SHADED.map((t) => `<radialGradient id="at-g-${t}" cx="0.38" cy="0.32" r="0.82"><stop offset="0" class="at-hi"/><stop offset="0.55" class="at-mid"/><stop offset="1" class="at-lo"/></radialGradient>`),
+  '<pattern id="at-p-cancellous" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(17)"><rect class="at-pc-bg" width="22" height="22"/>'
+    + '<path class="at-pc-hole" d="M3 4c2-2 5-1 5 1s-3 3-5 2-1-2 0-3ZM13 2c2 0 3 2 2 3s-3 1-3-1 0-2 1-2ZM9 10c3-1 5 1 4 3s-4 2-5 0 0-3 1-3ZM18 9c2 0 3 1 2 3s-3 1-3-1 0-2 1-2ZM3 15c2-1 4 0 4 2s-3 3-4 1-1-3 0-3ZM14 17c2-1 5 0 4 2s-3 2-4 1-1-3 0-3Z"/>'
+    + '<path class="at-pc-marrow" d="M7 7c1 0 1 1 0 1s-1-1 0-1ZM17 14c1 0 1 1 0 1s-1-1 0-1ZM10 19c1 0 1 1 0 1s-1-1 0-1Z"/></pattern>',
+  '<pattern id="at-p-fat" width="16" height="14" patternUnits="userSpaceOnUse"><rect class="at-pf-bg" width="16" height="14"/>'
+    + '<path class="at-pf-lobule" d="M4 1a3.4 3.4 0 1 0 .1 0ZM12 8a3.4 3.4 0 1 0 .1 0ZM-4 8a3.4 3.4 0 1 0 .1 0ZM20 1a3.4 3.4 0 1 0 .1 0Z"/></pattern>',
+  '<pattern id="at-p-gland" width="9" height="8" patternUnits="userSpaceOnUse"><rect class="at-pg-bg" width="9" height="8"/>'
+    + '<path class="at-pg-lobule" d="M2.5 0.8a2 2 0 1 0 .1 0ZM7 4.8a2 2 0 1 0 .1 0ZM-2 4.8a2 2 0 1 0 .1 0Z"/></pattern>',
+  '</defs>',
+].join('');
+
 /* Paint order: shapes by z (file order breaks ties). Each group is
    one element, so groups are placed by their lowest z (declaration
    order breaks ties) and their shapes by z inside them. */
@@ -128,7 +178,7 @@ export function toSVG(data) {
   const order = ids.filter((id) => byGroup.get(id).length)
     .map((id, gi) => ({ id, gi, z: Math.min(...byGroup.get(id).map((e) => e.s.z)) }))
     .sort((a, b) => a.z - b.z || ids.indexOf(a.id) - ids.indexOf(b.id));
-  const lines = [`<svg class="at-svg" xmlns="http://www.w3.org/2000/svg" viewBox="${data.viewBox.map(num).join(' ')}" focusable="false">`];
+  const lines = [`<svg class="at-svg" xmlns="http://www.w3.org/2000/svg" viewBox="${data.viewBox.map(num).join(' ')}" focusable="false">`, DEFS];
   for (const { id } of order) {
     const g = data.groups[id];
     const tag = g.href ? 'a' : 'g';
@@ -142,8 +192,12 @@ export function toSVG(data) {
     const shapes = byGroup.get(id).slice().sort((a, b) => a.s.z - b.s.z || a.i - b.i);
     for (const { s } of shapes) {
       const cls = `at-shape at-${s.tissue}${s.dashed ? ' at-dashed' : ''}`;
-      const shade = s.shade ? ` data-shade="${s.shade}"` : '';
-      lines.push(`    <path class="${cls}" data-shape="${esc(s.id)}"${shade} d="${pathD(s.points, s.closed, s.tension)}"/>`);
+      const d = pathD(s.points, s.closed, s.tension);
+      lines.push(`    <path class="${cls}" data-shape="${esc(s.id)}" d="${d}"/>`);
+      if (s.fan || s.fibres) {
+        lines.push(`    <clipPath id="at-clip-${esc(s.id)}"><path d="${d}"/></clipPath>`);
+        lines.push(`    <path class="at-fibres at-fibres-${s.tissue}" clip-path="url(#at-clip-${esc(s.id)})" d="${fibreD(s)}"/>`);
+      }
     }
     lines.push(`  </${tag}>`);
   }
@@ -187,16 +241,8 @@ function bake() {
   else console.log(`${PAGE} current`);
 }
 
-/* Preview: the bake on the site's tokens (plus css/atlas.css once it
-   exists), screenshotted by Playwright. --hover lights one group the
+/* Preview: the bake on the site's tokens and css/atlas.css, screenshotted by Playwright. --hover lights one group the
    way the page does: .is-lit on it with --hue, .is-dim on the rest. */
-const FALLBACK_CSS = `
-.at-svg{display:block;width:100%;height:auto;background:var(--bg)}
-.at-shape{fill:var(--wash);stroke:var(--ink-muted);stroke-width:1.5}
-.at-bone,.at-cutbone{fill:var(--plate)}.at-skin,.at-brainghost{fill:none;stroke:var(--rule-strong)}
-.at-nerve,.at-vessel{fill:none;stroke-width:3}.at-dashed{stroke-dasharray:8 6}
-.at-group.is-lit .at-shape{stroke:var(--hue);stroke-width:3}.at-group.is-dim{opacity:.35}`;
-
 async function preview(args) {
   const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
   const out = opt('--out');
@@ -206,13 +252,13 @@ async function preview(args) {
   const data = loadData();
   if (hover && !Object.prototype.hasOwnProperty.call(data.groups, hover)) { console.error(`preview: unknown group "${hover}"`); process.exit(2); }
   const read = (p) => (fs.existsSync(rel(p)) ? fs.readFileSync(rel(p), 'utf8') : '');
-  const css = read('css/site.css') + '\n' + (read('css/atlas.css') || FALLBACK_CSS);
+  const css = read('css/site.css') + '\n' + read('css/atlas.css');
   const html = `<!doctype html><html data-theme="${theme}"><head><meta charset="utf-8"><style>${css}</style></head>`
     + `<body style="margin:0;background:var(--bg)">${toSVG(data)}</body></html>`;
   let browser;
   try { browser = await (await import('./smoke-lib.mjs')).launchBrowser(); } catch (e) { console.error('preview needs Playwright (npm install): ' + e.message); process.exit(2); }
   try {
-    const page = await browser.newPage({ viewport: { width: 1200, height: Math.round(1200 * data.viewBox[3] / data.viewBox[2]) } });
+    const page = await browser.newPage({ viewport: { width: 1200, height: Math.round(1200 * data.viewBox[3] / data.viewBox[2]) }, deviceScaleFactor: 2 });
     await page.setContent(html);
     if (hover) {
       const hue = (() => {
@@ -230,7 +276,11 @@ async function preview(args) {
         });
       }, [hover, hue]);
     }
-    await page.locator('svg.at-svg').screenshot({ path: path.resolve(out) });
+    const crop = (opt('--crop') || '').split(',').map(Number);   /* x,y,w,h in viewBox units: a close look at one region */
+    if (crop.length === 4 && crop.every(isNum)) {
+      const k = 1200 / data.viewBox[2];
+      await page.screenshot({ path: path.resolve(out), clip: { x: crop[0] * k, y: crop[1] * k, width: crop[2] * k, height: crop[3] * k } });
+    } else await page.locator('svg.at-svg').screenshot({ path: path.resolve(out) });
     console.log(`wrote ${out}`);
   } finally { await browser.close(); }
 }
