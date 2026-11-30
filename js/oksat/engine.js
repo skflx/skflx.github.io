@@ -40,23 +40,17 @@
   const Shuffle = makeIcon(['M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22', 'm18 2 4 4-4 4', 'M2 6h1.9c1.5 0 2.9.9 3.6 2.2', 'M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8', 'm18 14 4 4-4 4']);
   const Eye = makeIcon(['M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z', 'M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z']);
 
-  /* ---- Spaced repetition (Leitner) ---- */
-  const LEITNER_INTERVALS = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
   // How long a pick waits, undoable, before it locks as the first attempt.
   const LOCK_MS = 1500;
-  const today = OKSATStore.today;
-  const addDays = OKSATStore.addDays;
 
-  /* Recall (free-response) self-grade tiers → Leitner movement.
-     `box` is a number (absolute) or fn(currentBox)→box; `correct`
-     feeds the "first attempt" accuracy stat: true a pass, false a miss, null a
-     partial (neither: half credit in concept mastery, and the box holds).
-     Keyboard 1–4 maps to order. */
+  /* Recall (free-response) self-grade tiers. `correct` feeds the "first
+     attempt" accuracy stat: true a pass, false a miss, null a partial (neither:
+     half credit in concept mastery). Keyboard 1–4 maps to order. */
   const RECALL_GRADES = [
-    { id: 'unknown', label: "Didn't know", correct: false, color: 'incorrect', box: 1 },
-    { id: 'guessed', label: 'Guessed', correct: false, color: 'ochre', box: 1 },
-    { id: 'partial', label: 'Got it partially', correct: null, color: 'accent', box: (cur) => cur },
-    { id: 'cold', label: 'Knew it cold', correct: true, color: 'correct', box: (cur) => Math.min(cur + 2, 5) },
+    { id: 'unknown', label: "Didn't know", correct: false, color: 'incorrect' },
+    { id: 'guessed', label: 'Guessed', correct: false, color: 'ochre' },
+    { id: 'partial', label: 'Got it partially', correct: null, color: 'accent' },
+    { id: 'cold', label: 'Knew it cold', correct: true, color: 'correct' },
   ];
 
   /* Render free-text fields, honoring `\n` as a line break (module data
@@ -124,7 +118,6 @@
     }, [module]);
 
     const PROGRESS_KEY = 'oksat:progress:' + slug + ':' + reviewer;
-    const SRS_KEY = 'oksat:srs:' + slug + ':' + reviewer;
 
     // Deep link: ?c=<concept> opens the viewer pre-filtered to that concept.
     const initialConcept = useMemo(() => {
@@ -139,17 +132,9 @@
       ? (ITEMS.find((q) => q.concepts.includes(initialConcept)) || ITEMS[0])?.id
       : ITEMS[0]?.id);
     const [conceptFilter, setConceptFilter] = useState(initialConcept);
-    const [reviewMode, setReviewMode] = useState(false);
-    // Review queue: the due ids frozen when a review starts, so answering an
-    // item (which moves it out of "due") does not pull it from under the learner.
-    const [reviewQueue, setReviewQueue] = useState([]);
-    // Review attempts this session (qId → { value, correct, mode }). A due item
-    // opens fresh, at the gate, and can be answered once per review; the first
-    // attempt in `answers`/`firstCorrect` stays the locked, honest record.
-    const [reviewAnswers, setReviewAnswers] = useState({});
     const hasOwn = Object.prototype.hasOwnProperty;
     // Items whose `rev` increased since they were last recorded are stale: clear
-    // their progress and SRS on load so rewritten items start fresh.
+    // their progress on load so rewritten items start fresh.
     const getStaleIds = (storedRevs) => {
       const revMap = storedRevs || {};
       const stale = new Set();
@@ -177,18 +162,6 @@
     const [firstCorrect, setFirstCorrect] = useState(() => initProgRef.current.firstCorrect);
     const [modes, setModes] = useState(() => initProgRef.current.modes);
     const [revs, setRevs] = useState(() => initProgRef.current.revs);
-    // Items that left the module (or were bumped to a newer `rev`) no longer count as due.
-    const readSrs = () => {
-      const p = load(PROGRESS_KEY, {}) || {};
-      const stale = getStaleIds(p.revs);
-      const r = load(SRS_KEY, { v: 1, items: {} }) || { v: 1, items: {} }, ids = new Set(ITEMS.map((q) => q.id));
-      const items = {};
-      Object.keys(r.items || {}).forEach((id) => { if (ids.has(id) && !stale.has(id)) items[id] = r.items[id]; });
-      return { ...r, items, dropped: Object.keys(items).length !== Object.keys(r.items || {}).length };
-    };
-    const initSrsRef = useRef(null);
-    if (!initSrsRef.current) initSrsRef.current = readSrs();
-    const [srs, setSrs] = useState(() => { const { dropped, ...r } = initSrsRef.current; return r; });
     const [showDetailed, setShowDetailed] = useState(false);
     const [revealed, setRevealed] = useState(false);   // recall path: answer shown, no choices
     const [choicesShown, setChoicesShown] = useState(false); // MCQ path: options revealed
@@ -196,25 +169,21 @@
     // A pick or self-grade waits LOCK_MS before it becomes the record, with no
     // feedback shown, so a slipped key or thumb can be undone (Esc) or changed.
     // Space/Enter, leaving the item, or hiding the page commits it at once.
-    const [pending, setPending] = useState(null); // { qId, value, correct, box, mode }
+    const [pending, setPending] = useState(null); // { qId, value, correct, mode }
     const pendingRef = useRef(null);
     pendingRef.current = pending;
     const answersRef = useRef(answers); answersRef.current = answers;
     const firstCorrectRef = useRef(firstCorrect); firstCorrectRef.current = firstCorrect;
     const modesRef = useRef(modes); modesRef.current = modes;
     const revsRef = useRef(revs); revsRef.current = revs;
-    const srsRef = useRef(srs); srsRef.current = srs;
-    const reviewAnswersRef = useRef(reviewAnswers); reviewAnswersRef.current = reviewAnswers;
     const cardRef = useRef(null);
 
-    // Persist progress + SRS. `modes` records how each item was settled —
+    // Persist progress. `modes` records how each item was settled —
     // 'recall' (answered from memory, choices never shown) or 'mcq' (picked
     // from the options) — so "knew it cold" and "got it with the choices"
     // stay distinguishable. Absent on progress written before this existed.
     const progMountedRef = useRef(false);
-    const srsMountedRef = useRef(false);
     const progSkipRef = useRef(false);
-    const srsSkipRef = useRef(false);
     useEffect(() => {
       if (!progMountedRef.current) {
         progMountedRef.current = true;
@@ -224,15 +193,6 @@
       if (progSkipRef.current) { progSkipRef.current = false; return; }
       save(PROGRESS_KEY, { v: 1, answers, firstCorrect, modes, revs, updated: new Date().toISOString() });
     }, [answers, firstCorrect, modes, revs]);
-    useEffect(() => {
-      if (!srsMountedRef.current) {
-        srsMountedRef.current = true;
-        if (initSrsRef.current.dropped) save(SRS_KEY, { ...srs, updated: new Date().toISOString() });
-        return;
-      }
-      if (srsSkipRef.current) { srsSkipRef.current = false; return; }
-      save(SRS_KEY, { ...srs, updated: new Date().toISOString() });
-    }, [srs]);
     // Another tab saved this module: take its record, without writing it back (that would ping-pong).
     useEffect(() => {
       const onStorage = (e) => {
@@ -240,37 +200,20 @@
           const p = readProgress();
           progSkipRef.current = true;
           setAnswers(p.answers); setFirstCorrect(p.firstCorrect); setModes(p.modes); setRevs(p.revs);
-        } else if (e.key === SRS_KEY) {
-          const { dropped, ...r } = readSrs();
-          srsSkipRef.current = true;
-          setSrs(r);
         }
       };
       window.addEventListener('storage', onStorage);
       return () => window.removeEventListener('storage', onStorage);
     }, []);
 
-    const dueIds = useMemo(() => {
-      const t = today();
-      return ITEMS.filter((q) => { const s = srs.items[q.id]; return s && s.nextReview && s.nextReview <= t; }).map((q) => q.id);
-    }, [srs, ITEMS]);
-
     const filteredItems = useMemo(() => {
       let pool = ITEMS;
-      if (reviewMode) { const set = new Set(reviewQueue); pool = pool.filter((q) => set.has(q.id)); }
       if (conceptFilter) pool = pool.filter((q) => q.concepts.includes(conceptFilter));
       return pool;
-    }, [conceptFilter, reviewMode, reviewQueue, ITEMS]);
+    }, [conceptFilter, ITEMS]);
 
-    // An answered item whose review date has come is open for a fresh attempt.
-    const isDue = (qId) => { const s = srs.items[qId]; return !!(answers[qId] && s && s.nextReview && s.nextReview <= today()); };
-    // The attempt to draw for an item: this session's review, else nothing if
-    // it is due (fresh gate), else the locked first attempt.
-    const shownAttempt = (qId) => {
-      if (reviewAnswers[qId]) return reviewAnswers[qId];
-      if (isDue(qId)) return null;
-      return answers[qId] ? { value: answers[qId], correct: firstCorrect[qId], mode: modes[qId] } : null;
-    };
+    // The locked first attempt for an item, or null while it is unanswered.
+    const shownAttempt = (qId) => (answers[qId] ? { value: answers[qId], correct: firstCorrect[qId], mode: modes[qId] } : null);
 
     const currentItem = useMemo(() => ITEMS.find((q) => q.id === currentId) || ITEMS[0], [currentId, ITEMS]);
     const currentIdx = filteredItems.findIndex((q) => q.id === currentId);
@@ -278,31 +221,14 @@
     const totalCorrect = Object.values(firstCorrect).filter((v) => v === true).length;
     const totalPartial = Object.keys(answers).filter((q) => firstCorrect[q] === null).length;
 
-    const nextSrsState = (prev, qId, correct, nextBox) => {
-      const cur = prev.items[qId] || { box: 1 };
-      let box;
-      if (typeof nextBox === 'function') box = nextBox(cur.box);
-      else if (typeof nextBox === 'number') box = nextBox;
-      else box = correct ? Math.min(cur.box + 1, 5) : 1;
-      box = Math.max(1, Math.min(box, 5));
-      return { ...prev, items: { ...prev.items, [qId]: { box, nextReview: addDays(today(), LEITNER_INTERVALS[box]) } } };
-    };
-
-    const recordAnswer = (qId, value, correct, nextBox, mode) => {
+    const recordAnswer = (qId, value, correct, mode) => {
+      if (answers[qId]) return; // the first attempt is the record
       const it = ITEMS.find((q) => q.id === qId);
-      if (answers[qId]) {
-        // Review attempt: once per due date; moves only the Leitner box.
-        if (reviewAnswers[qId] || !isDue(qId)) return;
-        setReviewAnswers((prev) => ({ ...prev, [qId]: { value, correct, mode } }));
-      } else {
-        setAnswers((prev) => ({ ...prev, [qId]: value }));
-        setFirstCorrect((prev) => ({ ...prev, [qId]: correct }));
-        if (mode) setModes((prev) => ({ ...prev, [qId]: mode }));
-        setRevs((prev) => ({ ...prev, [qId]: (it && it.rev) || 1 }));
-      }
-      setSrs((prev) => nextSrsState(prev, qId, correct, nextBox));
+      setAnswers((prev) => ({ ...prev, [qId]: value }));
+      setFirstCorrect((prev) => ({ ...prev, [qId]: correct }));
+      if (mode) setModes((prev) => ({ ...prev, [qId]: mode }));
+      setRevs((prev) => ({ ...prev, [qId]: (it && it.rev) || 1 }));
       // Derived concept-mastery layer (read by the hub's weak-concepts list).
-      // Item-level SRS above is the scheduler; this is purely analytic.
       if (it && it.concepts.length) OKSATStore.recordConceptResult(slug, reviewer, it.concepts, correct);
     };
 
@@ -312,7 +238,7 @@
       if (!p) return;
       pendingRef.current = null;
       setPending(null);
-      recordAnswer(p.qId, p.value, p.correct, p.box, p.mode);
+      recordAnswer(p.qId, p.value, p.correct, p.mode);
     };
     const commitRef = useRef(commitPending);
     commitRef.current = commitPending;
@@ -332,22 +258,13 @@
       const curFc = firstCorrectRef.current;
       const curModes = modesRef.current;
       const curRevs = revsRef.current;
-      const curSrs = srsRef.current;
-      const curRevAns = reviewAnswersRef.current;
-      const isReview = !!curAnswers[p.qId];
-      const s = curSrs.items[p.qId];
-      const due = !!(isReview && s && s.nextReview && s.nextReview <= today());
-      if (!isReview || (!curRevAns[p.qId] && due)) {
-        const nextSrs = nextSrsState(curSrs, p.qId, p.correct, p.box);
-        if (!isReview) {
-          const it = ITEMS.find((q) => q.id === p.qId);
-          const nextAnswers = { ...curAnswers, [p.qId]: p.value };
-          const nextFc = { ...curFc, [p.qId]: p.correct };
-          const nextModes = p.mode ? { ...curModes, [p.qId]: p.mode } : curModes;
-          const nextRevs = { ...curRevs, [p.qId]: (it && it.rev) || 1 };
-          save(PROGRESS_KEY, { v: 1, answers: nextAnswers, firstCorrect: nextFc, modes: nextModes, revs: nextRevs, updated: new Date().toISOString() });
-        }
-        save(SRS_KEY, { ...nextSrs, updated: new Date().toISOString() });
+      if (!curAnswers[p.qId]) {
+        const it = ITEMS.find((q) => q.id === p.qId);
+        const nextAnswers = { ...curAnswers, [p.qId]: p.value };
+        const nextFc = { ...curFc, [p.qId]: p.correct };
+        const nextModes = p.mode ? { ...curModes, [p.qId]: p.mode } : curModes;
+        const nextRevs = { ...curRevs, [p.qId]: (it && it.rev) || 1 };
+        save(PROGRESS_KEY, { v: 1, answers: nextAnswers, firstCorrect: nextFc, modes: nextModes, revs: nextRevs, updated: new Date().toISOString() });
       }
       if (typeof ReactDOM !== 'undefined' && typeof ReactDOM.flushSync === 'function') {
         ReactDOM.flushSync(() => commitRef.current());
@@ -363,16 +280,16 @@
       return () => { window.removeEventListener('pagehide', flush); document.removeEventListener('visibilitychange', onVis); };
     }, []);
     // Picking again before the lock replaces the pick and restarts the wait.
-    const propose = (value, correct, box, mode) => {
+    const propose = (value, correct, mode) => {
       if (shownAttempt(currentId)) return;
-      setPending({ qId: currentId, value, correct, box, mode });
+      setPending({ qId: currentId, value, correct, mode });
     };
 
     // MCQ path: the learner opened the choices and picked one.
-    const handleSelect = (optionId) => propose(optionId, optionId === currentItem.correct, undefined, 'mcq');
+    const handleSelect = (optionId) => propose(optionId, optionId === currentItem.correct, 'mcq');
     // Recall path: answered from memory, then self-graded (both recall-type
     // items and MCQ items settled without ever opening the choices).
-    const handleGrade = (grade) => propose(grade.id, grade.correct, grade.box, 'recall');
+    const handleGrade = (grade) => propose(grade.id, grade.correct, 'recall');
     const showChoices = () => setChoicesShown(true);
 
     const goToItem = (qId) => {
@@ -397,8 +314,7 @@
       if (!pool.length) return;
       goToItem(pool[Math.floor(Math.random() * pool.length)].id);
     };
-    // Open = unanswered, or due for review (nothing to draw yet). "Next
-    // unanswered" walks these forward from the current item, wrapping.
+    // Open = unanswered. "Next unanswered" walks these forward from the current item, wrapping.
     const isOpen = (qId) => !shownAttempt(qId);
     const openCount = filteredItems.filter((q) => isOpen(q.id)).length;
     const handleNextOpen = () => {
@@ -417,18 +333,12 @@
         if (g) return g.label.toLowerCase();
         return a.correct ? 'correct' : 'missed';
       }
-      return isDue(qId) ? 'due for review' : 'unanswered';
+      return 'unanswered';
     };
     const handleConceptClick = (conceptId) => {
-      setReviewMode(false);
       setConceptFilter(conceptId);
       const first = ITEMS.find((q) => q.concepts.includes(conceptId));
       if (first) goToItem(first.id);
-    };
-    const startReview = () => {
-      if (!dueIds.length) return;
-      setConceptFilter(null); setReviewQueue(dueIds); setReviewMode(true);
-      goToItem(dueIds[0]);
     };
 
     const relatedItems = useMemo(() => {
@@ -442,7 +352,7 @@
         .map((x) => x.q);
     }, [currentItem, ITEMS]);
 
-    const startModule = () => { setReviewMode(false); setConceptFilter(null); const first = ITEMS.find((q) => isOpen(q.id)) || ITEMS[0]; first && goToItem(first.id); };
+    const startModule = () => { setConceptFilter(null); const first = ITEMS.find((q) => isOpen(q.id)) || ITEMS[0]; first && goToItem(first.id); };
     const randomFromHome = () => { const r = ITEMS[Math.floor(Math.random() * ITEMS.length)]; if (r) goToItem(r.id); };
 
     // Keyboard navigation (item view; space and r on the landing). Ref keeps the latest logic.
@@ -525,14 +435,12 @@
                 totalAnswered=${totalAnswered} totalCorrect=${totalCorrect} totalPartial=${totalPartial}
                 resumeIdx=${ITEMS.findIndex((q) => isOpen(q.id))}
                 firstCorrect=${firstCorrect} answers=${answers}
-                dueCount=${dueIds.length} onReview=${startReview}
                 onStart=${startModule}
                 onRandom=${randomFromHome}
                 onConceptClick=${handleConceptClick} />`
             : html`<${ItemView}
                 DOMAINS=${DOMAINS} CONCEPTS=${CONCEPTS} ITEMS=${ITEMS}
                 item=${currentItem} answer=${shownAttempt(currentId)?.value} isCorrect=${shownAttempt(currentId)?.correct} mode=${shownAttempt(currentId)?.mode}
-                retake=${!!reviewAnswers[currentId] || isDue(currentId)}
                 onSelect=${handleSelect} revealed=${revealed} onReveal=${() => setRevealed(true)} onGrade=${handleGrade}
                 choicesShown=${choicesShown} onShowChoices=${showChoices}
                 showDetailed=${showDetailed} setShowDetailed=${setShowDetailed}
@@ -542,7 +450,6 @@
                 openCount=${openCount} onNextOpen=${handleNextOpen} onJumpIdx=${jumpToIdx} statusOf=${statusOf}
                 currentIdx=${currentIdx} total=${filteredItems.length} globalTotal=${ITEMS.length}
                 conceptFilter=${conceptFilter} setConceptFilter=${setConceptFilter}
-                reviewMode=${reviewMode} exitReview=${() => setReviewMode(false)}
                 filteredItems=${filteredItems}
                 relatedItems=${relatedItems} onConceptClick=${handleConceptClick} onRelatedClick=${goToItem}
                 answeredSet=${Object.keys(answers)} firstCorrect=${firstCorrect} />`}
@@ -553,7 +460,7 @@
   /* =========================================================
      HOME VIEW
      ========================================================= */
-  function HomeView({ meta, DOMAINS, CONCEPTS, ITEMS, hasTaxonomy, totalAnswered, totalCorrect, totalPartial, resumeIdx, onStart, onRandom, onConceptClick, answers, firstCorrect, domainFilter, setDomainFilter, dueCount, onReview }) {
+  function HomeView({ meta, DOMAINS, CONCEPTS, ITEMS, hasTaxonomy, totalAnswered, totalCorrect, totalPartial, resumeIdx, onStart, onRandom, onConceptClick, answers, firstCorrect, domainFilter, setDomainFilter }) {
     const conceptsByDomain = useMemo(() => {
       const groups = {};
       Object.entries(CONCEPTS).forEach(([id, c]) => { (groups[c.domain] = groups[c.domain] || []).push({ id, ...c }); });
@@ -603,10 +510,6 @@
           <button className="ok-btn" onClick=${onRandom}>
             <span>Random</span><kbd className="ok-kbd">r</kbd>
           </button>
-          ${dueCount > 0 ? html`
-            <button className="ok-btn ok-home-due" onClick=${onReview}>
-              <span>Review due · ${dueCount}</span>
-            </button>` : null}
         </div>
 
         ${hasTaxonomy ? html`
@@ -658,7 +561,7 @@
     ['1–4', 'grade a revealed answer, Didn\u2019t know → Knew it cold'],
     ['Esc · Backspace', 'undo a pick before it locks'],
     ['← →', 'previous · next'],
-    ['u', 'next unanswered or due'],
+    ['u', 'next unanswered'],
     ['r', 'random question'],
     ['d', 'detailed explanation'],
     ['h · Esc', 'back to the module menu'],
@@ -673,15 +576,15 @@
       </div>`;
   }
 
-  function ItemView({ keysOpen, onKeys, DOMAINS, CONCEPTS, ITEMS, item, answer, isCorrect, mode, retake, pendingValue, onUndo, openCount, onNextOpen, onJumpIdx, statusOf, onSelect, revealed, onReveal, onGrade, choicesShown, onShowChoices, showDetailed, setShowDetailed, onNext, onPrev, onRandom, onHome, currentIdx, total, globalTotal, conceptFilter, setConceptFilter, reviewMode, exitReview, filteredItems, relatedItems, onConceptClick, onRelatedClick, answeredSet, firstCorrect }) {
+  function ItemView({ keysOpen, onKeys, DOMAINS, CONCEPTS, ITEMS, item, answer, isCorrect, mode, pendingValue, onUndo, openCount, onNextOpen, onJumpIdx, statusOf, onSelect, revealed, onReveal, onGrade, choicesShown, onShowChoices, showDetailed, setShowDetailed, onNext, onPrev, onRandom, onHome, currentIdx, total, globalTotal, conceptFilter, setConceptFilter, filteredItems, relatedItems, onConceptClick, onRelatedClick, answeredSet, firstCorrect }) {
     // Jump slider: the index being previewed while dragging (null = idle).
     // The jump commits on release so the page does not scroll mid-drag.
     const [scrub, setScrub] = useState(null);
     if (!item) {
       return html`
         <div className="fade-up" style=${{ textAlign: 'center', padding: '3rem 0', color: C.textMuted }}>
-          <p style=${{ marginBottom: '1.25rem' }}>Nothing to review right now — every due item is cleared.</p>
-          <button className="ok-btn" onClick=${() => { exitReview(); onHome(); }}><${Home} size=${14} /><span className="display-font">Menu</span></button>
+          <p style=${{ marginBottom: '1.25rem' }}>No questions here.</p>
+          <button className="ok-btn" onClick=${onHome}><${Home} size=${14} /><span className="display-font">Menu</span></button>
         </div>`;
     }
     const answered = !!answer;
@@ -728,7 +631,6 @@
             <${Home} size=${14} /><span className="display-font" style=${{ letterSpacing: '0.01em', fontWeight: 500 }}>Menu</span>
           </button>
           <div className="display-font" style=${{ fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.textFaint, display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-            ${reviewMode || retake ? html`<span style=${{ color: C.ochre }}>Review</span>` : null}
             ${item.difficulty ? html`<span style=${{ color: C.ochre }}>${item.difficulty}</span>` : null}
             ${conceptFilter ? html`<span>Filter · ${filterConcept ? filterConcept.label : conceptFilter}</span>` : html`<span>Question ${currentIdx + 1} of ${total}</span>`}
             <button className="ok-keys-btn" onClick=${onKeys} aria-expanded=${!!keysOpen} aria-controls="ok-keys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>

@@ -10,8 +10,8 @@
    section. Schema and authoring: docs/authoring-oksat-guide.md.
 
    Progress lives only in OKSATStore (oksat:learn:<slug>:<code>). A guide
-   is the first pass; the module's own gate, Leitner schedule and
-   first-attempt record are never touched from here.
+   is the first pass; the module's own gate and first-attempt record are
+   never touched from here.
 
    Everything is built with DOM nodes and textContent. The inline markup
    in guide strings (**bold**, *italic*, [[A|pos|Strong rec]] evidence

@@ -8,7 +8,7 @@ node tools/test-hypocalcemia.mjs   # the clinical protocol, every branch (deps-f
 node tools/lint-oksat.mjs [slug]   # OKSAT modules
 node tools/lint-oksat-guide.mjs [slug]  # OKSAT guides
 node tools/smoke-pages.mjs         # every page boots with zero real console errors
-node tools/test-oksat-engine.mjs   # answer lock, SRS, keyboard
+node tools/test-oksat-engine.mjs   # answer lock, keyboard
 node tools/test-oksat-learn.mjs    # the learning viewer
 ```
 

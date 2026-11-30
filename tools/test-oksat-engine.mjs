@@ -14,7 +14,6 @@
    'guest' — there is no prompt):
      oksat:progress:<slug>:<reviewer> = { v:1, answers:{qId:optId},
                                           firstCorrect:{qId:bool}, updated }
-     oksat:srs:<slug>:<reviewer>      = { v:1, items:{qId:{box,nextReview}}, updated }
    An MCQ item opens on a recall gate (stem + "Reveal answer" / "Show the
    choices"): the options are hidden until the learner opens them. Pressing
    "Show the choices" (or `c`) reveals the radiogroup; picking an option locks
@@ -23,9 +22,7 @@
    An MCQ option button renders the option id uppercased in a fixed-width
    leading cell; the button is disabled once answered (first-attempt lock:
    answers/firstCorrect/modes are written once and never overwritten).
-   Review: an answered item whose srs nextReview <= today opens fresh at the
-   gate; one review attempt per due date moves only srs (box, nextReview).
-   Navigation: "Continue" opens the first open item (unanswered or due);
+   Navigation: "Continue" opens the first open item (unanswered);
    "Next unanswered" (or `u`) walks open items forward; the jump slider
    (input.ok-jump-range, 1-based) jumps when released.
    pediatrics q1: correct='b' (used to pick a deliberate wrong answer).
@@ -43,7 +40,6 @@ const REVIEWER = 'smoke';                       // normalizes to 'smoke'
 const SLUG = 'pediatrics';
 const PROGRESS = `oksat:progress:${SLUG}:${REVIEWER}`;
 const LOCK_WAIT = 1800; // engine.js LOCK_MS (1500) plus margin
-const SRS = `oksat:srs:${SLUG}:${REVIEWER}`;
 
 let failures = 0;
 const results = [];
@@ -121,33 +117,22 @@ async function main() {
     await context.close();
   }
 
-  /* ---- Case 2: SRS write, local-date timezone safety, and mount-write guard ---- */
+  /* ---- Case 2: mount-write guard; a pick locks and writes no SRS state ---- */
   {
     const { context, page } = await openStudy(browser, base);
     const untouchedProg = await ls(page, PROGRESS);
-    const untouchedSrs = await ls(page, SRS);
-    check('2-mount: opening an untouched module writes neither progress nor SRS', untouchedProg === null && untouchedSrs === null, `prog=${JSON.stringify(untouchedProg)} srs=${JSON.stringify(untouchedSrs)}`);
-    const dateCheck = await page.evaluate(() => {
-      const t = OKSATStore.today();
-      const next = OKSATStore.addDays(t, 1);
-      return { t, next, ok: next > t };
-    });
-    check('2-tz: OKSATStore.addDays(today, 1) > today in local timezone', dateCheck.ok, JSON.stringify(dateCheck));
+    check('2-mount: opening an untouched module writes no progress', untouchedProg === null, `prog=${JSON.stringify(untouchedProg)}`);
     await begin(page);
     await openChoices(page);
     await (await page.$$(optionButtons))[0].click();
     await page.waitForTimeout(LOCK_WAIT); // a pick locks after LOCK_MS (engine.js)
-    const srs = await ls(page, SRS);
-    const items = srs && srs.items ? Object.values(srs.items) : [];
-    const one = items[0];
-    check('2a: SRS entry written', !!one, `srs=${JSON.stringify(srs)}`);
-    check('2b: Leitner box in 1..5', one && one.box >= 1 && one.box <= 5, `box=${one && one.box}`);
-    check('2c: nextReview is a date', one && /^\d{4}-\d{2}-\d{2}$/.test(one.nextReview), `nextReview=${one && one.nextReview}`);
     const wrongLocked = await page.evaluate(() => {
       const btns = [...document.querySelectorAll('button[role="radio"]')];
       return btns.length > 0 && btns.every((b) => b.disabled) && /Not Quite/i.test(document.body.innerText);
     });
-    check('2d: wrong answer (box 1) stays locked with feedback (not immediately due)', wrongLocked && one && one.box === 1 && one.nextReview > dateCheck.t, `locked=${wrongLocked} one=${JSON.stringify(one)} today=${dateCheck.t}`);
+    check('2a: wrong answer stays locked with feedback', wrongLocked, `locked=${wrongLocked}`);
+    const srsKeys = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('oksat:srs:')).length);
+    check('2b: no SRS state is written', srsKeys === 0, `srs keys=${srsKeys}`);
     await context.close();
   }
 
@@ -233,16 +218,14 @@ async function main() {
     await page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => /Knew it cold/.test(b.textContent)), null, { timeout: 8000 });
     const noOptions = await page.evaluate(() => !document.querySelector('[role="radiogroup"]'));
     check('5a: recall path reveals answer without choices', noOptions, 'radiogroup appeared on recall path');
-    // '4' self-grades "Knew it cold" → correct, mode 'recall', Leitner +2 (box 1→3)
+    // '4' self-grades "Knew it cold" → correct, mode 'recall'
     await page.keyboard.press('4');
     await page.waitForTimeout(LOCK_WAIT); // a pick locks after LOCK_MS (engine.js)
     const prog = await ls(page, PROGRESS);
-    const srs = await ls(page, SRS);
     const id0 = prog && prog.answers && Object.keys(prog.answers)[0];
     check('5b: recall grade recorded as correct', id0 && prog.firstCorrect[id0] === true, `firstCorrect=${JSON.stringify(prog && prog.firstCorrect)}`);
     check('5c: recall answer tagged mode "recall"', id0 && prog.modes && prog.modes[id0] === 'recall', `modes=${JSON.stringify(prog && prog.modes)}`);
-    check('5d: "knew it cold" jumps Leitner box to 3', id0 && srs.items[id0] && srs.items[id0].box === 3, `box=${id0 && srs.items[id0] && srs.items[id0].box}`);
-    // '3' self-grades "Got it partially" → neither pass nor miss: firstCorrect null, box holds at 1
+    // '3' self-grades "Got it partially" → neither pass nor miss: firstCorrect null
     await page.keyboard.press('ArrowRight');
     await page.waitForTimeout(400);
     await page.keyboard.press(' ');
@@ -250,10 +233,8 @@ async function main() {
     await page.keyboard.press('3');
     await page.waitForTimeout(LOCK_WAIT);
     const prog2 = await ls(page, PROGRESS);
-    const srs2 = await ls(page, SRS);
     const id1 = prog2 && Object.keys(prog2.answers).find((k) => k !== id0);
     check('5e: "got it partially" is recorded as partial (null), not correct', id1 && prog2.answers[id1] === 'partial' && prog2.firstCorrect[id1] === null, `firstCorrect=${JSON.stringify(prog2 && prog2.firstCorrect)}`);
-    check('5f: a partial holds the Leitner box', id1 && srs2.items[id1] && srs2.items[id1].box === 1, `box=${id1 && srs2.items[id1] && srs2.items[id1].box}`);
     await context.close();
   }
 
@@ -267,40 +248,9 @@ async function main() {
     await context.close();
   }
 
-  /* ---- Case 6: review attempt on a due item ---- */
-  {
-    // q1 answered wrong long ago, due since 2020: review must open it fresh,
-    // accept a new answer, move the Leitner box, and leave the first attempt alone.
-    const seed = `try{localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'a'},firstCorrect:{q1:false},modes:{q1:'mcq'}}));` +
-      `localStorage.setItem('${SRS}',JSON.stringify({v:1,items:{q1:{box:1,nextReview:'2020-01-01'}}}));}catch(e){}`;
-    const { context, page } = await openStudy(browser, base, seed);
-    await page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => /Review due/.test(b.textContent)), null, { timeout: 8000 });
-    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => /Review due/.test(x.textContent)); b && b.click(); });
-    await page.waitForTimeout(400);
-    const atGate = await page.evaluate(() => [...document.querySelectorAll('button')].some((b) => /Show the choices/.test(b.textContent)) && !document.querySelector('[role="radiogroup"]'));
-    check('6a: due item opens at the gate, old answer hidden', atGate, 'no fresh recall gate on the due item');
-    await openChoices(page);
-    const anyLocked = await page.$$eval(optionButtons, (bs) => bs.some((b) => b.disabled));
-    check('6b: review options are answerable (not locked)', !anyLocked, 'options disabled on a due item');
-    await page.$$eval(optionButtons, (bs) => { const b = bs.find((x) => x.textContent.trim().startsWith('B')); b && b.click(); });
-    await page.waitForTimeout(LOCK_WAIT); // a pick locks after LOCK_MS (engine.js)
-    const prog = await ls(page, PROGRESS);
-    const srs = await ls(page, SRS);
-    const t = new Date().toISOString().split('T')[0];
-    check('6c: first attempt unchanged by review', prog.answers.q1 === 'a' && prog.firstCorrect.q1 === false, `progress=${JSON.stringify(prog)}`);
-    check('6d: correct review moves box 1→2, next review in the future', srs.items.q1.box === 2 && srs.items.q1.nextReview > t, `srs=${JSON.stringify(srs.items.q1)}`);
-    await page.$$eval(optionButtons, (bs) => { const b = bs.find((x) => x.textContent.trim().startsWith('A')); b && b.click(); });
-    await page.waitForTimeout(LOCK_WAIT); // a pick locks after LOCK_MS (engine.js)
-    const srs2 = await ls(page, SRS);
-    check('6e: one review attempt per due date', srs2.items.q1.box === 2, `box after 2nd click=${srs2.items.q1.box}`);
-    await context.close();
-  }
-
   /* ---- Case 7: navigation (Continue, next unanswered, jump slider) ---- */
   {
-    const future = '2099-01-01';
-    const seed = `try{localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'b',q2:'a',q4:'a'},firstCorrect:{q1:true,q2:false,q4:false},modes:{q1:'mcq',q2:'mcq',q4:'mcq'}}));` +
-      `localStorage.setItem('${SRS}',JSON.stringify({v:1,items:{q1:{box:2,nextReview:'${future}'},q2:{box:1,nextReview:'${future}'},q4:{box:1,nextReview:'${future}'}}}));}catch(e){}`;
+    const seed = `try{localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'b',q2:'a',q4:'a'},firstCorrect:{q1:true,q2:false,q4:false},modes:{q1:'mcq',q2:'mcq',q4:'mcq'}}));}catch(e){}`;
     const { context, page } = await openStudy(browser, base, seed);
     const qnum = () => page.evaluate(() => { const m = document.body.innerText.match(/Question (\d+) of/i); return m ? +m[1] : null; });
     await page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => /Continue/.test(b.textContent)), null, { timeout: 8000 });
@@ -326,24 +276,8 @@ async function main() {
     await context.close();
   }
 
-  /* ---- Case 8: hub due banner lists every module with due items ---- */
-  const hubSeed = (extra) => `try{localStorage.setItem('oksat:reviewer','${REVIEWER}');` +
-    `localStorage.setItem('${SRS}',JSON.stringify({items:{a:{nextReview:'2020-01-01'},b:{nextReview:'2020-01-01'}}}));` +
-    `localStorage.setItem('oksat:srs:ta-tubes:${REVIEWER}',JSON.stringify({items:{c:{nextReview:'2020-01-01'}}}));${extra || ''}}catch(e){}`;
-  {
-    const context = await browser.newContext();
-    await context.addInitScript(hubSeed());
-    const page = await context.newPage();
-    await page.goto(base + '/oksat.html', { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('#review-list a', { timeout: 8000 });
-    const links = await page.$$eval('#review-list a', (as) => as.map((a) => [a.textContent, a.getAttribute('href')]));
-    check('8a: banner links every module with due items, most due first',
-      links.length === 2 && /· 2$/.test(links[0][0]) && links[0][1] === `oksat-study.html?m=${SLUG}` && /· 1$/.test(links[1][0]) && links[1][1] === 'oksat-study.html?m=ta-tubes',
-      JSON.stringify(links));
-    await context.close();
-  }
-
   /* ---- Case 9: weak-concepts list (3+ attempts, at least one miss, lowest accuracy first) ---- */
+  const hubSeed = (extra) => `try{localStorage.setItem('oksat:reviewer','${REVIEWER}');${extra || ''}}catch(e){}`;
   {
     const cm = (c) => `localStorage.setItem('oksat:cmastery:${SLUG}:${REVIEWER}',JSON.stringify({v:1,concepts:${JSON.stringify(c)}}));`;
     const seed = hubSeed(cm({
@@ -390,16 +324,6 @@ async function main() {
     await mounted(a);
     const prog = await ls(a, PROGRESS);
     check('11: answers from two tabs both persist', prog && Object.keys(prog.answers || {}).length === 2, JSON.stringify(prog && prog.answers));
-    await context.close();
-  }
-
-  /* ---- Case 12: SRS entries for items no longer in the module are dropped; answers are kept ---- */
-  {
-    const seed = `try{if(!sessionStorage.getItem('s12')){sessionStorage.setItem('s12','1');localStorage.setItem('${SRS}',JSON.stringify({v:1,items:{gone:{nextReview:'2020-01-01'}}}));localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{gone:'a'},firstCorrect:{},modes:{}}));}}catch(e){}`;
-    const { context, page } = await openStudy(browser, base, seed);
-    await page.waitForTimeout(500);
-    const srs = await ls(page, SRS), prog = await ls(page, PROGRESS);
-    check('12: unknown SRS id dropped, locked answer kept', srs && !srs.items.gone && prog && prog.answers.gone === 'a', JSON.stringify([srs, prog]));
     await context.close();
   }
 
@@ -450,25 +374,19 @@ async function main() {
     await openChoices(page);
     await (await page.$$(optionButtons))[0].click();
     // Dispatch pagehide immediately (no LOCK_WAIT) and read localStorage synchronously
-    const flushed = await page.evaluate(([progKey, srsKey]) => {
+    const flushed = await page.evaluate((progKey) => {
       window.dispatchEvent(new Event('pagehide'));
       try {
-        return {
-          prog: JSON.parse(localStorage.getItem(progKey)),
-          srs: JSON.parse(localStorage.getItem(srsKey)),
-        };
+        return { prog: JSON.parse(localStorage.getItem(progKey)) };
       } catch (e) { return null; }
-    }, [PROGRESS, SRS]);
+    }, PROGRESS);
     check('13a: pagehide synchronously writes pending MCQ answer to progress',
       flushed && flushed.prog && flushed.prog.answers && flushed.prog.answers.q1 === 'a' && flushed.prog.revs && flushed.prog.revs.q1 === 1,
       JSON.stringify(flushed && flushed.prog));
-    check('13b: pagehide synchronously writes SRS entry',
-      flushed && flushed.srs && flushed.srs.items && flushed.srs.items.q1 && flushed.srs.items.q1.box === 1,
-      JSON.stringify(flushed && flushed.srs));
     await context.close();
   }
 
-  /* ---- Case 14: rev bump clears stale progress & SRS on load ---- */
+  /* ---- Case 14: rev bump clears stale progress on load ---- */
   {
     const patchPediatricsRev = async (page) => {
       await page.route(`**/js/oksat/modules/${SLUG}.js*`, async (route) => {
@@ -480,33 +398,27 @@ async function main() {
         });
       });
     };
-    // Subcase A: legacy progress without `revs` + SRS for q1 (rev 2) and q2 (rev 1)
+    // Subcase A: legacy progress without `revs` for q1 (rev 2) and q2 (rev 1)
     {
       const context = await browser.newContext();
       await context.addInitScript(`try{if(!sessionStorage.getItem('s14a')){sessionStorage.setItem('s14a','1');localStorage.setItem('oksat:reviewer','${REVIEWER}');` +
-        `localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'a',q2:'b'},firstCorrect:{q1:false,q2:true},modes:{q1:'mcq',q2:'mcq'}}));` +
-        `localStorage.setItem('${SRS}',JSON.stringify({v:1,items:{q1:{box:2,nextReview:'2099-01-01'},q2:{box:2,nextReview:'2099-01-01'}}}));}}catch(e){}`);
+        `localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'a',q2:'b'},firstCorrect:{q1:false,q2:true},modes:{q1:'mcq',q2:'mcq'}}));}}catch(e){}`);
       const page = await context.newPage();
       await patchPediatricsRev(page);
       await page.goto(base + `/oksat-study.html?m=${SLUG}`, { waitUntil: 'domcontentloaded' });
       await mounted(page);
       await page.waitForTimeout(400);
       const prog = await ls(page, PROGRESS);
-      const srs = await ls(page, SRS);
       check('14a: item with rev:2 clears legacy progress without revs while keeping rev:1 item',
         prog && !prog.answers.q1 && !('q1' in (prog.firstCorrect || {})) && !('q1' in (prog.modes || {})) && prog.answers.q2 === 'b',
         JSON.stringify(prog));
-      check('14b: item with rev:2 clears stale SRS while keeping rev:1 SRS',
-        srs && !srs.items.q1 && srs.items.q2 && srs.items.q2.box === 2,
-        JSON.stringify(srs));
       await context.close();
     }
     // Subcase B: stored revs:{q1:1,q2:1} -> q1 cleared, answering q1 stores revs:{q1:2}, reload keeps it
     {
       const context = await browser.newContext();
       await context.addInitScript(`try{if(!sessionStorage.getItem('s14b')){sessionStorage.setItem('s14b','1');localStorage.setItem('oksat:reviewer','${REVIEWER}');` +
-        `localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'a',q2:'b'},firstCorrect:{q1:false,q2:true},modes:{q1:'mcq',q2:'mcq'},revs:{q1:1,q2:1}}));` +
-        `localStorage.setItem('${SRS}',JSON.stringify({v:1,items:{q1:{box:2,nextReview:'2099-01-01'},q2:{box:2,nextReview:'2099-01-01'}}}));}}catch(e){}`);
+        `localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'a',q2:'b'},firstCorrect:{q1:false,q2:true},modes:{q1:'mcq',q2:'mcq'},revs:{q1:1,q2:1}}));}}catch(e){}`);
       const page = await context.newPage();
       await patchPediatricsRev(page);
       await page.goto(base + `/oksat-study.html?m=${SLUG}`, { waitUntil: 'domcontentloaded' });

@@ -164,7 +164,6 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .module-label { font-family: var(--ok-font-ui); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: var(--ok-text-faint); margin-bottom: 0.3rem; }
 .module-title { font-family: var(--ok-font-display); font-size: 1.2rem; font-weight: 640; letter-spacing: -0.01em; transition: color 0.15s; line-height: 1.25; margin-bottom: 0.35rem; }
 .module-desc { font-size: 0.88rem; line-height: 1.5; color: var(--ok-text-muted); max-width: 68ch; }
-.module-due { margin-top: 0.4rem; font-family: var(--ok-font-ui); font-size: 11px; font-weight: 600; color: var(--ok-ochre); }
 .module-arrow { font-family: var(--ok-font-ui); font-size: 12px; color: var(--ok-text-faint); flex-shrink: 0; transition: color 0.15s, transform 0.15s; }
 .module-card:hover .module-arrow { color: var(--ok-accent); transform: translateX(3px); }
 /* The two hub segments: Interactive learning (guides), then Question modules. */
@@ -316,19 +315,6 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .ok-topbar-actions { display: flex; align-items: center; gap: 0.25rem; margin-left: auto; flex-shrink: 0; }
 
 /* ===== HUB SIGNALS (oksat.html) ===== */
-/* Review banner — the one thing worth seeing before the module list. */
-.hub-review {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  margin: 1.75rem 0 0.5rem; padding: 0.9rem 1rem;
-  border: 1px solid var(--ok-ochre); border-left-width: 3px; border-radius: var(--ok-radius);
-  background: var(--ok-surface);
-}
-.hub-review[hidden] { display: none; }
-.hub-review .rv-text { font-size: 0.95rem; line-height: 1.45; }
-.hub-review .rv-count { font-family: var(--ok-font-ui); font-weight: 500; color: var(--ok-ochre); }
-.hub-review .rv-sub { display: block; font-size: 0.8rem; color: var(--ok-text-faint); margin-top: 0.15rem; }
-.hub-review .rv-link { display: inline-block; margin: 0.25rem 1rem 0 0; color: var(--ok-accent); text-decoration: none; }
-.hub-review .rv-link:hover { text-decoration: underline; }
 /* Per-module completion meter on each card. */
 .module-meter {
   display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem;
@@ -370,7 +356,6 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .ok-home-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; }
 .ok-home-actions .ok-btn { padding: 0.7rem 1.1rem; font-family: var(--ok-font-display); font-weight: 500; }
 .ok-home-actions .ok-btn--primary { min-width: 11rem; }
-.ok-home-due { border-color: var(--ok-ochre); color: var(--ok-ochre); }
 .ok-kbd--inv { border-color: color-mix(in srgb, var(--ok-bg) 45%, transparent); color: inherit; opacity: 0.75; }
 .ok-home-label { font-family: var(--ok-font-ui); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--ok-text); padding-bottom: 0.6rem; border-bottom: 1px solid var(--ok-text); }
 .ok-domains { list-style: none; }

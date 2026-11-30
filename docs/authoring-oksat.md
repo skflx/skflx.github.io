@@ -87,12 +87,12 @@ On a studied item, do not reorder options or change `correct`.
 
 Self-grade (keys 1–4):
 
-| Grade | Correct? | Leitner move |
-|---|---|---|
-| Didn't know | no | reset to box 1 |
-| Guessed | no | reset to box 1 |
-| Got it partially | yes | +1 box |
-| Knew it cold | yes | +2 boxes |
+| Grade | Correct? |
+|---|---|
+| Didn't know | no |
+| Guessed | no |
+| Got it partially | partial (half credit) |
+| Knew it cold | yes |
 
 ### Text and images
 
@@ -158,8 +158,8 @@ as stable as ids.
 
 ## Storage
 
-Progress and SRS live under `oksat:progress:<slug>:<code>` and
-`oksat:srs:<slug>:<code>`, with `<code>` resolved by `OKSATStore.reviewer()`.
+Progress lives under `oksat:progress:<slug>:<code>`, with `<code>` resolved by
+`OKSATStore.reviewer()`.
 Keys and migration: `docs/decisions.md` §3. Nothing is uploaded.
 
 ## Quality checklist

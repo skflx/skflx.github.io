@@ -61,7 +61,6 @@ Key registry (`<rev>` = namespace code, `<slug>` = module, `<guide>` = guide slu
 | `oksat:migrated` | `js/oksat/store.js` | one-time `mcq:*`→`oksat:*` marker |
 | `oksat:typeface` | `js/oksat/prefs.js`, `js/theme-boot.js` | `html[data-font]`; written only on an explicit pick |
 | `oksat:progress:<slug>:<rev>` | `js/oksat/engine.js` | answers and firstCorrect |
-| `oksat:srs:<slug>:<rev>` | `js/oksat/engine.js` | Leitner boxes |
 | `oksat:cmastery:<slug>:<rev>` | `js/oksat/store.js` (written by the engine) | concept mastery; the hub's Weak concepts list |
 | `oksat:learn:<guide>:<rev>` | `js/oksat/store.js` (`getLearn`/`saveLearn`), written by `js/oksat/learn.js` | guide record: sections done, grades, inline module answers, reading mode. Never a module's own progress |
 | `cpt-history`, `cpt-analytics` | `js/cpt-search.js` | recent searches and counts; predate the namespaces |
@@ -125,7 +124,6 @@ pass in `AGENTS.md`.
 - Any claim about medical correctness in module or figure content. Figures with invented
   shapes or data say "schematic" in the caption.
 - Adding a subspecialty (a new hue) or changing `OKSAT_SUBSPECIALTIES`.
-- Changing Leitner scheduling semantics (`LEITNER_INTERVALS`, box math).
 - Adding an API-key field, or any new third-party or network dependency (CDN, font service, analytics).
 - Loosening a page's Content-Security-Policy (`docs/security.md`).
 - Changing the device or measurements in `js/diagrams/cochlea.js`: the owner's own cochlea and implant.

@@ -1,8 +1,7 @@
 /* =============================================================
    js/oksat/hub.js — oksat.html: the Interactive learning guides and the
    question-module list, each grouped by subspecialty, per-card
-   completion meter, the one due-review banner, and the settings modal
-   (local reset). Reads progress only through window.OKSATStore. External (not inline) so the page's CSP can
+   completion meter, and the settings modal (local reset). Reads progress only through window.OKSATStore. External (not inline) so the page's CSP can
    forbid inline script.
    ============================================================= */
 (function () {
@@ -29,16 +28,10 @@
   var manifest = (window.OKSAT_MANIFEST || []).filter(listed);
   var subs = window.OKSAT_SUBSPECIALTIES || {};
 
-  /* ---- per-module local state (answered count + cards due today) ---- */
+  /* ---- per-module local state (answered count) ---- */
   function stateFor(slug) {
     var progress = OKSATStore.load('oksat:progress:' + slug + ':' + reviewer, {}) || {};
-    var srs = OKSATStore.load('oksat:srs:' + slug + ':' + reviewer, {}) || {};
-    var items = srs.items || {};
-    var due = Object.keys(items).filter(function (id) {
-      var nr = items[id] && items[id].nextReview;
-      return nr && nr <= today;
-    }).length;
-    return { answered: Object.keys(progress.answers || {}).length, due: due, updated: String(progress.updated || '') };
+    return { answered: Object.keys(progress.answers || {}).length, updated: String(progress.updated || '') };
   }
 
   /* Manifest strings are committed data, but escape anyway: innerHTML
@@ -63,7 +56,6 @@
         '<div class="module-label">' + metaLine(m, subInfo, [m.count + ' questions']) + '</div>' +
         '<div class="module-title">' + esc(m.title) + draftTag(m) + '</div>' +
         '<p class="module-desc">' + esc(m.desc) + '</p>' +
-        (st.due > 0 ? '<div class="module-due">' + st.due + ' due for review</div>' : '') +
         (st.answered > 0
           ? '<div class="module-meter"><span class="bar"><span class="fill" style="width:' + pct + '%"></span></span>' +
             '<span>' + st.answered + ' / ' + m.count + '</span></div>'
@@ -112,8 +104,6 @@
 
   /* ---- render, grouped by subspecialty in manifest order ---- */
   var wrap = document.getElementById('modules');
-  var totalDue = 0;
-  var dueModules = [];
 
   Object.keys(subs).forEach(function (subKey) {
     var mods = manifest.filter(function (m) { return m.subspecialty === subKey; });
@@ -125,8 +115,6 @@
     wrap.appendChild(head);
     mods.forEach(function (m) {
       var st = stateFor(m.slug);
-      totalDue += st.due;
-      if (st.due > 0) dueModules.push({ slug: m.slug, title: m.title, due: st.due });
       wrap.appendChild(moduleCard(m, st));
     });
   });
@@ -136,8 +124,6 @@
   manifest.filter(function (m) { return placed.indexOf(m.subspecialty) === -1; })
     .forEach(function (m) {
       var st = stateFor(m.slug);
-      totalDue += st.due;
-      if (st.due > 0) dueModules.push({ slug: m.slug, title: m.title, due: st.due });
       wrap.appendChild(moduleCard(m, st));
     });
 
@@ -172,22 +158,6 @@
     resumeEl.hidden = false;
   }
 
-  /* ---- review banner: every module with due items, most due first ---- */
-  if (totalDue > 0) {
-    dueModules.sort(function (a, b) { return b.due - a.due; });
-    document.getElementById('review-count').textContent = String(totalDue);
-    document.getElementById('review-word').textContent = totalDue === 1 ? 'question' : 'questions';
-    var rvList = document.getElementById('review-list');
-    dueModules.forEach(function (d) {
-      var a = document.createElement('a');
-      a.className = 'rv-link';
-      a.href = 'oksat-study.html?m=' + encodeURIComponent(d.slug);
-      a.textContent = d.title + ' · ' + d.due;
-      rvList.appendChild(a);
-    });
-    document.getElementById('review-banner').hidden = false;
-  }
-
   /* ---- weak concepts: lowest accuracy among concepts tried 3+ times and missed at
      least once. Read from stored mastery only (no module file is loaded here), so
      the concept shows by its id. ---- */
@@ -197,11 +167,11 @@
     Object.keys(cs).forEach(function (id) {
       var c = cs[id] || {};
       if ((c.seen || 0) >= 3 && (c.lapses || 0) > 0) {
-        weak.push({ slug: m.slug, title: m.title, id: id, acc: (c.correct || 0) / c.seen, box: c.box || 1 });
+        weak.push({ slug: m.slug, title: m.title, id: id, acc: (c.correct || 0) / c.seen });
       }
     });
   });
-  weak.sort(function (a, b) { return a.acc - b.acc || a.box - b.box; });
+  weak.sort(function (a, b) { return a.acc - b.acc; });
   if (weak.length) {
     var weakList = document.getElementById('weak-list');
     weak.slice(0, 8).forEach(function (w) {

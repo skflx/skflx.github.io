@@ -6,7 +6,7 @@ description: Build or extend an OKSAT Interactive learning guide on skflx.github
 # OKSAT interactive guide
 
 Two tiers: a **guide** for first-pass learning with active recall inside it, then the **question
-modules** (`/oksat-module`) for locked first attempts and spaced repetition. A guide is built together
+modules** (`/oksat-module`) for locked first attempts. A guide is built together
 with its questions; a guide with nothing to drill into is unfinished.
 
 Spec: `docs/authoring-oksat-guide.md` (schema, blocks, markup, checkers, refs). Read it once, then
