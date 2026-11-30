@@ -5,7 +5,7 @@
    an editorial two-column grid (sticky section heads) from 960px.
    ============================================================= */
 
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .skip {
@@ -15,10 +15,24 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 }
 .skip:focus { top: 8px; }
 
-/* ----- top bar additions ----- */
-.op-nav { display: none; margin-left: auto; }
+/* ----- top bar additions -----
+   Phones: the section links wrap to a second row that scrolls sideways,
+   so every section is one tap from anywhere. */
+html { scroll-padding-top: 104px; }
+.site-topbar { flex-wrap: wrap; row-gap: 0; }
+.op-nav {
+  order: 3; flex: 1 0 100%; display: flex; gap: 0.1rem;
+  margin: 0 calc(-1 * var(--gutter)); padding: 0 calc(var(--gutter) - 0.6rem);
+  border-top: 1px solid var(--rule);
+  overflow-x: auto; scrollbar-width: none;
+}
+.op-nav::-webkit-scrollbar { display: none; }
+.op-nav .site-navlink { padding-inline: 0.45rem; }
 @media (min-width: 760px) {
-  .op-nav { display: flex; gap: 0.1rem; }
+  html { scroll-padding-top: 64px; }
+  .site-topbar { flex-wrap: nowrap; }
+  .op-nav { order: 0; flex: 0 1 auto; margin: 0 0 0 auto; padding: 0; border-top: 0; overflow: visible; }
+  .op-nav .site-navlink { padding-inline: 0.6rem; }
   .op-nav + .site-topbar-actions { margin-left: 0.5rem; }
 }
 

@@ -30,9 +30,10 @@ const wait = (page, fn, arg = null, timeout = 12000) => page.waitForFunction(fn,
 const PAGES = [
   { path: 'index.html', ready: async (p) => {
     await wait(p, () => !!document.querySelector('.hero-name') && /PGY-\d/.test(document.getElementById('pgy-status').textContent));
-    /* all five sections start folded; a head tap opens one */
+    /* Tools starts open, the other four start folded; a head tap opens one */
     await wait(p, () => document.querySelectorAll('.block[data-fold]').length === 5
-      && [...document.querySelectorAll('.block[data-fold] > .block-body')].every((b) => getComputedStyle(b).display === 'none'));
+      && getComputedStyle(document.getElementById('tools-body')).display !== 'none'
+      && [...document.querySelectorAll('.block[data-fold]:not(#tools) > .block-body')].every((b) => getComputedStyle(b).display === 'none'));
     await p.click('#about-h .block-toggle');
     await wait(p, () => getComputedStyle(document.getElementById('about-body')).display !== 'none');
     await p.click('.egg[data-egg="cochlea"]');       /* eggs start hidden */
