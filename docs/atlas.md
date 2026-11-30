@@ -1,8 +1,8 @@
 # Atlas
 
-The unlisted skull-base atlas (`atlas.html`;): a
-midsagittal right hemisection, medial view, face left, drawn as hand-authored SVG with no visible
-labels. Related structures light together as groups.
+The unlisted atlas (`atlas.html`): a midsagittal right hemisection, medial view, face left, drawn as
+a colour medical illustration in hand-authored SVG with no visible labels. Detail goes to the OHNS
+structures; the brain is context. Related structures light together as groups.
 
 ## Files
 
@@ -24,12 +24,17 @@ data; a missing `noindex` robots meta on `atlas.html`; or any link to
 { viewBox: [x, y, w, h],
   groups: { <id>: { sub: <OKSAT_SUBSPECIALTIES key> | null, href: <relative URL> | null,
                     ariaLabel: string, interactive: bool } },
-  shapes: [ { id, group, tissue, points: [[x, y], …], closed: bool, tension: 0..1,
-              shade?: 'dome'|'pit', dashed?: bool, z: int } ] }
+  shapes: [ { id, group, tissue, points: [[x, y], …], closed: bool, tension: 0..1, z: int,
+              dashed?: bool, fan?: { origin: [x, y], count: int }, fibres?: { angle: deg, gap: px } } ] }
 ```
 
-- `tissue`: `bone`, `cutbone`, `soft`, `mucosa`, `cartilage`, `nerve`, `vessel`, `air`,
-  `brainghost`, `skin`.
+- `tissue` (`TISSUES` in `tools/atlas.mjs`): `skin`, `fat`, `soft`, `muscle`, `mucosa`, `cavity` (a deep
+  lumen), `air` (a lumen's far wall seen through it), `bone` (an uncut surface), `cutbone`,
+  `cancellous`, `disc`, `cartilage`, `tooth`, `gland`, `brain`, `whitematter`, `cord`, `csf`, and the
+  stroked-only `sulcus`, `dura`, `nerve`, `vessel`.
+- `fan` and `fibres` draw muscle fibres clipped to a closed, filled shape: `fan` from one origin to
+  `count` points spaced round the outline (genioglossus, arbor vitae), `fibres` parallel at `angle`,
+  `gap` px apart.
 - `tension`: 0 is a Catmull-Rom curve through the points; 1 is straight segments.
 - `href` is a relative same-site URL (no scheme, no `//host`); a linked group must be interactive.
 - Top-level keys starting with `_` are notes and are ignored.
@@ -40,7 +45,11 @@ data; a missing `noindex` robots meta on `atlas.html`; or any link to
 - `<svg class="at-svg" viewBox …>`; one element per group: `<a class="at-group" href>` when linked,
   otherwise `<g class="at-group">`, with `data-group`, `data-sub` (when set) and `aria-label`. An
   unlinked interactive `<g>` has `role="group"` (no `aria-label` on a bare `<g>`) and `tabindex="0"`; a non-interactive group is `aria-hidden`.
-- Each shape is `<path class="at-shape at-<tissue>[ at-dashed]" data-shape="<id>" [data-shade]>`.
+- The SVG opens with its own `<defs>`: a bounding-box gradient per shaded tissue (`#at-g-<tissue>`,
+  stops coloured by `css/atlas.css` tokens) and the cancellous, fat and gland textures.
+- Each shape is `<path class="at-shape at-<tissue>[ at-dashed]" data-shape="<id>">`; a shape with
+  `fan` or `fibres` is followed by its `<clipPath id="at-clip-<id>">` and one
+  `<path class="at-fibres at-fibres-<tissue>">`.
 - **Paint order.** A group is one element, so groups are placed by their lowest `z` (declaration
   order breaks ties) and shapes by `z` inside them (file order breaks ties). A shape that must paint
   above another group belongs in a group whose lowest `z` is higher.
@@ -49,9 +58,9 @@ data; a missing `noindex` robots meta on `atlas.html`; or any link to
 
 ## Page
 
-The figure is set as an engraved plate (`css/atlas.css`): ink outlines in a weight hierarchy
-(silhouette heaviest, soft tissue and mucosa lightest) over pale tissue tints, cut bone hatched,
-airway knocked out to paper; dark mode is the same plate in light line on slate. The plate sizes
+Tissue colours live in `css/atlas.css` as `--atlas-<tissue>` (with `-hi`/`-lo` gradient stops) and
+are the same in both themes; only the plate behind the figure changes. Outlines are each tissue's own
+colour darkened, not a black ink line. The plate sizes
 itself so the whole figure and its caption (`<figcaption>`: plate title, view, Draft notice) fit one
 screen. The caption sits outside the SVG, so the figure itself stays label-free.
 
@@ -65,12 +74,12 @@ the same classes, so a preview matches the page.
 
 ```bash
 # edit tools/atlas/anatomy.json, then:
-node tools/atlas.mjs preview --out <scratchpad>/atlas.png [--theme dark] [--hover lsb]
+node tools/atlas.mjs preview --out <scratchpad>/atlas.png [--theme dark] [--hover lsb] [--crop x,y,w,h]
 node tools/atlas.mjs bake
 node tools/atlas.mjs check
 ```
 
-`preview` uses `css/atlas.css` when it exists.
+`preview` renders at 2x on `css/site.css` and `css/atlas.css`; `--crop` takes a region in viewBox units.
 
 ## Sources and draft status
 
@@ -101,7 +110,7 @@ temporal bone, cranial base: the hemisection convention). Jacobson A, Jacobson R
 Cephalometry*, 2nd ed. Quintessence, 2006 (S–N, N–S–Ba, face heights).
 
 **Schematic choices the owner must vet.**
-- The petrous window (radius 8.4 mm floor, hatched rim to 9.6 mm) is centred on the labyrinth. In a
+- The petrous window (radius 8.4 mm floor, cortical rim to 9.6 mm) is centred on the labyrinth. In a
   true sagittal projection the IAC, vestibule, TM and EAC superimpose, so the porus sits inside the
   window and hides most of the stapes. Window contents are clipped to the floor when authored, so
   the cochlear apex and outer mastoid cells are cut.
