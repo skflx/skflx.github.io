@@ -479,13 +479,13 @@ async function main() {
 
   /* ---- 11: sk.oto map link (plans/2026-11-04-skoto-links.md): present where the subspecialty has a map, absent where not, hidden when live is false ---- */
   {
-    const skLink = async (url, live) => {
+    const skLink = async (url, patch) => {
       const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
       await context.addInitScript(`try{localStorage.setItem('oksat:reviewer','${REVIEWER}');}catch(e){}`);
-      if (live === false) {
+      if (patch) {
         await context.route((u) => u.pathname.endsWith('/js/oksat/manifest.js'), async (route) => {
           const r = await route.fetch();
-          await route.fulfill({ response: r, body: (await r.text()) + '\nwindow.OKSAT_SKOTO.live = false;' });
+          await route.fulfill({ response: r, body: (await r.text()) + '\n' + patch });
         });
       }
       const page = await context.newPage();
@@ -501,10 +501,10 @@ async function main() {
     check('11a: a guide with a mapped subspecialty shows one sk.oto link with the exact href', g.links.length === 1 && g.links[0].href === g.want.base + g.want.rhinology && g.links[0].text === 'sk.oto map ↗' && g.links[0].target === '_blank' && /noopener/.test(g.links[0].rel), JSON.stringify(g.links));
     const m = await skLink('oksat-study.html?m=vestibular-schwannoma');
     check('11b: a module with a mapped subspecialty shows one sk.oto link with the exact href', m.links.length === 1 && m.links[0].href === m.want.base + m.want.otology && m.links[0].text === 'sk.oto map ↗' && /noopener/.test(m.links[0].rel), JSON.stringify(m.links));
-    const n = await skLink('oksat-study.html?m=dtc-risk-stratification');
+    const n = await skLink('oksat-study.html?m=dtc-risk-stratification', 'delete window.OKSAT_SKOTO.maps.hn_onc;');
     check('11c: a module whose subspecialty has no map shows no sk.oto link', n.links.length === 0, JSON.stringify(n.links));
-    const off1 = await skLink('oksat-learn.html?g=ar-crs-aerd&c=start', false);
-    const off2 = await skLink('oksat-study.html?m=vestibular-schwannoma', false);
+    const off1 = await skLink('oksat-learn.html?g=ar-crs-aerd&c=start', 'window.OKSAT_SKOTO.live = false;');
+    const off2 = await skLink('oksat-study.html?m=vestibular-schwannoma', 'window.OKSAT_SKOTO.live = false;');
     check('11d: with live false nothing renders on either viewer', off1.links.length === 0 && off2.links.length === 0, JSON.stringify([off1.links, off2.links]));
     check('11e: no console errors', [g, m, n, off1, off2].every((r) => r.errors.length === 0), JSON.stringify([g, m, n].map((r) => r.errors.slice(0, 1))));
   }

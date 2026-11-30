@@ -887,7 +887,7 @@ const ITEMS = [
       'Two endoscopic subglottic views labeled A and B: A shows a rounded reddish-pink submucosal mass narrowing the subglottic lumen before treatment; B shows a widely patent subglottic airway with marked regression of the mass after propranolol therapy',
     concepts: ['infantile-hemangioma'],
     skoto: [
-      'Pediatrics/Beard distribution infantile hemangiomas are associated with symptomatic subglottic hemangiomas requiring oral propranolol',
+      'Pediatrics/Subglottic hemangiomas present as biphasic stridor in infants and respond to systemic oral propranolol',
       'Pediatrics/Subglottic hemangiomas present as biphasic stridor in infants and respond to systemic oral propranolol',
       'Pediatrics/Oral propranolol is the first-line pharmacotherapy for proliferating infantile hemangiomas',
     ],

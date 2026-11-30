@@ -79,4 +79,6 @@ carry the only colour.
 In this order: what shipped (guide, chapters, sections, modules added or extended, item counts); what was
 verified and how; source conflicts and claims resting on one source; what could not be read; what was
 deduplicated and why; figures reused or drawn; and that nothing is clinically verified (the owner sets
-that). Commit and push only as the session instructs; never open a PR unasked.
+that); and the backfill list, the high-yield facts the guide teaches that no sk.oto wiki note covers, added to
+`skflx/ohns-wiki-skflx#9` (formats: `VOCABULARY.md` in that repo; never edit the wiki's `content/`).
+Commit and push only as the session instructs; never open a PR unasked.

@@ -2,7 +2,6 @@
    Internal auditory canal: bony box to surgical corridor
    OKSAT · Interactive learning · iac-anatomy · chapter 0
    Guide data (docs/authoring-oksat-guide.md). Draft: the owner verifies.
-   Plan: plans/2026-11-23-iac-anatomy-guide.md.
    ============================================================= */
 
 window.__OKSAT_CHAPTER = {

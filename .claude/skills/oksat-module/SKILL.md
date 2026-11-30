@@ -210,4 +210,7 @@ In this order:
 3. **What could not be read** (empty PDFs, missing figures) and how it was cited instead.
 4. **Figures rejected and why**, and the rights note for those used.
 5. That nothing is clinically verified; the owner sets that.
-6. Commit and push only as the session instructs; never open a PR unasked.
+6. **Backfill:** the high-yield facts this module teaches that no sk.oto wiki note covers. Add them to
+   `skflx/ohns-wiki-skflx#9` under this module, so the owner can draft them in the vault (terms and `ids:` formats:
+   `VOCABULARY.md` in that repo). Never edit the wiki's `content/`.
+7. Commit and push only as the session instructs; never open a PR unasked.
