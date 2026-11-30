@@ -1,6 +1,6 @@
 # Spec: unify SSB and OLSB (2026-11-29, frozen)
 
-> **Frozen.** No work package starts until the owner unfreezes SSB and OLSB. Status lives in the parent
+> **Frozen; decided by Dec 15, 2026 (#421):** useful tool or retired.  No work package starts until then. Status lives in the parent
 > issue (`plans/README.md`). This file holds the target, the decisions to make first, and the order.
 
 ## While frozen
@@ -41,5 +41,5 @@ that is the point.
 
 1. U1 id merge, with its `check-data` rule. Nothing visible changes.
 2. The temporal-bone specimen loads in SSB's shell behind a hash key; OLSB's tests move into `test-ssb.mjs`.
-3. Parity check by the owner on `review.html`; then U3 and U4 as decided.
+3. Parity check by the owner; then U3 and U4 as decided.
 4. Delete what the shared viewer replaced, and its docs, in the same change.

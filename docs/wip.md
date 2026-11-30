@@ -5,13 +5,12 @@ changelog. Detail lives in the owning doc named under each heading. Last reviewe
 
 ## Handoff: what is open
 
-- **Owner vetting** (live = listed with a Draft notice; vetted = claims verified page by page):
-  `review.html` is the list. Draft OKSAT guides and modules carry `draft: true` in `js/oksat/manifest.js`.
-- **Owner decisions:** ZETA frame accept (#301); IAC listing (#353); cholesteatoma q50 (#407);
-  SSB/OLSB unify decisions U1–U4, only when unfrozen (#410).
-- **Agent work open:** IAC wiring and reviews (#347–#352); guide practice spacing (#408); quiz-prep
-  queue (#386 and its sub-issues); OKSAT engine inline styles, incremental (#321).
-- **Frozen:** SSB, OLSB and `tbone/` (`docs/decisions.md` §9).
+- **Owner vetting:** parent issue #412, one sub-issue per guide/module (and the Atlas). Live = listed with a
+  Draft notice; vetted = claims verified page by page.
+- **SSB decision, Dec 15 (#421):** a useful tool by then, or SSB, OLSB 3D/CT and their data are retired.
+- **CV page (#422).** **Quiz prep** queue: #386.
+- **Other owner calls:** ZETA frame (#301, moot if SSB retires).
+- **Agent work:** OKSAT engine inline styles, incremental (#321).
 
 ---
 
@@ -224,8 +223,4 @@ temporal-bone seed set is owner-vetted.
 
 ## Verification
 
-**State:** suites are listed in `docs/verification.md`; CI runs the fast tier on
-every PR and the SSB suite as two shards. Security model: `docs/security.md`.
-
-**Next:** GitHub Pages cannot send headers, so `frame-ancestors` and HSTS are out of
-reach without a proxy host. Whether that matters is the owner's call.
+**State:** `docs/verification.md`; CI runs the core list on every PR. SSB's suite is by hand while frozen.
