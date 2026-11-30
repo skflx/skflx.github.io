@@ -38,9 +38,6 @@ node tools/lint-oksat.mjs [slug]; node tools/lint-oksat-guide.mjs [slug]
 node tools/smoke-pages.mjs       # every page boots, zero real console errors
 node tools/test-oksat-engine.mjs; node tools/test-oksat-learn.mjs
 
-# Frozen SSB, by hand when touched
-node tools/test-ssb.mjs [--only a,b]; node tools/ssb-content.mjs [--queue]
-
 # ASCII 3D figures: preview as text, then refresh the baked no-JS frames
 node tools/ascii3d.mjs render <id> --inks   # the exact frame + its ink map
 node tools/ascii3d.mjs bake                 # then re-run stamp-assets
@@ -50,7 +47,7 @@ The browser suites need only a real Chromium: all page scripts are same-origin (
 
 ## Architecture
 
-Three independent systems share the repo, plus SSB and OLSB (both **frozen**: bug fixes, deletions and owner-vetting edits only; target `plans/2026-11-29-ssb-olsb-unify.md`, issue #410) and one shared component (the figures). They share no state, only the design tokens, the theme key, and the figure engine.
+Three independent systems share the repo, plus one shared component (the figures). They share no state, only the design tokens, the theme key, and the figure engine.
 
 ### Design system
 `css/site.css` is the one palette, type and chrome: paper and ink, hairline rules, Archivo and IBM Plex Mono self-hosted in `fonts/`, and two audiogram signal colours (`--signal` red = act/emphasis, `--signal-2` blue = science). OKSAT pages load it first; `css/oksat.css`'s `--ok-*` tokens are aliases of its tokens. Theme is `html[data-theme]`, applied pre-paint by `js/theme-boot.js` (every page, in `<head>`) and toggled by `js/site.js`, persisted as `sk_theme`. Rules: `docs/decisions.md` §5.
@@ -76,39 +73,19 @@ Every figure is real geometry rendered into a monospace grid: one scene per file
 Figures open as **eggs**: a `.egg[data-egg]` word in the text unfolds its `.egg-figure` in place (`js/egg.js`, `css/egg.css`; hidden only under scripting). The three in use are the cochlea (About), binaural pitch fusion (Research) and the larynx (Airway Rounds heading). `tools/smoke-pages.mjs` clicks them; `check-data` does not check egg markup.
 
 ### Atlas (`atlas.html`)
-Unlisted (`noindex`; the only page that links to `ssb.html`; `OLSB.html` is also linked by the guide viewer's hotspot block, which opens a selected structure as `#m=3d&sel=<glossary id>`). A midsagittal right hemisection drawn as hand-authored SVG with no visible labels: hover or focus lights a group in its subspecialty's hue. Source `tools/atlas/anatomy.json` (Opus authors it; the owner vets every bake); `tools/atlas.mjs` bakes the SVG between the `<!-- atlas:svg -->` markers and checks it. Schema and sources: `docs/atlas.md`. `check-data` ("atlas and unlisted pages") enforces the bake and the link rules.
+Unlisted (`noindex`). A midsagittal right hemisection drawn as hand-authored SVG with no visible labels: hover or focus lights a group in its subspecialty's hue. Source `tools/atlas/anatomy.json` (Opus authors it; the owner vets every bake); `tools/atlas.mjs` bakes the SVG between the `<!-- atlas:svg -->` markers and checks it. Schema and sources: `docs/atlas.md`. `check-data` ("atlas and unlisted pages") enforces the bake and the link rules.
 
 ### Other pages
 - `search.html`: one box over the OKSAT question modules and the CPT table; logic in `js/search.js`. The index is built in memory on each load; nothing is persisted.
 - `cpt-search.html`: `css/site.css` + a page `<style>`; logic in `js/cpt-search.js`. Do not create a second token set.
 - `hypocalcemia.html`: the Shindo Protocol, the OHSU OTO-HNS postop hypocalcemia protocol as a step-by-step plan. The protocol text is `js/hypocalcemia-protocol.js`, **verbatim** (the document's wording, spelling and numbering; never paraphrase it there); `js/hypocalcemia.js` holds a DOM-free `evaluate()` that cites those ids, plus the page. Where the protocol is silent or contradicts itself, the owner's rules decide: they are items marked `added: true` (ids `x.*`) in the section they belong to, shown as "Owner rule" and cited like the text: cutoffs, Payne, units, the 11 AM trend after a 5 AM calcium of 8 or above, equal values, symptoms at every PTH < 10 check, item 4 below 7, 6b over 6a, and PTH 10–15 with AM PTH < 10 and calcium < 8.5 moving to the PTH < 10 pathway. The test sweeps the inputs and fails on any combination with no outcome. Add a new owner rule the same way, never by editing a verbatim item. Nothing is stored. A protocol change is an owner call: edit the text and the branch together, then `node tools/test-hypocalcemia.mjs`.
 - `pdf-chapter-splitter.html`: in-browser PDF chapter splitter on `css/site.css` + `css/pdf-chapter-splitter.css` (page-only rules); logic in `js/pdf-chapter-splitter.js`; pdf-lib and JSZip vendored in `js/vendor/`. Makes no third-party request.
-- `OLSB.html`: otology and lateral skull base, **unlisted** (`noindex`; reached through `atlas.html` and the guide viewer's hotspot block; keep it that way unless the owner says). Three modes behind one switch: the default 3D model, the 2D dioramas (the fallback without WebGL and the target of every `#d=`/`#p=` link), and Real CT.
-  - **3D model:** `js/olsb/volume.js` (DOM-free; builds a labelled volume in mm, x lateral / y anterior / z superior, origin at the oval window, on a 0.3 mm specimen grid, a 0.1 mm middle-ear grid aligned to it, and a movable 8 mm cube at 0.05 mm; it carves drill states). The page runs the same file as its Web Worker. `tools/check-data.mjs` builds it in Node and requires its geometry to agree with every glossary `rel` between two drawn structures, so move anatomy and fix relations together. `js/olsb/mesh.js` (DOM- and three.js-free, run in the worker) meshes it: smooth surface nets on an occupancy field softened by each voxel's sub-voxel depth, the volume's `dep`, which every paint in `build()` writes from its shape's distance, so a new shape must write `IN`/`OUT` depths too; or blocks. `js/olsb/3d.js` draws it on the vendored three.js (an ES module), lit, coloured by `--olsb-*` tokens, with picking by walking the voxel grid and hash `#m=3d…`. Labels are glossary ids.
-  - **2D dioramas:** one file each (`js/olsb/lateral.js`, `js/olsb/medial.js`, `js/olsb/axial.js`, `js/olsb/coronal.js`), each pushing `{layers, structures, tours, views}` onto `window.OLSB`. `js/olsb/glossary.js` (loaded first) holds names, notes and directional `rel` (sup/inf/ant/post/med/lat; reverses added at runtime) once per anatomical id; `js/olsb/shapes.js` draws the ossicles, cochlear section and air cells in mm via `place()`. Each diorama declares its `scale` (px per mm, drawn as a live scale bar). A structure drawn in several dioramas keeps one id. `js/olsb/main.js` draws them as inline SVG on `--olsb-*` tokens in `css/olsb.css`. Rendering conventions per structure: `shade: 'dome'|'pit'`, `kind: 'bonesec'`, tube casings, `inner` lumens, `clip`.
-  - **Real CT** (`js/olsb/ct.js`, hash `#m=ct[&pl=ax|cor|sag][&at=<mm>]`): slices of the UW volume in `tbone/` on a 2D canvas, through the generic functions of `js/ssb/volume.js`. Nothing under `tbone/` is fetched until the mode is entered.
-  - Geometry is schematic and content is draft; the owner verifies.
-- `ssb.html`, `ssb/`: see SSB below.
-
-### SSB — Sinus & Skull Base 3D (`ssb.html`)
-**Unlisted**: only `atlas.html` links to it. Three stages over one typed knowledge graph (`ssb/content/`), every fact a node with typed edges and sources, geometry keyed by the same ids: **Specimen** (pick, tree and search identify structures), **CT** (labelled slices, UW's arrow tips as the reference) and **Scope** (a rigid endoscope through the specimen, for traversal). **Frozen; Scope is on hold.** **Read `docs/ssb.md` before any SSB work.** Status is GitHub issue #266; the decision record is `plans/2026-10-07-ssb-roadmap.md`; content rules are `docs/authoring-ssb.md`.
-
-Rules that bite:
-- **Generated data is never hand-edited.** `ssb/ct/`, `ssb/geometry/` and `ssb/models/` come from `tools/ssb-pipeline/`; the UW ground truth it reads is in `tools/ssb-pipeline/uw/reference/`, never served. Regenerate them; never hand-place a cut, a carved voxel, a pose or a mesh.
-- **Before deleting a data file, grep `tools/` for its readers.** Pipeline inputs live under `tools/ssb-pipeline/`, never under the served `ssb/`.
-- **Never write fixture files into `ssb/`.** Tests build synthetic data (`tools/ssb-fixture-ct.mjs`), routed by Playwright.
-- **Ids are never renamed; coordinates never go in content.** Every name in geometry is a graph id; parts are `<graph id>.<side>`. `tools/check-data.mjs` enforces both.
-- **Content is `review: "draft"`; only the owner sets `verified`** (medical correctness, `docs/decisions.md` §7). `verified` on a source means exists-as-cited, not supports-the-claim.
-- **Credit the UW atlas and its institution, never its authors by name** (`ssb/LICENSE-data.md`).
-- **Page code** is ES modules in `js/ssb/`, on three.js vendored in `js/vendor/three-0.186.1/`. Materials are procedural from `--ssb-*` tokens (`js/ssb/materials.js`), never textures. After any change under `js/ssb/` or `ssb/`, run `node tools/stamp-assets.mjs`.
-- **Test sections:** `node tools/test-ssb.mjs --only <section>[,<section>…]` (`specimen`, `scope`, `ct`). Not in CI while frozen.
-- **Image generation** runs outside the repo (`docs/ssb-imagegen.md`); generated pixels never carry an anatomical claim.
 
 ### sk.oto wiki
 The owner's `sk.oto` vault is published as a Quartz wiki from the separate repo `skflx/ohns-wiki-skflx` (live at `skflx.github.io/ohns-wiki-skflx/`) by that repo's own sync. This repo holds none of it; it links to the wiki only through `OKSAT_SKOTO` in `js/oksat/manifest.js`.
 
-### Temporal bone reference volume (`tbone/`)
-Generated internal reference data: a 0.3 mm display volume of the UW normal temporal bone CT in OLSB's frame, with labelled points and traced centrelines. Produced by `tools/tbone-pipeline/` and never hand-edited. OLSB's Real CT mode loads it lazily; `tools/check-data.mjs` compares OLSB's structures with the UW landmarks (enforcing, with owner-vetted exceptions; see `TRUTH_CLASS`). Read `tbone/README.md` first.
+### Skull-base atlas
+SSB and OLSB are developed in `skflx/skull-base-atlas`.
 
 ### `archive/`
 Kept content, **served by nothing**: no page fetches it, no test checks it. Currently the OHNS knowledge graph from the retired atlas viewers, as JSON and a flat text rendering. Read `archive/README.md` first; most nodes are unverified scaffolding, not a clinical reference. Do not wire it back into a page, and do not delete or rewrite it, without the owner.
@@ -123,11 +100,11 @@ Kept content, **served by nothing**: no page fetches it, no test checks it. Curr
 - **Security rules** (`docs/security.md`, enforced by `tools/check-data.mjs`): every page has a CSP `<meta>` with `script-src 'self'`; **no inline `<script>`, no `on*=` handlers**; page logic goes in `js/<page>.js`; no third-party scripts (vendor into `js/vendor/` and pin the hash); anything reaching `innerHTML` is escaped, anything from the URL goes through `textContent`. No new external dependency (CDN, font service, analytics) without the owner.
 - **Asset stamps:** every `<link>`/`<script>` into `css/` or `js/` carries `?v=<first 8 hex of the file's SHA-256>` (`tools/stamp-assets.mjs`; `tools/check-data.mjs` fails on a stale one). Never hand-edit a stamp; rerun the tool `js/palette.js`, which `js/site.js` fetches, is stamped by the `PALETTE_V` line in `js/site.js`.
 - **No secrets, and no key fields.** Nothing in the repo reads a credential. Do not reintroduce one.
-- **localStorage namespaces:** `sk_*` (site chrome), `oksat:*` (OKSAT), `ssb:*` (SSB), plus CPT's legacy `cpt-history`/`cpt-analytics`. Full registry: `docs/decisions.md` §3.
+- **localStorage namespaces:** `sk_*` (site chrome), `oksat:*` (OKSAT), plus CPT's legacy `cpt-history`/`cpt-analytics`. Full registry: `docs/decisions.md` §3.
 - **Indentation** (`.editorconfig`): 4 spaces for HTML and JS, 2 for CSS and Markdown.
 - **`docs/wip.md` is current state**, not a diary. When something is retired, delete its section rather than narrating the removal.
 - **Documentation second pass (required)** after any significant change, once the code is done and verified, as a separate final step: (1) update the doc that owns what changed (each subsystem's owning `docs/*` file is named in its section above; `docs/wip.md` holds current state, `README.md` the public overview, a skill's `SKILL.md` its playbook); (2) no facts that rot (item counts, file sizes, line numbers, dates of changes): point at the source file; (3) every backticked path in `README.md` and `AGENTS.md` exists; (4) a retired page or script has no remaining mention (`grep -rn`) and is gone from `PAGES` in `tools/smoke-pages.mjs`; (5) when a system is retired, its docs go in the same change.
-- **Anatomical references are existing ids.** Refer to a structure by a glossary id (`js/olsb/glossary.js`) or an SSB graph id (`ssb/content/`); never invent an id scheme.
+- **Anatomical references are existing ids.** Refer to a structure by a glossary id (`js/oksat/glossary.js`); never invent an id scheme.
 - **Figures are scenes, not markup.** Change a figure in `js/diagrams/<id>.js`, then `bake` and `stamp-assets`; never hand-edit a baked block. Invented shapes and data are labelled schematic, and their clinical claims are the owner's to vet.
 - **Delegation:** `docs/delegation.md`. Escalate rather than make anatomy or owner calls.
 - **Commit messages: one short line, no trailers.** No `Co-Authored-By`, no session links, no model names. Owner preference; it overrides any tool's default attribution.

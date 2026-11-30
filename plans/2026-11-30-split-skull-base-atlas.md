@@ -1,13 +1,13 @@
 # Plan: move SSB + OLSB to `skflx/skull-base-atlas`
 
-- **Status**: Draft (awaiting owner go)
+- **Status**: Approved 2026-11-29 (owner go; D1–D6 confirmed)
 - **Created**: 2026-11-30
 - **Assigned**: Opus plans and owns git/GitHub; Gemini Neon (agy) does the file edits in phases 1–2
 
 ## 1. Objective
 
 SSB (`ssb.html`) and OLSB (`OLSB.html`) and everything only they use leave this repo for
-`skflx/skull-base-atlas` (public, empty, default branch `main`), where the owner develops them until they
+`skflx/skull-base-atlas` (public, default branch `main` = the phase 0 import), where the owner develops them until they
 are ready. The main site keeps only what it serves; its CI, tools and docs lose every SSB/OLSB branch.
 Open SSB/OLSB issues move with the code.
 
@@ -55,9 +55,9 @@ pointer described in D2), and its CI passes; the six issues live in the atlas re
 
 ### Phase 0 — Opus: verbatim import (no edits)
 - [ ] `rsync` the Moves + Copied rows into `skull-base-atlas/` at the same paths; commit
-      `Import SSB and OLSB from skflx.github.io@<sha>` on `claude/inspiring-volta-srg8gc`.
+      `Import SSB and OLSB from skflx.github.io@<sha>` on `main`. Done: `f665c38`, from `09c0975`; nothing moved has changed since.
 
-### Phase 1 — Neon, in `skull-base-atlas/` (mode `auto`): make it standalone
+### Phase 1 — Neon, in `skull-base-atlas/` on branch `standalone` (mode `auto`): make it standalone
 - [ ] `js/site.js`: drop the command palette (fetches `js/palette.js`, indexes the main site); keep theme toggle.
 - [ ] `tools/check-data.mjs`: keep only security (scoped to `ssb.html`, `OLSB.html`), stamps, SSB graph,
       lining meshes, OLSB dioramas/volume/truth, tbone header, openear, pipeline inputs, no-emails. Delete the rest
@@ -71,7 +71,10 @@ pointer described in D2), and its CI passes; the six issues live in the atlas re
 - [ ] Acceptance: `node tools/stamp-assets.mjs` clean, `node tools/check-data.mjs` OK,
       `node tools/smoke-pages.mjs` OK, `node tools/test-ssb.mjs` passes (report any failure, don't paper over it).
 
-### Phase 2 — Neon, in `skflx.github.io/` (mode `auto`): debloat
+### Phase 2 — Neon, in `skflx.github.io/` on branch `split-skull-base-atlas` (mode `auto`): debloat
+
+Goal: keep the site zippy. Every test, check, smoke entry and CI step that exists for SSB/OLSB goes
+(`test-ssb` moves; nothing here launches WebGL or loads three.js afterwards).
 - [ ] Delete every Moves row.
 - [ ] D2 glossary fork; D1 link removal in `js/oksat/learn.js`, `tools/atlas/anatomy.json` (+ `node tools/atlas.mjs` bake), and the 10-T14e case in `tools/test-oksat-learn.mjs`.
 - [ ] `tools/check-data.mjs`: delete `checkOlsb`, `checkOlsbVolume`, `checkOlsbTruth`, `checkSsb`,
@@ -79,7 +82,7 @@ pointer described in D2), and its CI passes; the six issues live in the atlas re
       `ssb.html`/`OLSB.html` in `SELF_CONTAINED`/`UNLISTED`, `OLSB_LINKERS` and the OLSB/ssb link rule
       (keep: only nothing links to `atlas.html` except as today). Remove helpers left unused.
 - [ ] `tools/stamp-assets.mjs`: delete the SSB module-graph section and `js/ssb/stamps.js` generation.
-- [ ] `tools/smoke-lib.mjs`: drop the SwiftShader/WebGL launch flags if nothing else needs WebGL;
+- [ ] `tools/smoke-lib.mjs`: drop the SwiftShader/WebGL launch flags and their comment (checked: no other page uses WebGL);
       `tools/smoke-pages.mjs`: drop the SSB/OLSB entries and `tboneRoutes`.
 - [ ] Docs: `AGENTS.md` (Architecture: delete SSB, OLSB, tbone sections; the Atlas and Other-pages lines;
       one line under "sk.oto wiki"-style: "SSB and OLSB are developed in `skflx/skull-base-atlas`"),
@@ -88,19 +91,20 @@ pointer described in D2), and its CI passes; the six issues live in the atlas re
       `js/vendor/README.md`, `plans/README.md`, `plans/2026-11-02-ear-anatomy-guide.md`,
       `plans/2026-11-23-iac-anatomy-guide.md`, `plans/iac-briefs/imaging.md`, `plans/iac-figures/README.md`,
       both `ATTRIBUTION.md` (D4). `ascii3d.js`'s "three.js renderer" comment: confirm it loads no three.js; leave code alone.
-- [ ] Acceptance: `grep -rniE 'ssb|olsb|tbone|openear|three-0' --exclude-dir=.git --exclude-dir=node_modules .`
+- [ ] Acceptance: `grep -rniE 'ssb|olsb|\btbone|openear|three-0' --exclude-dir=.git --exclude-dir=node_modules .`
       returns only D2's reunification line, D4's attribution lines, and the AGENTS.md pointer; then every command
       in AGENTS.md "Verify before pushing" passes.
 
 ### Phase 3 — Opus: review, git, GitHub
 - [ ] Review both diffs against this plan; publish the agy review artifact; **hold for owner OK**.
-- [ ] Push both branches; draft PR in each (main PR `Closes` nothing; references #421).
-- [ ] Issue migration (REST only: transfer needs GraphQL, which this environment refuses). For each of
+- [x] Push both branches; draft PR in each (atlas: `standalone` → `main`; main: `split-skull-base-atlas` → `master`) (main PR `Closes` nothing; references #421).
+- [x] Issue migration (REST only: transfer needs GraphQL, which this environment refuses). For each of
       **#421, #410, #301, #296, #266, #244**: create labels in the atlas repo; create the issue there with the
       same title and labels, body prefixed `Moved from skflx/skflx.github.io#N`, existing comments appended
       with author and date; then comment the new link on the original and close it `not_planned`.
       Stay: #412–#423 (vetting; #420 Atlas stays per D6), quiz prep, #321.
-- [ ] Repoint plan/doc references to the moved issue numbers in the atlas repo.
+- [x] Repoint plan/doc references to the moved issue numbers in the atlas repo.
+      Moved: #244→atlas#1, #266→#2, #296→#3, #301→#4, #410→#5, #421→#6.
 
 ## 5. Risks
 

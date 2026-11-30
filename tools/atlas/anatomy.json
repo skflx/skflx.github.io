@@ -1,11 +1,11 @@
 {
   "_note": "Opus draft (2E, #190): schematic adult hemisection, owner vets every bake (D4, #199). Landmarks and sources: docs/atlas.md, Sources.",
-  "_frame": "px = 340 - 3.2*a, py = 404 - 3.2*s; a, s = mm anterior, superior of the sella centre (Frankfort horizontal at s = -20). Temporal bone in the OLSB frame (js/olsb/volume.js: y anterior, z superior of the oval window), oval window at a = -23, s = -24.",
+  "_frame": "px = 340 - 3.2*a, py = 404 - 3.2*s; a, s = mm anterior, superior of the sella centre (Frankfort horizontal at s = -20). Temporal bone frame (y anterior, z superior of the oval window), oval window at a = -23, s = -24.",
   "viewBox": [0, 0, 760, 1040],
   "groups": {
-    "lsb":       { "sub": "otology", "href": "OLSB.html#m=3d", "ariaLabel": "Temporal bone and lateral skull base", "interactive": true },
+    "lsb":       { "sub": "otology", "href": null, "ariaLabel": "Temporal bone and lateral skull base", "interactive": true },
     "cn7":       { "sub": "otology", "href": null, "ariaLabel": "Facial nerve, brainstem to face", "interactive": true },
-    "asb":       { "sub": "rhinology", "href": "ssb.html", "ariaLabel": "Sinuses and anterior skull base", "interactive": true },
+    "asb":       { "sub": "rhinology", "href": null, "ariaLabel": "Sinuses and anterior skull base", "interactive": true },
     "pharynx":   { "sub": "pediatrics", "href": null, "ariaLabel": "Pharynx: adenoid, palate, tonsil", "interactive": true },
     "oral":      { "sub": "hn_onc", "href": null, "ariaLabel": "Oral cavity", "interactive": true },
     "larynx":    { "sub": "laryngology", "href": null, "ariaLabel": "Larynx and trachea", "interactive": true },

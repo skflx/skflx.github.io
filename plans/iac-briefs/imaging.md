@@ -14,7 +14,7 @@
   [HCA3] → jugular bulb height under the canal [K2] → vestibular aqueduct (≤ the posterior canal's width,
   < 1.5 mm) [K9] → petrous apex pneumatization [K31]. → bony cochlear nerve canal (< 1.4 mm) [G6].
 - **Figure:** `hotspot` with raster frames, UW axial 29, 32, 36 and coronal 14, 16 (`images/oksat/iac-anatomy/ct/…`
-  from I1.3; each frame written with `regions: []`, then filled by `python -I tools/tbone-pipeline/slices.py --guide iac-anatomy` and checked with `--check`; never hand-place a region), explore and find. Caption credits "UW CT temporal bone module,
+  from I1.3; each frame written with `regions: []`, then filled by the temporal-bone slice generator (`--guide iac-anatomy`) and checked with `--check`; never hand-place a region), explore and find. Caption credits "UW CT temporal bone module,
   University of Washington Department of Radiology".
 - **Checks:** (1) "Upper limit of a normal vestibular aqueduct on axial CT?" → no wider than the posterior
   canal, < 1.5 mm. (2) "Two CT measurements to make before implanting a deaf child?" → IAC calibre and the

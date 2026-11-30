@@ -11,7 +11,6 @@ says **ASK THE OWNER** (§7). Companion docs: `docs/verification.md` (how to pro
 | A new tool or utility page | `css/site.css` + a page `<style>` on its tokens | `js/theme-boot.js` in `<head>`, `js/site.js` at the end, logic in `js/<page>.js` | `cpt-search.html` |
 | A page that must work fully offline | as above; **zero remote requests**, CSP with no remote origin | as above | `airway-jeopardy.html` |
 | An OKSAT page | `css/oksat.css` (+ `css/oksat-learn.css` for the learning viewer) | `js/theme-boot.js` + the `js/oksat/*.js` stack; React and htm from `js/vendor/` on the question viewer only | `oksat.html`, `oksat-study.html`, `oksat-learn.html` |
-| A page with an ES-module graph (3D) | `css/site.css` + `css/<page>.css` (its `--<page>-*` tokens) | `js/theme-boot.js` in `<head>`, `js/site.js` at the end, and **one** `<script type="module" src="js/<page>/main.js">`; three.js only from `js/vendor/three-<version>/` | `ssb.html` |
 
 Every new page also gets: the CSP `<meta>` from its closest precedent,
 `<link rel="icon" href="images/favicon.svg">`, stamped asset references
@@ -42,8 +41,8 @@ A stub is allowed only if the owner says a URL was shared somewhere it cannot be
 
 ## 3. localStorage keys
 
-Namespaces: `sk_*` (site chrome), `oksat:*` (OKSAT), `ssb:*` (SSB). OKSAT persistence goes through
-`window.OKSATStore` (`js/oksat/store.js`); SSB's through the guarded adapter in `js/ssb/state.js`.
+Namespaces: `sk_*` (site chrome), `oksat:*` (OKSAT). OKSAT persistence goes through
+`window.OKSATStore` (`js/oksat/store.js`).
 Every read and write is guarded; a storage failure is a no-op, never an exception. The hub offers
 Export and Import of every `oksat:*` key as one JSON file, validated before anything is written.
 
@@ -65,7 +64,6 @@ Key registry (`<rev>` = namespace code, `<slug>` = module, `<guide>` = guide slu
 | `oksat:srs:<slug>:<rev>` | `js/oksat/engine.js` | Leitner boxes |
 | `oksat:cmastery:<slug>:<rev>` | `js/oksat/store.js` (written by the engine) | concept mastery; the hub's Weak concepts list |
 | `oksat:learn:<guide>:<rev>` | `js/oksat/store.js` (`getLearn`/`saveLearn`), written by `js/oksat/learn.js` | guide record: sections done, grades, inline module answers, reading mode. Never a module's own progress |
-| `ssb:prefs` | `js/ssb/state.js` | SSB depth tier as `{v:1, tier}`; written only on an explicit pick, never from a shared link |
 | `cpt-history`, `cpt-analytics` | `js/cpt-search.js` | recent searches and counts; predate the namespaces |
 | `sk_search_recent` | `js/search.js` | the last few queries opened from `search.html`, with scope and hit count; this browser only |
 
@@ -153,13 +151,11 @@ add an image, an SVG library or a canvas. One scene file per figure in `js/diagr
 
 Unfinished work is listed, not hidden: `draft: true` on the OKSAT guide or module entry (hub badge
 plus a notice on its entry page), or a visible "Draft" notice on the entry page of any other new page
-or tool. `unlisted` is for pages the owner wants unreachable (OLSB, SSB, atlas), not for work in
+or tool. `unlisted` is for pages the owner wants unreachable (`atlas.html`), not for work in
 progress. Removing `draft` is the owner's call.
 
 **Live** means listed with a Draft notice. **Vetted** means its claims are verified by the owner, page by
 page, as the owner reads them; a page goes from live to vetted without waiting for the rest of the site.
-**Frozen** (SSB and OLSB, owner 2026-11-29): bug fixes, deletions and vetting edits only; the target is
-`plans/2026-11-29-ssb-olsb-unify.md`. SSB's Scope stage is on hold and says so on the page.
 
 ## 10. Settled owner decisions
 
@@ -174,7 +170,6 @@ page, as the owner reads them; a page goes from live to vetted without waiting f
 
 ## 11. Open data we may commit
 
-- **OpenEar (CC BY 4.0).** Derived data (resampled, cropped) may be committed with the attribution line in `tbone/LICENSE-data.md`. Raw archives, NRRD and DICOM files, and donor metadata (sex, dates) are never committed. Owner, 2026-11-11; `plans/2026-11-04-tbone-sources.md`.
 - **Author names and e-mail addresses.** Author names may appear in the tree and in git history; history is not rewritten. E-mail addresses may not: `checkNoEmails` in `tools/check-data.mjs` fails on any in tracked text (`docs/security.md`). Owner, 2026-11-11.
 
 ## 12. Open decisions awaiting the owner

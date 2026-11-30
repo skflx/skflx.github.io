@@ -103,10 +103,9 @@ the flashcard deck.
   element with `data-g="<glossary id>"`. Labels sit in `<g data-label="1">` and
   hide in find mode. Raster frames (`.png`, `.jpg`, `.webp`) take
   `regions: [{g, poly}]`, `poly` a flat list of ≥ 3 x,y pairs in 0–100 percent.
-  Find mode needs ≥ 3 regions per frame. The ear-anatomy CT frames are generated:
-  `tools/tbone-pipeline/slices.py` writes their regions from UW label tips
-  (one pointer region per tip, not a segmentation); change them by rerunning it.
-  `g` must be a glossary id (`js/olsb/glossary.js`).
+  Find mode needs ≥ 3 regions per frame. The ear-anatomy CT frames are generated
+  from UW label tips (one pointer region per tip, not a segmentation).
+  `g` must be a glossary id (`js/oksat/glossary.js`; forked from OLSB's glossary and merged back on reunification).
 - **`layers`**: one `base` plus ≥ 2 overlays of identical size, each with a
   unique `id` and a `label` read in an `aria-live` caption.
 - **`neighbors`**: `dirs` ⊆ `sup, inf, ant, post, lat, med`; defaults to every

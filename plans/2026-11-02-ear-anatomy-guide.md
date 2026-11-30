@@ -20,7 +20,7 @@ It follows the existing OKSAT pattern (`docs/authoring-oksat-guide.md`): **teach
 sections with predict-then-reveal prompts), **then test** (module questions answered in place and
 drilled by concept), **then review** (the module's Leitner schedule). It adapts that pattern for
 anatomy and visual learning with four new guide block types and purpose-drawn SVG figures. It does
-not link to `OLSB.html` (D6).
+not link to external 3D viewers (D6).
 
 Second guide after `ar-crs-aerd`, so `tools/lint-oksat-guide.mjs` is built alongside it
 (`docs/oksat-learn-roadmap.md` §2).
@@ -33,8 +33,8 @@ Second guide after `ar-crs-aerd`, so `tools/lint-oksat-guide.mjs` is built along
 | D2 | Hosted in this repo; repo conventions govern (`AGENTS.md`, `docs/decisions.md`). |
 | D3 | **Order: external to internal, transcanal, woven.** Auricle → EAC → TM → tympanic cavity → ossicles → spaces → ET → mastoid → petrous apex. Each nerve, vessel and embryologic origin is taught where the reader first meets it; one consolidation chapter at the end gathers the systems. |
 | D4 | **Interactives: four lightweight block types** added to `js/oksat/learn.js` (§4.2): `hotspot`, `layers`, `neighbors`, `sequence`. Spatial and cut-plane work is carried by multi-frame SVG `hotspot` and `layers` blocks. No 3D in this guide; better 3D modelling is a separate later project. |
-| D5 | **One registry.** `js/olsb/glossary.js` is extended to carry every structure the guide names (auricle, EAC, vessels, nerves, ET, petrous apex). Guide blocks read it. No second ontology. |
-| D6 | **No link to OLSB** (owner, 2026-11-02, reversing the draft's amendment of plan 2026-10-28 D7). OLSB is a test bed for 3D anatomy, not a study source yet; 2026-10-28 D7 stands unchanged. The OLSB link design is parked in Appendix A; revisit when the owner declares OLSB complete. Reading its glossary as a data file (D5) is not a link. |
+| D5 | **One registry.** `js/oksat/glossary.js` is extended to carry every structure the guide names (auricle, EAC, vessels, nerves, ET, petrous apex). Guide blocks read it. No second ontology. |
+| D6 | **No link to 3D viewers** (owner, 2026-11-02, reversing the draft's amendment of plan 2026-10-28 D7). Reading the anatomy glossary as a data file (D5) is not a link. |
 | D7 | Subspecialty = **otology** (`#2F6E6A`). |
 | D8 | **Unlisted for now.** The guide is registered but hidden from the hub (`unlisted: true`, §4.1). |
 | D9 | **Figures: own SVG for everything not publicly postable.** Drive figures are drawing references only: pulled into a session scratchpad, never committed. An open-license image is used instead of an SVG only when it shows the same view and the same teaching points as the Drive figure; it is vendored with its license and attribution. SVGs ship as first teaching drafts and are refined iteratively later. |
@@ -59,7 +59,7 @@ block types, validation, hub flag, lint. Sonnet ∥ Argon review each wave. Owne
 | ID | Title | Model | Depends | Touch (indicative) | Accept |
 |---|---|---|---|---|---|
 | W0.1 | Land this spec; note D6 under 2026-10-28 D7; index in `plans/README.md` | Opus | — | `plans/` | `check-data` |
-| W0.2 | Glossary extension data: new ids, `rel`, `syn`, `supply`, `origin` (§4.4, §7) | Opus | W0.1 | `js/olsb/glossary.js` | `check-data` (OLSB geometry vs `rel` still passes) |
+| W0.2 | Glossary extension data: new ids, `rel`, `syn`, `supply`, `origin` (§4.4, §7) | Opus | W0.1 | `js/oksat/glossary.js` | `check-data` passes |
 | W0.3 | Pin block contracts and test cases (§4.2) | Opus | W0.1 | this spec | review |
 | W0.4 | Figure references: pull Drive figures to a scratchpad (never committed); visual check of *verify* rows; open-license search per figure (same view and teaching points only, §4.5) | Opus | W0.1 | this spec (§6 table) | §6 records per figure: SVG or a named open-license file with license |
 | W1.1 | Block types `hotspot`, `layers`, `neighbors`, `sequence` in the viewer | Haiku | W0.3 | `js/oksat/learn.js`, `css/oksat-learn.css`, `oksat-learn.html` | `test-oksat-learn.mjs` new cases pass; `smoke-pages` |
@@ -120,10 +120,9 @@ are used unchanged.
 - **Section tally.** Graded blocks count in the section's graded/total tally beside `check` prompts.
   They are not added to the flashcard deck.
 - **Glossary.** Only when a rendered chapter contains `hotspot` or `neighbors` does the viewer load
-  `js/olsb/glossary.js`, through the existing `inject(src, 'OLSB')` path, once per page, and keep
-  `OLSB.glossary`. Relations = each entry's `rel` plus every reverse, deduplicated: the same
-  algorithm as `buildRelations` in `js/olsb/main.js`, reimplemented in `learn.js` (no import from
-  OLSB code). Glossary text (`name`, `syn`, `note`) reaches the DOM as `textContent` only, with no
+  `js/oksat/glossary.js`, through the existing `inject(src, 'OKSAT_ANATOMY')` path, once per page, and keep
+  `OKSAT_ANATOMY.glossary`. Relations = each entry's `rel` plus every reverse, deduplicated,
+  implemented in `learn.js`. Glossary text (`name`, `syn`, `note`) reaches the DOM as `textContent` only, with no
   inline markup and no term marking.
 - **No `innerHTML`.** Every node is built with the existing DOM helpers. Strings from the chapter go
   through `inline()` (`q`, `cap`, `label`, `items`), as other blocks' strings do.
@@ -241,7 +240,7 @@ are used unchanged.
 8. **Attribution** (§4.5). For each slug in `ATTRIBUTED = ['ear-anatomy']`, every non-SVG file under
    `images/oksat/<slug>/` (recursive, excluding `ATTRIBUTION.md`) appears by relative path in
    `images/oksat/<slug>/ATTRIBUTION.md`.
-9. **Glossary** loads with the existing `loadWindow` (`window.OLSB.glossary`).
+9. **Glossary** loads with the existing `loadWindow` (`window.OKSAT_ANATOMY.glossary`).
 10. **Fixtures without files.** The validators are functions. A self-test runs synthetic good and bad
     blocks through them, with an injected file-exists/file-text lookup, and reports one PASS line
     ("guide block validators reject the W0.3 bad fixtures"). Bad fixtures, at least one each: unknown
@@ -254,7 +253,7 @@ are used unchanged.
 
 The fixture guide `fx-anat` (one chapter, one section per case) is served by Playwright route
 interception, with the manifest extended in-route and SVGs served from strings. No fixture file is
-written into the repo. The real `js/olsb/glossary.js` is used, so expected names come from it at test
+written into the repo. The real `js/oksat/glossary.js` is used, so expected names come from it at test
 time.
 
 | # | Case | Expect |
@@ -270,20 +269,11 @@ time.
 | T9 | sequence | Initial DOM order ≠ authored; reorder with Move buttons → "Check order" → stored 3; a second block checked unchanged from its shuffle gives a grade < 3 that matches the positions rule |
 | T10 | tally | A section with 1 check + 1 neighbors + 1 sequence shows a total of 3; grading one makes it 1 / 3 |
 
-### 4.3 OLSB deep links — parked (D6; see Appendix A)
+### 4.3 3D deep links — parked (D6)
 
-Not used while OLSB is unlisted. The table below is kept for Appendix A.
+Not used.
 
-| View | Hash | Use in guide |
-|---|---|---|
-| Surgical lateral, tympanoplasty tour | `#d=lateral&p=tympanoplasty&s=<n>` | EAC, flap, annulus, chorda at the posterosuperior annulus |
-| Surgical lateral, mastoidectomy tour | `#d=lateral&p=mastoidectomy&s=<n>` | Landmark sequence, facial recess |
-| Medial wall, reading tour | `#d=medial&p=reading&s=<n>` | Medial wall stack, retrotympanum, anterior wall |
-| Axial posterior tympanum | `#d=axial&p=posterior&s=<n>` | Facial recess vs sinus tympani, three lines of sight |
-| Coronal attic | `#d=coronal&p=attic&s=<n>` | Compartment widths, scutum, Prussak space |
-| 3D model | `#m=3d&s=<step>` or `#m=3d&st=&L=&cut=&cam=` | Walk the cavity; cut planes matched to CT |
-
-### 4.4 Glossary extension (`js/olsb/glossary.js`)
+### 4.4 Glossary extension (`js/oksat/glossary.js`)
 
 - New optional fields per entry: `syn: [string]` (synonyms and eponyms), `supply: {n: [id], a: [id]}`
   (nerve and arterial supply; ids in the glossary), `origin: [code]`, an array because many structures
@@ -291,7 +281,6 @@ Not used while OLSB is unlisted. The table below is kept for Appendix A.
   `otic`, `mesenchyme` (W0.2).
 - Ids are never renamed. New ids follow the file's existing short lowercase style.
 - `rel` keeps its meaning ("X lies <dir> to this"); write each pair once.
-- New ids that OLSB does not draw are allowed; the geometry check covers drawn pairs only.
 - Draft content; owner verifies (`docs/decisions.md` §7).
 
 ### 4.5 Figures and the listing gate
@@ -749,7 +738,7 @@ subject; the owner approves the figure list per chapter before that chapter's SV
 
 ## 7. Glossary extension (W0.2 input)
 
-Reuse existing OLSB ids where they exist: `eac`, `tm`, `flaccida`, `annulus`, `scutum`, `prussak`,
+Reuse existing glossary ids where they exist: `eac`, `tm`, `flaccida`, `annulus`, `scutum`, `prussak`,
 `lmf`, `cog`, `aer`, `epitympanum`, `mesotympanum`, `hypotympanum`, `protympanum`, `retrotympanum`,
 `promontory`, `ow`, `rw`, `ponticulus`, `subiculum`, `sinustymp`, `recess`, `buttress`, `pyramid`,
 `styloid`, `cochleariform`, `tensor`, `stapedius`, `et`, `malleus`, `incus`, `stapes`, `isj`,
@@ -871,12 +860,3 @@ teaching.
 | W4 | Read the three appraisal cards against their pulled sources |
 | Each content wave | Vet that wave's SVGs against their Drive references |
 | W6 | Decide listing |
-
-## Appendix A — Parked: OLSB links
-
-Revisit trigger: the owner declares OLSB complete as a study source. Then: add an `olsb` link-card
-block (`label`, `href`, `task`; no iframe; `check-data` fails a hash whose diorama, tour or step does
-not exist), amend plan 2026-10-28 D7, and map sections to the §4.3 views (EAC and annulus →
-tympanoplasty tour; landmark sequence and facial recess → mastoidectomy tour; medial wall and
-retrotympanum → medial reading tour; facial recess vs sinus tympani → axial posterior tympanum;
-attic → coronal attic; CT cut planes → 3D model).

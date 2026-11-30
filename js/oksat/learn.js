@@ -607,7 +607,7 @@
     /* ============================================================
        Anatomy blocks: hotspot, layers, neighbors, sequence
        Contracts: plans/2026-11-02-ear-anatomy-guide.md section 4.2.
-       Glossary ids come from js/olsb/glossary.js, loaded once per page
+       Glossary ids come from js/oksat/glossary.js, loaded once per page
        through inject(); nothing from that file or from the guide reaches
        innerHTML. Graded blocks store their grade at rec.checks, like check.
        ============================================================ */
@@ -647,8 +647,7 @@
         return out;
     }
 
-    /* Relations: each entry's rel plus every reverse, deduplicated. The same rule as
-       buildRelations in js/olsb/main.js, reimplemented here (no import from OLSB code). */
+    /* Relations: each entry's rel plus every reverse, deduplicated. */
     function relationsOf(G) {
         const R = {};
         const add = (a, d, b) => {
@@ -672,7 +671,7 @@
     let glossaryP = null;
     function glossary() {
         if (!glossaryP) {
-            glossaryP = enqueue('js/olsb/glossary.js', 'OLSB').then((o) => {
+            glossaryP = enqueue('js/oksat/glossary.js', 'OKSAT_ANATOMY').then((o) => {
                 if (!o || !o.glossary) throw new Error('no glossary');
                 return { G: o.glossary, R: relationsOf(o.glossary) };
             }).catch((e) => { glossaryP = null; throw e; });
@@ -916,14 +915,6 @@
                     dl.appendChild(dd);
                 });
                 panel.appendChild(dl);
-                /* Only a plain glossary id reaches the href; OLSB selects it, nothing is rendered from it. */
-                if (/^[a-z0-9_-]+$/i.test(st.sel)) {
-                    const three = document.createElement('a');
-                    three.className = 'lr-hs-3d';
-                    three.textContent = 'Open in 3D model';
-                    three.href = 'OLSB.html#m=3d&sel=' + encodeURIComponent(st.sel);
-                    panel.appendChild(three);
-                }
             }
             function paintFind() {
                 const rd = st.round;
