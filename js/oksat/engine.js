@@ -582,8 +582,8 @@
     const [scrub, setScrub] = useState(null);
     if (!item) {
       return html`
-        <div className="fade-up" style=${{ textAlign: 'center', padding: '3rem 0', color: C.textMuted }}>
-          <p style=${{ marginBottom: '1.25rem' }}>No questions here.</p>
+        <div className="ok-empty fade-up">
+          <p>No questions here.</p>
           <button className="ok-btn" onClick=${onHome}><${Home} size=${14} /><span className="display-font">Menu</span></button>
         </div>`;
     }
@@ -626,12 +626,12 @@
 
     return html`
       <div className="fade-up">
-        <div style=${{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-          <button onClick=${onHome} style=${{ display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.85rem', background: 'none', border: 'none', color: C.textMuted }}>
-            <${Home} size=${14} /><span className="display-font" style=${{ letterSpacing: '0.01em', fontWeight: 500 }}>Menu</span>
+        <div className="ok-item-top">
+          <button className="ok-item-home" onClick=${onHome}>
+            <${Home} size=${14} /><span className="display-font ok-item-home-label">Menu</span>
           </button>
-          <div className="display-font" style=${{ fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.textFaint, display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-            ${item.difficulty ? html`<span style=${{ color: C.ochre }}>${item.difficulty}</span>` : null}
+          <div className="display-font ok-item-meta">
+            ${item.difficulty ? html`<span className="ok-ochre">${item.difficulty}</span>` : null}
             ${conceptFilter ? html`<span>Filter · ${filterConcept ? filterConcept.label : conceptFilter}</span>` : html`<span>Question ${currentIdx + 1} of ${total}</span>`}
             <button className="ok-keys-btn" onClick=${onKeys} aria-expanded=${!!keysOpen} aria-controls="ok-keys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
           </div>
@@ -639,18 +639,18 @@
         ${keysOpen ? html`<${KeySheet} />` : null}
 
         ${conceptFilter ? html`
-          <div className="fade-up" style=${{ marginBottom: '1rem', padding: '0.5rem 0.75rem', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.85rem', ...bannerStyle }}>
-            <div style=${{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div className="ok-filter-banner fade-up" style=${bannerStyle}>
+            <div className="ok-row-sm">
               <${Filter} size=${12} />
-              <span className="ui-font" style=${{ fontWeight: 500 }}>Showing ${total} of ${globalTotal}${filterConcept ? ' · ' + filterConcept.label : ''}</span>
+              <span className="ui-font ok-filter-banner-text">Showing ${total} of ${globalTotal}${filterConcept ? ' · ' + filterConcept.label : ''}</span>
             </div>
-            <button onClick=${() => setConceptFilter(null)} aria-label="Clear filter" style=${{ background: 'none', border: 'none', color: 'inherit' }}><${X} size=${14} /></button>
+            <button className="ok-filter-clear" onClick=${() => setConceptFilter(null)} aria-label="Clear filter"><${X} size=${14} /></button>
           </div>` : null}
 
-        ${item.section ? html`<div className="ui-font" style=${{ fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.textFaint, marginBottom: '0.5rem' }}>${item.section}</div>` : null}
+        ${item.section ? html`<div className="ui-font ok-item-section">${item.section}</div>` : null}
 
         ${item.concepts.length ? html`
-          <div style=${{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.25rem' }}>
+          <div className="ok-item-chips">
             ${item.concepts.map((cId) => {
               const c = CONCEPTS[cId]; if (!c) return null;
               const d = DOMAINS[c.domain]; if (!d) return null;
@@ -658,35 +658,35 @@
             })}
           </div>` : null}
 
-        <div className="ok-card" style=${{ padding: '1.5rem', marginBottom: '1.25rem' }}>
-          <p className="display-font" style=${{ fontSize: 'clamp(1.15rem,3.2vw,1.4rem)', lineHeight: 1.35, color: C.text }}>${renderText(item.stem)}</p>
-          ${item.image ? html`<div style=${{ marginTop: '1rem' }}><img src=${item.image} alt=${item.imageAlt || ''} style=${{ maxWidth: '100%', borderRadius: '10px', border: '1px solid ' + C.borderSoft }} /></div>` : null}
+        <div className="ok-card ok-stem-card">
+          <p className="display-font ok-stem">${renderText(item.stem)}</p>
+          ${item.image ? html`<div className="ok-stem-img-wrap"><img className="ok-item-img" src=${item.image} alt=${item.imageAlt || ''} /></div>` : null}
 
           ${atGate ? html`
-            <div className="fade-up" style=${{ marginTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-              <p className="ui-font" style=${{ fontSize: '0.82rem', lineHeight: 1.5, color: C.textMuted }}>Work out your answer from memory first, then reveal it — or open the choices if you'd rather pick.</p>
+            <div className="ok-gate fade-up">
+              <p className="ui-font ok-gate-hint">Work out your answer from memory first, then reveal it — or open the choices if you'd rather pick.</p>
               <button className="ok-btn ok-btn--primary ok-btn--block" onClick=${onReveal}>
                 <${Eye} size=${15} /><span className="display-font ok-btn-label">Reveal answer</span>
               </button>
               <button className="ok-btn ok-btn--block" onClick=${onShowChoices}>
-                <${Layers} size=${15} style=${{ color: C.ochre }} /><span className="display-font ok-btn-label">Show the choices</span>
+                <${Layers} size=${15} className="ok-ochre" /><span className="display-font ok-btn-label">Show the choices</span>
               </button>
             </div>` : null}
 
           ${isRecall && !revealed && !answered ? html`
-            <div style=${{ marginTop: '1.5rem' }}>
+            <div className="ok-recall-block">
               <button className="ok-btn ok-btn--primary ok-btn--block" onClick=${onReveal}>
                 <${Eye} size=${15} /><span className="display-font ok-btn-label">Reveal answer</span>
               </button>
             </div>` : null}
 
           ${showRecallBlock ? html`
-            <div className="fade-up" style=${{ marginTop: '1.5rem' }}>
-              <div className="display-font" style=${{ fontSize: '11px', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '0.5rem', color: C.accent, fontWeight: 600 }}>Answer</div>
-              <div style=${{ padding: '1rem', borderRadius: '10px', lineHeight: 1.6, backgroundColor: C.bg, border: '1px solid ' + C.borderSoft, borderLeft: '3px solid ' + C.accent, color: C.text, fontSize: '16px' }}>${renderText(revealAnswerText)}</div>
+            <div className="ok-recall-block fade-up">
+              <div className="display-font ok-recall-label">Answer</div>
+              <div className="ok-recall-answer">${renderText(revealAnswerText)}</div>
               ${!answered ? html`
-                <div style=${{ marginTop: '0.85rem' }}>
-                  <div className="display-font ok-eyebrow" style=${{ marginBottom: '0.45rem' }}>Did you know it?</div>
+                <div className="ok-recall-prompt">
+                  <div className="display-font ok-eyebrow ok-recall-prompt-label">Did you know it?</div>
                   <div className="ok-grades">
                     ${RECALL_GRADES.map((g, i) => {
                       const picked = pendingValue === g.id;
@@ -702,7 +702,7 @@
             </div>` : null}
 
           ${showOptions ? html`
-            <div role="radiogroup" aria-label="Answer options" style=${{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1.5rem' }}>
+            <div className="ok-options" role="radiogroup" aria-label="Answer options">
               ${item.options.length ? item.options.map((opt) => {
                 const isPending = !answered && pendingValue === opt.id;
                 const isSelected = answer === opt.id || isPending;
@@ -715,92 +715,92 @@
                 else if (answered) { bg = C.bg; tc = C.textMuted; }
                 else if (isPending) { bd = C.accent; lc = C.accent; }
                 return html`
-                  <button key=${opt.id} role="radio" aria-checked=${isSelected} onClick=${() => onSelect(opt.id)} disabled=${answered}
-                          style=${{ width: '100%', textAlign: 'left', padding: '0.85rem', borderRadius: '10px', display: 'flex', alignItems: 'flex-start', gap: '0.75rem', backgroundColor: bg, border: '1px solid ' + bd, borderLeft: '3px solid ' + lc, color: tc, cursor: answered ? 'default' : 'pointer', transition: 'all 0.15s' }}>
-                    <div className="display-font" style=${{ fontSize: '0.85rem', flexShrink: 0, width: '1.25rem', color: showAsCorrect ? C.correct : showAsIncorrect ? C.incorrect : isPending ? C.accent : C.textMuted, fontWeight: 600 }}>${String(opt.id).toUpperCase()}</div>
-                    <div style=${{ flex: 1, lineHeight: 1.4, fontSize: '15px' }}>${opt.text}</div>
-                    ${showAsCorrect ? html`<${Check} size=${16} style=${{ color: C.correct, flexShrink: 0, marginTop: '2px' }} />` : null}
-                    ${showAsIncorrect ? html`<${X} size=${16} style=${{ color: C.incorrect, flexShrink: 0, marginTop: '2px' }} />` : null}
+                  <button key=${opt.id} className="ok-option" role="radio" aria-checked=${isSelected} onClick=${() => onSelect(opt.id)} disabled=${answered}
+                          style=${{ backgroundColor: bg, borderColor: bd, borderLeftColor: lc, color: tc }}>
+                    <div className="display-font ok-option-id" style=${{ color: showAsCorrect ? C.correct : showAsIncorrect ? C.incorrect : isPending ? C.accent : C.textMuted }}>${String(opt.id).toUpperCase()}</div>
+                    <div className="ok-option-text">${opt.text}</div>
+                    ${showAsCorrect ? html`<${Check} size=${16} className="ok-option-icon ok-correct" />` : null}
+                    ${showAsIncorrect ? html`<${X} size=${16} className="ok-option-icon ok-incorrect" />` : null}
                   </button>`;
-              }) : html`<p style=${{ color: C.textFaint, fontStyle: 'italic', fontSize: '0.9rem' }}>No options provided for this question.</p>`}
+              }) : html`<p className="ok-options-empty">No options provided for this question.</p>`}
               ${lockBar}
             </div>` : null}
         </div>
 
         ${answered ? html`
-          <div className="fade-up" aria-live="polite" style=${{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
-            <div style=${{ padding: '1.25rem', borderRadius: '4px', backgroundColor: fbTint, border: '1px solid ' + C.borderSoft, borderLeft: '3px solid ' + fbColor }}>
-              <div style=${{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+          <div className="ok-feedback-stack fade-up" aria-live="polite">
+            <div className="ok-feedback" style=${{ backgroundColor: fbTint, borderLeftColor: fbColor }}>
+              <div className="ok-feedback-head">
                 ${recallGrade
-                  ? html`<${React.Fragment}>${recallGrade.correct === null ? null : html`<${passLike ? Check : X} size=${16} style=${{ color: C[recallGrade.color] }} />`}<span className="display-font" style=${{ fontSize: '0.85rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C[recallGrade.color], fontWeight: 600 }}>${recallGrade.label}</span></${React.Fragment}>`
+                  ? html`<${React.Fragment}>${recallGrade.correct === null ? null : html`<${passLike ? Check : X} size=${16} style=${{ color: C[recallGrade.color] }} />`}<span className="display-font ok-feedback-verdict" style=${{ color: C[recallGrade.color] }}>${recallGrade.label}</span></${React.Fragment}>`
                   : isCorrect
-                  ? html`<${React.Fragment}><${Check} size=${16} style=${{ color: C.correct }} /><span className="display-font" style=${{ fontSize: '0.85rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.correct, fontWeight: 600 }}>Correct</span><span style=${{ fontSize: '0.75rem', marginLeft: '0.25rem', color: C.textMuted }}>· with the choices</span></${React.Fragment}>`
-                  : html`<${React.Fragment}><${X} size=${16} style=${{ color: C.incorrect }} /><span className="display-font" style=${{ fontSize: '0.85rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.incorrect, fontWeight: 600 }}>Not Quite</span><span style=${{ fontSize: '0.75rem', marginLeft: '0.25rem', color: C.textMuted }}>· Answer: ${item.correct ? String(item.correct).toUpperCase() : '—'}</span></${React.Fragment}>`}
+                  ? html`<${React.Fragment}><${Check} size=${16} className="ok-correct" /><span className="display-font ok-feedback-verdict ok-correct">Correct</span><span className="ok-feedback-note">· with the choices</span></${React.Fragment}>`
+                  : html`<${React.Fragment}><${X} size=${16} className="ok-incorrect" /><span className="display-font ok-feedback-verdict ok-incorrect">Not Quite</span><span className="ok-feedback-note">· Answer: ${item.correct ? String(item.correct).toUpperCase() : '—'}</span></${React.Fragment}>`}
               </div>
               ${!answeredViaRecall && !isCorrect && item.distractorNotes && answer && item.distractorNotes[answer] ? html`
-                <div style=${{ marginBottom: '0.75rem', padding: '0.7rem 0.85rem', borderRadius: '10px', backgroundColor: C.bg, border: '1px solid ' + C.borderSoft, borderLeft: '3px solid ' + C.incorrect }}>
-                  <div className="ui-font" style=${{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.incorrect, fontWeight: 600, marginBottom: '0.3rem' }}>Your distractor · ${String(answer).toUpperCase()}</div>
-                  <p style=${{ lineHeight: 1.55, color: C.text, fontSize: '14.5px' }}>${renderText(item.distractorNotes[answer])}</p>
+                <div className="ok-distractor">
+                  <div className="ui-font ok-distractor-label">Your distractor · ${String(answer).toUpperCase()}</div>
+                  <p className="ok-distractor-body">${renderText(item.distractorNotes[answer])}</p>
                 </div>` : null}
-              <p style=${{ lineHeight: 1.6, color: C.text, fontSize: '15.5px' }}>${renderText(item.brief)}</p>
-              ${item.reference ? html`<p className="ui-font" style=${{ marginTop: '0.6rem', fontSize: '0.72rem', color: C.textFaint }}>${item.reference}</p>` : null}
+              <p className="ok-feedback-brief">${renderText(item.brief)}</p>
+              ${item.reference ? html`<p className="ui-font ok-feedback-ref">${item.reference}</p>` : null}
               ${(() => {
                 const links = (item.skoto || []).map((p) => ({ p, tag: null }))
                   .concat((item.options || []).filter((o) => o.skoto && o.id !== item.correct).map((o) => ({ p: o.skoto, tag: String(o.id).toUpperCase() })))
                   .filter((l) => skotoHref(l.p));
                 if (!links.length) return null;
-                return html`<div className="ui-font" style=${{ marginTop: '0.75rem', fontSize: '0.8rem', color: C.textMuted }}>
-                  <div style=${{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 600, marginBottom: '0.3rem' }}>In sk.oto</div>
-                  <ul style=${{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                    ${links.map((l) => html`<li key=${l.p}>${l.tag ? html`<span style=${{ fontWeight: 600 }}>${'Choice ' + l.tag + ': '}</span>` : null}<a href=${skotoHref(l.p)} target="_blank" rel="noopener" style=${{ color: C.accent }}>${skotoTitle(l.p)}</a></li>`)}
+                return html`<div className="ui-font ok-skoto-box">
+                  <div className="ok-skoto-head">In sk.oto</div>
+                  <ul className="ok-skoto-list">
+                    ${links.map((l) => html`<li key=${l.p}>${l.tag ? html`<span className="ok-skoto-tag">${'Choice ' + l.tag + ': '}</span>` : null}<a className="ok-skoto-link" href=${skotoHref(l.p)} target="_blank" rel="noopener">${skotoTitle(l.p)}</a></li>`)}
                   </ul>
                 </div>`;
               })()}
             </div>
 
             ${item.detailed ? html`
-              <button className="ok-btn ok-btn--block" onClick=${() => setShowDetailed(!showDetailed)} style=${{ justifyContent: 'space-between' }}>
-                <span style=${{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><${Sparkles} size=${14} style=${{ color: C.ochre }} /><span className="display-font ok-btn-label">${showDetailed ? 'Hide detailed explanation' : 'Read detailed explanation'}</span></span>
-                <${ChevronDown} size=${16} style=${{ color: C.textMuted, transform: showDetailed ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+              <button className="ok-btn ok-btn--block ok-btn--between" onClick=${() => setShowDetailed(!showDetailed)}>
+                <span className="ok-row-sm"><${Sparkles} size=${14} className="ok-ochre" /><span className="display-font ok-btn-label">${showDetailed ? 'Hide detailed explanation' : 'Read detailed explanation'}</span></span>
+                <${ChevronDown} size=${16} className="ok-detail-chev" style=${{ transform: showDetailed ? 'rotate(180deg)' : 'none' }} />
               </button>` : null}
             ${item.detailed && showDetailed ? html`
-              <div className="ok-card fade-up" style=${{ padding: '1.25rem' }}>
-                <p style=${{ lineHeight: 1.6, color: C.text, fontSize: '16px' }}>${renderText(item.detailed)}</p>
-                ${item.explanationImage ? html`<div style=${{ marginTop: '0.75rem' }}><img src=${item.explanationImage} alt=${item.explanationImageAlt || ''} style=${{ maxWidth: '100%', borderRadius: '10px', border: '1px solid ' + C.borderSoft }} /></div>` : null}
+              <div className="ok-card ok-card--pad fade-up">
+                <p className="ok-detail-body">${renderText(item.detailed)}</p>
+                ${item.explanationImage ? html`<div className="ok-detail-img-wrap"><img className="ok-item-img" src=${item.explanationImage} alt=${item.explanationImageAlt || ''} /></div>` : null}
               </div>` : null}
 
             ${relatedItems.length ? html`
-              <div className="ok-card" style=${{ padding: '1.25rem' }}>
-                <div style=${{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
-                  <${Layers} size=${14} style=${{ color: C.ochre }} /><span className="display-font" style=${{ fontSize: '0.72rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: C.textMuted, fontWeight: 500 }}>Explore Related</span>
+              <div className="ok-card ok-card--pad">
+                <div className="ok-related-head">
+                  <${Layers} size=${14} className="ok-ochre" /><span className="display-font ok-related-title">Explore Related</span>
                 </div>
-                <div style=${{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <div className="ok-related-list">
                   ${relatedItems.map((q) => {
                     const isAns = answeredSet.includes(q.id);
                     const wc = firstCorrect[q.id];
                     return html`
-                      <button key=${q.id} onClick=${() => onRelatedClick(q.id)} style=${{ width: '100%', textAlign: 'left', padding: '0.75rem', borderRadius: '10px', display: 'flex', alignItems: 'flex-start', gap: '0.75rem', backgroundColor: C.bg, border: '1px solid ' + C.borderSoft, color: C.text }}>
-                        <div style=${{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem', flexShrink: 0, marginTop: '0.1rem' }}>
-                          <div className="display-font" style=${{ fontSize: '10px', letterSpacing: '0.05em', textTransform: 'uppercase', color: C.ochre, fontWeight: 600 }}>${String(q.id).replace(/^q/i, 'Q')}</div>
-                          ${isAns ? (wc === true ? html`<${Check} size=${11} style=${{ color: C.correct }} />` : wc === null ? html`<span aria-label="partial" style=${{ width: '7px', height: '7px', borderRadius: '50%', border: '1.5px solid ' + C.accent }}></span>` : html`<${X} size=${11} style=${{ color: C.incorrect }} />`) : null}
+                      <button key=${q.id} className="ok-related-item" onClick=${() => onRelatedClick(q.id)}>
+                        <div className="ok-related-badge">
+                          <div className="display-font ok-related-id">${String(q.id).replace(/^q/i, 'Q')}</div>
+                          ${isAns ? (wc === true ? html`<${Check} size=${11} className="ok-correct" />` : wc === null ? html`<span aria-label="partial" className="ok-partial-dot"></span>` : html`<${X} size=${11} className="ok-incorrect" />`) : null}
                         </div>
-                        <div style=${{ flex: 1, lineHeight: 1.4, fontSize: '14.5px' }}>${q.stem}</div>
-                        <${ArrowRight} size=${14} style=${{ color: C.textFaint, flexShrink: 0, marginTop: '0.25rem' }} />
+                        <div className="ok-related-stem">${q.stem}</div>
+                        <${ArrowRight} size=${14} className="ok-related-arrow" />
                       </button>`;
                   })}
                 </div>
               </div>` : null}
           </div>` : null}
 
-        <div style=${{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '1.5rem' }}>
+        <div className="ok-nav-row">
           <button className="ok-btn ok-btn--flex" onClick=${onPrev}><${ChevronLeft} size=${16} /><span className="display-font ok-btn-label">Prev</span></button>
-          <button className="ok-btn" onClick=${onRandom} title="Random" aria-label="Random question"><${Shuffle} size=${16} style=${{ color: C.textMuted }} /></button>
+          <button className="ok-btn" onClick=${onRandom} title="Random" aria-label="Random question"><${Shuffle} size=${16} className="ok-muted" /></button>
           <button className="ok-btn ok-btn--primary ok-btn--flex" onClick=${onNext}><span className="display-font ok-btn-label">${answered ? 'Next' : 'Skip'}</span><${ChevronRight} size=${16} /></button>
         </div>
         ${(() => {
           const others = openCount - (answered ? 0 : 1);
           const label = others > 0 ? `Next unanswered · ${openCount} left` : (openCount ? 'This is the last unanswered' : 'All answered');
-          return html`<button className="ok-btn ok-btn--block ok-next-open" onClick=${onNextOpen} disabled=${others < 1} title="Next unanswered (u)"><span className="display-font" style=${{ fontWeight: 500, fontSize: '0.88rem' }}>${label}</span></button>`;
+          return html`<button className="ok-btn ok-btn--block ok-next-open" onClick=${onNextOpen} disabled=${others < 1} title="Next unanswered (u)"><span className="display-font ok-next-open-label">${label}</span></button>`;
         })()}
         ${total > 1 ? (() => {
           const idx = scrub != null ? scrub : Math.max(currentIdx, 0);
