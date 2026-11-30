@@ -1,6 +1,6 @@
 /* =============================================================
-   js/oksat/hub.js — oksat.html: the Interactive learning guides and the
-   question-module list, each grouped by subspecialty, per-card
+   js/oksat/hub.js — oksat.html: one section per subspecialty (plus the
+   hub-only Trauma group), its guides then its question modules, per-card
    completion meter, and the settings modal (local reset). Reads progress only through window.OKSATStore. External (not inline) so the page's CSP can
    forbid inline script.
    ============================================================= */
@@ -14,9 +14,9 @@
   /* `draft: true` lists the entry with a visible Draft badge (docs/decisions.md section 9). */
   function draftTag(x) { return x.draft === true ? ' <span class="module-draft">Draft: in progress</span>' : ''; }
   /* The row's meta line: its facts, each kept whole on one line. The kicker
-     drops a leading subspecialty name, which the group heading above already shows. */
-  function metaLine(x, subInfo, facts) {
-    var k = String(x.kicker || ''), lab = subInfo && subInfo.label ? String(subInfo.label) : '';
+     drops a leading group name, which the group heading above already shows. */
+  function metaLine(x, groupLabel, facts) {
+    var k = String(x.kicker || ''), lab = String(groupLabel || '');
     if (lab && k.toLowerCase().indexOf(lab.toLowerCase()) === 0) k = k.slice(lab.length).replace(/^\s*·\s*/, '');
     return (k ? [k] : []).concat(facts).map(function (f) { return '<span>' + esc(f) + '</span>'; }).join(' · ');
   }
@@ -44,16 +44,17 @@
   function hue(h) { return /^#[0-9a-fA-F]{3,8}$/.test(h || '') ? h : 'transparent'; }
 
   /* ---- module card ---- */
-  function moduleCard(m, st) {
+  function moduleCard(m, st, groupLabel) {
     var subInfo = subs[m.subspecialty];
     var pct = m.count ? Math.round((st.answered / m.count) * 100) : 0;
     var a = document.createElement('a');
     a.className = 'module-card';
+    a.dataset.kind = 'module';
     a.href = 'oksat-study.html?m=' + encodeURIComponent(m.slug);
     a.innerHTML =
       '<div class="module-accent" style="background:' + hue(subInfo ? subInfo.hue : m.accent) + '"></div>' +
       '<div class="module-body">' +
-        '<div class="module-label">' + metaLine(m, subInfo, [m.count + ' questions']) + '</div>' +
+        '<div class="module-label">' + metaLine(m, groupLabel, [m.count + ' questions']) + '</div>' +
         '<div class="module-title">' + esc(m.title) + draftTag(m) + '</div>' +
         '<p class="module-desc">' + esc(m.desc) + '</p>' +
         (st.answered > 0
@@ -67,7 +68,7 @@
 
   /* ---- Interactive learning: one card per guide, progress = sections marked done ---- */
   var guides = (window.OKSAT_GUIDES || []).filter(listed);
-  function guideCard(g) {
+  function guideCard(g, groupLabel) {
     var subInfo = subs[g.subspecialty];
     var total = 0, mins = 0;
     g.chapters.forEach(function (c) { total += c.sections || 0; mins += c.min || 0; });
@@ -76,11 +77,12 @@
     var chapters = g.chapters.filter(function (c) { return c.sections; }).length;
     var a = document.createElement('a');
     a.className = 'module-card';
+    a.dataset.kind = 'guide';
     a.href = 'oksat-learn.html?g=' + encodeURIComponent(g.slug);
     a.innerHTML =
       '<div class="module-accent" style="background:' + hue(subInfo ? subInfo.hue : g.accent) + '"></div>' +
       '<div class="module-body">' +
-        '<div class="module-label">' + metaLine(g, subInfo, [chapters + ' chapters', '~' + Math.round(mins / 60 * 10) / 10 + ' h']) + '</div>' +
+        '<div class="module-label">' + metaLine(g, groupLabel, ['Interactive guide', chapters + ' chapters', '~' + Math.round(mins / 60 * 10) / 10 + ' h']) + '</div>' +
         '<div class="module-title">' + esc(g.title) + draftTag(g) + '</div>' +
         '<p class="module-desc">' + esc(g.desc) + '</p>' +
         (done > 0
@@ -91,41 +93,53 @@
       '<div class="module-arrow">' + (done > 0 && done < total ? 'Resume' : 'Open') + ' &rarr;</div>';
     return a;
   }
-  var gwrap = document.getElementById('guides');
-  Object.keys(subs).forEach(function (subKey) {
-    var gs = guides.filter(function (g) { return g.subspecialty === subKey; });
-    if (!gs.length) return;
-    var head = document.createElement('div');
-    head.className = 'hub-subhead';
-    head.innerHTML = '<span class="tick" style="background:' + hue(subs[subKey].hue) + '"></span>' + esc(subs[subKey].label);
-    gwrap.appendChild(head);
-    gs.forEach(function (g) { gwrap.appendChild(guideCard(g)); });
+  /* ---- render: one section per group, its guides first, then its modules.
+     A group is the subspecialty, except entries marked `group: 'trauma'`, which
+     the hub gathers under Trauma (after Facial Plastics) while each card keeps
+     its subspecialty's hue and sk.oto link. ---- */
+  var EXTRA = { trauma: { label: 'Trauma', after: 'fprs' }, other: { label: 'Other' } };
+  function groupOf(x) { return x.group === 'trauma' ? 'trauma' : (subs[x.subspecialty] ? x.subspecialty : 'other'); }
+  var order = [];
+  Object.keys(subs).forEach(function (k) {
+    order.push(k);
+    if (k === EXTRA.trauma.after) order.push('trauma');
   });
+  if (order.indexOf('trauma') === -1) order.push('trauma');
+  order.push('other');
 
-  /* ---- render, grouped by subspecialty in manifest order ---- */
-  var wrap = document.getElementById('modules');
+  var root = document.getElementById('groups');
+  var jump = document.getElementById('hub-jump');
+  order.forEach(function (key) {
+    var gs = guides.filter(function (g) { return groupOf(g) === key; });
+    var mods = manifest.filter(function (m) { return groupOf(m) === key; });
+    if (!gs.length && !mods.length) return;
+    var info = subs[key] || EXTRA[key];
+    var counts = (gs.length ? gs.length + (gs.length === 1 ? ' guide' : ' guides') : '') +
+      (gs.length && mods.length ? ' · ' : '') +
+      (mods.length ? mods.length + (mods.length === 1 ? ' module' : ' modules') : '');
 
-  Object.keys(subs).forEach(function (subKey) {
-    var mods = manifest.filter(function (m) { return m.subspecialty === subKey; });
-    if (!mods.length) return;
-    var subInfo = subs[subKey];
-    var head = document.createElement('div');
+    var sec = document.createElement('section');
+    sec.className = 'hub-group';
+    sec.id = 'g-' + key;
+    sec.setAttribute('aria-labelledby', 'gh-' + key);
+    var head = document.createElement('h2');
     head.className = 'hub-subhead';
-    head.innerHTML = '<span class="tick" style="background:' + hue(subInfo.hue) + '"></span>' + esc(subInfo.label);
-    wrap.appendChild(head);
-    mods.forEach(function (m) {
-      var st = stateFor(m.slug);
-      wrap.appendChild(moduleCard(m, st));
-    });
-  });
+    head.id = 'gh-' + key;
+    head.innerHTML = '<span class="tick" style="background:' + (subs[key] ? hue(subs[key].hue) : 'currentColor') + '"></span>' +
+      '<span class="hub-subhead-t">' + esc(info.label) + '</span><span class="hub-subhead-n">' + esc(counts) + '</span>';
+    sec.appendChild(head);
+    gs.forEach(function (g) { sec.appendChild(guideCard(g, info.label)); });
+    mods.forEach(function (m) { sec.appendChild(moduleCard(m, stateFor(m.slug), info.label)); });
+    root.appendChild(sec);
 
-  /* Any module whose subspecialty key is missing from the ring still renders. */
-  var placed = Object.keys(subs);
-  manifest.filter(function (m) { return placed.indexOf(m.subspecialty) === -1; })
-    .forEach(function (m) {
-      var st = stateFor(m.slug);
-      wrap.appendChild(moduleCard(m, st));
-    });
+    if (jump) {
+      var a = document.createElement('a');
+      a.href = '#g-' + key;
+      a.textContent = info.label;
+      jump.appendChild(a);
+    }
+  });
+  if (jump && jump.children.length > 1) jump.hidden = false;
 
   /* ---- resume: the module or guide touched last, while it is unfinished ---- */
   var last = null;

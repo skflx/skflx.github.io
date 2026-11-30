@@ -69,7 +69,9 @@ first press) over site pages, OKSAT guides and modules, CPT codes and wiki notes
 ## OKSAT (`oksat.html`, `oksat-study.html`, `oksat-learn.html`)
 
 **State:** a hub, a question viewer and an Interactive learning viewer. The hub
-has two segments: **Interactive learning** (guides) and **Question modules**.
+has one section per subspecialty (guides first, then question modules), with
+jump links at the top, plus a hub-only **Trauma** section for entries marked
+`group: 'trauma'`.
 Modules are hand-authored data files in `js/oksat/modules/`, one manifest entry
 each; the engine renders all of them. Progress stays in the browser. Each module
 and guide links to its sk.oto map (`OKSAT_SKOTO`, `live: true`). All three pages share

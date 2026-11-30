@@ -41,8 +41,8 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 .hero-name {
   margin: 0;
   font-size: clamp(3.4rem, 15vw, 10.5rem);
-  font-weight: 760; font-stretch: 125%;
-  line-height: 0.84; letter-spacing: -0.045em;
+  font-weight: 560; font-stretch: 100%;
+  line-height: 0.86; letter-spacing: -0.035em;
   font-variant-ligatures: none;
 }
 .hero-name .hn-1, .hero-name .hn-2 { display: block; animation: rise 0.9s var(--ease) both; }
@@ -125,7 +125,7 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
   padding: 0.7rem 0; color: var(--ink); text-decoration: none;
 }
 .hi-no { grid-row: span 2; font: 500 0.8rem/1 var(--font-mono); color: var(--signal); }
-.hi-title { font-weight: 700; font-stretch: 112%; letter-spacing: -0.01em; font-size: var(--step-1); line-height: 1.2; }
+.hi-title { font-weight: 600; font-stretch: 100%; letter-spacing: -0.01em; font-size: var(--step-1); line-height: 1.2; }
 .hi-note { font: 400 0.75rem/1.4 var(--font-mono); color: var(--ink-faint); }
 .hero-index li > a:hover .hi-title, .hero-index li > a:focus-visible .hi-title { color: var(--signal); }
 .hi-tools { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: -0.25rem 0 0.7rem 2.5rem; font: 500 0.75rem/1.4 var(--font-mono); letter-spacing: 0.02em; }
@@ -176,7 +176,7 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 }
 .block-no { font: 500 0.8rem/1 var(--font-mono); color: var(--signal); }
 .block-head h2 {
-  margin: 0; font-size: var(--step-3); font-weight: 720; font-stretch: 118%;
+  margin: 0; font-size: var(--step-3); font-weight: 620; font-stretch: 100%;
   line-height: 0.95; letter-spacing: -0.035em;
 }
 .block-note {
@@ -299,7 +299,7 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 }
 .row-key { grid-column: 1 / -1; font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.1em; color: var(--signal); }
 .row-main { display: block; }
-.row-title { display: block; font-size: var(--step-1); font-weight: 650; font-stretch: 106%; letter-spacing: -0.01em; line-height: 1.2; }
+.row-title { display: block; font-size: var(--step-1); font-weight: 620; font-stretch: 100%; letter-spacing: -0.01em; line-height: 1.2; }
 .row-desc { display: block; margin-top: 0.35rem; color: var(--ink-muted); max-width: 36rem; font-size: 0.95rem; }
 .row-go { align-self: center; font-size: 1.25rem; color: var(--ink-faint); transition: transform 0.25s var(--ease), color 0.2s; }
 .row:hover .row-title { color: var(--signal); }
@@ -370,7 +370,7 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 }
 .op-footer-line {
   margin: 0; padding: 1.25rem 0 clamp(2rem, 6vw, 4rem); border-top: 1px solid var(--ink);
-  font-size: var(--step-2); font-weight: 650; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.15;
+  font-size: var(--step-2); font-weight: 560; font-stretch: 100%; letter-spacing: -0.02em; line-height: 1.15;
 }
 .op-footer-line a { text-decoration-thickness: 2px; text-decoration-color: var(--signal); }
 .op-footer-line a:hover { color: var(--signal); }

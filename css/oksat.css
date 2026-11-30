@@ -97,7 +97,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
    breadcrumb of where you are, then search, type and theme on the right. */
 .ok-brand {
   display: inline-flex; align-items: baseline; gap: 0.05em; flex-shrink: 0;
-  font-family: 'Archivo', system-ui, sans-serif; font-weight: 750; font-stretch: 112%;
+  font-family: 'Archivo', system-ui, sans-serif; font-weight: 700; font-stretch: 100%;
   font-size: 1.05rem; letter-spacing: -0.02em; color: var(--ok-text); text-decoration: none;
 }
 .ok-brand-md { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500; font-size: 0.72em; letter-spacing: 0.02em; color: var(--ok-ochre); }
@@ -149,7 +149,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .hub-kicker { display: flex; align-items: center; gap: 0.75rem; color: var(--ok-ochre); margin-bottom: 0.75rem; }
 .hub-kicker hr { flex: 1; border: none; border-top: 1px solid var(--ok-border); }
 .hub-kicker span { font-family: var(--ok-font-ui); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
-.hub-title { font-family: var(--ok-font-display); font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 740; font-stretch: 118%; letter-spacing: -0.035em; line-height: 0.95; margin-bottom: 1rem; }
+.hub-title { font-family: var(--ok-font-display); font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 620; font-stretch: 100%; letter-spacing: -0.035em; line-height: 0.95; margin-bottom: 1rem; }
 .hub-title em { font-style: normal; font-weight: 300; font-stretch: 100%; }
 .hub-subtitle { font-size: 1rem; line-height: 1.6; color: var(--ok-text-muted); margin-bottom: 1rem; }
 .hub-modules { display: flex; flex-direction: column; }
@@ -167,9 +167,6 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .module-arrow { font-family: var(--ok-font-ui); font-size: 12px; color: var(--ok-text-faint); flex-shrink: 0; transition: color 0.15s, transform 0.15s; }
 .module-card:hover .module-arrow { color: var(--ok-accent); transform: translateX(3px); }
 /* The two hub segments: Interactive learning (guides), then Question modules. */
-.hub-seg { font-family: var(--ok-font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin: 3rem 0 0.4rem; }
-.hub-seg:first-of-type { margin-top: 2rem; }
-.hub-seg-sub { font-size: 0.92rem; line-height: 1.55; color: var(--ok-text-muted); max-width: 36rem; }
 .hub-dots { margin-top: 0; border-top: 1px solid var(--ok-border); padding-top: 1rem; font-family: var(--ok-font-ui); font-size: 11px; letter-spacing: 0.06em; color: var(--ok-text-faint); }
 
 /* ===== SHARED PRIMITIVES (viewer) ===== */
@@ -224,7 +221,18 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
   border-bottom: 1px solid var(--ok-text);
 }
 .hub-subhead + .module-card { border-top: 0; }
-.hub-subhead .tick { width: 8px; height: 8px; border-radius: 50%; }
+.hub-subhead .tick { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.hub-subhead-n { margin-left: auto; color: var(--ok-text-faint); letter-spacing: 0.06em; white-space: nowrap; }
+.hub-group { scroll-margin-top: 4.5rem; }
+.hub-group:last-of-type { margin-bottom: 2.5rem; }
+/* Jump links to each subspecialty section. */
+.hub-jump {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 1.75rem 0 0.5rem;
+  font-family: var(--ok-font-ui); font-size: 12px; letter-spacing: 0.04em;
+}
+.hub-jump[hidden] { display: none; }
+.hub-jump a { color: var(--ok-text-muted); text-decoration: underline; text-decoration-color: var(--ok-border); text-underline-offset: 3px; }
+.hub-jump a:hover, .hub-jump a:focus-visible { color: var(--ok-accent); text-decoration-color: currentColor; }
 
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
@@ -260,7 +268,6 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
   --ok-font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --ok-font-ui: 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
-[data-font="hyperlegible"] .hub-title { font-stretch: 100%; }
 
 /* ===== TOPBAR ROUND BUTTONS (font picker, settings — same skin as the theme toggle) ===== */
 .ok-roundbtn {
@@ -350,7 +357,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
    ruled rows. No meter until the first answer, and then only a 2px rule. */
 .ok-home-head { margin-bottom: 1.75rem; }
 .ok-home-kicker { font-family: var(--ok-font-ui); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--ok-ochre); margin-bottom: 0.75rem; }
-.ok-home-title { font-family: var(--ok-font-display); font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 740; font-stretch: 118%; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+.ok-home-title { font-family: var(--ok-font-display); font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 620; font-stretch: 100%; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
 [data-font="hyperlegible"] .ok-home-title { font-stretch: 100%; }
 .ok-home-sub { margin-top: 0.9rem; font-size: 1rem; line-height: 1.6; color: var(--ok-text-muted); max-width: 62ch; }
 .ok-home-facts { display: flex; flex-wrap: wrap; gap: 0.15rem 0; margin-top: 1rem; font-family: var(--ok-font-ui); font-size: 12px; letter-spacing: 0.02em; color: var(--ok-text-faint); font-variant-numeric: tabular-nums; }

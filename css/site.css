@@ -140,7 +140,7 @@ a:hover { text-decoration-color: var(--signal); }
 }
 .site-wordmark {
   display: inline-flex; align-items: baseline; gap: 0.05em;
-  font-family: var(--font-sans); font-weight: 750; font-stretch: 112%;
+  font-family: var(--font-sans); font-weight: 700; font-stretch: 100%;
   font-size: 1.05rem; letter-spacing: -0.02em;
   color: var(--ink); text-decoration: none; flex-shrink: 0;
 }
