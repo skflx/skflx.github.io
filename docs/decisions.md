@@ -157,6 +157,11 @@ plus a notice on its entry page), or a visible "Draft" notice on the entry page 
 or tool. `unlisted` is for pages the owner wants unreachable (OLSB, SSB, atlas), not for work in
 progress. Removing `draft` is the owner's call.
 
+**Live** means listed with a Draft notice. **Vetted** means its claims are verified by the owner, page by
+page, as the owner reads them; a page goes from live to vetted without waiting for the rest of the site.
+**Frozen** (SSB and OLSB, owner 2026-11-29): bug fixes, deletions and vetting edits only; the target is
+`plans/2026-11-29-ssb-olsb-unify.md`. SSB's Scope stage is on hold and says so on the page.
+
 ## 10. Settled owner decisions
 
 - **Hero portrait.** The `index.html` hero portrait is hidden by default and opens from the "MD" word
