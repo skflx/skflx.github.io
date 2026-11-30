@@ -1,31 +1,61 @@
 /* =============================================================
    OKSAT study engine — StudyViewer
    (OHNS Knowledge Self-Assessment Tool; formerly the MCQ engine.)
-   React (UMD) + htm (no in-browser Babel). Mount via window.mountOKSAT.
+   Pure Vanilla JS (zero React/htm, zero static inline styles).
+   Mount via window.mountOKSAT(rootEl, module, entry, code).
    Colors resolve to CSS custom properties (css/oksat.css), so the whole
    UI follows the site-wide light/dark theme. Tolerant of sparse module
    data — see docs/authoring-oksat.md for the schema.
    ============================================================= */
 (function () {
-  const { useState, useEffect, useMemo, useRef } = React;
-  const html = htm.bind(React.createElement);
+  'use strict';
 
-  /* Palette → CSS variables (theme-reactive) */
-  const C = {
-    bg: 'var(--ok-bg)', surface: 'var(--ok-surface)', border: 'var(--ok-border)',
-    borderSoft: 'var(--ok-border-soft)', text: 'var(--ok-text)', textMuted: 'var(--ok-text-muted)',
-    textFaint: 'var(--ok-text-faint)', accent: 'var(--ok-accent)', accentSoft: 'var(--ok-accent-soft)',
-    ochre: 'var(--ok-ochre)', correct: 'var(--ok-correct)', correctBg: 'var(--ok-correct-bg)',
-    incorrect: 'var(--ok-incorrect)', incorrectBg: 'var(--ok-incorrect-bg)',
-  };
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  /* ---- DOM helpers ---- */
+  function h(tag, cls, kids) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (kids) {
+      for (let i = 0; i < kids.length; i++) {
+        const k = kids[i];
+        if (k == null || k === false) continue;
+        e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k);
+      }
+    }
+    return e;
+  }
+
+  function txt(tag, cls, s) {
+    const e = h(tag, cls);
+    e.textContent = s == null ? '' : String(s);
+    return e;
+  }
 
   /* ---- Icons (lucide geometry) ---- */
-  const makeIcon = (paths) => ({ size = 24, style, className }) =>
-    React.createElement('svg', {
-      width: size, height: size, viewBox: '0 0 24 24', fill: 'none',
-      stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round',
-      strokeLinejoin: 'round', style, className, 'aria-hidden': true,
-    }, paths.map((d, i) => React.createElement('path', { key: i, d })));
+  function makeIcon(paths) {
+    return function (opts) {
+      const o = opts || {};
+      const size = o.size || 24;
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('width', String(size));
+      svg.setAttribute('height', String(size));
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      if (o.className) svg.setAttribute('class', o.className);
+      for (let i = 0; i < paths.length; i++) {
+        const p = document.createElementNS(SVG_NS, 'path');
+        p.setAttribute('d', paths[i]);
+        svg.appendChild(p);
+      }
+      return svg;
+    };
+  }
 
   const ChevronLeft = makeIcon(['m15 18-6-6 6-6']);
   const ChevronRight = makeIcon(['m9 18 6-6-6-6']);
@@ -53,279 +83,321 @@
     { id: 'cold', label: 'Knew it cold', correct: true, color: 'correct' },
   ];
 
-  /* Render free-text fields, honoring `\n` as a line break (module data
-     may carry lists / mini-tables). Single-line strings pass through. */
   /* sk.oto note path -> published URL. Note-path subset of skotoSlug in learn.js (Quartz); notes never end in _index. */
-  const skotoHref = (p) => {
+  function skotoHref(p) {
     const sk = window.OKSAT_SKOTO;
     if (!sk || !sk.live || !sk.base || typeof p !== 'string') return null;
     const slug = p.normalize('NFC').split('/').map((seg) => seg.replace(/\s/g, '-').replace(/&/g, '-and-')
       .replace(/%/g, '-percent').replace(/[?#<>:"|*]/g, '').toLowerCase()).join('/');
     return sk.base + slug;
-  };
-  const skotoTitle = (p) => p.slice(p.lastIndexOf('/') + 1);
+  }
+  function skotoTitle(p) { return p.slice(p.lastIndexOf('/') + 1); }
+
+  /* ---- Terms tooltip (#ok-term-tip, optional js/oksat/terms.js) ---- */
+  function getTerms() { return window.OKSATTerms || null; }
+
+  let tipEl = null;
+  let tipFor = null;
+  let tipPinned = false;
+
+  function placeTip() {
+    if (!tipEl || !tipFor) return;
+    const r = tipFor.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    const vh = window.innerHeight;
+    const w = tipEl.offsetWidth;
+    const ht = tipEl.offsetHeight;
+    let top = r.bottom + 6;
+    if (top + ht > vh - 8 && r.top - 6 - ht > 8) top = r.top - 6 - ht;
+    tipEl.style.left = Math.max(16, Math.min(r.left + r.width / 2 - w / 2, vw - 16 - w)) + 'px';
+    tipEl.style.top = top + 'px';
+  }
+
+  function showTip(el, pin) {
+    const TERMS = getTerms();
+    const exp = TERMS && TERMS.get(el.dataset.term);
+    if (!exp || !tipEl) return;
+    if (tipFor && tipFor !== el) tipFor.removeAttribute('aria-describedby');
+    tipFor = el;
+    tipPinned = !!pin;
+    tipEl.replaceChildren(txt('b', '', el.dataset.term), document.createTextNode(' ' + exp));
+    tipEl.hidden = false;
+    el.setAttribute('aria-describedby', 'ok-term-tip');
+    placeTip();
+  }
+
+  function hideTip() {
+    if (!tipFor || !tipEl) return;
+    tipFor.removeAttribute('aria-describedby');
+    tipFor = null;
+    tipPinned = false;
+    tipEl.hidden = true;
+  }
+
+  function ensureTermTooltip() {
+    if (tipEl) return;
+    tipEl = document.getElementById('ok-term-tip');
+    if (!tipEl) {
+      tipEl = h('div', 'lr-tip');
+      tipEl.id = 'ok-term-tip';
+      tipEl.setAttribute('role', 'tooltip');
+      tipEl.hidden = true;
+      document.body.appendChild(tipEl);
+    }
+    const termAt = (e) => (e.target && e.target.closest ? e.target.closest('.lr-term') : null);
+    document.addEventListener('mouseover', (e) => { const t = termAt(e); if (t && !tipPinned) showTip(t, false); });
+    document.addEventListener('mouseout', (e) => { const t = termAt(e); if (t && t === tipFor && !tipPinned && !t.contains(e.relatedTarget)) hideTip(); });
+    document.addEventListener('focusin', (e) => { const t = termAt(e); if (t && t !== tipFor) showTip(t, false); });
+    document.addEventListener('focusout', (e) => { if (termAt(e) === tipFor && !tipPinned) hideTip(); });
+    document.addEventListener('click', (e) => {
+      const t = termAt(e);
+      if (!t) { if (tipPinned) hideTip(); return; }
+      e.preventDefault();
+      if (t === tipFor && tipPinned) hideTip(); else showTip(t, true);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && tipFor) { hideTip(); return; }
+      const t = termAt(e);
+      if (t && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        if (t === tipFor && tipPinned) hideTip(); else showTip(t, true);
+      }
+    });
+    window.addEventListener('scroll', placeTip, { passive: true });
+    window.addEventListener('resize', placeTip);
+  }
+
+  /* ---- Rich text rendering (\n, **bold**, *italic*, \*, [[src|…]], [[vet|…]], Discrepancy:, OKSATTerms) ---- */
+  function renderTerms(text) {
+    const frag = document.createDocumentFragment();
+    const s = String(text == null ? '' : text);
+    const TERMS = getTerms();
+    if (!TERMS) {
+      if (s) frag.appendChild(document.createTextNode(s));
+      return frag;
+    }
+    let i = 0;
+    const hits = TERMS.scan(s).hits;
+    for (let k = 0; k < hits.length; k++) {
+      const t = hits[k];
+      if (t.i > i) frag.appendChild(document.createTextNode(s.slice(i, t.i)));
+      const a = txt('abbr', 'lr-term', s.slice(t.i, t.j));
+      a.dataset.term = t.key;
+      a.tabIndex = 0;
+      frag.appendChild(a);
+      i = t.j;
+    }
+    if (i < s.length) frag.appendChild(document.createTextNode(s.slice(i)));
+    return frag;
+  }
+
+  function renderChip(body) {
+    const idx = body.indexOf('|');
+    if (idx === -1) return document.createTextNode('[[' + body + ']]');
+    const kind = body.slice(0, idx);
+    const val = body.slice(idx + 1);
+    if (kind === 'src') return txt('span', 'lr-src', val);
+    if (kind === 'vet') {
+      const s = h('span', 'ok-vet');
+      s.appendChild(renderTerms(val));
+      return s;
+    }
+    return document.createTextNode('[[' + body + ']]');
+  }
+
+  function renderInline(text) {
+    const frag = document.createDocumentFragment();
+    const s = String(text == null ? '' : text);
+    let bold = false;
+    let ital = false;
+    let i = 0;
+    const re = /\[\[([^\]]+)\]\]|\\\*|\*\*|\*/g;
+    const run = (t) => {
+      if (!t) return;
+      let n = renderTerms(t);
+      if (ital) { const e = document.createElement('em'); e.appendChild(n); n = e; }
+      if (bold) { const e = document.createElement('strong'); e.appendChild(n); n = e; }
+      frag.appendChild(n);
+    };
+    let m;
+    while ((m = re.exec(s))) {
+      run(s.slice(i, m.index));
+      i = re.lastIndex;
+      if (m[1] !== undefined) {
+        let chip = renderChip(m[1]);
+        if (ital) { const e = document.createElement('em'); e.appendChild(chip); chip = e; }
+        if (bold) { const e = document.createElement('strong'); e.appendChild(chip); chip = e; }
+        frag.appendChild(chip);
+      } else if (m[0] === '\\*') {
+        run('*');
+      } else if (m[0] === '**') {
+        bold = !bold;
+      } else {
+        ital = !ital;
+      }
+    }
+    run(s.slice(i));
+    return frag;
+  }
 
   const VET_RE = /\[\[vet\|([^\]]+)\]\]|((?:Discrepancy|Caveat|Owner review|To vet|Vet):[\s\S]*?)(?=\s+(?:Pearl|Application|Mechanism|Added teaching|Discrepancy|Caveat|Owner review|To vet|Vet):|$)/g;
-  const renderLine = (ln) => {
-    if (!ln) return ln;
+  function renderLine(ln) {
+    if (!ln) return document.createTextNode('');
     VET_RE.lastIndex = 0;
     let m = VET_RE.exec(ln);
-    if (!m) return ln;
-    const out = [];
+    if (!m) return renderInline(ln);
+    const frag = document.createDocumentFragment();
     let pos = 0;
     while (m) {
-      if (m.index > pos) out.push(ln.slice(pos, m.index));
+      if (m.index > pos) frag.appendChild(renderInline(ln.slice(pos, m.index)));
       const body = m[1] !== undefined ? m[1] : m[2];
-      out.push(React.createElement('span', { key: 'v' + m.index, className: 'ok-vet' }, body));
+      const span = h('span', 'ok-vet');
+      span.appendChild(m[1] !== undefined ? renderTerms(body) : renderInline(body));
+      frag.appendChild(span);
       pos = m.index + m[0].length;
       m = VET_RE.exec(ln);
     }
-    if (pos < ln.length) out.push(ln.slice(pos));
-    return out;
-  };
-  const renderText = (s) => {
+    if (pos < ln.length) frag.appendChild(renderInline(ln.slice(pos)));
+    return frag;
+  }
+
+  function renderText(s) {
     const str = s == null ? '' : String(s);
-    if (str.indexOf('\n') === -1) return renderLine(str);
-    return str.split('\n').map((ln, i) =>
-      React.createElement(React.Fragment, { key: i }, i ? React.createElement('br') : null, renderLine(ln)));
-  };
+    const frag = document.createDocumentFragment();
+    if (str.indexOf('\n') === -1) {
+      frag.appendChild(renderLine(str));
+      return frag;
+    }
+    const parts = str.split('\n');
+    for (let i = 0; i < parts.length; i++) {
+      if (i > 0) frag.appendChild(document.createElement('br'));
+      frag.appendChild(renderLine(parts[i]));
+    }
+    return frag;
+  }
 
   /* Storage: the one adapter (js/oksat/store.js, loaded before this file;
      viewer.js already needs it to resolve the reviewer). */
   const load = OKSATStore.load;
   const save = OKSATStore.save;
+  const hasOwn = Object.prototype.hasOwnProperty;
+
+  const KEYS = [
+    ['Space · Enter', 'reveal the answer; once answered, next'],
+    ['c', 'show the choices'],
+    ['1–9 · a–d', 'pick a choice (once the choices are open)'],
+    ['1–4', 'grade a revealed answer, Didn\u2019t know \u2192 Knew it cold'],
+    ['Esc · Backspace', 'undo a pick before it locks'],
+    ['\u2190 \u2192', 'previous \u00b7 next'],
+    ['u', 'next unanswered'],
+    ['r', 'random question'],
+    ['d', 'detailed explanation'],
+    ['h · Esc', 'back to the module menu'],
+    ['?', 'show or hide this list'],
+  ];
 
   /* =========================================================
-     STUDY VIEWER
+     MOUNT STUDY VIEWER
      ========================================================= */
-  function StudyViewer({ module, entry, code }) {
-    const meta = module.meta || {};
-    const DOMAINS = module.DOMAINS || {};
-    const CONCEPTS = module.CONCEPTS || {};
+  window.mountOKSAT = function (rootEl, module, entry, code) {
+    if (!rootEl) return;
+    if (typeof rootEl.__okCleanup === 'function') rootEl.__okCleanup();
+
+    ensureTermTooltip();
+
+    const meta = (module && module.meta) || {};
+    const DOMAINS = (module && module.DOMAINS) || {};
+    const CONCEPTS = (module && module.CONCEPTS) || {};
     const slug = (entry && entry.slug) || meta.id || 'module';
     const reviewer = OKSATStore.norm(code);
     const hasTaxonomy = Object.keys(DOMAINS).length > 0 && Object.keys(CONCEPTS).length > 0;
 
-    // Normalize once: guarantee concepts[] and options[] on every item.
-    const ITEMS = useMemo(() => {
-      const raw = module.ITEMS ?? module.QUESTIONS ?? [];
-      return raw.map((it) => ({
-        ...it,
-        type: it.type || 'mcq',
-        concepts: Array.isArray(it.concepts) ? it.concepts : [],
-        options: Array.isArray(it.options) ? it.options : [],
-      }));
-    }, [module]);
+    const rawItems = (module && (module.ITEMS ?? module.QUESTIONS)) || [];
+    const ITEMS = rawItems.map((it) => ({
+      ...it,
+      type: it.type || 'mcq',
+      concepts: Array.isArray(it.concepts) ? it.concepts : [],
+      options: Array.isArray(it.options) ? it.options : [],
+    }));
 
     const PROGRESS_KEY = 'oksat:progress:' + slug + ':' + reviewer;
 
-    // Deep link: ?c=<concept> opens the viewer pre-filtered to that concept.
-    const initialConcept = useMemo(() => {
-      try {
-        const c = new URLSearchParams(window.location.search).get('c');
-        return c && CONCEPTS[c] && ITEMS.some((q) => q.concepts.includes(c)) ? c : null;
-      } catch (e) { return null; }
-    }, []);
-    const [view, setView] = useState(initialConcept ? 'item' : 'home');
-    const [keysOpen, setKeysOpen] = useState(false);
-    const [currentId, setCurrentId] = useState(() => initialConcept
-      ? (ITEMS.find((q) => q.concepts.includes(initialConcept)) || ITEMS[0])?.id
-      : ITEMS[0]?.id);
-    const [conceptFilter, setConceptFilter] = useState(initialConcept);
-    const hasOwn = Object.prototype.hasOwnProperty;
-    // Items whose `rev` increased since they were last recorded are stale: clear
-    // their progress on load so rewritten items start fresh.
+    let initialConcept = null;
+    try {
+      const c = new URLSearchParams(window.location.search).get('c');
+      if (c && CONCEPTS[c] && ITEMS.some((q) => q.concepts.includes(c))) initialConcept = c;
+    } catch (e) { /* no-op */ }
+
     const getStaleIds = (storedRevs) => {
       const revMap = storedRevs || {};
       const stale = new Set();
-      ITEMS.forEach((q) => { if ((q.rev || 1) > (revMap[q.id] || 1)) stale.add(q.id); });
+      for (let i = 0; i < ITEMS.length; i++) {
+        const q = ITEMS[i];
+        if ((q.rev || 1) > (revMap[q.id] || 1)) stale.add(q.id);
+      }
       return stale;
     };
+
     const readProgress = () => {
       const p = load(PROGRESS_KEY, {}) || {};
-      const answers = { ...(p.answers || {}) }, fc = { ...(p.firstCorrect || {}) }, md = { ...(p.modes || {}) }, revs = { ...(p.revs || {}) };
+      const answers = { ...(p.answers || {}) };
+      const fc = { ...(p.firstCorrect || {}) };
+      const md = { ...(p.modes || {}) };
+      const revs = { ...(p.revs || {}) };
       let dropped = false;
       getStaleIds(revs).forEach((id) => {
         if (hasOwn.call(answers, id) || hasOwn.call(fc, id) || hasOwn.call(md, id) || hasOwn.call(revs, id)) {
-          delete answers[id]; delete fc[id]; delete md[id]; delete revs[id];
+          delete answers[id];
+          delete fc[id];
+          delete md[id];
+          delete revs[id];
           dropped = true;
         }
       });
-      Object.keys(answers).forEach((q) => { if (answers[q] === 'partial' && md[q] !== 'mcq') fc[q] = null; });
+      Object.keys(answers).forEach((q) => {
+        if (answers[q] === 'partial' && md[q] !== 'mcq') fc[q] = null;
+      });
       return { answers, firstCorrect: fc, modes: md, revs, dropped };
     };
-    // A self-graded partial is null (neither pass nor miss). Progress written
-    // before that stored it as true; read those back as partial.
-    const initProgRef = useRef(null);
-    if (!initProgRef.current) initProgRef.current = readProgress();
-    const [answers, setAnswers] = useState(() => initProgRef.current.answers);
-    const [firstCorrect, setFirstCorrect] = useState(() => initProgRef.current.firstCorrect);
-    const [modes, setModes] = useState(() => initProgRef.current.modes);
-    const [revs, setRevs] = useState(() => initProgRef.current.revs);
-    const [showDetailed, setShowDetailed] = useState(false);
-    const [revealed, setRevealed] = useState(false);   // recall path: answer shown, no choices
-    const [choicesShown, setChoicesShown] = useState(false); // MCQ path: options revealed
-    const [domainFilter, setDomainFilter] = useState(null);
-    // A pick or self-grade waits LOCK_MS before it becomes the record, with no
-    // feedback shown, so a slipped key or thumb can be undone (Esc) or changed.
-    // Space/Enter, leaving the item, or hiding the page commits it at once.
-    const [pending, setPending] = useState(null); // { qId, value, correct, mode }
-    const pendingRef = useRef(null);
-    pendingRef.current = pending;
-    const answersRef = useRef(answers); answersRef.current = answers;
-    const firstCorrectRef = useRef(firstCorrect); firstCorrectRef.current = firstCorrect;
-    const modesRef = useRef(modes); modesRef.current = modes;
-    const revsRef = useRef(revs); revsRef.current = revs;
-    const cardRef = useRef(null);
 
-    // Persist progress. `modes` records how each item was settled —
-    // 'recall' (answered from memory, choices never shown) or 'mcq' (picked
-    // from the options) — so "knew it cold" and "got it with the choices"
-    // stay distinguishable. Absent on progress written before this existed.
-    const progMountedRef = useRef(false);
-    const progSkipRef = useRef(false);
-    useEffect(() => {
-      if (!progMountedRef.current) {
-        progMountedRef.current = true;
-        if (initProgRef.current.dropped) save(PROGRESS_KEY, { v: 1, answers, firstCorrect, modes, revs, updated: new Date().toISOString() });
-        return;
-      }
-      if (progSkipRef.current) { progSkipRef.current = false; return; }
+    const initProg = readProgress();
+    let answers = initProg.answers;
+    let firstCorrect = initProg.firstCorrect;
+    let modes = initProg.modes;
+    let revs = initProg.revs;
+
+    // Mount-write guard: write only when stale rev entries were dropped on load.
+    if (initProg.dropped) {
       save(PROGRESS_KEY, { v: 1, answers, firstCorrect, modes, revs, updated: new Date().toISOString() });
-    }, [answers, firstCorrect, modes, revs]);
-    // Another tab saved this module: take its record, without writing it back (that would ping-pong).
-    useEffect(() => {
-      const onStorage = (e) => {
-        if (e.key === PROGRESS_KEY) {
-          const p = readProgress();
-          progSkipRef.current = true;
-          setAnswers(p.answers); setFirstCorrect(p.firstCorrect); setModes(p.modes); setRevs(p.revs);
-        }
-      };
-      window.addEventListener('storage', onStorage);
-      return () => window.removeEventListener('storage', onStorage);
-    }, []);
+    }
 
-    const filteredItems = useMemo(() => {
-      let pool = ITEMS;
-      if (conceptFilter) pool = pool.filter((q) => q.concepts.includes(conceptFilter));
-      return pool;
-    }, [conceptFilter, ITEMS]);
+    let view = initialConcept ? 'item' : 'home';
+    let keysOpen = false;
+    const firstMatch = initialConcept ? (ITEMS.find((q) => q.concepts.includes(initialConcept)) || ITEMS[0]) : ITEMS[0];
+    let currentId = firstMatch ? firstMatch.id : undefined;
+    let conceptFilter = initialConcept;
+    let showDetailed = false;
+    let revealed = false;
+    let choicesShown = false;
+    let domainFilter = null;
+    let pending = null;
+    let pendingTimer = null;
+    let scrollTimer = null;
+    let scrub = null;
 
-    // The locked first attempt for an item, or null while it is unanswered.
+    const cardRoot = h('div', 'ok-root');
+    const wrapEl = h('div', 'ok-wrap');
+    cardRoot.appendChild(wrapEl);
+    rootEl.replaceChildren(cardRoot);
+
+    const getFilteredItems = () => {
+      if (!conceptFilter) return ITEMS;
+      return ITEMS.filter((q) => q.concepts.includes(conceptFilter));
+    };
+
     const shownAttempt = (qId) => (answers[qId] ? { value: answers[qId], correct: firstCorrect[qId], mode: modes[qId] } : null);
-
-    const currentItem = useMemo(() => ITEMS.find((q) => q.id === currentId) || ITEMS[0], [currentId, ITEMS]);
-    const currentIdx = filteredItems.findIndex((q) => q.id === currentId);
-    const totalAnswered = Object.keys(answers).length;
-    const totalCorrect = Object.values(firstCorrect).filter((v) => v === true).length;
-    const totalPartial = Object.keys(answers).filter((q) => firstCorrect[q] === null).length;
-
-    const recordAnswer = (qId, value, correct, mode) => {
-      if (answers[qId]) return; // the first attempt is the record
-      const it = ITEMS.find((q) => q.id === qId);
-      setAnswers((prev) => ({ ...prev, [qId]: value }));
-      setFirstCorrect((prev) => ({ ...prev, [qId]: correct }));
-      if (mode) setModes((prev) => ({ ...prev, [qId]: mode }));
-      setRevs((prev) => ({ ...prev, [qId]: (it && it.rev) || 1 }));
-      // Derived concept-mastery layer (read by the hub's weak-concepts list).
-      if (it && it.concepts.length) OKSATStore.recordConceptResult(slug, reviewer, it.concepts, correct);
-    };
-
-    // Commit the waiting pick now (timer, Space/Enter, navigation, page hide).
-    const commitPending = () => {
-      const p = pendingRef.current;
-      if (!p) return;
-      pendingRef.current = null;
-      setPending(null);
-      recordAnswer(p.qId, p.value, p.correct, p.mode);
-    };
-    const commitRef = useRef(commitPending);
-    commitRef.current = commitPending;
-    const undoPending = () => { pendingRef.current = null; setPending(null); };
-    useEffect(() => {
-      if (!pending) return undefined;
-      const t = setTimeout(() => commitRef.current(), LOCK_MS);
-      return () => clearTimeout(t);
-    }, [pending]);
-    // Unload / tab-hide flush: write synchronously to localStorage because passive
-    // useEffect writers may never run during pagehide, then sync React state.
-    const flushRef = useRef(null);
-    flushRef.current = () => {
-      const p = pendingRef.current;
-      if (!p) return;
-      const curAnswers = answersRef.current;
-      const curFc = firstCorrectRef.current;
-      const curModes = modesRef.current;
-      const curRevs = revsRef.current;
-      if (!curAnswers[p.qId]) {
-        const it = ITEMS.find((q) => q.id === p.qId);
-        const nextAnswers = { ...curAnswers, [p.qId]: p.value };
-        const nextFc = { ...curFc, [p.qId]: p.correct };
-        const nextModes = p.mode ? { ...curModes, [p.qId]: p.mode } : curModes;
-        const nextRevs = { ...curRevs, [p.qId]: (it && it.rev) || 1 };
-        save(PROGRESS_KEY, { v: 1, answers: nextAnswers, firstCorrect: nextFc, modes: nextModes, revs: nextRevs, updated: new Date().toISOString() });
-      }
-      if (typeof ReactDOM !== 'undefined' && typeof ReactDOM.flushSync === 'function') {
-        ReactDOM.flushSync(() => commitRef.current());
-      } else {
-        commitRef.current();
-      }
-    };
-    useEffect(() => {
-      const flush = () => flushRef.current && flushRef.current();
-      const onVis = () => { if (document.visibilityState === 'hidden') flush(); };
-      window.addEventListener('pagehide', flush);
-      document.addEventListener('visibilitychange', onVis);
-      return () => { window.removeEventListener('pagehide', flush); document.removeEventListener('visibilitychange', onVis); };
-    }, []);
-    // Picking again before the lock replaces the pick and restarts the wait.
-    const propose = (value, correct, mode) => {
-      if (shownAttempt(currentId)) return;
-      setPending({ qId: currentId, value, correct, mode });
-    };
-
-    // MCQ path: the learner opened the choices and picked one.
-    const handleSelect = (optionId) => propose(optionId, optionId === currentItem.correct, 'mcq');
-    // Recall path: answered from memory, then self-graded (both recall-type
-    // items and MCQ items settled without ever opening the choices).
-    const handleGrade = (grade) => propose(grade.id, grade.correct, 'recall');
-    const showChoices = () => setChoicesShown(true);
-
-    const goToItem = (qId) => {
-      commitPending();
-      setCurrentId(qId); setShowDetailed(false); setRevealed(false); setChoicesShown(false); setView('item');
-      setTimeout(() => cardRef.current?.scrollTo?.(0, 0), 50);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    const handleNext = () => {
-      if (!filteredItems.length) return;
-      const idx = filteredItems.findIndex((q) => q.id === currentId);
-      goToItem(filteredItems[(idx + 1) % filteredItems.length].id);
-    };
-    const handlePrev = () => {
-      if (!filteredItems.length) return;
-      const idx = filteredItems.findIndex((q) => q.id === currentId);
-      goToItem(filteredItems[(idx - 1 + filteredItems.length) % filteredItems.length].id);
-    };
-    const handleRandom = () => {
-      const pool = filteredItems.filter((q) => q.id !== currentId);
-      if (!pool.length) return;
-      goToItem(pool[Math.floor(Math.random() * pool.length)].id);
-    };
-    // Open = unanswered. "Next unanswered" walks these forward from the current item, wrapping.
     const isOpen = (qId) => !shownAttempt(qId);
-    const openCount = filteredItems.filter((q) => isOpen(q.id)).length;
-    const handleNextOpen = () => {
-      const n = filteredItems.length;
-      for (let k = 1; k <= n; k++) {
-        const q = filteredItems[(Math.max(currentIdx, -1) + k + n) % n];
-        if (q && q.id !== currentId && isOpen(q.id)) { goToItem(q.id); return; }
-      }
-    };
-    const jumpToIdx = (idx) => { const q = filteredItems[idx]; if (q && q.id !== currentId) goToItem(q.id); };
-    // Status for the jump slider's preview.
+
     const statusOf = (qId) => {
       const a = shownAttempt(qId);
       if (a) {
@@ -335,13 +407,8 @@
       }
       return 'unanswered';
     };
-    const handleConceptClick = (conceptId) => {
-      setConceptFilter(conceptId);
-      const first = ITEMS.find((q) => q.concepts.includes(conceptId));
-      if (first) goToItem(first.id);
-    };
 
-    const relatedItems = useMemo(() => {
+    const getRelatedItems = (currentItem) => {
       if (!currentItem || !currentItem.concepts.length) return [];
       return ITEMS
         .filter((q) => q.id !== currentItem.id)
@@ -350,490 +417,855 @@
         .sort((a, b) => b.overlap - a.overlap)
         .slice(0, 3)
         .map((x) => x.q);
-    }, [currentItem, ITEMS]);
+    };
 
-    const startModule = () => { setConceptFilter(null); const first = ITEMS.find((q) => isOpen(q.id)) || ITEMS[0]; first && goToItem(first.id); };
-    const randomFromHome = () => { const r = ITEMS[Math.floor(Math.random() * ITEMS.length)]; if (r) goToItem(r.id); };
+    // Atomic multi-tab save: always read latest PROGRESS_KEY and merge.
+    const recordAnswer = (qId, value, correct, mode) => {
+      const latest = readProgress();
+      if (latest.answers[qId]) {
+        answers = latest.answers;
+        firstCorrect = latest.firstCorrect;
+        modes = latest.modes;
+        revs = latest.revs;
+        return;
+      }
+      const it = ITEMS.find((q) => q.id === qId);
+      latest.answers[qId] = value;
+      latest.firstCorrect[qId] = correct;
+      if (mode) latest.modes[qId] = mode;
+      latest.revs[qId] = (it && it.rev) || 1;
+      save(PROGRESS_KEY, {
+        v: 1,
+        answers: latest.answers,
+        firstCorrect: latest.firstCorrect,
+        modes: latest.modes,
+        revs: latest.revs,
+        updated: new Date().toISOString(),
+      });
+      answers = latest.answers;
+      firstCorrect = latest.firstCorrect;
+      modes = latest.modes;
+      revs = latest.revs;
+      if (it && it.concepts.length) OKSATStore.recordConceptResult(slug, reviewer, it.concepts, correct);
+    };
 
-    // Keyboard navigation (item view; space and r on the landing). Ref keeps the latest logic.
-    const kbRef = useRef();
-    kbRef.current = (e) => {
+    const clearPendingTimer = () => {
+      if (pendingTimer) { clearTimeout(pendingTimer); pendingTimer = null; }
+    };
+
+    const commitPending = (skipRender) => {
+      const p = pending;
+      if (!p) return;
+      pending = null;
+      clearPendingTimer();
+      recordAnswer(p.qId, p.value, p.correct, p.mode);
+      if (!skipRender) render();
+    };
+
+    const undoPending = () => {
+      if (!pending) return;
+      pending = null;
+      clearPendingTimer();
+      render();
+    };
+
+    const propose = (value, correct, mode) => {
+      if (shownAttempt(currentId)) return;
+      clearPendingTimer();
+      pending = { qId: currentId, value, correct, mode };
+      pendingTimer = setTimeout(() => commitPending(false), LOCK_MS);
+      render();
+    };
+
+    const handleSelect = (optionId) => {
+      const currentItem = ITEMS.find((q) => q.id === currentId) || ITEMS[0];
+      if (!currentItem) return;
+      propose(optionId, optionId === currentItem.correct, 'mcq');
+    };
+    const handleGrade = (grade) => propose(grade.id, grade.correct, 'recall');
+    const showChoices = () => { choicesShown = true; render(); };
+
+    const goToItem = (qId) => {
+      commitPending(true);
+      hideTip();
+      currentId = qId;
+      showDetailed = false;
+      revealed = false;
+      choicesShown = false;
+      scrub = null;
+      view = 'item';
+      render();
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        if (cardRoot.scrollTo) cardRoot.scrollTo(0, 0);
+      }, 50);
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* no-op */ }
+    };
+
+    const goHome = () => {
+      commitPending(true);
+      hideTip();
+      scrub = null;
+      view = 'home';
+      render();
+    };
+
+    const handleNext = () => {
+      const filteredItems = getFilteredItems();
+      if (!filteredItems.length) return;
+      const idx = filteredItems.findIndex((q) => q.id === currentId);
+      goToItem(filteredItems[(idx + 1) % filteredItems.length].id);
+    };
+
+    const handlePrev = () => {
+      const filteredItems = getFilteredItems();
+      if (!filteredItems.length) return;
+      const idx = filteredItems.findIndex((q) => q.id === currentId);
+      goToItem(filteredItems[(idx - 1 + filteredItems.length) % filteredItems.length].id);
+    };
+
+    const handleRandom = () => {
+      const filteredItems = getFilteredItems();
+      const pool = filteredItems.filter((q) => q.id !== currentId);
+      if (!pool.length) return;
+      goToItem(pool[Math.floor(Math.random() * pool.length)].id);
+    };
+
+    const handleNextOpen = () => {
+      const filteredItems = getFilteredItems();
+      const currentIdx = filteredItems.findIndex((q) => q.id === currentId);
+      const n = filteredItems.length;
+      for (let k = 1; k <= n; k++) {
+        const q = filteredItems[(Math.max(currentIdx, -1) + k + n) % n];
+        if (q && q.id !== currentId && isOpen(q.id)) { goToItem(q.id); return; }
+      }
+    };
+
+    const jumpToIdx = (idx) => {
+      const filteredItems = getFilteredItems();
+      const q = filteredItems[idx];
+      if (q && q.id !== currentId) goToItem(q.id);
+    };
+
+    const handleConceptClick = (conceptId) => {
+      conceptFilter = conceptId;
+      const first = ITEMS.find((q) => q.concepts.includes(conceptId));
+      if (first) goToItem(first.id);
+    };
+
+    const startModule = () => {
+      conceptFilter = null;
+      const first = ITEMS.find((q) => isOpen(q.id)) || ITEMS[0];
+      if (first) goToItem(first.id);
+    };
+
+    const randomFromHome = () => {
+      const r = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+      if (r) goToItem(r.id);
+    };
+
+    /* ---- Render HomeView ---- */
+    function renderHome() {
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = Object.values(firstCorrect).filter((v) => v === true).length;
+      const totalPartial = Object.keys(answers).filter((q) => firstCorrect[q] === null).length;
+      const resumeIdx = ITEMS.findIndex((q) => isOpen(q.id));
+      const started = totalAnswered > 0;
+      const progressPct = ITEMS.length ? (totalAnswered / ITEMS.length) * 100 : 0;
+      const title = String(meta.title || 'Study').replace(/\s*\n\s*/g, ' ');
+      const nDomains = hasTaxonomy ? Object.keys(DOMAINS).length : 0;
+      const nConcepts = hasTaxonomy ? Object.keys(CONCEPTS).length : 0;
+
+      const facts = [ITEMS.length + ' questions'];
+      if (nDomains) facts.push(nDomains + ' domains');
+      if (nConcepts) facts.push(nConcepts + ' concepts');
+      facts.push(started
+        ? totalAnswered + ' / ' + ITEMS.length + ' answered \u00b7 ' + totalCorrect + ' right first time' + (totalPartial ? ' \u00b7 ' + totalPartial + ' partial' : '')
+        : 'not started');
+
+      const startLabel = started ? (resumeIdx >= 0 ? 'Continue at Q' + (resumeIdx + 1) : 'Continue') : 'Begin';
+
+      const head = h('header', 'ok-home-head', [
+        txt('p', 'ok-home-kicker', meta.kicker || 'Self-Assessment'),
+        txt('h1', 'ok-home-title', title),
+        meta.subtitle ? txt('p', 'ok-home-sub', meta.subtitle) : null,
+        h('p', 'ok-home-facts', facts.map((f) => txt('span', '', f))),
+      ]);
+
+      if (started) {
+        const fill = document.createElement('span');
+        fill.style.width = progressPct + '%';
+        const meter = h('div', 'ok-home-meter', [fill]);
+        meter.setAttribute('role', 'progressbar');
+        meter.setAttribute('aria-valuenow', String(totalAnswered));
+        meter.setAttribute('aria-valuemin', '0');
+        meter.setAttribute('aria-valuemax', String(ITEMS.length));
+        meter.setAttribute('aria-label', 'Questions answered');
+        head.appendChild(meter);
+      }
+
+      const startBtn = h('button', 'ok-btn ok-btn--primary', [
+        txt('span', '', startLabel),
+        txt('kbd', 'ok-kbd ok-kbd--inv', 'enter'),
+      ]);
+      startBtn.type = 'button';
+      startBtn.addEventListener('click', startModule);
+
+      const randBtn = h('button', 'ok-btn', [
+        txt('span', '', 'Random'),
+        txt('kbd', 'ok-kbd', 'r'),
+      ]);
+      randBtn.type = 'button';
+      randBtn.addEventListener('click', randomFromHome);
+
+      const actions = h('div', 'ok-home-actions', [startBtn, randBtn]);
+      const home = h('div', 'fade-up ok-home', [head, actions]);
+
+      if (hasTaxonomy) {
+        const conceptsByDomain = {};
+        Object.entries(CONCEPTS).forEach(([id, c]) => {
+          (conceptsByDomain[c.domain] = conceptsByDomain[c.domain] || []).push({ id, ...c });
+        });
+        const conceptCounts = {};
+        Object.keys(CONCEPTS).forEach((cId) => {
+          conceptCounts[cId] = {
+            total: ITEMS.filter((q) => q.concepts.includes(cId)).length,
+            answered: ITEMS.filter((q) => q.concepts.includes(cId) && answers[q.id]).length,
+          };
+        });
+
+        const secH = txt('h2', 'ok-home-label', 'Domains');
+        secH.id = 'ok-domains-h';
+        const ul = h('ul', 'ok-domains');
+
+        Object.entries(DOMAINS).forEach(([dId, d]) => {
+          const domainConcepts = conceptsByDomain[dId] || [];
+          const expanded = domainFilter === dId;
+          const ids = new Set();
+          domainConcepts.forEach((c) => ITEMS.forEach((q) => { if (q.concepts.includes(c.id)) ids.add(q.id); }));
+          const domainAnswered = [...ids].filter((id) => answers[id]).length;
+
+          const tick = h('span', 'ok-domain-tick');
+          tick.style.backgroundColor = d.color;
+          const rowBtn = h('button', 'ok-domain-row', [
+            tick,
+            txt('span', 'ok-domain-name', d.label),
+            txt('span', 'ok-domain-meta', domainConcepts.length + ' concept' + (domainConcepts.length === 1 ? '' : 's') + ' \u00b7 ' + ids.size + ' q' + (domainAnswered > 0 ? ' \u00b7 ' + domainAnswered + ' done' : '')),
+            ChevronDown({ size: 16, className: 'ok-domain-chev' }),
+          ]);
+          rowBtn.type = 'button';
+          rowBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          rowBtn.addEventListener('click', () => {
+            domainFilter = expanded ? null : dId;
+            render();
+          });
+
+          const li = h('li', 'ok-domain', [rowBtn]);
+          if (expanded) {
+            const body = h('div', 'fade-up ok-domain-body');
+            domainConcepts.forEach((c) => {
+              const ct = conceptCounts[c.id] || { total: 0, answered: 0 };
+              const complete = ct.total > 0 && ct.answered === ct.total;
+              const chip = h('button', 'ok-chip', [
+                c.label,
+                txt('span', 'ok-chip-count', ct.answered + '/' + ct.total),
+                complete ? Check({ size: 10, className: 'ok-correct' }) : null,
+              ]);
+              chip.type = 'button';
+              chip.style.backgroundColor = d.hex;
+              chip.style.color = d.color;
+              chip.addEventListener('click', () => handleConceptClick(c.id));
+              body.appendChild(chip);
+            });
+            li.appendChild(body);
+          }
+          ul.appendChild(li);
+        });
+
+        const sec = h('section', 'ok-home-domains', [secH, ul]);
+        sec.setAttribute('aria-labelledby', 'ok-domains-h');
+        home.appendChild(sec);
+      }
+
+      wrapEl.replaceChildren(home);
+    }
+
+    /* ---- Render KeySheet ---- */
+    function renderKeySheet() {
+      const dl = document.createElement('dl');
+      const list = window.OKSAT_FEEDBACK && window.OKSAT_FEEDBACK.live
+        ? KEYS.concat([['f', 'spot an error / suggest a fix']])
+        : KEYS;
+      list.forEach(([k, v]) => {
+        const dt = h('dt', '', [txt('kbd', 'ok-kbd', k)]);
+        const dd = txt('dd', '', v);
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+      });
+      const box = h('div', 'ok-keys fade-up', [dl]);
+      box.id = 'ok-keys';
+      return box;
+    }
+
+    /* ---- Render LockBar ---- */
+    function renderLockBar(pendingValue) {
+      if (pendingValue == null) return null;
+      const g = RECALL_GRADES.find((x) => x.id === pendingValue);
+      const pendingLabel = (g && g.label) || String(pendingValue).toUpperCase();
+      const msg = h('span', 'ui-font', ['Locking ', txt('b', '', pendingLabel), ' as your first attempt']);
+      const undoBtn = h('button', 'ok-btn ok-btn--sm', ['Undo ', txt('span', 'ok-kbd', 'Esc')]);
+      undoBtn.type = 'button';
+      undoBtn.addEventListener('click', undoPending);
+      const timer = h('span', 'ok-lockbar-timer');
+      timer.style.animationDuration = LOCK_MS + 'ms';
+      const bar = h('div', 'ok-lockbar fade-up', [msg, undoBtn, timer]);
+      bar.setAttribute('role', 'status');
+      bar.setAttribute('aria-live', 'polite');
+      return bar;
+    }
+
+    /* ---- Render ItemView ---- */
+    function renderItem() {
+      const filteredItems = getFilteredItems();
+      const currentItem = ITEMS.find((q) => q.id === currentId) || ITEMS[0];
+      const currentIdx = filteredItems.findIndex((q) => q.id === currentId);
+
+      if (!currentItem) {
+        const menuBtn = h('button', 'ok-btn', [Home({ size: 14 }), txt('span', 'display-font', 'Menu')]);
+        menuBtn.type = 'button';
+        menuBtn.addEventListener('click', goHome);
+        wrapEl.replaceChildren(h('div', 'ok-empty fade-up', [txt('p', '', 'No questions here.'), menuBtn]));
+        return;
+      }
+
+      const attempt = shownAttempt(currentId);
+      const answer = attempt ? attempt.value : undefined;
+      const isCorrect = attempt ? attempt.correct : undefined;
+      const mode = attempt ? attempt.mode : undefined;
+      const answered = !!answer;
+      const isRecall = currentItem.type === 'recall';
+      const answeredViaRecall = answered && (mode ? mode === 'recall' : isRecall);
+      const recallGrade = answeredViaRecall ? RECALL_GRADES.find((g) => g.id === answer) : null;
+      const passLike = recallGrade ? recallGrade.correct : isCorrect;
+      const pendingValue = pending && pending.qId === currentId ? pending.value : null;
+
+      const correctOption = currentItem.options.find((o) => o.id === currentItem.correct);
+      const revealAnswerText = isRecall ? currentItem.answer : (correctOption ? correctOption.text : '');
+      const showOptions = !isRecall && (choicesShown || (answered && !answeredViaRecall));
+      const showRecallBlock = revealed || (answered && answeredViaRecall);
+      const atGate = !isRecall && !answered && !revealed && !choicesShown;
+
+      const filterConcept = conceptFilter ? CONCEPTS[conceptFilter] : null;
+      const filterDomain = filterConcept ? DOMAINS[filterConcept.domain] : null;
+
+      const container = h('div', 'fade-up');
+
+      // Top bar
+      const homeBtn = h('button', 'ok-item-home', [
+        Home({ size: 14 }),
+        txt('span', 'display-font ok-item-home-label', 'Menu'),
+      ]);
+      homeBtn.type = 'button';
+      homeBtn.addEventListener('click', goHome);
+
+      const keysBtn = txt('button', 'ok-keys-btn', '?');
+      keysBtn.type = 'button';
+      keysBtn.setAttribute('aria-expanded', keysOpen ? 'true' : 'false');
+      keysBtn.setAttribute('aria-controls', 'ok-keys');
+      keysBtn.title = 'Keyboard shortcuts (?)';
+      keysBtn.setAttribute('aria-label', 'Keyboard shortcuts');
+      keysBtn.addEventListener('click', () => { keysOpen = !keysOpen; render(); });
+
+      const metaDiv = h('div', 'display-font ok-item-meta', [
+        currentItem.difficulty ? txt('span', 'ok-ochre', currentItem.difficulty) : null,
+        conceptFilter
+          ? txt('span', '', 'Filter \u00b7 ' + (filterConcept ? filterConcept.label : conceptFilter))
+          : txt('span', '', 'Question ' + (currentIdx + 1) + ' of ' + filteredItems.length),
+        keysBtn,
+      ]);
+
+      container.appendChild(h('div', 'ok-item-top', [homeBtn, metaDiv]));
+      if (keysOpen) container.appendChild(renderKeySheet());
+
+      if (conceptFilter) {
+        const clearBtn = h('button', 'ok-filter-clear', [X({ size: 14 })]);
+        clearBtn.type = 'button';
+        clearBtn.setAttribute('aria-label', 'Clear filter');
+        clearBtn.addEventListener('click', () => { conceptFilter = null; render(); });
+        const banner = h('div', 'ok-filter-banner fade-up', [
+          h('div', 'ok-row-sm', [
+            Filter({ size: 12 }),
+            txt('span', 'ui-font ok-filter-banner-text', 'Showing ' + filteredItems.length + ' of ' + ITEMS.length + (filterConcept ? ' \u00b7 ' + filterConcept.label : '')),
+          ]),
+          clearBtn,
+        ]);
+        if (filterDomain) {
+          banner.style.backgroundColor = filterDomain.hex;
+          banner.style.color = filterDomain.color;
+        }
+        container.appendChild(banner);
+      }
+
+      if (currentItem.section) container.appendChild(txt('div', 'ui-font ok-item-section', currentItem.section));
+
+      if (currentItem.concepts.length) {
+        const chips = h('div', 'ok-item-chips');
+        currentItem.concepts.forEach((cId) => {
+          const c = CONCEPTS[cId]; if (!c) return;
+          const d = DOMAINS[c.domain]; if (!d) return;
+          const b = txt('button', 'ok-chip', c.label);
+          b.type = 'button';
+          b.style.backgroundColor = d.hex;
+          b.style.color = d.color;
+          b.addEventListener('click', () => handleConceptClick(cId));
+          chips.appendChild(b);
+        });
+        container.appendChild(chips);
+      }
+
+      // Stem card
+      const stemP = h('p', 'display-font ok-stem');
+      stemP.appendChild(renderText(currentItem.stem));
+      const stemCard = h('div', 'ok-card ok-stem-card', [stemP]);
+
+      if (currentItem.image) {
+        const img = document.createElement('img');
+        img.className = 'ok-item-img';
+        img.src = currentItem.image;
+        img.alt = currentItem.imageAlt || '';
+        stemCard.appendChild(h('div', 'ok-stem-img-wrap', [img]));
+      }
+
+      if (atGate) {
+        const revBtn = h('button', 'ok-btn ok-btn--primary ok-btn--block', [
+          Eye({ size: 15 }),
+          txt('span', 'display-font ok-btn-label', 'Reveal answer'),
+        ]);
+        revBtn.type = 'button';
+        revBtn.addEventListener('click', () => { revealed = true; render(); });
+
+        const chBtn = h('button', 'ok-btn ok-btn--block', [
+          Layers({ size: 15, className: 'ok-ochre' }),
+          txt('span', 'display-font ok-btn-label', 'Show the choices'),
+        ]);
+        chBtn.type = 'button';
+        chBtn.addEventListener('click', showChoices);
+
+        stemCard.appendChild(h('div', 'ok-gate fade-up', [
+          txt('p', 'ui-font ok-gate-hint', "Work out your answer from memory first, then reveal it \u2014 or open the choices if you'd rather pick."),
+          revBtn,
+          chBtn,
+        ]));
+      }
+
+      if (isRecall && !revealed && !answered) {
+        const revBtn = h('button', 'ok-btn ok-btn--primary ok-btn--block', [
+          Eye({ size: 15 }),
+          txt('span', 'display-font ok-btn-label', 'Reveal answer'),
+        ]);
+        revBtn.type = 'button';
+        revBtn.addEventListener('click', () => { revealed = true; render(); });
+        stemCard.appendChild(h('div', 'ok-recall-block', [revBtn]));
+      }
+
+      if (showRecallBlock) {
+        const ansDiv = h('div', 'ok-recall-answer');
+        ansDiv.appendChild(renderText(revealAnswerText));
+        const recBlock = h('div', 'ok-recall-block fade-up', [
+          txt('div', 'display-font ok-recall-label', 'Answer'),
+          ansDiv,
+        ]);
+
+        if (!answered) {
+          const gradesDiv = h('div', 'ok-grades');
+          RECALL_GRADES.forEach((g, i) => {
+            const picked = pendingValue === g.id;
+            const dim = pendingValue != null && !picked ? ' is-dim' : '';
+            const gb = h('button', 'ok-btn ok-grade ok-grade--' + g.color + dim, [
+              txt('span', 'display-font ok-grade-num', String(i + 1)),
+              txt('span', 'display-font ok-grade-label', g.label),
+            ]);
+            gb.type = 'button';
+            gb.setAttribute('aria-pressed', picked ? 'true' : 'false');
+            gb.addEventListener('click', () => handleGrade(g));
+            gradesDiv.appendChild(gb);
+          });
+          recBlock.appendChild(h('div', 'ok-recall-prompt', [
+            txt('div', 'display-font ok-eyebrow ok-recall-prompt-label', 'Did you know it?'),
+            gradesDiv,
+            renderLockBar(pendingValue),
+          ]));
+        }
+        stemCard.appendChild(recBlock);
+      }
+
+      if (showOptions) {
+        const optsDiv = h('div', 'ok-options');
+        optsDiv.setAttribute('role', 'radiogroup');
+        optsDiv.setAttribute('aria-label', 'Answer options');
+        if (currentItem.options.length) {
+          currentItem.options.forEach((opt) => {
+            const isPending = !answered && pendingValue === opt.id;
+            const isSelected = answer === opt.id || isPending;
+            const isCorrectOption = opt.id === currentItem.correct;
+            const showAsCorrect = answered && isCorrectOption;
+            const showAsIncorrect = answered && isSelected && !isCorrectOption;
+
+            let stateCls = '';
+            if (showAsCorrect) stateCls = ' is-correct';
+            else if (showAsIncorrect) stateCls = ' is-incorrect';
+            else if (answered) stateCls = ' is-muted';
+            else if (isPending) stateCls = ' is-pending';
+
+            const optBtn = h('button', 'ok-option' + stateCls, [
+              txt('div', 'display-font ok-option-id', String(opt.id).toUpperCase()),
+              txt('div', 'ok-option-text', opt.text),
+              showAsCorrect ? Check({ size: 16, className: 'ok-option-icon ok-correct' }) : null,
+              showAsIncorrect ? X({ size: 16, className: 'ok-option-icon ok-incorrect' }) : null,
+            ]);
+            optBtn.type = 'button';
+            optBtn.setAttribute('role', 'radio');
+            optBtn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            optBtn.disabled = answered;
+            optBtn.addEventListener('click', () => handleSelect(opt.id));
+            optsDiv.appendChild(optBtn);
+          });
+        } else {
+          optsDiv.appendChild(txt('p', 'ok-options-empty', 'No options provided for this question.'));
+        }
+        const lb = renderLockBar(pendingValue);
+        if (lb) optsDiv.appendChild(lb);
+        stemCard.appendChild(optsDiv);
+      }
+
+      container.appendChild(stemCard);
+
+      // Feedback stack
+      if (answered) {
+        const tone = recallGrade ? recallGrade.color : (isCorrect ? 'correct' : 'incorrect');
+        const head = h('div', 'ok-feedback-head');
+        if (recallGrade) {
+          if (recallGrade.correct !== null) head.appendChild((passLike ? Check : X)({ size: 16, className: 'ok-feedback-icon' }));
+          head.appendChild(txt('span', 'display-font ok-feedback-verdict', recallGrade.label));
+        } else if (isCorrect) {
+          head.appendChild(Check({ size: 16, className: 'ok-correct' }));
+          head.appendChild(txt('span', 'display-font ok-feedback-verdict ok-correct', 'Correct'));
+          head.appendChild(txt('span', 'ok-feedback-note', '\u00b7 with the choices'));
+        } else {
+          head.appendChild(X({ size: 16, className: 'ok-incorrect' }));
+          head.appendChild(txt('span', 'display-font ok-feedback-verdict ok-incorrect', 'Not Quite'));
+          head.appendChild(txt('span', 'ok-feedback-note', '\u00b7 Answer: ' + (currentItem.correct ? String(currentItem.correct).toUpperCase() : '\u2014')));
+        }
+
+        const fbCard = h('div', 'ok-feedback ok-feedback--' + tone, [head]);
+
+        if (!answeredViaRecall && !isCorrect && currentItem.distractorNotes && answer && currentItem.distractorNotes[answer]) {
+          const dBody = h('p', 'ok-distractor-body');
+          dBody.appendChild(renderText(currentItem.distractorNotes[answer]));
+          fbCard.appendChild(h('div', 'ok-distractor', [
+            txt('div', 'ui-font ok-distractor-label', 'Your distractor \u00b7 ' + String(answer).toUpperCase()),
+            dBody,
+          ]));
+        }
+
+        const briefP = h('p', 'ok-feedback-brief');
+        briefP.appendChild(renderText(currentItem.brief));
+        fbCard.appendChild(briefP);
+
+        if (currentItem.reference) fbCard.appendChild(txt('p', 'ui-font ok-feedback-ref', currentItem.reference));
+
+        const skLinks = (currentItem.skoto || []).map((p) => ({ p, tag: null }))
+          .concat((currentItem.options || []).filter((o) => o.skoto && o.id !== currentItem.correct).map((o) => ({ p: o.skoto, tag: String(o.id).toUpperCase() })))
+          .filter((l) => skotoHref(l.p));
+        if (skLinks.length) {
+          const ul = h('ul', 'ok-skoto-list');
+          skLinks.forEach((l) => {
+            const a = txt('a', 'ok-skoto-link', skotoTitle(l.p));
+            a.href = skotoHref(l.p);
+            a.target = '_blank';
+            a.rel = 'noopener';
+            ul.appendChild(h('li', '', [
+              l.tag ? txt('span', 'ok-skoto-tag', 'Choice ' + l.tag + ': ') : null,
+              a,
+            ]));
+          });
+          fbCard.appendChild(h('div', 'ui-font ok-skoto-box', [
+            txt('div', 'ok-skoto-head', 'In sk.oto'),
+            ul,
+          ]));
+        }
+
+        const fbStack = h('div', 'ok-feedback-stack fade-up', [fbCard]);
+        fbStack.setAttribute('aria-live', 'polite');
+
+        if (currentItem.detailed) {
+          const detBtn = h('button', 'ok-btn ok-btn--block ok-btn--between', [
+            h('span', 'ok-row-sm', [
+              Sparkles({ size: 14, className: 'ok-ochre' }),
+              txt('span', 'display-font ok-btn-label', showDetailed ? 'Hide detailed explanation' : 'Read detailed explanation'),
+            ]),
+            ChevronDown({ size: 16, className: 'ok-detail-chev' + (showDetailed ? ' is-open' : '') }),
+          ]);
+          detBtn.type = 'button';
+          detBtn.addEventListener('click', () => { showDetailed = !showDetailed; render(); });
+          fbStack.appendChild(detBtn);
+
+          if (showDetailed) {
+            const detP = h('p', 'ok-detail-body');
+            detP.appendChild(renderText(currentItem.detailed));
+            const detCard = h('div', 'ok-card ok-card--pad fade-up', [detP]);
+            if (currentItem.explanationImage) {
+              const eImg = document.createElement('img');
+              eImg.className = 'ok-item-img';
+              eImg.src = currentItem.explanationImage;
+              eImg.alt = currentItem.explanationImageAlt || '';
+              detCard.appendChild(h('div', 'ok-detail-img-wrap', [eImg]));
+            }
+            fbStack.appendChild(detCard);
+          }
+        }
+
+        const relatedItems = getRelatedItems(currentItem);
+        if (relatedItems.length) {
+          const relList = h('div', 'ok-related-list');
+          relatedItems.forEach((q) => {
+            const isAns = hasOwn.call(answers, q.id);
+            const wc = firstCorrect[q.id];
+            const statusIcon = isAns
+              ? (wc === true ? Check({ size: 11, className: 'ok-correct' }) : wc === null ? h('span', 'ok-partial-dot') : X({ size: 11, className: 'ok-incorrect' }))
+              : null;
+            if (statusIcon && wc === null) statusIcon.setAttribute('aria-label', 'partial');
+            const relBtn = h('button', 'ok-related-item', [
+              h('div', 'ok-related-badge', [
+                txt('div', 'display-font ok-related-id', String(q.id).replace(/^q/i, 'Q')),
+                statusIcon,
+              ]),
+              txt('div', 'ok-related-stem', q.stem),
+              ArrowRight({ size: 14, className: 'ok-related-arrow' }),
+            ]);
+            relBtn.type = 'button';
+            relBtn.addEventListener('click', () => goToItem(q.id));
+            relList.appendChild(relBtn);
+          });
+          fbStack.appendChild(h('div', 'ok-card ok-card--pad', [
+            h('div', 'ok-related-head', [
+              Layers({ size: 14, className: 'ok-ochre' }),
+              txt('span', 'display-font ok-related-title', 'Explore Related'),
+            ]),
+            relList,
+          ]));
+        }
+
+        container.appendChild(fbStack);
+      }
+
+      // Navigation row
+      const prevBtn = h('button', 'ok-btn ok-btn--flex', [ChevronLeft({ size: 16 }), txt('span', 'display-font ok-btn-label', 'Prev')]);
+      prevBtn.type = 'button';
+      prevBtn.addEventListener('click', handlePrev);
+
+      const randBtn = h('button', 'ok-btn', [Shuffle({ size: 16, className: 'ok-muted' })]);
+      randBtn.type = 'button';
+      randBtn.title = 'Random';
+      randBtn.setAttribute('aria-label', 'Random question');
+      randBtn.addEventListener('click', handleRandom);
+
+      const nextBtn = h('button', 'ok-btn ok-btn--primary ok-btn--flex', [txt('span', 'display-font ok-btn-label', answered ? 'Next' : 'Skip'), ChevronRight({ size: 16 })]);
+      nextBtn.type = 'button';
+      nextBtn.addEventListener('click', handleNext);
+
+      container.appendChild(h('div', 'ok-nav-row', [prevBtn, randBtn, nextBtn]));
+
+      // Next unanswered
+      const openCount = filteredItems.filter((q) => isOpen(q.id)).length;
+      const others = openCount - (answered ? 0 : 1);
+      const openLabel = others > 0 ? 'Next unanswered \u00b7 ' + openCount + ' left' : (openCount ? 'This is the last unanswered' : 'All answered');
+      const nextOpenBtn = h('button', 'ok-btn ok-btn--block ok-next-open', [txt('span', 'display-font ok-next-open-label', openLabel)]);
+      nextOpenBtn.type = 'button';
+      nextOpenBtn.disabled = others < 1;
+      nextOpenBtn.title = 'Next unanswered (u)';
+      nextOpenBtn.addEventListener('click', handleNextOpen);
+      container.appendChild(nextOpenBtn);
+
+      // Jump slider
+      const total = filteredItems.length;
+      if (total > 1) {
+        const previewFor = (idx) => {
+          const q = filteredItems[idx];
+          return q ? 'Q' + (idx + 1) + ' of ' + total + (q.section ? ' \u00b7 ' + q.section : '') + ' \u00b7 ' + statusOf(q.id) : '';
+        };
+        const idx0 = scrub != null ? scrub : Math.max(currentIdx, 0);
+        const initPreview = previewFor(idx0);
+        const previewSpan = txt('span', 'ok-jump-preview', initPreview);
+        const range = document.createElement('input');
+        range.type = 'range';
+        range.className = 'ok-jump-range';
+        range.min = '1';
+        range.max = String(total);
+        range.step = '1';
+        range.value = String(idx0 + 1);
+        range.setAttribute('aria-label', 'Jump to question');
+        range.setAttribute('aria-valuetext', initPreview);
+
+        range.addEventListener('input', () => {
+          scrub = Number(range.value) - 1;
+          const pText = previewFor(scrub);
+          previewSpan.textContent = pText;
+          range.setAttribute('aria-valuetext', pText);
+        });
+        const commitJump = () => {
+          if (scrub != null) {
+            const i = scrub;
+            scrub = null;
+            jumpToIdx(i);
+          }
+        };
+        range.addEventListener('pointerup', commitJump);
+        range.addEventListener('keyup', commitJump);
+        range.addEventListener('touchend', commitJump);
+        range.addEventListener('blur', commitJump);
+
+        container.appendChild(h('div', 'ok-jump', [
+          h('div', 'ok-jump-head', [txt('span', 'display-font', 'Jump to'), previewSpan]),
+          range,
+        ]));
+      }
+
+      // Dot row
+      const dotRow = h('div', 'ok-dotrow');
+      dotRow.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < total; i++) {
+        const q = filteredItems[i];
+        if (!q) continue;
+        const isCurrent = i === currentIdx;
+        const isAns = hasOwn.call(answers, q.id);
+        const wc = firstCorrect[q.id];
+        let cls = 'ok-dot';
+        if (isAns) cls += wc === true ? ' is-correct' : wc === null ? ' is-partial' : ' is-incorrect';
+        if (isCurrent) cls += ' is-current';
+        dotRow.appendChild(h('div', cls));
+      }
+      container.appendChild(dotRow);
+
+      // Feedback hook
+      if (window.OKSATFeedback && typeof window.OKSATFeedback.itemBar === 'function') {
+        const fb = window.OKSATFeedback.itemBar({
+          surface: 'oksat-study',
+          slug: slug,
+          subspecialty: (entry && entry.subspecialty) || '',
+          itemId: currentItem.id,
+          title: String(meta.title || (entry && entry.title) || slug).replace(/\s*\n\s*/g, ' '),
+        });
+        if (fb) container.appendChild(fb);
+      }
+
+      wrapEl.replaceChildren(container);
+    }
+
+    function render() {
+      if (view === 'home') renderHome();
+      else renderItem();
+    }
+
+    /* ---- Keyboard & window listeners ---- */
+    const onKeyDown = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tgt = e.target;
       if (tgt && tgt.matches && tgt.matches('input, textarea, select, [contenteditable]')) return;
-      // Module landing: Enter begins (or continues), r opens a random question. Space stays page scroll.
       if (view === 'home') {
         if (tgt && tgt.closest && tgt.closest('button, a, summary')) return;
         if (e.key === 'Enter') { e.preventDefault(); startModule(); return; }
         if (e.key === 'r') { e.preventDefault(); randomFromHome(); return; }
         return;
       }
+      const currentItem = ITEMS.find((q) => q.id === currentId) || ITEMS[0];
       if (view !== 'item' || !currentItem) return;
-      if (e.key === '?') { e.preventDefault(); setKeysOpen((v) => !v); return; }
-      if (e.key === 'Escape' && keysOpen) { e.preventDefault(); setKeysOpen(false); return; }
+      const key = e.key;
+      if (key === '?') { e.preventDefault(); keysOpen = !keysOpen; render(); return; }
+      if (key === 'Escape' && keysOpen) { e.preventDefault(); keysOpen = false; render(); return; }
+      if (key === 'f' && window.OKSATFeedback && window.OKSAT_FEEDBACK && window.OKSAT_FEEDBACK.live === true) {
+        e.preventDefault();
+        window.OKSATFeedback.toggleActive(rootEl);
+        return;
+      }
+
       const answered = !!shownAttempt(currentId);
       const isRecall = currentItem.type === 'recall';
-      const key = e.key;
 
-      // A pick is waiting to lock: Esc or Backspace undoes it, Space/Enter locks it now.
-      const p = pendingRef.current;
-      if (p && p.qId === currentId) {
+      if (pending && pending.qId === currentId) {
         if (key === 'Escape' || key === 'Backspace') { e.preventDefault(); undoPending(); return; }
-        if (key === ' ' || key === 'Enter') { e.preventDefault(); commitPending(); return; }
+        if (key === ' ' || key === 'Enter') { e.preventDefault(); commitPending(false); return; }
       }
 
       if (key === 'ArrowLeft') { e.preventDefault(); handlePrev(); return; }
       if (key === 'ArrowRight') { e.preventDefault(); handleNext(); return; }
       if (key === 'h' || key === 'Escape') {
         e.preventDefault();
-        if (key === 'Escape' && conceptFilter) { setConceptFilter(null); return; }
-        commitPending(); setView('home'); return;
+        if (key === 'Escape' && conceptFilter) { conceptFilter = null; render(); return; }
+        goHome();
+        return;
       }
       if (key === 'r') { e.preventDefault(); handleRandom(); return; }
       if (key === 'u') { e.preventDefault(); handleNextOpen(); return; }
-      if (key === 'd' && answered && currentItem.detailed) { e.preventDefault(); setShowDetailed((v) => !v); return; }
+      if (key === 'd' && answered && currentItem.detailed) { e.preventDefault(); showDetailed = !showDetailed; render(); return; }
 
-      // Recall gate (mcq, unanswered, nothing opened yet): `c` opens the
-      // choices; space/enter (below) reveals the answer for a memory attempt.
       if (!isRecall && !answered && !revealed && !choicesShown && (key === 'c' || key === 'C')) {
-        e.preventDefault(); showChoices(); return;
+        e.preventDefault();
+        showChoices();
+        return;
       }
-      // Option selection: numbers or the literal option ids — only once the
-      // choices are open (mcq path).
       if (!isRecall && choicesShown && !answered && currentItem.options.length) {
         let opt = null;
         if (/^[1-9]$/.test(key)) opt = currentItem.options[parseInt(key, 10) - 1];
         else opt = currentItem.options.find((o) => String(o.id).toLowerCase() === key.toLowerCase());
         if (opt) { e.preventDefault(); handleSelect(opt.id); return; }
       }
-      // Recall self-grade: 1–4 once the answer is revealed (recall-type items
-      // and the mcq recall path both land here).
       if (revealed && !choicesShown && !answered && /^[1-4]$/.test(key)) {
-        e.preventDefault(); handleGrade(RECALL_GRADES[parseInt(key, 10) - 1]); return;
+        e.preventDefault();
+        handleGrade(RECALL_GRADES[parseInt(key, 10) - 1]);
+        return;
       }
       if (key === ' ' || key === 'Enter') {
         e.preventDefault();
-        if (!revealed && !choicesShown && !answered) { setRevealed(true); return; } // reveal for recall
+        if (!revealed && !choicesShown && !answered) { revealed = true; render(); return; }
         if (answered) handleNext();
-        return;
       }
     };
-    useEffect(() => {
-      const h = (e) => kbRef.current && kbRef.current(e);
-      window.addEventListener('keydown', h);
-      return () => window.removeEventListener('keydown', h);
-    }, []);
 
-    return html`
-      <div className="ok-root" ref=${cardRef}>
-        <div className="ok-wrap">
-          ${view === 'home'
-            ? html`<${HomeView}
-                meta=${meta} DOMAINS=${DOMAINS} CONCEPTS=${CONCEPTS} ITEMS=${ITEMS}
-                hasTaxonomy=${hasTaxonomy}
-                domainFilter=${domainFilter} setDomainFilter=${setDomainFilter}
-                totalAnswered=${totalAnswered} totalCorrect=${totalCorrect} totalPartial=${totalPartial}
-                resumeIdx=${ITEMS.findIndex((q) => isOpen(q.id))}
-                firstCorrect=${firstCorrect} answers=${answers}
-                onStart=${startModule}
-                onRandom=${randomFromHome}
-                onConceptClick=${handleConceptClick} />`
-            : html`<${ItemView}
-                DOMAINS=${DOMAINS} CONCEPTS=${CONCEPTS} ITEMS=${ITEMS}
-                item=${currentItem} answer=${shownAttempt(currentId)?.value} isCorrect=${shownAttempt(currentId)?.correct} mode=${shownAttempt(currentId)?.mode}
-                onSelect=${handleSelect} revealed=${revealed} onReveal=${() => setRevealed(true)} onGrade=${handleGrade}
-                choicesShown=${choicesShown} onShowChoices=${showChoices}
-                showDetailed=${showDetailed} setShowDetailed=${setShowDetailed}
-                onNext=${handleNext} onPrev=${handlePrev} onRandom=${handleRandom} onHome=${() => { commitPending(); setView('home'); }}
-                keysOpen=${keysOpen} onKeys=${() => setKeysOpen((v) => !v)}
-                pendingValue=${pending && pending.qId === currentId ? pending.value : null} onUndo=${undoPending}
-                openCount=${openCount} onNextOpen=${handleNextOpen} onJumpIdx=${jumpToIdx} statusOf=${statusOf}
-                currentIdx=${currentIdx} total=${filteredItems.length} globalTotal=${ITEMS.length}
-                conceptFilter=${conceptFilter} setConceptFilter=${setConceptFilter}
-                filteredItems=${filteredItems}
-                relatedItems=${relatedItems} onConceptClick=${handleConceptClick} onRelatedClick=${goToItem}
-                answeredSet=${Object.keys(answers)} firstCorrect=${firstCorrect} />`}
-        </div>
-      </div>`;
-  }
+    const onStorage = (e) => {
+      if (e.key === PROGRESS_KEY) {
+        const p = readProgress();
+        answers = p.answers;
+        firstCorrect = p.firstCorrect;
+        modes = p.modes;
+        revs = p.revs;
+        render();
+      }
+    };
 
-  /* =========================================================
-     HOME VIEW
-     ========================================================= */
-  function HomeView({ meta, DOMAINS, CONCEPTS, ITEMS, hasTaxonomy, totalAnswered, totalCorrect, totalPartial, resumeIdx, onStart, onRandom, onConceptClick, answers, firstCorrect, domainFilter, setDomainFilter }) {
-    const conceptsByDomain = useMemo(() => {
-      const groups = {};
-      Object.entries(CONCEPTS).forEach(([id, c]) => { (groups[c.domain] = groups[c.domain] || []).push({ id, ...c }); });
-      return groups;
-    }, [CONCEPTS]);
+    const flush = () => {
+      if (!pending) return;
+      commitPending(false);
+    };
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') flush();
+    };
 
-    const conceptCounts = useMemo(() => {
-      const counts = {};
-      Object.keys(CONCEPTS).forEach((cId) => {
-        counts[cId] = {
-          total: ITEMS.filter((q) => q.concepts.includes(cId)).length,
-          answered: ITEMS.filter((q) => q.concepts.includes(cId) && answers[q.id]).length,
-        };
-      });
-      return counts;
-    }, [answers, CONCEPTS, ITEMS]);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', onVis);
 
-    const started = totalAnswered > 0;
-    const progressPct = ITEMS.length ? (totalAnswered / ITEMS.length) * 100 : 0;
-    const title = String(meta.title || 'Study').replace(/\s*\n\s*/g, ' ');
-    const nDomains = hasTaxonomy ? Object.keys(DOMAINS).length : 0;
-    const nConcepts = hasTaxonomy ? Object.keys(CONCEPTS).length : 0;
-    /* one facts line, mono: what the module holds, then where you are in it */
-    const facts = [ITEMS.length + ' questions'];
-    if (nDomains) facts.push(nDomains + ' domains');
-    if (nConcepts) facts.push(nConcepts + ' concepts');
-    facts.push(started ? totalAnswered + ' / ' + ITEMS.length + ' answered · ' + totalCorrect + ' right first time' + (totalPartial ? ' · ' + totalPartial + ' partial' : '') : 'not started');
-    const startLabel = started ? (resumeIdx >= 0 ? 'Continue at Q' + (resumeIdx + 1) : 'Continue') : 'Begin';
+    rootEl.__okCleanup = () => {
+      clearPendingTimer();
+      if (scrollTimer) { clearTimeout(scrollTimer); scrollTimer = null; }
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pagehide', flush);
+      document.removeEventListener('visibilitychange', onVis);
+      hideTip();
+    };
 
-    return html`
-      <div className="fade-up ok-home">
-        <header className="ok-home-head">
-          <p className="ok-home-kicker">${meta.kicker || 'Self-Assessment'}</p>
-          <h1 className="ok-home-title">${title}</h1>
-          ${meta.subtitle ? html`<p className="ok-home-sub">${meta.subtitle}</p>` : null}
-          <p className="ok-home-facts">${facts.map((f, i) => html`<span key=${i}>${f}</span>`)}</p>
-          ${started ? html`
-            <div className="ok-home-meter" role="progressbar" aria-valuenow=${totalAnswered} aria-valuemin=${0} aria-valuemax=${ITEMS.length} aria-label="Questions answered">
-              <span style=${{ width: progressPct + '%' }}></span>
-            </div>` : null}
-        </header>
-
-        <div className="ok-home-actions">
-          <button className="ok-btn ok-btn--primary" onClick=${onStart}>
-            <span>${startLabel}</span><kbd className="ok-kbd ok-kbd--inv">enter</kbd>
-          </button>
-          <button className="ok-btn" onClick=${onRandom}>
-            <span>Random</span><kbd className="ok-kbd">r</kbd>
-          </button>
-        </div>
-
-        ${hasTaxonomy ? html`
-          <section className="ok-home-domains" aria-labelledby="ok-domains-h">
-            <h2 className="ok-home-label" id="ok-domains-h">Domains</h2>
-            <ul className="ok-domains">
-              ${Object.entries(DOMAINS).map(([dId, d]) => {
-                const domainConcepts = conceptsByDomain[dId] || [];
-                const expanded = domainFilter === dId;
-                const ids = new Set();
-                domainConcepts.forEach((c) => ITEMS.forEach((q) => { if (q.concepts.includes(c.id)) ids.add(q.id); }));
-                const domainAnswered = [...ids].filter((id) => answers[id]).length;
-                return html`
-                  <li key=${dId} className="ok-domain">
-                    <button className="ok-domain-row" onClick=${() => setDomainFilter(expanded ? null : dId)} aria-expanded=${expanded}>
-                      <span className="ok-domain-tick" style=${{ backgroundColor: d.color }}></span>
-                      <span className="ok-domain-name">${d.label}</span>
-                      <span className="ok-domain-meta">${domainConcepts.length} concept${domainConcepts.length === 1 ? '' : 's'} · ${ids.size} q${domainAnswered > 0 ? ' · ' + domainAnswered + ' done' : ''}</span>
-                      <${ChevronDown} size=${16} className="ok-domain-chev" style=${{ transform: expanded ? 'rotate(180deg)' : 'none' }} />
-                    </button>
-                    ${expanded ? html`
-                      <div className="fade-up ok-domain-body">
-                        ${domainConcepts.map((c) => {
-                          const ct = conceptCounts[c.id] || { total: 0, answered: 0 };
-                          const complete = ct.total > 0 && ct.answered === ct.total;
-                          return html`
-                            <button key=${c.id} className="ok-chip" onClick=${() => onConceptClick(c.id)} style=${{ backgroundColor: d.hex, color: d.color }}>
-                              ${c.label}
-                              <span style=${{ color: C.textFaint, fontWeight: 400 }}>${ct.answered}/${ct.total}</span>
-                              ${complete ? html`<${Check} size=${10} style=${{ color: C.correct }} />` : null}
-                            </button>`;
-                        })}
-                      </div>` : null}
-                  </li>`;
-              })}
-            </ul>
-          </section>` : null}
-      </div>`;
-  }
-
-  /* =========================================================
-     ITEM VIEW
-     ========================================================= */
-  /* The keyboard sheet: every key the item view answers to (principle 6), opened by "?" */
-  const KEYS = [
-    ['Space · Enter', 'reveal the answer; once answered, next'],
-    ['c', 'show the choices'],
-    ['1–9 · a–d', 'pick a choice (once the choices are open)'],
-    ['1–4', 'grade a revealed answer, Didn\u2019t know → Knew it cold'],
-    ['Esc · Backspace', 'undo a pick before it locks'],
-    ['← →', 'previous · next'],
-    ['u', 'next unanswered'],
-    ['r', 'random question'],
-    ['d', 'detailed explanation'],
-    ['h · Esc', 'back to the module menu'],
-    ['?', 'show or hide this list'],
-  ];
-  function KeySheet() {
-    return html`
-      <div className="ok-keys fade-up" id="ok-keys">
-        <dl>
-          ${KEYS.map(([k, v]) => html`<${React.Fragment} key=${k}><dt><kbd className="ok-kbd">${k}</kbd></dt><dd>${v}</dd></${React.Fragment}>`)}
-        </dl>
-      </div>`;
-  }
-
-  function ItemView({ keysOpen, onKeys, DOMAINS, CONCEPTS, ITEMS, item, answer, isCorrect, mode, pendingValue, onUndo, openCount, onNextOpen, onJumpIdx, statusOf, onSelect, revealed, onReveal, onGrade, choicesShown, onShowChoices, showDetailed, setShowDetailed, onNext, onPrev, onRandom, onHome, currentIdx, total, globalTotal, conceptFilter, setConceptFilter, filteredItems, relatedItems, onConceptClick, onRelatedClick, answeredSet, firstCorrect }) {
-    // Jump slider: the index being previewed while dragging (null = idle).
-    // The jump commits on release so the page does not scroll mid-drag.
-    const [scrub, setScrub] = useState(null);
-    if (!item) {
-      return html`
-        <div className="ok-empty fade-up">
-          <p>No questions here.</p>
-          <button className="ok-btn" onClick=${onHome}><${Home} size=${14} /><span className="display-font">Menu</span></button>
-        </div>`;
-    }
-    const answered = !!answer;
-    const isRecall = item.type === 'recall';
-    // How the answer was settled. `mode` is absent on items answered before
-    // recall-first shipped, so fall back to the item type: a locked recall-type
-    // item was self-graded, a locked mcq item was a picked option.
-    const answeredViaRecall = answered && (mode ? mode === 'recall' : isRecall);
-    const recallGrade = answeredViaRecall ? RECALL_GRADES.find((g) => g.id === answer) : null;
-    const passLike = recallGrade ? recallGrade.correct : isCorrect;
-    // Feedback colour: the grade's own (partial = accent, guessed = ochre), else pass/miss.
-    const fbColor = recallGrade ? C[recallGrade.color] : (isCorrect ? C.correct : C.incorrect);
-    const fbTint = recallGrade
-      ? (recallGrade.color === 'correct' ? C.correctBg : recallGrade.color === 'incorrect' ? C.incorrectBg : C.surface)
-      : (isCorrect ? C.correctBg : C.incorrectBg);
-    const pendingLabel = pendingValue == null ? '' : (RECALL_GRADES.find((g) => g.id === pendingValue) || {}).label || String(pendingValue).toUpperCase();
-    const lockBar = pendingValue == null ? null : html`
-      <div className="ok-lockbar fade-up" role="status" aria-live="polite">
-        <span className="ui-font">Locking <b>${pendingLabel}</b> as your first attempt</span>
-        <button type="button" className="ok-btn ok-btn--sm" onClick=${onUndo}>Undo <span className="ok-kbd">Esc</span></button>
-        <span className="ok-lockbar-timer" style=${{ animationDuration: LOCK_MS + 'ms' }}></span>
-      </div>`;
-    // The recall path reveals the plain answer: a recall item's `answer` field,
-    // or the correct option's text for an mcq item.
-    const correctOption = item.options.find((o) => o.id === item.correct);
-    const revealAnswerText = isRecall ? item.answer : (correctOption ? correctOption.text : '');
-    // Show the options block when the learner opened the choices, or when a
-    // past mcq answer needs its locked state drawn.
-    const showOptions = !isRecall && (choicesShown || (answered && !answeredViaRecall));
-    // Show the plain-answer + self-grade block on the recall path.
-    const showRecallBlock = revealed || (answered && answeredViaRecall);
-    // The recall gate (mcq only): stem is up, nothing opened yet.
-    const atGate = !isRecall && !answered && !revealed && !choicesShown;
-    const filterConcept = conceptFilter ? CONCEPTS[conceptFilter] : null;
-    const filterDomain = filterConcept ? DOMAINS[filterConcept.domain] : null;
-    const bannerStyle = filterDomain
-      ? { backgroundColor: filterDomain.hex, color: filterDomain.color }
-      : { backgroundColor: C.borderSoft, color: C.textMuted };
-
-    return html`
-      <div className="fade-up">
-        <div className="ok-item-top">
-          <button className="ok-item-home" onClick=${onHome}>
-            <${Home} size=${14} /><span className="display-font ok-item-home-label">Menu</span>
-          </button>
-          <div className="display-font ok-item-meta">
-            ${item.difficulty ? html`<span className="ok-ochre">${item.difficulty}</span>` : null}
-            ${conceptFilter ? html`<span>Filter · ${filterConcept ? filterConcept.label : conceptFilter}</span>` : html`<span>Question ${currentIdx + 1} of ${total}</span>`}
-            <button className="ok-keys-btn" onClick=${onKeys} aria-expanded=${!!keysOpen} aria-controls="ok-keys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
-          </div>
-        </div>
-        ${keysOpen ? html`<${KeySheet} />` : null}
-
-        ${conceptFilter ? html`
-          <div className="ok-filter-banner fade-up" style=${bannerStyle}>
-            <div className="ok-row-sm">
-              <${Filter} size=${12} />
-              <span className="ui-font ok-filter-banner-text">Showing ${total} of ${globalTotal}${filterConcept ? ' · ' + filterConcept.label : ''}</span>
-            </div>
-            <button className="ok-filter-clear" onClick=${() => setConceptFilter(null)} aria-label="Clear filter"><${X} size=${14} /></button>
-          </div>` : null}
-
-        ${item.section ? html`<div className="ui-font ok-item-section">${item.section}</div>` : null}
-
-        ${item.concepts.length ? html`
-          <div className="ok-item-chips">
-            ${item.concepts.map((cId) => {
-              const c = CONCEPTS[cId]; if (!c) return null;
-              const d = DOMAINS[c.domain]; if (!d) return null;
-              return html`<button key=${cId} className="ok-chip" onClick=${() => onConceptClick(cId)} style=${{ backgroundColor: d.hex, color: d.color }}>${c.label}</button>`;
-            })}
-          </div>` : null}
-
-        <div className="ok-card ok-stem-card">
-          <p className="display-font ok-stem">${renderText(item.stem)}</p>
-          ${item.image ? html`<div className="ok-stem-img-wrap"><img className="ok-item-img" src=${item.image} alt=${item.imageAlt || ''} /></div>` : null}
-
-          ${atGate ? html`
-            <div className="ok-gate fade-up">
-              <p className="ui-font ok-gate-hint">Work out your answer from memory first, then reveal it — or open the choices if you'd rather pick.</p>
-              <button className="ok-btn ok-btn--primary ok-btn--block" onClick=${onReveal}>
-                <${Eye} size=${15} /><span className="display-font ok-btn-label">Reveal answer</span>
-              </button>
-              <button className="ok-btn ok-btn--block" onClick=${onShowChoices}>
-                <${Layers} size=${15} className="ok-ochre" /><span className="display-font ok-btn-label">Show the choices</span>
-              </button>
-            </div>` : null}
-
-          ${isRecall && !revealed && !answered ? html`
-            <div className="ok-recall-block">
-              <button className="ok-btn ok-btn--primary ok-btn--block" onClick=${onReveal}>
-                <${Eye} size=${15} /><span className="display-font ok-btn-label">Reveal answer</span>
-              </button>
-            </div>` : null}
-
-          ${showRecallBlock ? html`
-            <div className="ok-recall-block fade-up">
-              <div className="display-font ok-recall-label">Answer</div>
-              <div className="ok-recall-answer">${renderText(revealAnswerText)}</div>
-              ${!answered ? html`
-                <div className="ok-recall-prompt">
-                  <div className="display-font ok-eyebrow ok-recall-prompt-label">Did you know it?</div>
-                  <div className="ok-grades">
-                    ${RECALL_GRADES.map((g, i) => {
-                      const picked = pendingValue === g.id;
-                      return html`
-                      <button key=${g.id} className="ok-btn ok-grade" aria-pressed=${picked} onClick=${() => onGrade(g)} style=${{ borderColor: C[g.color], color: picked ? C.surface : C[g.color], backgroundColor: picked ? C[g.color] : undefined, opacity: pendingValue != null && !picked ? 0.55 : 1 }}>
-                        <span className="display-font ok-grade-num">${i + 1}</span>
-                        <span className="display-font ok-grade-label">${g.label}</span>
-                      </button>`;
-                    })}
-                  </div>
-                  ${lockBar}
-                </div>` : null}
-            </div>` : null}
-
-          ${showOptions ? html`
-            <div className="ok-options" role="radiogroup" aria-label="Answer options">
-              ${item.options.length ? item.options.map((opt) => {
-                const isPending = !answered && pendingValue === opt.id;
-                const isSelected = answer === opt.id || isPending;
-                const isCorrectOption = opt.id === item.correct;
-                const showAsCorrect = answered && isCorrectOption;
-                const showAsIncorrect = answered && isSelected && !isCorrectOption;
-                let bg = C.surface, bd = C.border, tc = C.text, lc = C.borderSoft;
-                if (showAsCorrect) { bg = C.correctBg; bd = C.correct; lc = C.correct; }
-                else if (showAsIncorrect) { bg = C.incorrectBg; bd = C.incorrect; lc = C.incorrect; }
-                else if (answered) { bg = C.bg; tc = C.textMuted; }
-                else if (isPending) { bd = C.accent; lc = C.accent; }
-                return html`
-                  <button key=${opt.id} className="ok-option" role="radio" aria-checked=${isSelected} onClick=${() => onSelect(opt.id)} disabled=${answered}
-                          style=${{ backgroundColor: bg, borderColor: bd, borderLeftColor: lc, color: tc }}>
-                    <div className="display-font ok-option-id" style=${{ color: showAsCorrect ? C.correct : showAsIncorrect ? C.incorrect : isPending ? C.accent : C.textMuted }}>${String(opt.id).toUpperCase()}</div>
-                    <div className="ok-option-text">${opt.text}</div>
-                    ${showAsCorrect ? html`<${Check} size=${16} className="ok-option-icon ok-correct" />` : null}
-                    ${showAsIncorrect ? html`<${X} size=${16} className="ok-option-icon ok-incorrect" />` : null}
-                  </button>`;
-              }) : html`<p className="ok-options-empty">No options provided for this question.</p>`}
-              ${lockBar}
-            </div>` : null}
-        </div>
-
-        ${answered ? html`
-          <div className="ok-feedback-stack fade-up" aria-live="polite">
-            <div className="ok-feedback" style=${{ backgroundColor: fbTint, borderLeftColor: fbColor }}>
-              <div className="ok-feedback-head">
-                ${recallGrade
-                  ? html`<${React.Fragment}>${recallGrade.correct === null ? null : html`<${passLike ? Check : X} size=${16} style=${{ color: C[recallGrade.color] }} />`}<span className="display-font ok-feedback-verdict" style=${{ color: C[recallGrade.color] }}>${recallGrade.label}</span></${React.Fragment}>`
-                  : isCorrect
-                  ? html`<${React.Fragment}><${Check} size=${16} className="ok-correct" /><span className="display-font ok-feedback-verdict ok-correct">Correct</span><span className="ok-feedback-note">· with the choices</span></${React.Fragment}>`
-                  : html`<${React.Fragment}><${X} size=${16} className="ok-incorrect" /><span className="display-font ok-feedback-verdict ok-incorrect">Not Quite</span><span className="ok-feedback-note">· Answer: ${item.correct ? String(item.correct).toUpperCase() : '—'}</span></${React.Fragment}>`}
-              </div>
-              ${!answeredViaRecall && !isCorrect && item.distractorNotes && answer && item.distractorNotes[answer] ? html`
-                <div className="ok-distractor">
-                  <div className="ui-font ok-distractor-label">Your distractor · ${String(answer).toUpperCase()}</div>
-                  <p className="ok-distractor-body">${renderText(item.distractorNotes[answer])}</p>
-                </div>` : null}
-              <p className="ok-feedback-brief">${renderText(item.brief)}</p>
-              ${item.reference ? html`<p className="ui-font ok-feedback-ref">${item.reference}</p>` : null}
-              ${(() => {
-                const links = (item.skoto || []).map((p) => ({ p, tag: null }))
-                  .concat((item.options || []).filter((o) => o.skoto && o.id !== item.correct).map((o) => ({ p: o.skoto, tag: String(o.id).toUpperCase() })))
-                  .filter((l) => skotoHref(l.p));
-                if (!links.length) return null;
-                return html`<div className="ui-font ok-skoto-box">
-                  <div className="ok-skoto-head">In sk.oto</div>
-                  <ul className="ok-skoto-list">
-                    ${links.map((l) => html`<li key=${l.p}>${l.tag ? html`<span className="ok-skoto-tag">${'Choice ' + l.tag + ': '}</span>` : null}<a className="ok-skoto-link" href=${skotoHref(l.p)} target="_blank" rel="noopener">${skotoTitle(l.p)}</a></li>`)}
-                  </ul>
-                </div>`;
-              })()}
-            </div>
-
-            ${item.detailed ? html`
-              <button className="ok-btn ok-btn--block ok-btn--between" onClick=${() => setShowDetailed(!showDetailed)}>
-                <span className="ok-row-sm"><${Sparkles} size=${14} className="ok-ochre" /><span className="display-font ok-btn-label">${showDetailed ? 'Hide detailed explanation' : 'Read detailed explanation'}</span></span>
-                <${ChevronDown} size=${16} className="ok-detail-chev" style=${{ transform: showDetailed ? 'rotate(180deg)' : 'none' }} />
-              </button>` : null}
-            ${item.detailed && showDetailed ? html`
-              <div className="ok-card ok-card--pad fade-up">
-                <p className="ok-detail-body">${renderText(item.detailed)}</p>
-                ${item.explanationImage ? html`<div className="ok-detail-img-wrap"><img className="ok-item-img" src=${item.explanationImage} alt=${item.explanationImageAlt || ''} /></div>` : null}
-              </div>` : null}
-
-            ${relatedItems.length ? html`
-              <div className="ok-card ok-card--pad">
-                <div className="ok-related-head">
-                  <${Layers} size=${14} className="ok-ochre" /><span className="display-font ok-related-title">Explore Related</span>
-                </div>
-                <div className="ok-related-list">
-                  ${relatedItems.map((q) => {
-                    const isAns = answeredSet.includes(q.id);
-                    const wc = firstCorrect[q.id];
-                    return html`
-                      <button key=${q.id} className="ok-related-item" onClick=${() => onRelatedClick(q.id)}>
-                        <div className="ok-related-badge">
-                          <div className="display-font ok-related-id">${String(q.id).replace(/^q/i, 'Q')}</div>
-                          ${isAns ? (wc === true ? html`<${Check} size=${11} className="ok-correct" />` : wc === null ? html`<span aria-label="partial" className="ok-partial-dot"></span>` : html`<${X} size=${11} className="ok-incorrect" />`) : null}
-                        </div>
-                        <div className="ok-related-stem">${q.stem}</div>
-                        <${ArrowRight} size=${14} className="ok-related-arrow" />
-                      </button>`;
-                  })}
-                </div>
-              </div>` : null}
-          </div>` : null}
-
-        <div className="ok-nav-row">
-          <button className="ok-btn ok-btn--flex" onClick=${onPrev}><${ChevronLeft} size=${16} /><span className="display-font ok-btn-label">Prev</span></button>
-          <button className="ok-btn" onClick=${onRandom} title="Random" aria-label="Random question"><${Shuffle} size=${16} className="ok-muted" /></button>
-          <button className="ok-btn ok-btn--primary ok-btn--flex" onClick=${onNext}><span className="display-font ok-btn-label">${answered ? 'Next' : 'Skip'}</span><${ChevronRight} size=${16} /></button>
-        </div>
-        ${(() => {
-          const others = openCount - (answered ? 0 : 1);
-          const label = others > 0 ? `Next unanswered · ${openCount} left` : (openCount ? 'This is the last unanswered' : 'All answered');
-          return html`<button className="ok-btn ok-btn--block ok-next-open" onClick=${onNextOpen} disabled=${others < 1} title="Next unanswered (u)"><span className="display-font ok-next-open-label">${label}</span></button>`;
-        })()}
-        ${total > 1 ? (() => {
-          const idx = scrub != null ? scrub : Math.max(currentIdx, 0);
-          const q = filteredItems[idx];
-          const preview = q ? `Q${idx + 1} of ${total}${q.section ? ' · ' + q.section : ''} · ${statusOf(q.id)}` : '';
-          const commit = () => { if (scrub != null) { const i = scrub; setScrub(null); onJumpIdx(i); } };
-          return html`
-            <div className="ok-jump">
-              <div className="ok-jump-head"><span className="display-font">Jump to</span><span className="ok-jump-preview">${preview}</span></div>
-              <input type="range" className="ok-jump-range" min="1" max=${total} step="1" value=${idx + 1}
-                aria-label="Jump to question" aria-valuetext=${preview}
-                onChange=${(e) => setScrub(Number(e.target.value) - 1)}
-                onPointerUp=${commit} onKeyUp=${commit} onTouchEnd=${commit} onBlur=${commit} />
-            </div>`;
-        })() : null}
-
-        <div className="ok-dotrow" aria-hidden="true">
-          ${Array.from({ length: total }, (_, i) => {
-            const q = filteredItems[i];
-            if (!q) return null;
-            const isCurrent = i === currentIdx;
-            const isAns = answeredSet.includes(q.id);
-            const wc = firstCorrect[q.id];
-            let dot = C.borderSoft;
-            if (isAns) dot = wc === true ? C.correct : wc === null ? C.accent : C.incorrect;
-            return html`<div key=${q.id} className="ok-dot" style=${{ width: isCurrent ? '18px' : '5px', backgroundColor: isCurrent ? C.accent : dot, opacity: isCurrent ? 1 : isAns ? 0.7 : 0.4 }}></div>`;
-          })}
-        </div>
-      </div>`;
-  }
-
-  /* ---- Mount ---- */
-  window.mountOKSAT = function (rootEl, module, entry, code) {
-    ReactDOM.createRoot(rootEl).render(html`<${StudyViewer} module=${module} entry=${entry} code=${code} />`);
+    render();
   };
 })();

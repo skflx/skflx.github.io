@@ -10,11 +10,13 @@
             its chapters and sections); 1–3 concepts per item; unknown or
             orphan concepts; duplicate ids; missing brief/detailed/answer;
             image or explanationImage that does not exist or lacks alt text;
-            markdown (**bold**, #, backtick) in learner-facing text — the
-            engine renders plain text only.
-     WARN   answer-letter skew (any letter >40% of MCQs); no recall items;
-            no case-* concepts or cases not at the end; items lacking
-            `section` in a >30-item module; exclamation marks.
+            headings (^#{1,6}\s), backticks, or unbalanced * or [[ ]] in text;
+            raw citation/[[src|...]] leaks in stem or options[].text;
+            longest-key bias on draft modules.
+     WARN   answer-letter skew (any letter >40% of MCQs); longest-key bias
+            on non-draft modules; no recall items; no case-* concepts or cases
+            not at the end; items lacking `section` in a >30-item module;
+            exclamation marks.
 
    Usage:  node tools/lint-oksat.mjs [slug ...]     (default: every module)
    Exits nonzero on any ERROR. Deps-free.
@@ -55,7 +57,23 @@ for (const entry of manifest) {
   for (const [k, c] of Object.entries(CONCEPTS)) if (!DOMAINS[c.domain]) E(`concept ${k}: unknown domain ${c.domain}`);
 
   const used = new Set(), ids = new Set();
-  const md = /\*\*|^#{1,6}\s|`/m;
+  const badPlainMd = /\*\*|^#{1,6}\s|`|(?:\[\[|\]\])/m;
+  const badRichMd = /^#{1,6}\s|`/m;
+  const citeLeak = /\[[A-Z]+\d+(?:\s*,\s*[A-Z]+\d+)*\]|\[\[src\|/;
+  const checkRich = (s) => {
+    if (badRichMd.test(s)) return 'markdown heading or backtick in text';
+    const bare = s.replace(/\\\*/g, '').replace(/\[\[(?:src|vet)\|[^\]]+\]\]/g, '');
+    if (/\[\[|\]\]/.test(bare)) return 'unbalanced or unsupported [[ ]] chip in text';
+    let bold = false, ital = false;
+    const tok = /\*\*|\*/g;
+    let m;
+    while ((m = tok.exec(bare))) {
+      if (m[0] === '**') bold = !bold;
+      else ital = !ital;
+    }
+    if (bold || ital) return 'unbalanced * or ** in text (escape a literal star as \\*)';
+    return null;
+  };
   ITEMS.forEach((it, i) => {
     const w = `${it.id || '#' + i}`;
     if (ids.has(it.id)) E(`duplicate id ${w}`);
@@ -71,8 +89,18 @@ for (const entry of manifest) {
       if (!fs.existsSync(path.join(ROOT, it[k]))) E(`${w}: ${k} not found: ${it[k]}`);
       if (!it[k + 'Alt']) E(`${w}: ${k} has no ${k}Alt`);
     }
+    const richFields = [it.stem, it.answer, it.brief, it.detailed, ...Object.values(it.distractorNotes || {})].filter(Boolean);
+    for (const f of richFields) {
+      const err = checkRich(String(f));
+      if (err) { E(`${w}: ${err}`); break; }
+    }
+    for (const o of (it.options || [])) {
+      const t = String((o && o.text) || '');
+      if (badPlainMd.test(t)) E(`${w}: unsupported markdown or [[ ]] in plain-text option ${o.id}`);
+      if (citeLeak.test(t)) E(`${w}: raw citation or [[src|...]] leak in option ${o.id}`);
+    }
+    if (it.stem && citeLeak.test(String(it.stem))) E(`${w}: raw citation or [[src|...]] leak in stem`);
     const text = [it.stem, it.answer, it.brief, it.detailed, ...(it.options || []).map((o) => o.text)].filter(Boolean).join('\n');
-    if (md.test(text)) E(`${w}: markdown in text (engine renders plain text; use "• " bullets)`);
     if (/!/.test(text)) W(`${w}: exclamation mark (voice is a teaching attending)`);
     if (ITEMS.length > 30 && !it.section) W(`${w}: no section label`);
   });
@@ -84,6 +112,23 @@ for (const entry of manifest) {
   const top = Math.max(0, ...Object.values(dist));
   if (mcq.length >= 10 && top / mcq.length > 0.4) W(`answer-letter skew ${JSON.stringify(dist)}`);
   if (mcq.length && mcq.length === ITEMS.length) W('no recall items (free-response)');
+
+  const reportKey = entry.draft === true ? E : W;
+  const mcq3 = mcq.filter((it) => (it.options || []).length >= 3);
+  let strictLong = 0;
+  mcq3.forEach((it) => {
+    const w = `${it.id}`;
+    const keyOpt = it.options.find((o) => String(o.id) === String(it.correct));
+    const keyLen = String((keyOpt && keyOpt.text) || '').trim().length;
+    const maxDistLen = Math.max(0, ...it.options.filter((o) => String(o.id) !== String(it.correct)).map((o) => String(o.text || '').trim().length));
+    if (keyLen > maxDistLen) strictLong++;
+    if (!it.allowLongKey && keyLen > maxDistLen + 15 && keyLen > maxDistLen * 1.20) {
+      reportKey(`${w}: correct option longer than distractors (${keyLen} vs max ${maxDistLen} chars)`);
+    }
+  });
+  if (mcq3.length >= 10 && strictLong / mcq3.length > 0.35) {
+    reportKey(`longest-key skew: ${strictLong}/${mcq3.length} (${Math.round((strictLong / mcq3.length) * 100)}%) MCQs have strictly longest key (>35%)`);
+  }
 
   const caseKeys = Object.keys(CONCEPTS).filter((k) => k.startsWith('case-'));
   if (!caseKeys.length) W('no case-* concepts (synthesis cases)');
