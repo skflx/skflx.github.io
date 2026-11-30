@@ -82,7 +82,7 @@ Unlisted (`noindex`). A midsagittal right hemisection drawn as hand-authored SVG
 - `pdf-chapter-splitter.html`: in-browser PDF chapter splitter on `css/site.css` + `css/pdf-chapter-splitter.css` (page-only rules); logic in `js/pdf-chapter-splitter.js`; pdf-lib and JSZip vendored in `js/vendor/`. Makes no third-party request.
 
 ### sk.oto wiki
-The owner's `sk.oto` vault is published as a Quartz wiki from the separate repo `skflx/ohns-wiki-skflx` (live at `skflx.github.io/ohns-wiki-skflx/`) by that repo's own sync. This repo holds none of it; it links to the wiki only through `OKSAT_SKOTO` in `js/oksat/manifest.js`.
+The owner's `sk.oto` vault is the one place clinical content is written. The vault's publish step regenerates the Quartz wiki repo `skflx/ohns-wiki-skflx` (live at `skflx.github.io/ohns-wiki-skflx/`), so that repo's `content/` is never edited directly. This repo holds none of it; it links to the wiki only through `OKSAT_SKOTO` in `js/oksat/manifest.js`. Facts a module or guide teaches that the wiki lacks are listed on `skflx/ohns-wiki-skflx#9` for backfill. Shared terms and the `ids:` formats that tie vault notes to modules, glossary and atlas ids are in that repo's `VOCABULARY.md`.
 
 ### Skull-base atlas
 SSB and OLSB are developed in `skflx/skull-base-atlas`.
