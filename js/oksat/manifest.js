@@ -8,7 +8,10 @@
    tools/check-data.mjs enforces it. See docs/authoring-oksat.md.
 
    `subspecialty` keys into OKSAT_SUBSPECIALTIES below; the hub uses
-   it to group module cards and color their accent bar.
+   it to group module cards and color their accent bar. Optional
+   `group: 'trauma'` files a module under the hub's Trauma section
+   instead (hub layout only: hue, sk.oto link and feedback keep the
+   subspecialty).
 
    OKSAT_GUIDES (below the modules) registers the Interactive learning
    guides the same way: one entry per guide, one data file per chapter.
@@ -171,6 +174,7 @@ window.OKSAT_MANIFEST = [
     title: 'Mandible Fractures',
     kicker: 'Facial Plastics & Recon',
     subspecialty: 'fprs',
+    group: 'trauma',
     count: 43,
     accent: '#7A5A3A',
     desc: 'Biomechanics and favorable versus unfavorable patterns, condylar classification, closed and open treatment, load-bearing fixation, the edentulous and pediatric mandible, complications, and cases.',
@@ -182,6 +186,7 @@ window.OKSAT_MANIFEST = [
     title: 'Midface Fractures',
     kicker: 'Facial Plastics & Recon',
     subspecialty: 'fprs',
+    group: 'trauma',
     count: 41,
     accent: '#7A5A3A',
     desc: 'Buttresses and occlusion, Le Fort I to III, nasal bone fractures, the zygomaticomaxillary complex, Gillies and Keen, one- to four-point fixation, and cases.',
@@ -193,6 +198,7 @@ window.OKSAT_MANIFEST = [
     title: 'Orbital & NOE Trauma',
     kicker: 'Facial Plastics & Recon',
     subspecialty: 'fprs',
+    group: 'trauma',
     count: 37,
     accent: '#7A5A3A',
     desc: 'Orbital anatomy and exam, blowout fractures, timing and approaches, naso-orbito-ethmoid fractures and the canthal tendon, apex, fissure and cavernous sinus syndromes, and cases.',
@@ -204,6 +210,7 @@ window.OKSAT_MANIFEST = [
     title: 'Facial Trauma: Evaluation & Airway',
     kicker: 'Facial Plastics & Recon',
     subspecialty: 'fprs',
+    group: 'trauma',
     count: 28,
     accent: '#7A5A3A',
     desc: 'The trauma history and exam, laceration repair by structure, indications and options for securing the airway, ballistic injury, and cases.',
@@ -215,6 +222,7 @@ window.OKSAT_MANIFEST = [
     title: 'Temporal Bone Trauma',
     kicker: 'Otology / Neurotology',
     subspecialty: 'otology',
+    group: 'trauma',
     count: 24,
     accent: '#2F6E6A',
     desc: 'Longitudinal versus transverse and otic capsule-sparing versus -disrupting fractures, sequelae, facial nerve injury and decompression, CSF otorrhea, and cases.',

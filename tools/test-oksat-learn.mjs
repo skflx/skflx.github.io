@@ -198,7 +198,7 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
         await page.waitForFunction(() => [...document.querySelectorAll('#sci-1 .lr-drill-link')].every((l) => /\(\d+\)$/.test(l.textContent)), null, { timeout: 12000 });
         check('1l: drill links from two different modules both load (each module in its own frame)', (await page.$$eval('#sci-1 .lr-drill-link', (e) => e.length)) === 2);
         await page.goto(base + '/oksat.html', { waitUntil: 'domcontentloaded' });
-        await page.waitForSelector('#guides .module-card', { timeout: 8000 });
+        await page.waitForSelector('.module-card[data-kind="guide"]', { timeout: 8000 });
         const resume = await page.$eval('#resume', (e) => ({ hidden: e.hidden, href: e.getAttribute('href') }));
         check('1n: hub Resume banner shows the guide after marking a section done', !resume.hidden && resume.href && resume.href.startsWith(`oksat-learn.html?g=${SLUG}`), JSON.stringify(resume));
         check('1m: no console errors', errors.length === 0, JSON.stringify(errors.slice(0, 2)));
@@ -371,13 +371,13 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
       const seed = `try{localStorage.setItem('${KEY}',JSON.stringify({v:1,done:{'science/sci-1':1,'science/sci-2':1}}));}catch(e){}`;
       const { context, page, errors } = await open(browser, base, 'oksat.html', seed);
       try {
-        await page.waitForSelector('#guides .module-card', { timeout: 8000 });
-        const t = await page.$eval('#guides .module-card[href*="ar-crs-aerd"]', (e) => e.textContent);
-        const dr = await page.$$eval('#modules .module-draft, #guides .module-draft', (e) => e.map((x) => x.textContent));
+        await page.waitForSelector('.module-card[data-kind="guide"]', { timeout: 8000 });
+        const t = await page.$eval('.module-card[data-kind="guide"][href*="ar-crs-aerd"]', (e) => e.textContent);
+        const dr = await page.$$eval('.module-draft', (e) => e.map((x) => x.textContent));
         check('8-draft: the draft guide and module cards carry a Draft badge, the finished guide none', dr.length >= 1 && !/Draft/.test(t), JSON.stringify(dr));
         check('8a: the hub lists the guide under Interactive learning', /Allergic Rhinitis, CRS & AERD/.test(t) && /10 chapters/.test(t), t.slice(0, 120));
         check('8b: its meter counts sections marked done', /2 \/ 54 sections/.test(t) && /Resume/.test(t), t.slice(-80));
-        check('8c: the question modules are still listed', (await page.$$eval('#modules .module-card', (e) => e.length)) >= 15);
+        check('8c: the question modules are still listed', (await page.$$eval('.module-card[data-kind="module"]', (e) => e.length)) >= 15);
         check('8d: no console errors', errors.length === 0, JSON.stringify(errors.slice(0, 2)));
       } finally { await context.close(); }
     },
@@ -457,12 +457,12 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
       };
       const hub = await routed('oksat.html');
       try {
-        await hub.page.waitForSelector('#guides .module-card', { timeout: 8000 });
-        await hub.page.waitForSelector('#modules .module-card', { timeout: 8000 });
-        const hrefs = await hub.page.$$eval('#guides a.module-card, #modules a.module-card', (as) => as.map((a) => a.getAttribute('href')));
+        await hub.page.waitForSelector('.module-card[data-kind="guide"]', { timeout: 8000 });
+        await hub.page.waitForSelector('.module-card[data-kind="module"]', { timeout: 8000 });
+        const hrefs = await hub.page.$$eval('a.module-card[data-kind="guide"], a.module-card[data-kind="module"]', (as) => as.map((a) => a.getAttribute('href')));
         check('10a: an unlisted guide and an unlisted module get no hub card', !hrefs.some((h) => h.includes(UNL_GUIDE) || h.includes(UNL_MOD)), JSON.stringify(hrefs));
         check('10b: listed guide and module still get their cards', hrefs.includes('oksat-learn.html?g=ar-crs-aerd') && hrefs.includes('oksat-study.html?m=crs-ars'), JSON.stringify(hrefs));
-        const modCards = await hub.page.$$eval('#modules a.module-card', (a) => a.length);
+        const modCards = await hub.page.$$eval('a.module-card[data-kind="module"]', (a) => a.length);
         const listedLen = await hub.page.evaluate(() => window.OKSAT_MANIFEST.filter((m) => !m.unlisted).length);
         check('10c: the module cards are exactly the listed modules', modCards === listedLen, `cards=${modCards} listed=${listedLen}`);
         check('10e: no console errors on the hub', hub.errors.length === 0, JSON.stringify(hub.errors.slice(0, 2)));

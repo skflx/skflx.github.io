@@ -124,8 +124,8 @@ async function runTargetedBrowser(slugs) {
       label: 'oksat.html',
       url: 'oksat.html',
       ready: (p) => p.waitForFunction(
-        () => document.querySelectorAll('#modules .module-card').length > 0
-          && document.querySelectorAll('#guides .module-card').length > 0,
+        () => document.querySelectorAll('.module-card[data-kind="module"]').length > 0
+          && document.querySelectorAll('.module-card[data-kind="guide"]').length > 0,
         null, { timeout: 12000 },
       ),
     },

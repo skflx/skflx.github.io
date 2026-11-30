@@ -30,9 +30,10 @@ const wait = (page, fn, arg = null, timeout = 12000) => page.waitForFunction(fn,
 const PAGES = [
   { path: 'index.html', ready: async (p) => {
     await wait(p, () => !!document.querySelector('.hero-name') && /PGY-\d/.test(document.getElementById('pgy-status').textContent));
-    /* all five sections start folded; a head tap opens one */
+    /* Tools starts open, the other four start folded; a head tap opens one */
     await wait(p, () => document.querySelectorAll('.block[data-fold]').length === 5
-      && [...document.querySelectorAll('.block[data-fold] > .block-body')].every((b) => getComputedStyle(b).display === 'none'));
+      && getComputedStyle(document.getElementById('tools-body')).display !== 'none'
+      && [...document.querySelectorAll('.block[data-fold]:not(#tools) > .block-body')].every((b) => getComputedStyle(b).display === 'none'));
     await p.click('#about-h .block-toggle');
     await wait(p, () => getComputedStyle(document.getElementById('about-body')).display !== 'none');
     await p.click('.egg[data-egg="cochlea"]');       /* eggs start hidden */
@@ -44,8 +45,8 @@ const PAGES = [
     return figureReady(p, 'fusion', { themeFlip: true });
   } },
   { path: 'Fusion.html', ready: (p) => wait(p, () => !!document.querySelector('.fusion-qr-svg')) },
-  { path: 'oksat.html', ready: (p) => wait(p, () => document.querySelectorAll('#modules .module-card').length > 0
-    && document.querySelectorAll('#guides .module-card').length > 0) },
+  { path: 'oksat.html', ready: (p) => wait(p, () => document.querySelectorAll('.module-card[data-kind="module"]').length > 0
+    && document.querySelectorAll('.module-card[data-kind="guide"]').length > 0) },
   { path: 'oksat-study.html?m=pediatrics', ready: oksatStudyReady },
   { path: 'oksat-study.html?m=congenital-neck-masses', ready: oksatStudyReady },
   /* Interactive learning: the chapter rail built and the start chapter rendered; a content chapter loads its

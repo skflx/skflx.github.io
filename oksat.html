@@ -13,8 +13,8 @@
   <script src="js/theme-boot.js?v=61b69b81"></script>
 
   <!-- Optional typefaces for the "Aa" picker; only fetched when chosen -->
-  <link rel="stylesheet" href="css/site.css?v=97e91d2e">
-  <link rel="stylesheet" href="css/oksat.css?v=d717d87e">
+  <link rel="stylesheet" href="css/site.css?v=d5644344">
+  <link rel="stylesheet" href="css/oksat.css?v=b08842a1">
 
 </head>
 <body>
@@ -53,13 +53,8 @@
         </div>
       </div>
 
-      <h2 class="hub-seg">Interactive learning</h2>
-      <p class="hub-seg-sub">First-pass study guides. Read a short section, commit to an answer before the reveal, work the checkers, and answer a few module questions in place. Each section links into the matching question module.</p>
-      <div class="hub-modules" id="guides"></div>
-
-      <h2 class="hub-seg">Question modules</h2>
-      <p class="hub-seg-sub">The practice record. Every question opens on a recall gate, locks on the first attempt, and returns on a spaced-repetition schedule.</p>
-      <div class="hub-modules" id="modules"></div>
+      <nav class="hub-jump" id="hub-jump" aria-label="Subspecialties" hidden></nav>
+      <div id="groups"></div>
 
       <p class="hub-dots">Progress lives in this browser only. Nothing is uploaded.</p>
     </div>
@@ -94,9 +89,9 @@
     </div>
   </div>
 
-  <script src="js/oksat/manifest.js?v=7372551f"></script>
+  <script src="js/oksat/manifest.js?v=6499e220"></script>
   <script src="js/oksat/store.js?v=8b4fdfff"></script>
   <script src="js/oksat/prefs.js?v=660f2ea8"></script>
-  <script src="js/oksat/hub.js?v=555a9153"></script>
+  <script src="js/oksat/hub.js?v=11d3833f"></script>
 </body>
 </html>

@@ -302,7 +302,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
         await ctx2.addInitScript(`try{localStorage.setItem('oksat:reviewer','${REVIEWER}');}catch(e){}`);
         const p2 = await ctx2.newPage();
         await p2.goto(base + '/oksat.html', { waitUntil: 'domcontentloaded' });
-        await p2.waitForSelector('#modules .module-card', { timeout: 8000 });
+        await p2.waitForSelector('.module-card[data-kind="module"]', { timeout: 8000 });
         check('9b: weak list hidden with no data', await p2.$eval('#weak', (e) => e.hidden), 'visible without data');
       } finally { await ctx2.close(); }
     },
@@ -339,7 +339,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
         const page = await context.newPage();
         page.on('dialog', (d) => d.accept());
         await page.goto(base + '/oksat.html', { waitUntil: 'domcontentloaded' });
-        await page.waitForSelector('#modules .module-card', { timeout: 8000 });
+        await page.waitForSelector('.module-card[data-kind="module"]', { timeout: 8000 });
         await page.click('#font-picker .ok-roundbtn');
         await page.click('#settings-btn');
         const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#export-progress')]);
@@ -352,7 +352,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
         await page.waitForFunction((k) => localStorage.getItem(k), PROGRESS, { timeout: 5000 }).catch(() => {});
         check('10b: import restores the progress', await page.evaluate((k) => localStorage.getItem(k), PROGRESS) === prog, 'progress not restored');
         await page.waitForTimeout(1800); // the import reloads the hub
-        await page.waitForSelector('#modules .module-card', { timeout: 8000 });
+        await page.waitForSelector('.module-card[data-kind="module"]', { timeout: 8000 });
         await page.evaluate(() => localStorage.clear());
         await page.click('#font-picker .ok-roundbtn');
         await page.click('#settings-btn');

@@ -5,7 +5,7 @@
    an editorial two-column grid (sticky section heads) from 960px.
    ============================================================= */
 
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .skip {
@@ -15,10 +15,24 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 }
 .skip:focus { top: 8px; }
 
-/* ----- top bar additions ----- */
-.op-nav { display: none; margin-left: auto; }
+/* ----- top bar additions -----
+   Phones: the section links wrap to a second row that scrolls sideways,
+   so every section is one tap from anywhere. */
+html { scroll-padding-top: 104px; }
+.site-topbar { flex-wrap: wrap; row-gap: 0; }
+.op-nav {
+  order: 3; flex: 1 0 100%; display: flex; gap: 0.1rem;
+  margin: 0 calc(-1 * var(--gutter)); padding: 0 calc(var(--gutter) - 0.6rem);
+  border-top: 1px solid var(--rule);
+  overflow-x: auto; scrollbar-width: none;
+}
+.op-nav::-webkit-scrollbar { display: none; }
+.op-nav .site-navlink { padding-inline: 0.45rem; }
 @media (min-width: 760px) {
-  .op-nav { display: flex; gap: 0.1rem; }
+  html { scroll-padding-top: 64px; }
+  .site-topbar { flex-wrap: nowrap; }
+  .op-nav { order: 0; flex: 0 1 auto; margin: 0 0 0 auto; padding: 0; border-top: 0; overflow: visible; }
+  .op-nav .site-navlink { padding-inline: 0.6rem; }
   .op-nav + .site-topbar-actions { margin-left: 0.5rem; }
 }
 
@@ -41,8 +55,8 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 .hero-name {
   margin: 0;
   font-size: clamp(3.4rem, 15vw, 10.5rem);
-  font-weight: 760; font-stretch: 125%;
-  line-height: 0.84; letter-spacing: -0.045em;
+  font-weight: 560; font-stretch: 100%;
+  line-height: 0.86; letter-spacing: -0.035em;
   font-variant-ligatures: none;
 }
 .hero-name .hn-1, .hero-name .hn-2 { display: block; animation: rise 0.9s var(--ease) both; }
@@ -125,7 +139,7 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
   padding: 0.7rem 0; color: var(--ink); text-decoration: none;
 }
 .hi-no { grid-row: span 2; font: 500 0.8rem/1 var(--font-mono); color: var(--signal); }
-.hi-title { font-weight: 700; font-stretch: 112%; letter-spacing: -0.01em; font-size: var(--step-1); line-height: 1.2; }
+.hi-title { font-weight: 600; font-stretch: 100%; letter-spacing: -0.01em; font-size: var(--step-1); line-height: 1.2; }
 .hi-note { font: 400 0.75rem/1.4 var(--font-mono); color: var(--ink-faint); }
 .hero-index li > a:hover .hi-title, .hero-index li > a:focus-visible .hi-title { color: var(--signal); }
 .hi-tools { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: -0.25rem 0 0.7rem 2.5rem; font: 500 0.75rem/1.4 var(--font-mono); letter-spacing: 0.02em; }
@@ -176,7 +190,7 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 }
 .block-no { font: 500 0.8rem/1 var(--font-mono); color: var(--signal); }
 .block-head h2 {
-  margin: 0; font-size: var(--step-3); font-weight: 720; font-stretch: 118%;
+  margin: 0; font-size: var(--step-3); font-weight: 620; font-stretch: 100%;
   line-height: 0.95; letter-spacing: -0.035em;
 }
 .block-note {
@@ -204,7 +218,7 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
     .block[data-fold]:not(.is-open) .block-head { grid-column: 1 / -1; }
   }
   /* the block rule already sits above the first entry */
-  .rows > li:first-child .row, .log > li:first-child { border-top: 0; padding-top: 0.4rem; }
+  .log > li:first-child { border-top: 0; padding-top: 0.4rem; }
 }
 
 /* ----- Folding sections: a .block[data-fold] opens from its head.
@@ -290,24 +304,61 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
   .facts { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* ----- 02 Tools: an index, not a card grid ----- */
-.rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
-.row {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; row-gap: 0.35rem;
-  padding: 1.25rem 0; border-top: 1px solid var(--rule);
+/* ----- 02 Tools: a bento of square tiles, drawn as one hairline grid.
+   QUIZ leads at 2x2; the rest are squares from 720px up. ----- */
+.bento {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+  background: var(--rule); border: 1px solid var(--rule);
+}
+.tile { display: flex; background: var(--bg); transition: background-color 0.2s var(--ease); }
+.tile--lead, .tile:last-child { grid-column: 1 / -1; } /* phones: no empty cell after the odd last tile */
+/* A single tile is one link. QUIZ is a stretched main link (its ::after covers
+   the tile) with the subspecialty links raised above it, so no link nests. */
+.tile:not(.tile--lead) > a, .tile--lead {
+  flex: 1; display: flex; flex-direction: column; gap: 0.6rem;
+  min-height: 11rem; padding: clamp(0.9rem, 2vw, 1.25rem);
   color: var(--ink); text-decoration: none;
 }
-.row-key { grid-column: 1 / -1; font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.1em; color: var(--signal); }
-.row-main { display: block; }
-.row-title { display: block; font-size: var(--step-1); font-weight: 650; font-stretch: 106%; letter-spacing: -0.01em; line-height: 1.2; }
-.row-desc { display: block; margin-top: 0.35rem; color: var(--ink-muted); max-width: 36rem; font-size: 0.95rem; }
-.row-go { align-self: center; font-size: 1.25rem; color: var(--ink-faint); transition: transform 0.25s var(--ease), color 0.2s; }
-.row:hover .row-title { color: var(--signal); }
-.row:hover .row-go { color: var(--signal); transform: translateX(5px); }
-.row:focus-visible { outline-offset: 4px; }
+.tile--lead { position: relative; }
+.tile-main { display: flex; flex-direction: column; gap: 0.6rem; color: inherit; text-decoration: none; }
+.tile-main::after { content: ''; position: absolute; inset: 0; }
+.tile-main:focus-visible { outline: none; }
+.tile-main:focus-visible::after { outline: 2px solid var(--signal); outline-offset: -3px; }
+.tile-key { font-size: var(--step-2); font-weight: 620; letter-spacing: -0.02em; line-height: 1; }
+.tile--lead .tile-key { font-size: var(--step-3); letter-spacing: -0.035em; }
+.tile-desc { color: var(--ink-muted); font-size: 0.9rem; line-height: 1.45; text-wrap: pretty; }
+.tile--lead .tile-desc { font-size: var(--step-0); max-width: 24rem; }
+.tile-subs {
+  position: relative; z-index: 1; list-style: none; margin: 0.4rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.tile-subs a {
+  display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--rule);
+  font: 400 0.8rem/1.3 var(--font-mono); color: var(--ink-muted);
+  text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px;
+}
+.tile-subs a:hover { color: var(--signal); text-decoration-color: currentColor; }
+.tile-foot {
+  margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+  font: 400 0.75rem/1.3 var(--font-mono); color: var(--ink-faint);
+}
+.tile-go { font-size: 1rem; transition: transform 0.25s var(--ease), color 0.2s; }
+.tile:hover, .tile:focus-within { background: var(--surface); }
+.tile > a:hover .tile-key, .tile > a:hover .tile-go,
+.tile-main:hover .tile-key, .tile-main:hover ~ .tile-foot .tile-go { color: var(--signal); }
+.tile > a:hover .tile-go, .tile-main:hover ~ .tile-foot .tile-go { transform: translateX(4px); }
+.tile > a:focus-visible { outline-offset: -3px; }
 @media (min-width: 720px) {
-  .row { grid-template-columns: 6.5rem minmax(0, 1fr) auto; }
-  .row-key { grid-column: auto; padding-top: 0.35rem; }
+  .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tile:last-child { grid-column: auto; }
+  .tile--lead { grid-column: span 2; grid-row: span 2; }
+  .tile:not(.tile--lead) > a { aspect-ratio: 1; min-height: 0; }
+  .tile-subs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* the block rule sits above; keep the hairline grid off the section's top padding */
+@media (min-width: 960px) { .block > .bento { padding-top: 0; margin-top: 1rem; } }
 }
 
 /* ----- 03 Work: a dated log ----- */
@@ -320,7 +371,7 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 .log-when { font: 400 0.8rem/1.9 var(--font-mono); color: var(--ink-faint); font-variant-numeric: tabular-nums; }
 .log h3 { margin: 0; font-size: var(--step-1); font-weight: 620; letter-spacing: -0.01em; line-height: 1.25; }
 .log p { margin: 0.3rem 0 0; color: var(--ink-muted); max-width: 36rem; }
-.log .log-award { font: 500 0.72rem/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal); margin-top: 0.6rem; }
+.area-award { display: block; font: 500 0.72rem/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal); margin-top: 0.6rem; }
 @media (min-width: 720px) { .log li { grid-template-columns: 7rem minmax(0, 1fr); } }
 
 /* ----- 04 Research ----- */
@@ -353,7 +404,7 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 .beyond h3 a { text-decoration: none; }
 .beyond p { margin: 0; color: var(--ink-muted); font-size: 0.92rem; line-height: 1.45; }
 @media (min-width: 960px) {
-  /* first row sits under the block rule, like .rows and .log */
+  /* first row sits under the block rule, like .log */
   .beyond li:nth-child(-n+2) { border-top: 0; padding-top: 0.4rem; }
 }
 @media (min-width: 1100px) {
@@ -370,7 +421,7 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 }
 .op-footer-line {
   margin: 0; padding: 1.25rem 0 clamp(2rem, 6vw, 4rem); border-top: 1px solid var(--ink);
-  font-size: var(--step-2); font-weight: 650; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.15;
+  font-size: var(--step-2); font-weight: 560; font-stretch: 100%; letter-spacing: -0.02em; line-height: 1.15;
 }
 .op-footer-line a { text-decoration-thickness: 2px; text-decoration-color: var(--signal); }
 .op-footer-line a:hover { color: var(--signal); }
