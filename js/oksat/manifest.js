@@ -41,7 +41,7 @@ window.OKSAT_SKOTO = {
   },
 };
 
-window.OKSAT_FEEDBACK = { live: false, endpoint: '' };
+window.OKSAT_FEEDBACK = { live: true, endpoint: 'https://skflx-feedback.skflx-feedback.workers.dev/feedback' };
 
 window.OKSAT_MANIFEST = [
   {

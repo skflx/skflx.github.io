@@ -69,11 +69,11 @@ async function begin(page) {
 /* From the recall gate, open the MCQ choices so the radiogroup renders. */
 async function openChoices(page) {
   await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => /Show the choices/.test(x.textContent)); b && b.click(); });
-  await page.waitForFunction(() => document.querySelector('[role="radiogroup"]'), null, { timeout: 8000 });
+  await page.waitForFunction(() => document.querySelector('.ok-options[role="radiogroup"]'), null, { timeout: 8000 });
 }
 
 /* The MCQ option buttons inside the current radiogroup. */
-const optionButtons = 'button[role="radio"]';
+const optionButtons = '.ok-options button[role="radio"]';
 
 export async function runEngineTests({ browser, base, headed = false } = {}) {
   let ownServer = null;
@@ -121,7 +121,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
         await (await page.$$(optionButtons))[0].click();
         await page.waitForTimeout(LOCK_WAIT); // a pick locks after LOCK_MS (engine.js)
         const wrongLocked = await page.evaluate(() => {
-          const btns = [...document.querySelectorAll('button[role="radio"]')];
+          const btns = [...document.querySelectorAll('.ok-options button[role="radio"]')];
           return btns.length > 0 && btns.every((b) => b.disabled) && /Not Quite/i.test(document.body.innerText);
         });
         check('2a: wrong answer stays locked with feedback', wrongLocked, `locked=${wrongLocked}`);
@@ -136,7 +136,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
       try {
         await begin(page);
         await page.keyboard.press('c');
-        await page.waitForFunction(() => document.querySelector('[role="radiogroup"]'), null, { timeout: 8000 });
+        await page.waitForFunction(() => document.querySelector('.ok-options[role="radiogroup"]'), null, { timeout: 8000 });
         await page.keyboard.press('1');
         await page.waitForTimeout(200);
         const bar = await page.evaluate(() => !!document.querySelector('.ok-lockbar'));
@@ -146,7 +146,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
         await page.waitForTimeout(LOCK_WAIT);
         let prog = await ls(page, PROGRESS);
         check('3u-b: Esc in the window undoes the pick, nothing recorded', !prog || !Object.keys(prog.answers || {}).length, `answers=${JSON.stringify(prog && prog.answers)}`);
-        const stillItem = await page.evaluate(() => !!document.querySelector('[role="radiogroup"]'));
+        const stillItem = await page.evaluate(() => !!document.querySelector('.ok-options[role="radiogroup"]'));
         check('3u-c: Esc during the window stays on the question', stillItem, 'left the item');
         await page.keyboard.press('1');
         await page.waitForTimeout(150);
@@ -158,7 +158,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
         await page.keyboard.press('ArrowRight');
         await page.waitForTimeout(400);
         await page.keyboard.press('c');
-        await page.waitForFunction(() => document.querySelector('[role="radiogroup"]'), null, { timeout: 8000 });
+        await page.waitForFunction(() => document.querySelector('.ok-options[role="radiogroup"]'), null, { timeout: 8000 });
         await page.keyboard.press('1');
         await page.keyboard.press('ArrowRight');
         await page.waitForTimeout(300);
@@ -174,7 +174,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
         await begin(page);
         // 'c' opens the choices from the recall gate, then '1' selects option 'a'
         await page.keyboard.press('c');
-        await page.waitForFunction(() => document.querySelector('[role="radiogroup"]'), null, { timeout: 8000 });
+        await page.waitForFunction(() => document.querySelector('.ok-options[role="radiogroup"]'), null, { timeout: 8000 });
         await page.keyboard.press('1');
         await page.waitForTimeout(LOCK_WAIT); // a pick locks after LOCK_MS (engine.js)
         const prog = await ls(page, PROGRESS);
@@ -214,7 +214,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
         // space reveals the answer without ever opening the choices
         await page.keyboard.press(' ');
         await page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => /Knew it cold/.test(b.textContent)), null, { timeout: 8000 });
-        const noOptions = await page.evaluate(() => !document.querySelector('[role="radiogroup"]'));
+        const noOptions = await page.evaluate(() => !document.querySelector('.ok-options[role="radiogroup"]'));
         check('5a: recall path reveals answer without choices', noOptions, 'radiogroup appeared on recall path');
         // '4' self-grades "Knew it cold" → correct, mode 'recall'
         await page.keyboard.press('4');

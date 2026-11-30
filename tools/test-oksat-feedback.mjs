@@ -45,10 +45,15 @@ export async function runFeedbackTests({ browser: givenBrowser, base: givenBase 
     if (!base) { server = await startServer(); base = server.origin; }
     if (!browser) browser = await launchBrowser();
 
-    /* ---- Case A: default manifest.js (not live) renders zero feedback DOM ---- */
+    /* ---- Case A: live: false in manifest.js renders zero feedback DOM ---- */
     {
       const context = await browser.newContext();
       const page = await context.newPage();
+      await page.route('**/js/oksat/manifest.js*', async (route) => {
+        const res = await route.fetch();
+        const body = (await res.text()) + '\nwindow.OKSAT_FEEDBACK = { live: false, endpoint: "" };\n';
+        await route.fulfill({ response: res, body });
+      });
       const errors = collectErrors(page);
       await page.goto(base + `/oksat-study.html?m=${SLUG}`, { waitUntil: 'domcontentloaded' });
       await mounted(page);
