@@ -9,7 +9,7 @@
     "pharynx":   { "sub": "pediatrics", "href": null, "ariaLabel": "Pharynx: adenoid, palate, tonsil", "interactive": true },
     "oral":      { "sub": "hn_onc", "href": null, "ariaLabel": "Oral cavity", "interactive": true },
     "larynx":    { "sub": "laryngology", "href": null, "ariaLabel": "Larynx and trachea", "interactive": true },
-    "thyroid":   { "sub": "endocrine", "href": null, "ariaLabel": "Thyroid isthmus", "interactive": true },
+    "thyroid":   { "sub": "hn_onc", "href": null, "ariaLabel": "Thyroid isthmus", "interactive": true },
     "facial":    { "sub": "fprs", "href": null, "ariaLabel": "Facial skeleton", "interactive": true },
     "context":   { "sub": null, "href": null, "ariaLabel": "Context: brain, spine, skin", "interactive": false },
     "stump":     { "sub": null, "href": null, "ariaLabel": "Context: brainstem stump, drawn over the petrous face", "interactive": false }

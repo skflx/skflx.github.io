@@ -24,7 +24,6 @@ window.OKSAT_SUBSPECIALTIES = {
   fprs:         { label: 'Facial Plastics & Recon',           hue: '#7A5A3A' },
   pediatrics:   { label: 'Pediatric Otolaryngology',          hue: '#7C7A3A' },
   sleep:        { label: 'Sleep Medicine',                    hue: '#5A567E' },
-  endocrine:    { label: 'Endocrine',                         hue: '#A8863A' },
   fundamentals: { label: 'Fundamentals / Anatomy',            hue: '#55606A' },
 };
 
@@ -38,7 +37,7 @@ window.OKSAT_SKOTO = {
     rhinology:  'sinus/the-rhinology-and-skull-base-knowledge-graph-provides-a-structured-mastery-curriculum',
     fprs:       'fprs/the-fprs-knowledge-graph-provides-a-structured-mastery-curriculum',
     pediatrics: 'pediatrics/the-pediatric-otolaryngology-and-sleep-surgery-knowledge-graph-provides-a-structured-mastery-curriculum',
-    endocrine:  'head_and_neck/the-head-and-neck-oncology-knowledge-graph-provides-a-structured-mastery-curriculum',
+    hn_onc:     'head_and_neck/the-head-and-neck-oncology-knowledge-graph-provides-a-structured-mastery-curriculum',
   },
 };
 
@@ -98,7 +97,7 @@ window.OKSAT_MANIFEST = [
     slug: 'dtc-risk-stratification',
     title: 'Thyroid Cancer Risk Stratification',
     kicker: 'Endocrine · 2025 ATA · Free-response',
-    subspecialty: 'endocrine',
+    subspecialty: 'hn_onc',
     count: 25,
     accent: '#2C5454',
     desc: 'A sequential self-test (reveal-and-grade) on the operative approach, completion thyroidectomy, histopathology, and the 2025 ATA Risk Stratification System — Recommendations 15, 16, 27, 28.',
