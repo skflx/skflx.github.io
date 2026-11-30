@@ -46,11 +46,9 @@ a clinical bridge) sits in a `call` labelled **Appraisal** (kind `trap`) or **Di
 | File | Panels | Shows |
 |---|---|---|
 | `movie1.webp` | Movie 1 still | face camera, eye camera, whisking / pupil / wheel traces |
-| `fig1.webp` | 1A–J | whole figure |
 | `fig1-ae.webp` | 1A–E | setup, tracking, 200 s example traces |
 | `fig1-fh.webp` | 1F–H | run onset/offset; event-aligned means; pre-twitch dip |
 | `fig1-ij.webp` | 1I–J | size-ordered heatmaps; smallest vs largest quintile |
-| `fig2.webp` | 2A–E | whole figure |
 | `fig2-a.webp` | 2A | whisking by tone frequency and level |
 | `fig2-b.webp` | 2B | one session, all trials, ordered by level and frequency |
 | `fig2-ce.webp` | 2C–E | above-threshold trials; no habituation; stimulus history |

@@ -266,7 +266,7 @@ export function mountEndoscopeControls({ body, stageHost, endo, store, stageSwit
         if (!button) return;
         button.disabled = !endo.available && !endo.pose;
         button.title = button.disabled ? 'The endoscope needs the reference specimen, which has not loaded.'
-            : 'Endoscope: first-person view through a rigid scope';
+            : 'On hold: the endoscope works as is but is not being developed';
     }
     if (button) button.addEventListener('click', () => { if (!store.get().scope) endo.enter(); });
 

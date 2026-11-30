@@ -505,7 +505,7 @@ span.ssb-ct-legend-item { cursor: default; text-decoration: none; }
   .ssb-ct-view:not([data-active="true"]) { display: none; }
   .ssb-ct-info { max-height: 15rem; }
   .ssb-ct-sec { padding: 0.3rem 0 0.15rem; }
-  .ssb-ct-kicker, .ssb-ct-sec-keys { display: none; }
+  .ssb-ct-kicker { display: none; }
   .ssb-ct-sec-labels { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; }
   .ssb-ct-sec-labels .ssb-ct-legend { margin-top: 0; }
   .ssb-ct-sec-labels .ssb-ct-legend[open] { flex: 1 1 100%; }
@@ -517,7 +517,6 @@ span.ssb-ct-legend-item { cursor: default; text-decoration: none; }
   .ssb-ct-view[data-plane="coronal"] { grid-area: 1 / 2; }
   .ssb-ct-view[data-plane="sagittal"] { grid-area: 2 / 1; }
   .ssb-ct-info { grid-area: 2 / 2; }
-  .ssb-ct-sec-planes { display: none; }
 }
 
 /* ===== PANEL: bottom sheet on phones, right column on desktop ===== */

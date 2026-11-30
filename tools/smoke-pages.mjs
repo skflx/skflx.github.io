@@ -67,8 +67,7 @@ const OFFLINE = args.includes('--offline');
    when the page has rendered its core content. Checks poll internally. */
 const wait = (page, fn, arg = null, timeout = 12000) => page.waitForFunction(fn, arg, { timeout }).then(() => true);
 
-/* Exported so tools/test-a11y.mjs walks the same pages in the same states. */
-export const PAGES = [
+const PAGES = [
   { path: 'index.html', ready: async (p) => {
     await wait(p, () => !!document.querySelector('.hero-name') && /PGY-\d/.test(document.getElementById('pgy-status').textContent));
     /* all five sections start folded; a head tap opens one */
@@ -165,8 +164,6 @@ export const PAGES = [
     if (!ok) throw new Error('pdf-chapter-splitter negative-interval guard or synthetic PDF load failed');
     return true;
   } },
-  /* Owner review (unlisted): the item list rendered from js/review-items.js. */
-  { path: 'review.html', ready: (p) => wait(p, () => document.querySelectorAll('.rv-item').length > 0) },
   /* Atlas (unlisted): the head map drew; focusing a group lights it. */
   { path: 'atlas.html', ready: async (p) => {
     await wait(p, () => document.querySelectorAll('.at-svg .at-group').length > 0);
@@ -339,5 +336,4 @@ async function main() {
   process.exit(failed ? 1 : 0);
 }
 
-/* Run only when executed directly: test-a11y.mjs imports PAGES. */
-if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => { console.error(e); process.exit(1); });

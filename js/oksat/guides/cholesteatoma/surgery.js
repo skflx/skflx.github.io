@@ -60,13 +60,13 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/cwu-boundaries.png',
+                    src: 'images/oksat/cholesteatoma/cwu-boundaries.webp',
                     alt: 'Surgical diagram of an intact canal wall mastoidectomy bounded by the tegmen superiorly, sigmoid sinus posteriorly, and ear canal anteriorly.',
                     cap: 'CWU (intact canal wall) mastoidectomy boundaries: tegmen superiorly, sigmoid sinus posteriorly, and ear canal anteriorly. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 7.2.',
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/residual-vs-recurrent.png',
+                    src: 'images/oksat/cholesteatoma/residual-vs-recurrent.webp',
                     alt: 'Side-by-side illustration contrasting residual cholesteatoma (left-behind squamous pearl) with recurrent cholesteatoma (de novo retraction pocket).',
                     cap: 'Residual cholesteatoma (left-behind matrix) versus recurrent cholesteatoma (de novo retraction pocket). Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 8.64.',
                 },
@@ -117,7 +117,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/cwd-cavity.png',
+                    src: 'images/oksat/cholesteatoma/cwd-cavity.webp',
                     alt: 'Illustration of a completed canal wall down mastoidectomy exteriorizing the attic and mastoid into the external canal.',
                     cap: 'Completed CWD mastoidectomy exteriorizing the attic and mastoid into the EAC. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 8.19.',
                 },
@@ -149,7 +149,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/second-stage-silastic.png',
+                    src: 'images/oksat/cholesteatoma/second-stage-silastic.webp',
                     alt: 'Illustration of removing middle ear Silastic sheeting at planned second-stage surgery to reveal regenerated mucosa.',
                     cap: 'Removing middle ear Silastic sheeting at planned second-stage CWU surgery to reveal regenerated mucosa. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 6.46.',
                 },
@@ -212,13 +212,13 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/cwd-facial-ridge.png',
+                    src: 'images/oksat/cholesteatoma/cwd-facial-ridge.webp',
                     alt: 'Illustration of lowering the facial ridge in CWD mastoidectomy while leaving 2 to 3 mm of bone over the facial nerve.',
                     cap: 'Lowering the facial ridge in CWD mastoidectomy while preserving 2 to 3 mm of bone over CN VII. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 8.34.',
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/modified-bondy.png',
+                    src: 'images/oksat/cholesteatoma/modified-bondy.webp',
                     alt: 'Illustration of a Bondy modified radical mastoidectomy exteriorizing lateral attic disease while leaving the middle ear and ossicular chain intact.',
                     cap: 'Modified Bondy procedure exteriorizing lateral attic cholesteatoma over an intact ossicular chain and TM. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 8.38.',
                 },
@@ -263,13 +263,13 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/autologous-incus-ocr.png',
+                    src: 'images/oksat/cholesteatoma/autologous-incus-ocr.webp',
                     alt: 'Illustration of sculpting an autologous incus body with a socket for the stapes capitulum for ossicular reconstruction.',
                     cap: 'Sculpting an autologous incus body with a socket for the stapes capitulum. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 6.8.',
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/torp-cartilage-interposition.png',
+                    src: 'images/oksat/cholesteatoma/torp-cartilage-interposition.webp',
                     alt: 'Illustration of a total ossicular replacement prosthesis with autologous cartilage interposed beneath the tympanic membrane to prevent extrusion.',
                     cap: 'TORP with autologous cartilage interposed beneath the TM to prevent extrusion. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 6.17.',
                 },

@@ -107,7 +107,7 @@ const ITEMS = [
 • Cavum concha — inferior to the helical crus, leading into the external auditory meatus`,
     brief: 'The helical crus is the landmark that splits the concha; overtightened Furnas sutures over a prominent mastoid can create an unnatural fold exactly between cymba and cavum.',
     detailed: 'The helix begins as the crus (root) arising from the conchal floor, then spirals anteriorly, superiorly, posteriorly, and inferiorly toward the lobule. The antihelix is the curvilinear fold between helix and concha; superiorly it divides into superior and inferior crura that, with the helix, bound the triangular fossa. The scaphoid fossa separates helix from antihelix. Pearl: when you set the concha back with Furnas sutures against a prominent mastoid, watch the cymba–cavum junction — that is where overtightening buckles the bowl.',
-    explanationImage: 'images/oksat/otoplasty/auricle-surface-anatomy.jpg',
+    explanationImage: 'images/oksat/otoplasty/auricle-surface-anatomy.webp',
     explanationImageAlt: 'Labeled lateral view of the auricle: helix, antihelix with superior and inferior crura, triangular fossa, crus helicis, tragus, intertragal incisura, antitragus, lobule, cavum and cymba concha, scaphoid fossa, and Darwin tubercle',
     concepts: ['surface-anatomy'],
 },
@@ -137,7 +137,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Below the cauda helicis the helix is soft tissue only; the cauda itself props the lobule laterally.',
     detailed: 'The cauda helicis is the inferior tail of helical cartilage, separated from the antitragus by a fissure (visible on the cranial surface of the cartilage). Below it, the "helix" is fibrofatty tissue continuous with the lobule. Because the cauda continues to press the lobule outward after the conchal bowl and antihelix are medialized, resecting it is the most effective fix for an outstanding lobule. Pearl: you cannot suture-shape the inferior ear the way you shape the upper two-thirds — there is no cartilage there to hold a suture.',
-    explanationImage: 'images/oksat/otoplasty/auricular-cartilage-cranial.jpg',
+    explanationImage: 'images/oksat/otoplasty/auricular-cartilage-cranial.webp',
     explanationImageAlt: 'Gray’s Anatomy drawing of the cranial (medial) surface of the right auricular cartilage, labeling the spina helicis, sulcus antihelicis transversus, eminentia conchae, ponticulus, cauda helicis, and cartilage of the meatus',
     concepts: ['lobule', 'surface-anatomy'],
 },
@@ -185,7 +185,7 @@ const ITEMS = [
 {
     id: 'q7', type: 'mcq', section: 'Anatomy & Embryology',
     stem: 'The circumauricular "diamond" block shown (solid lines anterior, dashed lines posterior) anesthetizes the auriculotemporal, great auricular, and lesser occipital nerves. The extra injection marked X in the conchal bowl targets which nerve?',
-    image: 'images/oksat/otoplasty/diamond-block.jpg',
+    image: 'images/oksat/otoplasty/diamond-block.webp',
     imageAlt: 'An ear with a red diamond drawn around it: solid lines in front of the ear and above and below it, dashed lines behind the auricle, and a red X in the conchal bowl near the meatus',
     options: [
         { id: 'a', text: 'Great auricular nerve' },
@@ -212,7 +212,7 @@ const ITEMS = [
 • Auriculocephalic angle (skull to helix) 20–30°`,
     brief: 'Prominauris is defined against these norms — typically an auriculocephalic angle beyond 30°.',
     detailed: 'Each angle maps to a maneuver: an obtuse conchoscaphal angle means an effaced antihelix (Mustardé sutures fold it back toward 90°); an increased conchomastoid angle or deep bowl means conchal excess (Furnas sutures ± conchal resection). Sources differ at the margins — the sk.oto vault quotes 30–40° as the prominence threshold and 15–20 mm helix–mastoid distances throughout, the archive graph >25° or >2 cm — so treat the numbers as a frame, not a cutoff. Pearl: the patient sees asymmetry before absolute position.',
-    explanationImage: 'images/oksat/otoplasty/auricle-surface-anatomy.jpg',
+    explanationImage: 'images/oksat/otoplasty/auricle-surface-anatomy.webp',
     explanationImageAlt: 'Labeled lateral view of the auricle showing the landmarks used for otoplasty measurement',
     concepts: ['auricular-norms'],
 },
@@ -247,7 +247,7 @@ const ITEMS = [
 {
     id: 'q11', type: 'mcq', section: 'Analysis & Indications',
     stem: 'A 7-year-old girl presents for otoplasty evaluation (three views shown). Which structural element is primarily deficient?',
-    image: 'images/oksat/otoplasty/lop-ear.jpg',
+    image: 'images/oksat/otoplasty/lop-ear.webp',
     imageAlt: 'Three photographs of a child’s ear: two lateral views and one posterior view showing the upper third of the auricle folded forward and lacking definition',
     options: [
         { id: 'a', text: 'The superior antihelix and superior crus — effaced, so the upper pole lops forward' },
@@ -308,7 +308,7 @@ const ITEMS = [
 {
     id: 'q15', type: 'mcq', section: 'Prominauris Technique',
     stem: 'In panel B of this operative sequence, a fusiform ellipse of postauricular skin is excised. How much does this skin excision contribute to reducing auricular prominence?',
-    image: 'images/oksat/otoplasty/prominauris-part1.jpg',
+    image: 'images/oksat/otoplasty/prominauris-part1.webp',
     imageAlt: 'Six-panel operative series A to F: helix-to-mastoid measurement with a ruler, a marked postauricular skin ellipse, supraperichondrial dissection to the helical rim, cautery removal of soft tissue over the mastoid, horizontal-mattress guide sutures on the anterior antihelix, and placement of posterior sutures',
     options: [
         { id: 'a', text: 'It is the main setback maneuver; sutures only fine-tune' },
@@ -345,7 +345,7 @@ const ITEMS = [
 • Tighten each permanent suture until its guide begins to slacken — mild overcorrection — then remove the guides`,
     brief: 'Guides simulate the result from the front; permanents reproduce it from behind, tightened to slight overcorrection.',
     detailed: 'Alternatives for marking are methylene-blue tattooing or 27-gauge needles passed across the antihelix, but guide sutures simulate the permanent sutures most faithfully. The curved line of sutures is what keeps the antihelix from becoming a straight "vertical post"; overtightening is what produces a "hidden helix" or a creased, pinched antihelix. Pearl: mild overcorrection compensates for some relaxation before scar takes over the job of holding the fold.',
-    explanationImage: 'images/oksat/otoplasty/prominauris-part1.jpg',
+    explanationImage: 'images/oksat/otoplasty/prominauris-part1.webp',
     explanationImageAlt: 'Six-panel operative series; panel E shows anterior guide sutures defining the antihelix and superior crus, and panel F shows placement of permanent Mustardé sutures from behind',
     concepts: ['mustarde'],
 },
@@ -375,7 +375,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'A posteriorly directed vector keeps the conchal setback from rotating cartilage into the meatus.',
     detailed: 'Furnas sutures are horizontal mattresses with superoinferior bites through the most prominent conchal cartilage and the mastoid periosteum; three are typical, all placed before any is tied, then tensioned in sequence. An anteriorly directed pull compresses the cartilaginous meatus and, if severe, causes conductive hearing loss. The vault adds that a crescent of conchal cartilage can be resected if the setback still narrows the meatus. Pearl: preserve periosteum while clearing mastoid soft tissue — it is the anchor.',
-    explanationImage: 'images/oksat/otoplasty/prominauris-part2.jpg',
+    explanationImage: 'images/oksat/otoplasty/prominauris-part2.webp',
     explanationImageAlt: 'Six-panel operative series G to L: partial-thickness conchal cartilage resection, first Furnas bite in conchal cartilage, second bite in mastoid periosteum, resection of the cauda helicis, closure over a rubber-band drain, and the final result',
     concepts: ['furnas'],
 },
@@ -419,7 +419,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Davis: conchal cartilage resection. Chongchet: anterior scoring. Stenström: anterior rasping. Fritsch: incisionless percutaneous sutures.',
     detailed: 'Panel G of the operative series shows a partial-thickness conchal resection using the Davis technique before Furnas sutures (H, I) are placed. Resection helps when the bowl is bulky, but over-resecting the central concha is itself a cause of the telephone-ear deformity, because it permits disproportionate central setback. Pearl: cartilage-sparing sutures are adjustable; cartilage you remove cannot be put back.',
-    explanationImage: 'images/oksat/otoplasty/prominauris-part2.jpg',
+    explanationImage: 'images/oksat/otoplasty/prominauris-part2.webp',
     explanationImageAlt: 'Six-panel operative series G to L; panel G shows partial-thickness conchal cartilage resection by the Davis technique',
     concepts: ['cartilage-modifying'],
 },
@@ -446,7 +446,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'The outstanding lobule is propped by the cauda helicis; removing it lets the lobule follow the pinna.',
     detailed: 'Medialization of the pinna can paradoxically push the lobule outward. Because the lobule has no cartilage to suture, the fix is to remove the structure pushing it — the cauda helicis (panel J). Skin excision risks sulcus effacement, and overtightening the inferior Furnas suture relative to the central one produces a reverse-telephone deformity. Pearl: if an outstanding lobule becomes evident once edema settles and the headband comes off, revise sooner rather than later, before scar matures.',
-    explanationImage: 'images/oksat/otoplasty/prominauris-part2.jpg',
+    explanationImage: 'images/oksat/otoplasty/prominauris-part2.webp',
     explanationImageAlt: 'Six-panel operative series G to L; panel J shows resection of the cauda helicis to reduce lobule prominence, and panel L the final result',
     concepts: ['lobule', 'contour-deformities'],
 },
@@ -483,7 +483,7 @@ const ITEMS = [
 {
     id: 'q27', type: 'mcq', section: 'Other Deformities & Molding',
     stem: 'Which congenital auricular deformity is shown?',
-    image: 'images/oksat/otoplasty/stahl-ear.jpg',
+    image: 'images/oksat/otoplasty/stahl-ear.webp',
     imageAlt: 'Lateral photograph of an adult ear with a flattened, pointed superior helical rim and a broad, flat upper scapha crossed by an extra ridge running posterosuperiorly',
     options: [
         { id: 'a', text: 'Stahl ear' },
@@ -524,7 +524,7 @@ const ITEMS = [
 {
     id: 'q30', type: 'mcq', section: 'Other Deformities & Molding',
     stem: 'In this child’s ear (left), the superior helix is buried beneath scalp skin; reflecting the auricle forward (right) shows no sulcus behind the upper pinna. What must surgery primarily supply?',
-    image: 'images/oksat/otoplasty/cryptotia.jpg',
+    image: 'images/oksat/otoplasty/cryptotia.webp',
     imageAlt: 'Two photographs of a child’s ear: at left the upper helix disappears under the scalp skin; at right a finger pulls the auricle forward, revealing no postauricular sulcus above',
     options: [
         { id: 'a', text: 'Cartilage to rebuild the superior helix' },
@@ -549,7 +549,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Graft contraction undoes the sulcus; vascularized local skin holds it.',
     detailed: 'The Seattle Children’s (Sie) technique uses a pair of interdigitating trefoil flaps with wide undermining to move half the skin between the superior helix and hairline into the neosulcus; careful design and staggered closure keep hair follicles out and reduce dehiscence. The dermofascial kite flap shifts skin from the inferior postauricular sulcus into the neosulcus on a mastoid fascia pedicle with no named vessel — effectively a vascularized skin graft. Pearl: in the image, panel F shows the improved superior helical definition compared with panel A.',
-    explanationImage: 'images/oksat/otoplasty/cryptotia-repair.jpg',
+    explanationImage: 'images/oksat/otoplasty/cryptotia-repair.webp',
     explanationImageAlt: 'Six-panel cryptotia repair: A, modified trefoil incisions marked in red above the ear; B to E, kite flap marked with parallel lines for the fascial pedicle, elevated, transposed into the superior postauricular incision, and inset to form a neosulcus; F, final result with improved superior helical definition',
     concepts: ['cryptotia'],
 },
@@ -570,7 +570,7 @@ const ITEMS = [
 {
     id: 'q33', type: 'mcq', section: 'Other Deformities & Molding',
     stem: 'A 40-year-old long-time jiu-jitsu practitioner asks about correcting the deformity shown. What is the most important prerequisite before offering surgery?',
-    image: 'images/oksat/otoplasty/cauliflower-ear.jpg',
+    image: 'images/oksat/otoplasty/cauliflower-ear.webp',
     imageAlt: 'Lateral photograph of an adult ear with a thickened, lumpy, contracted upper auricle obscuring the normal antihelix and scaphoid fossa',
     options: [
         { id: 'a', text: 'CT to rule out cartilage calcification' },
@@ -600,7 +600,7 @@ const ITEMS = [
 {
     id: 'q35', type: 'mcq', section: 'Other Deformities & Molding',
     stem: 'Neonatal ear molding with a device like the one shown should ideally begin by what age, and why?',
-    image: 'images/oksat/otoplasty/ear-molding.jpg',
+    image: 'images/oksat/otoplasty/ear-molding.webp',
     imageAlt: 'A newborn wearing a clear silicone ear-molding cradle adhered around the ear, with conformers visible through the perforated outer cover',
     options: [
         { id: 'a', text: 'By 3 weeks — circulating maternal estrogen keeps the elastic cartilage malleable' },
@@ -640,7 +640,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Marx III: minimal cartilage ("peanut ear") with a malpositioned lobule — the grade most often reconstructed.',
     detailed: 'Grade I: at least 2 SD below normal size, all subunits present. Grade II: small, with some subunits underdeveloped or absent. Grade III: minimal cartilage remnant, malpositioned (anterosuperiorly rotated) lobule. Grade IV: anotia. Auricular malformation alone does not cause meaningful conductive loss; the hearing problem in microtia comes from associated canal stenosis or atresia. Pearl: grade III is the workhorse of microtia surgery — the lobule is present to transpose, but essentially all cartilage must be built.',
-    explanationImage: 'images/oksat/otoplasty/marx-classification.jpg',
+    explanationImage: 'images/oksat/otoplasty/marx-classification.webp',
     explanationImageAlt: 'Marx classification panel with four photographs: grade I small auricle with all subunits; grade II small auricle with underdeveloped or absent subunits; grade III small cartilage remnant with anterosuperiorly rotated lobule; grade IV anotia',
     concepts: ['marx'],
 },
@@ -678,7 +678,7 @@ Nagata (2 stages):
 2. Elevate the implant with a temporoparietal fascia flap and skin graft`,
     brief: 'Tanzer and Brent differ only in whether the lobule or the framework goes first; Nagata consolidates into two stages at the cost of more cartilage.',
     detailed: 'Brent’s framework: the synchondrosis of ribs 6–7 forms the base plate, the floating 8th rib is thinned and wired around it as the helical rim (vault notes). Nagata builds the antihelix, tragus, and antitragus into a multilayer construct in stage 1, which needs more rib — hence the later start (about age 10, adequate chest circumference; the vault gives ≥ 60–65 cm). The Reinisch alloplastic method uses the same two-stage logic with an implant. Pearl: more stages, less cartilage, earlier start; fewer stages, more cartilage, later start.',
-    explanationImage: 'images/oksat/otoplasty/rib-reconstruction-stages.jpg',
+    explanationImage: 'images/oksat/otoplasty/rib-reconstruction-stages.webp',
     explanationImageAlt: 'Table comparing autologous rib reconstruction: Tanzer four stages, Brent four stages, and Nagata two stages, with the rib sources and the order of lobule transposition, implantation, elevation, and tragus formation',
     concepts: ['microtia-staging'],
 },
@@ -694,7 +694,7 @@ Nagata (2 stages):
     correct: 'b',
     brief: 'Stage 2 elevation is wrapped in temporoparietal fascia (superficial temporal vessels) and skin-grafted.',
     detailed: 'The TPF flap provides a vascularized bed over the exposed posterior framework so a skin graft can take; the vault adds a banked cartilage block behind the construct to hold projection. The TPF flap is also the salvage flap for exposure in any framework reconstruction, so the superficial temporal vessels are protected from the first incision. Pearl: in the image, stage 1 shows the construct and transposed lobule, stage 2 the elevated auricle with TPF and graft.',
-    explanationImage: 'images/oksat/otoplasty/nagata-reconstruction.jpg',
+    explanationImage: 'images/oksat/otoplasty/nagata-reconstruction.webp',
     explanationImageAlt: 'Four photographs: a carved costal cartilage construct; the ear after Nagata stage 1 with construct placement and lobule transposition; after stage 2 with elevation using temporoparietal fascia and skin graft; and the final result',
     concepts: ['microtia-staging'],
 },
@@ -718,7 +718,7 @@ Nagata (2 stages):
 {
     id: 'q42', type: 'mcq', section: 'Complications',
     stem: 'A 6-year-old develops the appearance shown 5 days after otoplasty for prominauris: erythema and edema of the auricle that spare the lobule. What is the most likely pathogen and appropriate antibiotic?',
-    image: 'images/oksat/otoplasty/perichondritis.jpg',
+    image: 'images/oksat/otoplasty/perichondritis.webp',
     imageAlt: 'A child’s ear with diffuse erythema and swelling of the helix, scapha, and antihelix, scattered excoriations, and a normal-appearing lobule',
     options: [
         { id: 'a', text: 'Staphylococcus aureus — cephalexin' },
@@ -885,7 +885,7 @@ Nagata (2 stages):
     correct: 'b',
     brief: 'Autologous frameworks wait for adequate rib cartilage; Nagata’s two-stage method needs the most, so it typically starts around age 10.',
     detailed: 'Brent’s four-stage approach uses less cartilage and can start younger (≈ 6–8 in the vault); Nagata’s integrated construct needs more (≈ 10, adequate chest circumference). If the family wanted to start earlier, porous polyethylene under a TPF flap is the alternative, with its lifetime exposure risk. Meanwhile, hearing is managed independently — bone-conduction devices decouple hearing from the reconstruction calendar. Pearl: counsel on timing at the first visit, so the family is not waiting for an operation that cannot yet be done.',
-    explanationImage: 'images/oksat/otoplasty/marx-classification.jpg',
+    explanationImage: 'images/oksat/otoplasty/marx-classification.webp',
     explanationImageAlt: 'Marx classification panel; grade III shows a small cartilage remnant with an anterosuperiorly rotated lobule',
     concepts: ['case-microtia', 'framework-choice', 'microtia-staging'],
 },

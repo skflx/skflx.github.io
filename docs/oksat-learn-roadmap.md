@@ -19,35 +19,10 @@ the wiki keeps what you look up.
 
 ## 2. Content rules for every guide
 
-### Enforced (`tools/check-data.mjs`, CI)
-
-- Structure: counts agree with the manifest, ids unique and permanent, known block
-  types, balanced markup, figures exist with alt text.
-- Links: every `practice` ref and `drill` concept resolves to real items.
-- **Terms**: every acronym-shaped token is in the lexicon (or `PLAIN`), and no
-  lexicon entry is idle.
-
-### Linted (`tools/lint-oksat-guide.mjs`)
-
-Mechanical; none judges medical content.
-
-| Rule | Why |
-|---|---|
-| Each section has 2–3 `check` prompts; each chapter a `tldr` of 3–6 bullets and 3–10 sections | The teaching shape |
-| A number with a unit, %, or ratio in a `p`/`ul`/table cell sits in a block carrying a `[[src|…]]` chip | Numbers come from a source, never from memory |
-| Every section has a `drill` row or an explicit `nodrill: 'reason'` | Keeps Teaching → Practice from silently lapsing |
-| No `check` prompt asks what an abbreviation stands for | The popover would answer it |
-| A drawn figure's caption says *schematic* | Invented shapes are labelled (AGENTS.md, Figures) |
-| Start chapter names each source with year, and a *Currency check* dated `YYYY-MM`; warn past 12 months | Guideline content moves within a year of its sources |
-| No `!`, no congratulation, no markdown leakage (`#`, `- ` at line start) | Module voice (`docs/design-principles.md`) |
-| Chapter `review: 'draft' \| 'verified'`; only the owner sets `verified`; the viewer shows a Draft mark until then | Same rule as SSB content (`docs/decisions.md` §7) |
-
-### Process (not lintable)
-
-- Sources ranked and read before writing; conflicts stated in a `trap` labelled
-  *Source conflict*.
-- A guide ships with its questions: new items go in a module, never inline.
-- The owner reads every chapter at phone width before it is listed on the hub.
+Enforced by `tools/check-data.mjs` and linted by `tools/lint-oksat-guide.mjs` (both in CI); the rules are in
+`docs/authoring-oksat-guide.md`. Not lintable: sources ranked and read before writing, conflicts stated in a
+`trap` labelled *Source conflict*, a guide ships with its questions, and the owner reads every chapter at
+phone width before it is listed.
 
 ## 3. Next guides
 
@@ -68,8 +43,7 @@ hold in mind), and prefer a topic with an existing module, so the guide drills o
 ## 4. Wiki integration
 
 The wiki is published from the owner's vault by its own sync in `skflx/ohns-wiki-skflx`;
-this repo holds none of it. **Owner** is verifying the vault first; nothing below
-starts until that pass is done.
+this repo holds none of it. **Owner** is verifying the vault first; the wiki → guide line waits on that pass.
 
 - **Terms expand; they never link.** A term shows its full name on hover, focus or
   tap, and that is all. Tap must mean "expand" because a phone has no hover, and many
@@ -79,10 +53,8 @@ starts until that pass is done.
 - **Wiki links are a list at the end of the chapter.** *Related in sk.oto* lists each
   published note the chapter's sections cite, with the section numbers that cite it.
 - **The wiki is text.** Figures live in guides only (§5).
-- Guide → wiki: a section may carry `ref: ['Sinus/CCAD', …]` (no chapter carries it
-  yet and no code reads it; add it with its renderer). The chapter foot collects them.
-  The check against the published note list needs that list from the wiki repo; decide
-  its source when this starts.
+- Guide → wiki: **shipped.** A section's `ref` rows render as *Related in sk.oto* and are checked against
+  `tools/skoto-notes.json` (`docs/authoring-oksat-guide.md`, "Wiki references").
 - Wiki → guide: the wiki's sync would append a *Learn this* line to a cited note,
   generated from the `ref` rows, never hand-kept.
 - **Owner:** whether the vault's abbreviations and `js/oksat/terms.js` merge, and which

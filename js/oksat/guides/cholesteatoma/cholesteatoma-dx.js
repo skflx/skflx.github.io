@@ -36,7 +36,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/congenital-cholesteatoma.png',
+                    src: 'images/oksat/cholesteatoma/congenital-cholesteatoma.webp',
                     alt: 'Illustration of a congenital cholesteatoma arising on the promontory anterior to the malleus behind an intact tympanic membrane.',
                     cap: 'Congenital cholesteatoma on the promontory anterior to the malleus behind an intact TM. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 8.128.',
                 },
@@ -90,7 +90,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/acquired-retraction-pathogenesis.jpg',
+                    src: 'images/oksat/cholesteatoma/acquired-retraction-pathogenesis.webp',
                     alt: 'Schematic progression of negative middle ear pressure drawing the pars flaccida into a keratin-accumulating retraction pocket.',
                     cap: 'Progression of negative middle ear pressure drawing the pars flaccida into a cholesteatoma. Kirtane, de Souza & Sanna, Otology and Neurotology (Thieme, 2013), Fig. 16.1.',
                 },
@@ -136,13 +136,13 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/cholesteatoma-origins.png',
+                    src: 'images/oksat/cholesteatoma/cholesteatoma-origins.webp',
                     alt: 'Illustration ranking acquired cholesteatoma origin sites: posterior epitympanum first, posterior mesotympanum second, and anterior epitympanum third.',
                     cap: 'Acquired cholesteatoma origin sites ranked by frequency. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 8.9.',
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/posterior-epitympanic-route.png',
+                    src: 'images/oksat/cholesteatoma/posterior-epitympanic-route.webp',
                     alt: 'Illustration showing posterior epitympanic cholesteatoma extending into the attic and posterior mesotympanum lateral to the ossicular chain.',
                     cap: 'Posterior epitympanic cholesteatoma tracking lateral to the ossicles. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 8.12.',
                 },
@@ -182,13 +182,13 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/ct-attic-cholesteatoma.jpg',
+                    src: 'images/oksat/cholesteatoma/ct-attic-cholesteatoma.webp',
                     alt: 'Coronal temporal bone CT of a right ear showing an attic cholesteatoma confined to Prussak space with lateral attic involvement.',
                     cap: 'Coronal temporal bone CT showing attic cholesteatoma in Prussak space. Kirtane, de Souza & Sanna, Otology and Neurotology (Thieme, 2013), Fig. 16.2.',
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/mri-haste-cholesteatoma.jpg',
+                    src: 'images/oksat/cholesteatoma/mri-haste-cholesteatoma.webp',
                     alt: 'Non-EPI HASTE diffusion-weighted MRI demonstrating a bright hyperintense recurrent cholesteatoma within the mastoid cavity.',
                     cap: 'Non-EPI HASTE DWI showing bright hyperintense recurrent cholesteatoma. Kirtane, de Souza & Sanna, Otology and Neurotology (Thieme, 2013), Fig. 16.4.',
                 },

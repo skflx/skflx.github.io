@@ -68,7 +68,6 @@ Key registry (`<rev>` = namespace code, `<slug>` = module, `<guide>` = guide slu
 | `ssb:prefs` | `js/ssb/state.js` | SSB depth tier as `{v:1, tier}`; written only on an explicit pick, never from a shared link |
 | `cpt-history`, `cpt-analytics` | `js/cpt-search.js` | recent searches and counts; predate the namespaces |
 | `sk_search_recent` | `js/search.js` | the last few queries opened from `search.html`, with scope and hit count; this browser only |
-| `sk_review:<id>` | `js/review.js` | owner review: one tick per item in `js/review-items.js`; `1` when ticked, removed when not |
 
 Legacy keys no longer read are cleared by `OKSATStore.resetLocal`; do not write them.
 
@@ -157,6 +156,11 @@ plus a notice on its entry page), or a visible "Draft" notice on the entry page 
 or tool. `unlisted` is for pages the owner wants unreachable (OLSB, SSB, atlas), not for work in
 progress. Removing `draft` is the owner's call.
 
+**Live** means listed with a Draft notice. **Vetted** means its claims are verified by the owner, page by
+page, as the owner reads them; a page goes from live to vetted without waiting for the rest of the site.
+**Frozen** (SSB and OLSB, owner 2026-11-29): bug fixes, deletions and vetting edits only; the target is
+`plans/2026-11-29-ssb-olsb-unify.md`. SSB's Scope stage is on hold and says so on the page.
+
 ## 10. Settled owner decisions
 
 - **Hero portrait.** The `index.html` hero portrait is hidden by default and opens from the "MD" word
@@ -175,4 +179,4 @@ progress. Removing `draft` is the owner's call.
 
 ## 12. Open decisions awaiting the owner
 
-- **axe-core is a dev dependency (owner approved 2026-11-12).** Pinned `axe-core@4.10.2` for `tools/test-a11y.mjs`: one scan per page file and mode, light and dark, in CI as a report-only step (`continue-on-error`). It fails only on violations outside `tools/a11y-baseline.json`; the baseline shrinks as pages are fixed and never grows.
+None open here; owner decisions live in GitHub issues labelled `type:decision`.

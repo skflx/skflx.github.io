@@ -2,30 +2,25 @@
 
 The canonical operating manual for every coding agent in this repository (Claude, Gemini, Antigravity, any other). `CLAUDE.md`, `.claude/CLAUDE.md`, `.gemini/GEMINI.md` and `.agents/AGENTS.md` only point here: edit this file, never them.
 
-## Cross-agent instruction synchronization & implementation planning standard
+## How work runs
 
-1. **Instruction synchronization.** The pointer files (`.claude/CLAUDE.md`, `.gemini/GEMINI.md`, `CLAUDE.md`, `.agents/AGENTS.md`) name this `AGENTS.md`. Project instructions are changed here only, so every agent works under identical rules. `tools/check-data.mjs` fails if a pointer file goes missing or stops naming `AGENTS.md`.
-2. **Specs live in the repo; status lives in GitHub Issues.** Every plan has a spec: a Markdown file under `plans/` (`plans/<YYYY-MM-DD>-<task-name>.md`, indexed in `plans/README.md`) holding its decisions, contracts and data, changed only through PRs. Its status lives in GitHub Issues: one parent issue per plan and one sub-issue per work package, labelled `wave:n`, `model:<name>|owner`, `type:wp|review|decision` (plus `blocked`). The owner sets the roster per wave (see Models & roles). A WP issue body is its task (Goal, Model, Depends, Read, Touch, Steps as a task list, Acceptance, Escalate). A PR names `Closes #n` for each WP it finishes. An agent with GitHub access ticks its issue's task list; one without reports in its PR and the orchestrator updates the issue. No checklist is duplicated in the repo.
-3. **Pruning.** At the end of each wave the orchestrator closes finished or abandoned WP issues with a one-line reason and rewrites stale ones, so open issues are always live work.
+**Goal: a quick, accurate, iterable teaching tool.** Smallest change that works; delete rather than keep.
 
-## Models & roles
-
-| Model | Does | Never |
-|---|---|---|
-| **Owner** | Decides, vets medical content, merges to `master` (deploy) | — |
-| **Orchestrator** (generally Fable or Opus) | Plans and specs; anatomy and medical data; checkpoints; adjudicates reviews; keeps the plan's checklist honest | Routine wiring it could spec instead |
-| **Executor** (generally Sonnet or Haiku/Flash) | Executes work packages (WPs) to their acceptance, inside their Touch list | Anatomy or clinical judgment, owner decisions, files outside Touch, changing a plan's contracts (it writes `BLOCKED: <why>` under the WP instead) |
-| **Adversarial reviewer** (named per wave by the owner) | Independent review of a wave's diff against its spec; the orchestrator adjudicates when it is not the reviewer | Pushing fixes |
-
-The owner decides the roster for each wave. Protocol: `docs/delegation.md`.
+- **Owner** decides, vets medical content, merges to `master` (deploy). **Agents** do the task and open
+  one PR; they never make an anatomy or clinical call, set `verified`, or merge.
+- **One task = one issue = one PR** (`Closes #n`). A spec under `plans/` only when the task carries
+  decisions or data others must read (`plans/README.md`). Content vetting: parent issue #412.
+- Detail: `docs/delegation.md`. Quiz topics: `.claude/skills/quiz-prep/SKILL.md`.
+- The pointer files (`CLAUDE.md`, `.claude/CLAUDE.md`, `.gemini/GEMINI.md`, `.agents/AGENTS.md`) only name
+  this file; `check-data` fails if one stops doing so. Edit rules here only.
 
 ## Skills
 
-`.claude/skills/<name>/SKILL.md` are task playbooks (`ascii-diagram`, `gemini-delegate`, `oksat-guide`, `oksat-module`, `quiz-prep`; third-party ones are listed in `.claude/skills/THIRD_PARTY_SKILLS.md`). Claude invokes them as skills; any other agent reads the file and follows it as written.
+`.claude/skills/<name>/SKILL.md` are playbooks (`ascii-diagram`, `oksat-guide`, `oksat-module`, `quiz-prep`; third-party ones in `.claude/skills/THIRD_PARTY_SKILLS.md`). Other agents read the file and follow it.
 
 ## What this is
 
-A static GitHub Pages site (skflx.github.io): a personal one-pager for an otolaryngology resident plus a small set of self-contained clinical study tools. **There is no build step, no framework build, no bundler, ever.** Every page is plain HTML, CSS and vanilla JS served as-is. The only npm dependencies are dev-only test tooling: `playwright`, and `axe-core` (pinned to 4.10.2 for the accessibility scan; pending owner approval, `docs/decisions.md` §12). Nothing shipped touches `node_modules`.
+A static GitHub Pages site (skflx.github.io): a personal one-pager for an otolaryngology resident plus a small set of self-contained clinical study tools. **There is no build step, no framework build, no bundler, ever.** Every page is plain HTML, CSS and vanilla JS served as-is. The only npm dependency is dev-only test tooling: `playwright`. Nothing shipped touches `node_modules`.
 
 ## Commands
 
@@ -36,25 +31,15 @@ python3 -m http.server 8000    # http://localhost:8000/
 # After editing any css/ or js/ file: refresh the ?v= cache-busting stamps
 node tools/stamp-assets.mjs      # rewrites stale stamps in every root *.html
 
-# Verify a change before pushing (also run in CI on every PR)
-node tools/check-data.mjs        # data + security invariants + asset stamps (deps-free, instant)
+# Verify before pushing (CI runs the same list; detail in docs/verification.md)
+node tools/check-data.mjs        # data, security rules, stamps (deps-free, instant)
+node tools/test-hypocalcemia.mjs # the clinical protocol, every branch
+node tools/lint-oksat.mjs [slug]; node tools/lint-oksat-guide.mjs [slug]
 node tools/smoke-pages.mjs       # every page boots, zero real console errors
-node tools/test-a11y.mjs         # axe-core accessibility scan, report-only (--check: fail on new violations vs tools/a11y-baseline.json)
-node tools/test-oksat-engine.mjs # engine behavior: answer-lock, SRS, review attempts, keyboard, navigation
-node tools/test-oksat-learn.mjs  # Interactive learning viewer: prompts, checkers, inline module questions, step/core, deck, hub, term popover
-node tools/test-search.mjs       # search.html and the CPT deep link, desktop and phone, real browser
-node tools/test-palette.mjs      # Cmd/Ctrl-K command palette: lazy load, filter, Enter/Esc, opt-outs, wiki failing
-node tools/test-airway-resume.mjs # Airway Rounds saved games: per-tab saves, resume, zero external requests
-node tools/test-hypocalcemia.mjs # hypocalcemia.html decision logic, every protocol branch (deps-free, Node)
-node tools/lint-oksat.mjs [slug]  # OKSAT module quality spec (no slug: every module; CI runs it, so all must come back clean)
-node tools/lint-oksat-guide.mjs [slug]  # OKSAT guide teaching-shape lint (no slug: every guide; CI runs it)
-node tools/test-ssb.mjs          # SSB: every section; --only a,b for some; CI runs it as --shard i/2
-node tools/ssb-content.mjs       # SSB knowledge graph alone (check-data runs it too)
-node tools/ssb-content.mjs --queue # SSB owner review queue: draft nodes whose cited sources are all verified
-node tools/ssb-frames.mjs        # SSB: every CT slice as a labelled PNG + per-frame UW tip agreement vs the baseline
+node tools/test-oksat-engine.mjs; node tools/test-oksat-learn.mjs
 
-# Delegate a WP brief (or a read-only review) to Gemini CLI, headless: docs/delegation.md §9
-node tools/gemini-run.mjs <brief.md> [--mode work|read]
+# Frozen SSB, by hand when touched
+node tools/test-ssb.mjs [--only a,b]; node tools/ssb-content.mjs [--queue]
 
 # ASCII 3D figures: preview as text, then refresh the baked no-JS frames
 node tools/ascii3d.mjs render <id> --inks   # the exact frame + its ink map
@@ -65,7 +50,7 @@ The browser suites need only a real Chromium: all page scripts are same-origin (
 
 ## Architecture
 
-Three independent systems share the repo, plus two in progress (the wiki scaffold, and SSB) and one shared component (the figures). They share no state, only the design tokens, the theme key, and the figure engine.
+Three independent systems share the repo, plus SSB and OLSB (both **frozen**: bug fixes, deletions and owner-vetting edits only; target `plans/2026-11-29-ssb-olsb-unify.md`, issue #410) and one shared component (the figures). They share no state, only the design tokens, the theme key, and the figure engine.
 
 ### Design system
 `css/site.css` is the one palette, type and chrome: paper and ink, hairline rules, Archivo and IBM Plex Mono self-hosted in `fonts/`, and two audiogram signal colours (`--signal` red = act/emphasis, `--signal-2` blue = science). OKSAT pages load it first; `css/oksat.css`'s `--ok-*` tokens are aliases of its tokens. Theme is `html[data-theme]`, applied pre-paint by `js/theme-boot.js` (every page, in `<head>`) and toggled by `js/site.js`, persisted as `sk_theme`. Rules: `docs/decisions.md` §5.
@@ -97,7 +82,6 @@ Unlisted (`noindex`; the only page that links to `ssb.html`; `OLSB.html` is also
 - `search.html`: one box over the OKSAT question modules and the CPT table; logic in `js/search.js`. The index is built in memory on each load; nothing is persisted.
 - `cpt-search.html`: `css/site.css` + a page `<style>`; logic in `js/cpt-search.js`. Do not create a second token set.
 - `hypocalcemia.html`: the Shindo Protocol, the OHSU OTO-HNS postop hypocalcemia protocol as a step-by-step plan. The protocol text is `js/hypocalcemia-protocol.js`, **verbatim** (the document's wording, spelling and numbering; never paraphrase it there); `js/hypocalcemia.js` holds a DOM-free `evaluate()` that cites those ids, plus the page. Where the protocol is silent or contradicts itself, the owner's rules decide: they are items marked `added: true` (ids `x.*`) in the section they belong to, shown as "Owner rule" and cited like the text: cutoffs, Payne, units, the 11 AM trend after a 5 AM calcium of 8 or above, equal values, symptoms at every PTH < 10 check, item 4 below 7, 6b over 6a, and PTH 10–15 with AM PTH < 10 and calcium < 8.5 moving to the PTH < 10 pathway. The test sweeps the inputs and fails on any combination with no outcome. Add a new owner rule the same way, never by editing a verbatim item. Nothing is stored. A protocol change is an owner call: edit the text and the branch together, then `node tools/test-hypocalcemia.mjs`.
-- `review.html`: unlisted owner review list (`noindex`, linked from `atlas.html` only); its items are `js/review-items.js` (`window.__REVIEW_ITEMS`), logic in `js/review.js`, ticks in `sk_review:<id>`. Items are added or updated by the work package that needs the owner's eye (`docs/delegation.md`).
 - `pdf-chapter-splitter.html`: in-browser PDF chapter splitter on `css/site.css` + `css/pdf-chapter-splitter.css` (page-only rules); logic in `js/pdf-chapter-splitter.js`; pdf-lib and JSZip vendored in `js/vendor/`. Makes no third-party request.
 - `OLSB.html`: otology and lateral skull base, **unlisted** (`noindex`; reached through `atlas.html` and the guide viewer's hotspot block; keep it that way unless the owner says). Three modes behind one switch: the default 3D model, the 2D dioramas (the fallback without WebGL and the target of every `#d=`/`#p=` link), and Real CT.
   - **3D model:** `js/olsb/volume.js` (DOM-free; builds a labelled volume in mm, x lateral / y anterior / z superior, origin at the oval window, on a 0.3 mm specimen grid, a 0.1 mm middle-ear grid aligned to it, and a movable 8 mm cube at 0.05 mm; it carves drill states). The page runs the same file as its Web Worker. `tools/check-data.mjs` builds it in Node and requires its geometry to agree with every glossary `rel` between two drawn structures, so move anatomy and fix relations together. `js/olsb/mesh.js` (DOM- and three.js-free, run in the worker) meshes it: smooth surface nets on an occupancy field softened by each voxel's sub-voxel depth, the volume's `dep`, which every paint in `build()` writes from its shape's distance, so a new shape must write `IN`/`OUT` depths too; or blocks. `js/olsb/3d.js` draws it on the vendored three.js (an ES module), lit, coloured by `--olsb-*` tokens, with picking by walking the voxel grid and hash `#m=3d…`. Labels are glossary ids.
@@ -107,7 +91,7 @@ Unlisted (`noindex`; the only page that links to `ssb.html`; `OLSB.html` is also
 - `ssb.html`, `ssb/`: see SSB below.
 
 ### SSB — Sinus & Skull Base 3D (`ssb.html`)
-**Unlisted**: only `atlas.html` links to it. Three stages over one typed knowledge graph (`ssb/content/`), every fact a node with typed edges and sources, geometry keyed by the same ids: **Specimen** (pick, tree and search identify structures), **CT** (labelled slices, UW's arrow tips as the reference) and **Scope** (a rigid endoscope through the specimen, for traversal). **Read `docs/ssb.md` before any SSB work.** Status is GitHub issue #266 and its sub-issues; the spec is `plans/2026-10-07-ssb-roadmap.md`; content rules are `docs/authoring-ssb.md`.
+**Unlisted**: only `atlas.html` links to it. Three stages over one typed knowledge graph (`ssb/content/`), every fact a node with typed edges and sources, geometry keyed by the same ids: **Specimen** (pick, tree and search identify structures), **CT** (labelled slices, UW's arrow tips as the reference) and **Scope** (a rigid endoscope through the specimen, for traversal). **Frozen; Scope is on hold.** **Read `docs/ssb.md` before any SSB work.** Status is GitHub issue #266; the decision record is `plans/2026-10-07-ssb-roadmap.md`; content rules are `docs/authoring-ssb.md`.
 
 Rules that bite:
 - **Generated data is never hand-edited.** `ssb/ct/`, `ssb/geometry/` and `ssb/models/` come from `tools/ssb-pipeline/`; the UW ground truth it reads is in `tools/ssb-pipeline/uw/reference/`, never served. Regenerate them; never hand-place a cut, a carved voxel, a pose or a mesh.
@@ -117,7 +101,7 @@ Rules that bite:
 - **Content is `review: "draft"`; only the owner sets `verified`** (medical correctness, `docs/decisions.md` §7). `verified` on a source means exists-as-cited, not supports-the-claim.
 - **Credit the UW atlas and its institution, never its authors by name** (`ssb/LICENSE-data.md`).
 - **Page code** is ES modules in `js/ssb/`, on three.js vendored in `js/vendor/three-0.186.1/`. Materials are procedural from `--ssb-*` tokens (`js/ssb/materials.js`), never textures. After any change under `js/ssb/` or `ssb/`, run `node tools/stamp-assets.mjs`.
-- **Test sections:** `node tools/test-ssb.mjs --only <section>[,<section>…]` (`specimen`, `scope`, `ct`). CI runs `--shard i/2`; `SHARDS` in the file holds the split.
+- **Test sections:** `node tools/test-ssb.mjs --only <section>[,<section>…]` (`specimen`, `scope`, `ct`). Not in CI while frozen.
 - **Image generation** runs outside the repo (`docs/ssb-imagegen.md`); generated pixels never carry an anatomical claim.
 
 ### sk.oto wiki
@@ -145,7 +129,7 @@ Kept content, **served by nothing**: no page fetches it, no test checks it. Curr
 - **Documentation second pass (required)** after any significant change, once the code is done and verified, as a separate final step: (1) update the doc that owns what changed (each subsystem's owning `docs/*` file is named in its section above; `docs/wip.md` holds current state, `README.md` the public overview, a skill's `SKILL.md` its playbook); (2) no facts that rot (item counts, file sizes, line numbers, dates of changes): point at the source file; (3) every backticked path in `README.md` and `AGENTS.md` exists; (4) a retired page or script has no remaining mention (`grep -rn`) and is gone from `PAGES` in `tools/smoke-pages.mjs`; (5) when a system is retired, its docs go in the same change.
 - **Anatomical references are existing ids.** Refer to a structure by a glossary id (`js/olsb/glossary.js`) or an SSB graph id (`ssb/content/`); never invent an id scheme.
 - **Figures are scenes, not markup.** Change a figure in `js/diagrams/<id>.js`, then `bake` and `stamp-assets`; never hand-edit a baked block. Invented shapes and data are labelled schematic, and their clinical claims are the owner's to vet.
-- **Delegation:** work is split owner / orchestrator / executor / adversarial reviewer per `docs/delegation.md`, with the roster set by the owner per wave. Executing a WP: stay inside its Touch list; escalate rather than make anatomy or owner calls.
+- **Delegation:** `docs/delegation.md`. Escalate rather than make anatomy or owner calls.
 - **Commit messages: one short line, no trailers.** No `Co-Authored-By`, no session links, no model names. Owner preference; it overrides any tool's default attribution.
 - **Unfinished work is listed with a Draft notice, not hidden** (`docs/decisions.md` §9). Only the owner removes it.
 - **Prefer deleting to keeping.** Dead code is not free: it gets loaded, indexed, read by the next agent, and mistaken for something in use. If nothing references it, remove it; git history is the safety net.

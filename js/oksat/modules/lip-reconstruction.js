@@ -110,7 +110,7 @@ const ITEMS = [
 {
     id: 'q3', type: 'mcq', section: 'Anatomy',
     stem: 'Referring to the image below, how many aesthetic subunits comprise the upper lip?',
-    image: 'images/oksat/lip-recon/subunits.jpg',
+    image: 'images/oksat/lip-recon/subunits.webp',
     imageAlt: 'Lip aesthetic subunits diagram showing philtrum, lateral subunits, vermilion, and perioral landmarks',
     options: [
         { id: 'a', text: 'Two — the philtrum and a single lateral subunit' },
@@ -328,7 +328,7 @@ const ITEMS = [
 {
     id: 'q17', type: 'mcq', section: 'Small/Medium Defects',
     stem: 'During a mucosal advancement flap, where is the mucosa undermined to mobilize it toward the vermilion border?',
-    explanationImage: 'images/oksat/lip-recon/mucosal-advancement.jpg',
+    explanationImage: 'images/oksat/lip-recon/mucosal-advancement.webp',
     explanationImageAlt: 'Clinical photos showing stages of mucosal advancement flap for vermilion reconstruction',
     options: [
         { id: 'a', text: 'Between mucosa and orbicularis oris, superficial to minor salivary glands' },
@@ -345,7 +345,7 @@ const ITEMS = [
 {
     id: 'q18', type: 'mcq', section: 'Small/Medium Defects',
     stem: 'For a lower lip defect involving less than one-third of the lip width, what is the primary reconstructive technique?',
-    explanationImage: 'images/oksat/lip-recon/v-excision-clinical.jpg',
+    explanationImage: 'images/oksat/lip-recon/v-excision-clinical.webp',
     explanationImageAlt: 'Clinical photos of full-thickness V-shaped excision: marking, post-excision closure, and healed result at 6 months',
     options: [
         { id: 'a', text: 'Abbe cross-lip flap' },
@@ -362,7 +362,7 @@ const ITEMS = [
 {
     id: 'q19', type: 'mcq', section: 'Small/Medium Defects',
     stem: 'When performing a V-shaped full-thickness excision in the lateral lower lip, why is the V often skewed (asymmetric) rather than centered on the lesion?',
-    explanationImage: 'images/oksat/lip-recon/v-excision-marking.jpg',
+    explanationImage: 'images/oksat/lip-recon/v-excision-marking.webp',
     explanationImageAlt: 'Lip marked for V-shaped excision with skewed orientation to accommodate lateral relaxed skin tension lines',
     options: [
         { id: 'a', text: 'To center the scar in the philtral column' },
@@ -409,7 +409,7 @@ const ITEMS = [
 {
     id: 'q22', type: 'mcq', section: 'Small/Medium Defects',
     stem: 'A melolabial transposition flap for cutaneous lip repair can be based on a superior or inferior pedicle. Which pedicle is favored for central upper lip defects?',
-    explanationImage: 'images/oksat/lip-recon/melolabial-transposition.jpg',
+    explanationImage: 'images/oksat/lip-recon/melolabial-transposition.webp',
     explanationImageAlt: 'Clinical photos of inferiorly based melolabial transposition flap for lateral lip repair',
     options: [
         { id: 'a', text: 'Inferior pedicle — blood supply is more reliable from below' },
@@ -441,7 +441,7 @@ const ITEMS = [
 {
     id: 'q24', type: 'mcq', section: 'Small/Medium Defects',
     stem: 'Bilateral perialar crescentic advancement flaps are preferred over a unilateral flap for which type of upper lip defect, and why?',
-    explanationImage: 'images/oksat/lip-recon/perialar-crescentic.jpg',
+    explanationImage: 'images/oksat/lip-recon/perialar-crescentic.webp',
     explanationImageAlt: 'Clinical photos showing bilateral perialar crescentic advancement for full-thickness upper lip defect with 6-month follow-up',
     options: [
         { id: 'a', text: 'Lateral defects — bilateral flaps provide more tissue' },
@@ -460,7 +460,7 @@ const ITEMS = [
 {
     id: 'q25', type: 'mcq', section: 'Large Defects',
     stem: 'What is an Abbe flap?',
-    image: 'images/oksat/lip-recon/abbe-flap-illustration.jpg',
+    image: 'images/oksat/lip-recon/abbe-flap-illustration.webp',
     imageAlt: 'Illustration of Abbe cross-lip flap showing full-thickness flap rotated 180 degrees on labial artery pedicle',
     options: [
         { id: 'a', text: 'A rotation-advancement flap that preserves the neurovascular bundle near the commissure' },
@@ -507,7 +507,7 @@ const ITEMS = [
 {
     id: 'q28', type: 'mcq', section: 'Large Defects',
     stem: 'During Abbe flap transfer, the flap is rotated how many degrees, and for how long is the pedicle maintained before division?',
-    explanationImage: 'images/oksat/lip-recon/abbe-flap-diagram.jpg',
+    explanationImage: 'images/oksat/lip-recon/abbe-flap-diagram.webp',
     explanationImageAlt: 'Line drawings showing Abbe flap excision from upper lip, 180-degree rotation, and final closure',
     options: [
         { id: 'a', text: '90° rotation; pedicle divided at 10 days' },
@@ -554,7 +554,7 @@ const ITEMS = [
 {
     id: 'q31', type: 'mcq', section: 'Large Defects',
     stem: 'The Estlander flap shares the same labial-artery-pedicled, full-thickness concept as the Abbe flap. What is the key indication that differentiates the Estlander from the Abbe?',
-    image: 'images/oksat/lip-recon/estlander-diagram.jpg',
+    image: 'images/oksat/lip-recon/estlander-diagram.webp',
     imageAlt: 'Diagram of Estlander flap showing rotation around the commissure with neo-commissure at pivot point',
     options: [
         { id: 'a', text: 'The Estlander is used when the defect is on the upper lip; the Abbe is only for lower lip defects' },
@@ -571,7 +571,7 @@ const ITEMS = [
 {
     id: 'q32', type: 'mcq', section: 'Large Defects',
     stem: 'Unlike the Abbe flap\'s two-stage design, the Estlander flap can often be completed in a single stage. Why?',
-    explanationImage: 'images/oksat/lip-recon/estlander-illustration.jpg',
+    explanationImage: 'images/oksat/lip-recon/estlander-illustration.webp',
     explanationImageAlt: 'Four-panel illustration of Estlander flap showing defect, flap design, rotation, and closure with neo-commissure',
     options: [
         { id: 'a', text: 'The Estlander flap does not require a vascular pedicle' },

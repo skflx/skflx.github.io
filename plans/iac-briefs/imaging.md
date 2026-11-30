@@ -23,7 +23,7 @@
 - **Items:** (a) vestibular aqueduct < 1.5 mm. (b) read-order item: which structure you check for a high
   bulb (recall). (c) CT slice thickness 0.5–0.625 mm.
 
-- **Also:** `figure` `images/oksat/iac-anatomy/stanford-fig-8.jpg` (coronal: VIII and the transverse crest). Credit line in the caption: "Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission."
+- **Also:** `figure` `images/oksat/iac-anatomy/stanford-fig-8.webp` (coronal: VIII and the transverse crest). Credit line in the caption: "Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission."
 
 ## `im-mri` · Which sequence answers what
 - **Teach** [K9, K30]: MRI is the first choice for the IAC and CPA. Heavily T2-weighted 3D sequences (CISS,

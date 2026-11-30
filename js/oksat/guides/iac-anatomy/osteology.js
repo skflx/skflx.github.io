@@ -194,7 +194,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/iac-anatomy/stanford-fig-9.jpg',
+                    src: 'images/oksat/iac-anatomy/stanford-fig-9.webp',
                     alt: 'Axial illustration of the temporal bone with the internal auditory canal and surrounding bony and neurovascular structures labelled.',
                     cap: 'Axial temporal bone with the IAC labelled. Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas\'s educational permission.',
                 },

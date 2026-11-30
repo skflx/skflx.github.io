@@ -51,13 +51,13 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/mastoiditis-postauricular-abscess.jpg',
+                    src: 'images/oksat/cholesteatoma/mastoiditis-postauricular-abscess.webp',
                     alt: 'Clinical photograph of postauricular coalescent mastoiditis and subperiosteal abscess displacing the left pinna laterally and inferiorly.',
                     cap: 'Postauricular coalescent mastoiditis and subperiosteal abscess displacing the left pinna laterally and inferiorly. Kirtane, de Souza & Sanna, Otology and Neurotology (Thieme, 2013), Fig. 15.1.',
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/ct-coalescent-mastoiditis.jpg',
+                    src: 'images/oksat/cholesteatoma/ct-coalescent-mastoiditis.webp',
                     alt: 'Noncontrast axial temporal bone CT demonstrating left coalescent mastoiditis with loss of mastoid air cell bony septations.',
                     cap: 'Noncontrast axial temporal bone CT showing left coalescent mastoiditis with loss of air cell septations. Kirtane, de Souza & Sanna, Otology and Neurotology (Thieme, 2013), Fig. 15.2.',
                 },
@@ -95,13 +95,13 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/fn-second-genu-swipe.png',
+                    src: 'images/oksat/cholesteatoma/fn-second-genu-swipe.webp',
                     alt: 'Illustration of the classic cutting-burr swipe injury to the facial nerve at the second genu during mastoidectomy.',
                     cap: 'Classic cutting-burr swipe injury to the facial nerve at the second genu during mastoidectomy. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 7.56.',
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/fn-cholesteatoma-erosion.png',
+                    src: 'images/oksat/cholesteatoma/fn-cholesteatoma-erosion.webp',
                     alt: 'Illustration showing posterior epitympanic cholesteatoma eroding the fallopian canal superior to the stapes and anterior epitympanic disease eroding near the geniculate ganglion.',
                     cap: 'Fallopian canal erosion by posterior epitympanic (superior to stapes) and anterior epitympanic (near geniculate ganglion) cholesteatoma. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 8.76.',
                 },
@@ -132,7 +132,7 @@ window.__OKSAT_CHAPTER = {
                 { t: 'p', x: 'In **open-cavity (CWD)** surgery with a labyrinthine fistula, cholesteatoma matrix is generally **left over the fistula**, whereas in **closed-cavity (CWU)** cases it is **removed with a 6-month second look**. In an **only-hearing ear** or with a **large fistula**, the matrix is left on the fistula (open cavity). If a semicircular canal lumen is entered during surgery, **potentially ototoxic ear drops must be avoided on the packing**. [[src|E52]] [[src|J8]]' },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/ct-lscc-fistula.jpg',
+                    src: 'images/oksat/cholesteatoma/ct-lscc-fistula.webp',
                     alt: 'Axial and coronal temporal bone CT scans demonstrating otic capsule erosion causing a horizontal semicircular canal fistula.',
                     cap: 'Axial and coronal temporal bone CT showing otic capsule erosion into the horizontal semicircular canal. Kirtane, de Souza & Sanna, Otology and Neurotology (Thieme, 2013), Fig. 16.3.',
                 },
@@ -164,13 +164,13 @@ window.__OKSAT_CHAPTER = {
                 { t: 'p', x: '**Meningitis** is the **most common intracranial complication** of acute and chronic otitis media (**CT/MRI must precede LP**). **LST** features **"picket fence" fever**, **Griesinger sign** (postauricular tenderness/edema from mastoid emissary vein thrombosis), and the **empty delta sign** on contrast CT. Pediatric otogenic LST is frequently associated with underlying **prothrombotic disorders** (**5 of 7** children in one series). [[src|K15]]' },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/tegmen-dural-exposure.png',
+                    src: 'images/oksat/cholesteatoma/tegmen-dural-exposure.webp',
                     alt: 'Illustration of extensive tegmen dural exposure requiring repair to prevent meningoencephalic herniation.',
                     cap: 'Extensive tegmen dural exposure requiring repair to prevent meningoencephalic herniation. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 7.43.',
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/ct-empty-delta-sign.jpg',
+                    src: 'images/oksat/cholesteatoma/ct-empty-delta-sign.webp',
                     alt: 'Contrast-enhanced axial CT demonstrating the empty delta sign of left sigmoid/lateral sinus thrombosis with surrounding dural enhancement.',
                     cap: 'Contrast-enhanced axial CT showing the empty delta sign of left sigmoid/lateral sinus thrombosis. Kirtane, de Souza & Sanna, Otology and Neurotology (Thieme, 2013), Fig. 15.5.',
                 },
@@ -200,7 +200,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/mri-cerebellar-abscess.jpg',
+                    src: 'images/oksat/cholesteatoma/mri-cerebellar-abscess.webp',
                     alt: 'Contrast-enhanced axial brain MRI showing a ring-enhancing otogenic abscess in the left cerebellum.',
                     cap: 'Contrast-enhanced axial MRI demonstrating a ring-enhancing otogenic cerebellar abscess. Kirtane, de Souza & Sanna, Otology and Neurotology (Thieme, 2013), Fig. 15.7.',
                 },

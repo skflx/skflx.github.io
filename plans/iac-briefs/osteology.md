@@ -95,7 +95,7 @@
   above IX–XI; anterior → cochlea ≤ 1 mm, carotid; posterior → vestibular aqueduct/sac, PSCC/common crus;
   lateral → vestibule/cochlea; medial → CPA.
 
-- **Also:** `figure` `images/oksat/iac-anatomy/stanford-fig-9.jpg` (axial temporal bone, IAC labelled). Credit line in the caption: "Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission."
+- **Also:** `figure` `images/oksat/iac-anatomy/stanford-fig-9.webp` (axial temporal bone, IAC labelled). Credit line in the caption: "Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission."
 
 ## `os-cells` · Air cells around the canal
 - **Teach:** Cell tracts of the temporal bone: posterosuperior (sinodural), posteromedial (retrofacial and

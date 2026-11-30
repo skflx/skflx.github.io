@@ -31,7 +31,6 @@
   --ok-ochre: var(--signal);
   --ok-correct: var(--ok);
   --ok-incorrect: var(--bad);
-  --ok-glow: transparent;
   --ok-shadow: none;
   --ok-shadow-hover: 0 0 0 1px var(--ok-text);
 }

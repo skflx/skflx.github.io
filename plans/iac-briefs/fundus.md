@@ -20,7 +20,7 @@
 - **Items:** (a) Bill's bar only in the upper zone. (b) upper zone smaller than the lower zone. (c) Bill's
   bar between VII (anterior) and SVN (posterior).
 
-- **Also:** `figure` `images/oksat/iac-anatomy/stanford-fig-5.jpg` (the lateral IAC: SV, IV, 7, C, Bill's bar). Credit line in the caption: "Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission."
+- **Also:** `figure` `images/oksat/iac-anatomy/stanford-fig-5.webp` (the lateral IAC: SV, IV, 7, C, Bill's bar). Credit line in the caption: "Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission."
 
 ## `fu-quadrants` · Four nerves and their organs
 - **Teach** [K2, K31, K6, G11]: anterosuperior: facial nerve → labyrinthine segment. Posterosuperior:

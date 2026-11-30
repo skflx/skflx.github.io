@@ -20,7 +20,7 @@
 - **Practice:** none. **Drill:** `nv-cpa`.
 - **Items:** (a) VIII divides in the lateral 3–4 mm. (b) cochlear division beneath VII.
 
-- **Also:** `figure` `images/oksat/iac-anatomy/stanford-fig-3.jpg` (CPA through a retrosigmoid view). Credit line in the caption: "Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission."
+- **Also:** `figure` `images/oksat/iac-anatomy/stanford-fig-3.webp` (CPA through a retrosigmoid view). Credit line in the caption: "Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission."
 
 ## `nv-rotation` · The 90° turn
 - **Teach** [G3, owner]: tracing fundus → brainstem the cochleovestibular bundle rotates about 90°, almost
@@ -88,7 +88,7 @@
 - **Ref:** none. **Practice:** `vestibular-schwannoma:q39`. **Drill:** `nv-aica`.
 - **Items:** (a) I/II/III definitions. (b) 62/30/7.5%. (c) conflict on hearing association.
 
-- **Also:** `figure` `images/oksat/iac-anatomy/stanford-fig-4.jpg` (CPA arteries, AICA loop, internal auditory artery). Credit line in the caption: "Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission."
+- **Also:** `figure` `images/oksat/iac-anatomy/stanford-fig-4.webp` (CPA arteries, AICA loop, internal auditory artery). Credit line in the caption: "Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission."
 
 ## `nv-labyrinthine` · The end artery
 - **Teach** [G5, G11]: the labyrinthine (internal auditory) artery usually arises from AICA's meatal loop

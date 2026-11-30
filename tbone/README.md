@@ -45,7 +45,6 @@ for p in coronal parallel perpendicular; do .venv/bin/python -I $P/register.py $
 .venv/bin/python -I $P/scale.py report     # anatomy cross-checks of the scale
 .venv/bin/python -I $P/export.py           # registration.json
 .venv/bin/python -I $P/selftest.py         # numpy-only self-test of the committed data
-.venv/bin/python -I $P/contactsheet.py DIR --only facial-nerve --tag fn   # review sheets (not committed)
 ```
 
 `node tools/olsb-ct-fit.mjs` scores OLSB's bone envelope against `ct/` (Dice, CT level under model bone and air) and `--tune` fits `FIT` in `js/olsb/volume.js`; it reads only this folder.

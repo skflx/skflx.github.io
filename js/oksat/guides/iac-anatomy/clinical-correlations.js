@@ -53,7 +53,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/iac-anatomy/stanford-fig-6.jpg',
+                    src: 'images/oksat/iac-anatomy/stanford-fig-6.webp',
                     alt: 'Drawing of nerve positions around a superior and an inferior vestibular schwannoma, with the middle fossa (MF), translabyrinthine (TL) and posterior fossa (PF, retrosigmoid) views marked.',
                     cap: 'Surgeon’s views marked MF middle fossa, TL translabyrinthine, PF posterior fossa, i.e. retrosigmoid. As a general rule the facial nerve is displaced opposite to the vestibular nerve of origin. An inferior vestibular schwannoma puts the facial nerve between the tumour and the surgeon in a middle fossa approach. Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas’s educational permission.',
                 },

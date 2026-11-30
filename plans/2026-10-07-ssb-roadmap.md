@@ -47,7 +47,7 @@ Open work only. Each WP is an issue; its body points at the WP by id here.
 
 ### ST7 — Nasal framework: anatomy for a rhinoplasty model
 Owner decision O2 (2026-10-02): the atlas covers the whole nasal framework.
-The spec (`plans/2026-11-10-ssb-nasal-framework.md`) builds it as the `nasal-framework` diorama —
+The spec (the nasal-framework spec (closed as moot; in git history)) builds it as the `nasal-framework` diorama —
 framework, envelope in layers, vessels and nerves by layer, three computed
 rules (tripod, dissection plane, thick skin) — shaped as the substrate of a
 later rhinoplasty model, then fits it under the specimen's skin. Five WPs
@@ -65,10 +65,10 @@ Population and class defaults follow O8 (decided 2026-10-08: mixed and labelled,
 spec's defaults stand until the owner says otherwise.
 
 ### ST7a — Nasal framework content
-Goal: every id `plans/2026-11-10-ssb-nasal-framework.md` names exists in the graph, sourced from
+Goal: every id the nasal-framework spec (closed as moot; in git history) names exists in the graph, sourced from
 the PubMed records below, so the diorama (ST7c) builds on ids and cited
 numbers only.
-Read: `docs/authoring-ssb.md` (all); `plans/2026-11-10-ssb-nasal-framework.md`; this WP; the
+Read: `docs/authoring-ssb.md` (all); the nasal-framework spec (closed as moot; in git history); this WP; the
 abstracts of the sources below (PubMed E-utilities `efetch`, as ST0 did);
 `ssb/content/nasal-maxillary-ppf.json` only to find the existing nose ids
 and the house style.
@@ -244,7 +244,7 @@ store PMID and DOI from the record; abstract-only reading, say so in
 | `src.fitzgerald-1992-nasolabial` | Fitzgerald, Nanda, Currier. Am J Orthod Dentofacial Orthop 1992;102(4):328 | 1456217 | 10.1016/0889-5406(92)70048-F | cohort | nasolabial angle and the nose's lower border to FH |
 
 *Check hardest* (the PR lists these first, with what each entity says):
-the disagreements of `plans/2026-11-10-ssb-nasal-framework.md` (each must be stated in the
+the disagreements of the nasal-framework spec (closed as moot; in git history) (each must be stated in the
 entity, not resolved by picking one); every `attaches-to` edge's source
 sentence; the two textbook-only claims the spec relied on and that need a
 PubMed source or are dropped (the levator labii superioris alaeque nasi
@@ -307,7 +307,7 @@ the CI runner (report both; the nasal-framework spec's budget then needs the 1.0
 default).
 
 ### ST7c — The `nasal-framework` diorama
-Goal: `js/ssb/dioramas/nasal-framework.js` to `plans/2026-11-10-ssb-nasal-framework.md` as it
+Goal: `js/ssb/dioramas/nasal-framework.js` to the nasal-framework spec (closed as moot; in git history) as it
 stands, with rules 0–13 pinned.
 Read: `docs/ssb.md` §6, §6.1 (the pattern of rules computed from solids,
 and the degrade table), the nasal-framework spec; `js/ssb/dioramas/sphenoid.js` (module
