@@ -144,7 +144,7 @@ window.__OKSAT_CHAPTER = {
                     k: 'trap',
                     label: 'Source conflict',
                     blocks: [
-                        { t: 'p', x: 'Second-look timing varies by source—teach as a **range, earlier in children**: Kirtane Ch. 17 recommends **6 months** in children vs **6–18 months** in adults; Jackler Ch. 8 quotes **~6 months**; Sanna quotes **6–8 months**, **8–12 months**, and **1 year** for diffuse middle ear epidermization. Never key a question to one exact month. [[src|K17]] [[src|J8]] [[src|E51]] [[src|E53]] [[src|E41]]' },
+                        { t: 'p', x: 'Second-look timing varies by source—teach as a **range, earlier in children**: Kirtane Ch. 17 recommends **6 months** in children vs **6–18 months** in adults; Jackler Ch. 8 quotes **~6 months**; Sanna quotes **6–8 months**, **8–12 months**, and **1 year** for diffuse middle ear epidermization. Never key a question to one exact month. The sk.oto card gives one adult interval; teach the range. [[src|K17]] [[src|J8]] [[src|E51]] [[src|E53]] [[src|E41]]' },
                     ],
                 },
                 {

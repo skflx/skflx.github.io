@@ -240,7 +240,7 @@ window.OKSAT_MANIFEST = [
     title: 'Cholesteatoma & Chronic Ear',
     kicker: 'Self-Assessment · Otology',
     subspecialty: 'otology',
-    count: 55,
+    count: 58,
     accent: '#2F6E6A',
     draft: true,
     desc: 'Chronic otitis media, tympanoplasty, congenital and acquired cholesteatoma, imaging, mastoidectomy, ossiculoplasty, and complications.',
