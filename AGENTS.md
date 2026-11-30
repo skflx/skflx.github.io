@@ -28,22 +28,26 @@ A static GitHub Pages site (skflx.github.io): a personal one-pager for an otolar
 # Serve locally (required: file:// breaks pages that fetch)
 python3 -m http.server 8000    # http://localhost:8000/
 
-# After editing any css/ or js/ file: refresh the ?v= cache-busting stamps
-node tools/stamp-assets.mjs      # rewrites stale stamps in every root *.html
+# After editing modules, guides, CSS, or JS: update manifest counts/hashes, js/search-index.json, and ?v= stamps
+node tools/prep.mjs
 
-# Verify before pushing (CI runs the same list; detail in docs/verification.md)
-node tools/check-data.mjs        # data, security rules, stamps (deps-free, instant)
-node tools/test-hypocalcemia.mjs # the clinical protocol, every branch
-node tools/lint-oksat.mjs [slug]; node tools/lint-oksat-guide.mjs [slug]
-node tools/smoke-pages.mjs       # every page boots, zero real console errors
-node tools/test-oksat-engine.mjs; node tools/test-oksat-learn.mjs
+# Verify before pushing (changed-file fast check locally; --full runs everything CI runs)
+node tools/verify.mjs          # static checks + targeted browser smoke for changed OKSAT slugs
+node tools/verify.mjs --full   # all static checks + full Playwright suite (CI runs this)
+node tools/verify.mjs --fast   # deps-free static checks only (<1s)
+
+# Cross-repo sk.oto helpers (detail in docs/authoring-oksat-guide.md)
+node tools/skoto-notes.mjs     # refresh tools/skoto-notes.json (local wiki checkout or gh api)
+node tools/retarget-skoto-refs.mjs   # retarget merged/renamed sk.oto refs via aliases
+node tools/check-backfill.mjs  # list OKSAT concepts/sections not yet covered in sk.oto
+node tools/feedback.mjs        # triage open feedback issues across site and wiki
 
 # ASCII 3D figures: preview as text, then refresh the baked no-JS frames
 node tools/ascii3d.mjs render <id> --inks   # the exact frame + its ink map
 node tools/ascii3d.mjs bake                 # then re-run stamp-assets
 ```
 
-The browser suites need only a real Chromium: all page scripts are same-origin (React and htm are vendored). Verification detail: `docs/verification.md`. CI (`.github/workflows/ci.yml`) is verification only; there is no build step. Deploy = merge to `master` (GitHub Pages serves the repo root directly).
+The browser suites need only a real Chromium: all page scripts are same-origin vanilla JS. Verification detail: `docs/verification.md`. CI (`.github/workflows/ci.yml`) is verification only; there is no build step. Deploy = merge to `master` (GitHub Pages serves the repo root directly).
 
 ## Architecture
 
@@ -57,11 +61,11 @@ Three independent systems share the repo, plus one shared component (the figures
 
 ### 2. OKSAT (OHNS Knowledge Self-Assessment Tool)
 - **Pages:** `oksat.html` (hub; logic in `js/oksat/hub.js`), `oksat-study.html?m=<slug>[&c=<concept>]` (question viewer; boot in `js/oksat/viewer.js`) and `oksat-learn.html` (Interactive learning viewer). `?m=` is untrusted input: it only selects a manifest entry and reaches the DOM as `textContent`.
-- **Engine:** `js/oksat/engine.js` renders every module with React 18 UMD and `htm` from `js/vendor/` (hashes pinned): tagged templates, **no JSX build**. `ItemView` is closure-private and prop-coupled; never try to export or import it.
-- **Modules are data files:** one per module in `js/oksat/modules/`, ending with exactly `window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };`, plus one manifest entry in `js/oksat/manifest.js` (which also owns `OKSAT_SUBSPECIALTIES`, the one-hue-per-subspecialty map). Adding content never touches the engine. Modules are hand-authored. Schema: `docs/authoring-oksat.md`; new modules follow `.claude/skills/oksat-module/SKILL.md`. The engine renders plain text only (`\n` and `• `; no markdown).
+- **Engine:** `js/oksat/engine.js` renders every module in pure vanilla JS (DOM nodes + `textContent`, zero framework, zero static inline styles). Supports `**bold**`, `*italic*`, `[[src|…]]`, `[[vet|…]]`, and `js/oksat/terms.js` acronym popovers alongside `\n` and `• ` bullets.
+- **Modules are data files:** one per module in `js/oksat/modules/`, wrapped in an IIFE setting `window.__MCQ_MODULE` and `window.OKSAT_MODULES['<slug>']`, plus one manifest entry in `js/oksat/manifest.js` (which also owns `OKSAT_SUBSPECIALTIES`, the one-hue-per-subspecialty map). Adding content never touches the engine. Modules are hand-authored. Schema: `docs/authoring-oksat.md`; new modules follow `.claude/skills/oksat-module/SKILL.md`.
 - **Storage is local only.** `js/oksat/store.js` (`window.OKSATStore`) is the one adapter: guarded reads and writes, identity resolution, and the one-time `mcq:*` → `oksat:*` migration. Keys keep a trailing `:<code>` namespace; `OKSATStore.reviewer()` resolves it. **Existing progress is stored under that namespace; do not flatten it without migrating the data.** Key registry: `docs/decisions.md` §3.
-- **Interactive learning** (spec `docs/authoring-oksat-guide.md`, playbook `.claude/skills/oksat-guide/SKILL.md`, `/oksat-guide`): `oksat-learn.html?g=<slug>[&c=<chapter>]` + `js/oksat/learn.js` + `css/oksat-learn.css`. A guide is a series of chapters, one data file each in `js/oksat/guides/<slug>/` ending `window.__OKSAT_CHAPTER = {...}`, registered in `OKSAT_GUIDES` (same file as the module manifest). Sections hold blocks (text, tables, callouts, checkers, figures, and the anatomy blocks `hotspot`, `layers`, `neighbors`, `sequence`), predict-then-reveal `check` prompts, module questions answered in place by reference (`practice`), and `drill` links into the question modules by concept. Guide text uses a small inline markup (`**bold**`, `*italic*`, `[[src|…]]`, `[[A|pos|…]]`) that the viewer parses into DOM nodes: nothing from a data file or the URL reaches `innerHTML`. Every specialty abbreviation is defined once in the shared lexicon `js/oksat/terms.js` and marked where it appears; general medical ones (NSAID and similar) are listed as `PLAIN` and never marked. `check-data` fails an acronym-shaped token the lexicon does not know, and a lexicon entry no guide uses. Progress is `oksat:learn:<slug>:<code>` via `OKSATStore.getLearn/saveLearn`; **a guide never writes a module's progress or SRS.** Each module loads in its own throwaway same-origin frame (module files declare top-level `const`s, so two cannot share a page). `check-data` validates counts, block types, markup, figures, and that every `practice` ref and `drill` concept resolves, so renaming a module concept or item id that a guide uses fails CI.
-- **sk.oto links:** `OKSAT_SKOTO` in `js/oksat/manifest.js` (`live`, `base`, one map path per subspecialty) gives each module and guide an "sk.oto map ↗" link in the top bar (`OKSATPrefs.mountSkoto`), shown only when `live` is true. The maps table holds only verified live URLs; `check-data` validates it.
+- **Interactive learning** (spec `docs/authoring-oksat-guide.md`, playbook `.claude/skills/oksat-guide/SKILL.md`, `/oksat-guide`): `oksat-learn.html?g=<slug>[&c=<chapter>]` + `js/oksat/learn.js` + `css/oksat-learn.css`. A guide is a series of chapters, one data file each in `js/oksat/guides/<slug>/` setting `window.__OKSAT_CHAPTER` and `window.OKSAT_CHAPTERS['<slug>/<id>']`, registered in `OKSAT_GUIDES` (same file as the module manifest). Sections hold blocks (text, tables, callouts, checkers, figures, and the anatomy blocks `hotspot`, `layers`, `neighbors`, `sequence`), predict-then-reveal `check` prompts, module questions answered in place by reference (`practice`), and `drill` links into the question modules by concept. Guide text uses a small inline markup (`**bold**`, `*italic*`, `[[src|…]]`, `[[A|pos|…]]`) that the viewer parses into DOM nodes: nothing from a data file or the URL reaches `innerHTML`. Every specialty abbreviation is defined once in the shared lexicon `js/oksat/terms.js` and marked where it appears; general medical ones (NSAID and similar) are listed as `PLAIN` and never marked. `check-data` fails an acronym-shaped token the lexicon does not know. Progress is `oksat:learn:<slug>:<code>` via `OKSATStore.getLearn/saveLearn`; **a guide never writes a module's progress or SRS.** `draft: true` on `OKSAT_GUIDES` is the single draft switch (`chapter.review` is optional and inherits from it). `check-data` validates counts, hashes (`v`), block types, markup, figures, and that every `practice` ref and `drill` concept resolves, so renaming a module concept or item id that a guide uses fails CI.
+- **sk.oto links & feedback:** `OKSAT_SKOTO` in `js/oksat/manifest.js` (`live`, `base`, one map path per subspecialty) gives each module and guide an "sk.oto map ↗" link in the top bar (`OKSATPrefs.mountSkoto`), shown only when `live` is true. `OKSAT_FEEDBACK` + `js/oksat/feedback.js` power the zero-login inline correction widget (`live: false` until the Cloudflare Worker in `tools/feedback-worker/` is deployed and its origin approved in CSP).
 - **Design:** `docs/design-principles.md`, implemented as tokens in `css/oksat.css`. Every question opens on a recall gate: answer from memory and self-grade, or show the choices and answer as a locked-first-attempt MCQ. The engine tags each item's path (`mode` `recall`/`mcq`). Each item's first attempt is the locked record. Keyboard-first. The engine tolerates sparse modules: missing data removes UI rather than breaking it.
 
 ### 3. Airway Rounds (`airway-jeopardy.html`)
@@ -76,7 +80,7 @@ Figures open as **eggs**: a `.egg[data-egg]` word in the text unfolds its `.egg-
 Unlisted (`noindex`). A midsagittal right hemisection drawn as hand-authored SVG with no visible labels: hover or focus lights a group in its subspecialty's hue. Source `tools/atlas/anatomy.json` (Opus authors it; the owner vets every bake); `tools/atlas.mjs` bakes the SVG between the `<!-- atlas:svg -->` markers and checks it. Schema and sources: `docs/atlas.md`. `check-data` ("atlas and unlisted pages") enforces the bake and the link rules.
 
 ### Other pages
-- `search.html`: one box over the OKSAT question modules and the CPT table; logic in `js/search.js`. The index is built in memory on each load; nothing is persisted.
+- `search.html`: one box over the OKSAT question modules and the CPT table; logic in `js/search.js`, reading the prebuilt `js/search-index.json` (built by `tools/prep.mjs`); nothing is persisted.
 - `cpt-search.html`: `css/site.css` + a page `<style>`; logic in `js/cpt-search.js`. Do not create a second token set.
 - `hypocalcemia.html`: the Shindo Protocol, the OHSU OTO-HNS postop hypocalcemia protocol as a step-by-step plan. The protocol text is `js/hypocalcemia-protocol.js`, **verbatim** (the document's wording, spelling and numbering; never paraphrase it there); `js/hypocalcemia.js` holds a DOM-free `evaluate()` that cites those ids, plus the page. Where the protocol is silent or contradicts itself, the owner's rules decide: they are items marked `added: true` (ids `x.*`) in the section they belong to, shown as "Owner rule" and cited like the text: cutoffs, Payne, units, the 11 AM trend after a 5 AM calcium of 8 or above, equal values, symptoms at every PTH < 10 check, item 4 below 7, 6b over 6a, and PTH 10–15 with AM PTH < 10 and calcium < 8.5 moving to the PTH < 10 pathway. The test sweeps the inputs and fails on any combination with no outcome. Add a new owner rule the same way, never by editing a verbatim item. Nothing is stored. A protocol change is an owner call: edit the text and the branch together, then `node tools/test-hypocalcemia.mjs`.
 - `pdf-chapter-splitter.html`: in-browser PDF chapter splitter on `css/site.css` + `css/pdf-chapter-splitter.css` (page-only rules); logic in `js/pdf-chapter-splitter.js`; pdf-lib and JSZip vendored in `js/vendor/`. Makes no third-party request.
@@ -95,7 +99,7 @@ SSB and OLSB are developed in `skflx/skull-base-atlas`.
 - **Vanilla JS, guarded IIFEs, defensive throughout:** wrap `localStorage` and DOM access in try/catch no-ops; storage reads are fail-safe; degrade gracefully rather than throw.
 - **Token-driven theming everywhere:** components consume CSS custom properties, never raw values; theme and font switching is an attribute flip on `<html>` (`data-theme`, `data-font`). Colour always means something (the two audiogram signals; one hue per subspecialty), never decoration.
 - **Security rules** (`docs/security.md`, enforced by `tools/check-data.mjs`): every page has a CSP `<meta>` with `script-src 'self'`; **no inline `<script>`, no `on*=` handlers**; page logic goes in `js/<page>.js`; no third-party scripts (vendor into `js/vendor/` and pin the hash); anything reaching `innerHTML` is escaped, anything from the URL goes through `textContent`. No new external dependency (CDN, font service, analytics) without the owner.
-- **Asset stamps:** every `<link>`/`<script>` into `css/` or `js/` carries `?v=<first 8 hex of the file's SHA-256>` (`tools/stamp-assets.mjs`; `tools/check-data.mjs` fails on a stale one). Never hand-edit a stamp; rerun the tool `js/palette.js`, which `js/site.js` fetches, is stamped by the `PALETTE_V` line in `js/site.js`.
+- **Asset stamps:** every `<link>`/`<script>` into `css/` or `js/` carries `?v=<first 8 hex of the file's SHA-256>` (`tools/stamp-assets.mjs`; `tools/check-data.mjs` fails on a stale one). Never hand-edit a stamp; run `node tools/prep.mjs` (or `node tools/stamp-assets.mjs`). `js/palette.js` is stamped by `PALETTE_V` in `js/site.js`, while `js/palette.js` and `js/search.js` read `js/search-index.json` (`cache: 'no-cache'`), and module/chapter JS files carry per-entry `v` stamps in `js/oksat/manifest.js` so OKSAT edits never cascade to unrelated HTML pages.
 - **No secrets, and no key fields.** Nothing in the repo reads a credential. Do not reintroduce one.
 - **localStorage namespaces:** `sk_*` (site chrome), `oksat:*` (OKSAT), plus CPT's legacy `cpt-history`/`cpt-analytics`. Full registry: `docs/decisions.md` §3.
 - **Indentation** (`.editorconfig`): 4 spaces for HTML and JS, 2 for CSS and Markdown.
@@ -104,6 +108,6 @@ SSB and OLSB are developed in `skflx/skull-base-atlas`.
 - **Anatomical references are existing ids.** Refer to a structure by a glossary id (`js/oksat/glossary.js`, the one glossary: the skull-base atlas links to it, so add or edit anatomy only here); never invent an id scheme.
 - **Figures are scenes, not markup.** Change a figure in `js/diagrams/<id>.js`, then `bake` and `stamp-assets`; never hand-edit a baked block. Invented shapes and data are labelled schematic, and their clinical claims are the owner's to vet.
 - **Delegation:** `docs/delegation.md`. Escalate rather than make anatomy or owner calls.
-- **Commit messages: one short line, no trailers.** No `Co-Authored-By`, no session links, no model names. Owner preference; it overrides any tool's default attribution.
+- **Commit messages: one short line, no trailers.** No `Co-Authored-By`, no session links, no model names. Owner preference; it overrides any tool's default attribution (enforced by `tools/hooks/commit-msg`, installed via `node tools/install-hooks.mjs`).
 - **Unfinished work is listed with a Draft notice, not hidden** (`docs/decisions.md` §9). Only the owner removes it.
 - **Prefer deleting to keeping.** Dead code is not free: it gets loaded, indexed, read by the next agent, and mistaken for something in use. If nothing references it, remove it; git history is the safety net.

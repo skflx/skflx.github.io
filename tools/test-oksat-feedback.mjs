@@ -124,7 +124,7 @@ export async function runFeedbackTests({ browser: givenBrowser, base: givenBase 
     if (server) await server.close();
   }
 
-  return { results, failures };
+  return { passed: results.length - failures, total: results.length, failed: failures, results, failures };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

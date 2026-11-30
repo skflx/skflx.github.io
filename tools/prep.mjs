@@ -87,7 +87,7 @@ function updateManifest() {
     const mod = loadWindow(rel(entry.data)).__MCQ_MODULE;
     const count = (mod && Array.isArray(mod.ITEMS)) ? mod.ITEMS.length : entry.count;
     const v = hashOf(entry.data);
-    const dataRe = new RegExp(`(\\n([ \\t]*)data:\\s*'${escapeRe(entry.data)}',?)([ \\t]*\\n)`);
+    const dataRe = new RegExp(`(\\n([ \\t]*)data:\\s*'${escapeRe(entry.data)}',?)([ \\t]*(?:\\n|$))`);
     const slugRe = new RegExp(
       `(slug:\\s*'${escapeRe(entry.slug)}'[\\s\\S]*?)(?=\\n\\s*\\},?)`
     );

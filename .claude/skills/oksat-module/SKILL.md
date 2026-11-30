@@ -142,13 +142,16 @@ compute them before keying.
 
 ## 4. Write the file
 
-Order inside the file: header comment (title, source, figure credits, discrepancy policy); `meta` (with
-`id`, `sources`); `DOMAINS`; `CONCEPTS`; items grouped under `// ════ DOMAIN ════` dividers; the one
-`window.__MCQ_MODULE = {...}` line.
+Order inside the file: header comment (title, source, figure credits, discrepancy policy); wrapped in `(function () { ... })()` containing `meta` (with `id`, `sources`), `DOMAINS`, `CONCEPTS`, items grouped under `// ════ DOMAIN ════` dividers, and closing with:
+```js
+const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
+window.__MCQ_MODULE = __mod;
+(window.OKSAT_MODULES = window.OKSAT_MODULES || {})['<slug>'] = __mod;
+```
 
 Engine constraints that bite:
 
-- **Plain text only.** `**bold**`, `#` and backticks render literally. Use `\n` and `• `.
+- Formatting: `\n`, `• `, `**bold**`, `*italic*`, `\*`, `[[src|…]]`, and `[[vet|…]]` render richly; `#` headings and backticks are rejected by `lint-oksat.mjs`. Keep `stem` and `options[].text` free of raw `[K14]` or `[[src|…]]` tags.
 - Template literals are convenient for multi-line text; never put `${` in them. Do not mix real and
   escaped Unicode; normalise one way.
 - `id`s are permanent: `q1…qN` in final order. Never renumber a studied module.
@@ -159,15 +162,13 @@ Engine constraints that bite:
 
 Append one entry to `js/oksat/manifest.js`: `slug`, `title`, `kicker`, `subspecialty`, `count`
 (= `ITEMS.length`), `accent` (that subspecialty's hue), `desc` (one line), `data`, and `draft: true`.
-Then `node tools/stamp-assets.mjs`.
+Then `node tools/prep.mjs`.
 
 ## 6. Verify (all of it, before saying "done")
 
 ```bash
-node tools/lint-oksat.mjs <slug>     # quality spec: concepts, orphans, alt text, markdown, letter skew
-node tools/check-data.mjs            # structural: count, ids, correct option
-node tools/test-oksat-engine.mjs     # engine still passes
-node tools/smoke-pages.mjs --page 'oksat-study.html?m=<slug>'   # boots, no console errors
+node tools/lint-oksat.mjs <slug>     # quality spec: concepts, orphans, alt text, tags, length bias
+node tools/verify.mjs --slug <slug>  # structural + targeted smoke (or --full for all browser suites)
 ```
 
 Then **drive the real page** and look. A green lint proves structure, not that the learner sees what

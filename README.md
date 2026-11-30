@@ -41,7 +41,7 @@ Current state of each system: `docs/wip.md`. Architecture and agent rules: `AGEN
 ## Tech stack
 
 - **HTML5, CSS3, vanilla JavaScript**, no framework and **no build step**
-- **React 18 + htm**, vendored UMD builds in `js/vendor/`, on the OKSAT question viewer only
+- **PDF / ZIP utilities** (`pdf-lib`, `JSZip`) vendored in `js/vendor/` for the PDF chapter splitter
 - **Fonts:** Archivo and IBM Plex Mono, self-hosted in `fonts/` (SIL OFL)
 - **Security:** a Content-Security-Policy on every page, `script-src 'self'`, no inline
   script, no third-party script (`docs/security.md`)
