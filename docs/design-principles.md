@@ -20,10 +20,7 @@ tokens, never raw values, so a retheme is a one-block edit.
    the choices** (answer as an MCQ). Seeing the options is a choice, not the
    default, so the tool can tell "knew it cold" from "got it with the choices".
 5. **First-attempt honesty.** An answer locks on first attempt, whether recalled
-   or picked. No re-answering to game the score. Leitner spaced repetition (5
-   boxes) resurfaces misses. A review is a separate attempt: when an item comes
-   due it reopens fresh at the gate, with the old answer hidden, and one attempt
-   per due date moves only its box and next date. The first attempt is never
+   or picked. No re-answering to game the score. The first attempt is never
    overwritten. A pick or self-grade waits 1.5 s (`LOCK_MS` in
    `js/oksat/engine.js`) before it locks, with no feedback shown, so a slipped
    key or thumb can be undone (Esc) or changed; Space/Enter or leaving the item
@@ -31,7 +28,7 @@ tokens, never raw values, so a retheme is a one-block edit.
 6. **Keyboard first.** At the gate, space or enter reveals a memory attempt and
    `c` opens the choices; then 1–4 self-grade a revealed answer, or 1–9 and a–d
    select an option once the choices are open. ←/→ navigate, space/enter advance
-   once answered, `u` next unanswered (or due), `r` random, `h`/esc home. On the
+   once answered, `u` next unanswered, `r` random, `h`/esc home. On the
    module landing, Enter begins (or continues; space still scrolls) and `r` opens a random
    question. `?` (or the ? button by the question count) lists every key. The
    pointer is optional. A jump slider below the item previews any question
@@ -47,7 +44,7 @@ tokens, never raw values, so a retheme is a one-block edit.
    ("Got it partially" is accent, "Guessed" ochre), never a pass card. Feedback
    is a faint tint with a coloured left rule, not a filled panel. A partial is
    neither pass nor miss: it is not counted correct on first attempt, earns
-   half credit in concept mastery, and holds its Leitner box.
+   half credit in concept mastery.
 
 ## 2. Colour tokens
 
@@ -118,7 +115,7 @@ Progress is never framed as a score, streak or badge. It is a record.
 
 Kickers are small-caps labels ("Self-Assessment · Neurotology Module").
 Explanations teach mechanism → application → pearl. Buttons are verbs ("Begin",
-"Reveal answer", "Show the choices", "Review due"). No exclamation marks, no
+"Reveal answer", "Show the choices"). No exclamation marks, no
 gamification chrome.
 
 ## 7. Interactive learning

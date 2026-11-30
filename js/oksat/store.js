@@ -4,8 +4,8 @@
    One fail-safe localStorage layer: identity resolution and concept
    mastery (read by the hub's weak-concepts list).
 
-   Loaded as a plain <script> BEFORE the engine. Progress and SRS
-   keys (oksat:progress:*, oksat:srs:*) are owned by the engine;
+   Loaded as a plain <script> BEFORE the engine. Progress keys
+   (oksat:progress:*) are owned by the engine;
    oksat:learn:* (Interactive learning) by js/oksat/learn.js via
    getLearn/saveLearn here; oksat:typeface / sk_theme by js/oksat/prefs.js. All reads and writes
    here are guarded and never throw.
@@ -83,19 +83,14 @@
     return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
   }
   function today() { return localDate(); }
-  function addDays(iso, n) {
-    var parts = String(iso).split('-').map(Number);
-    return localDate(new Date(parts[0], parts[1] - 1, parts[2] + n));
-  }
   var nowISO = function () { return new Date().toISOString(); };
-  var clampBox = function (b) { return Math.max(1, Math.min(5, b | 0 || 1)); };
 
-  /* ---- concept mastery (derived layer; item SRS is untouched) ---- */
+  /* ---- concept mastery (derived layer) ---- */
   function cmasteryKey(slug, who) {
     return 'oksat:cmastery:' + slug + ':' + norm(who);
   }
   function blankConcept() {
-    return { box: 1, seen: 0, correct: 0, lapses: 0, boosted: 0, last: today() };
+    return { seen: 0, correct: 0, lapses: 0, last: today() };
   }
   function recordConceptResult(slug, who, conceptKeys, correct) {
     if (!slug || !Array.isArray(conceptKeys) || !conceptKeys.length) return;
@@ -106,9 +101,9 @@
       var c = conceptKeys[i];
       var cur = rec.concepts[c] || blankConcept();
       cur.seen = (cur.seen || 0) + 1;
-      if (correct === null) { cur.correct = (cur.correct || 0) + 0.5; } // partial: half credit, box holds
-      else if (correct) { cur.correct = (cur.correct || 0) + 1; cur.box = clampBox((cur.box || 1) + 1); }
-      else { cur.lapses = (cur.lapses || 0) + 1; cur.box = clampBox((cur.box || 1) - 1); }
+      if (correct === null) { cur.correct = (cur.correct || 0) + 0.5; } // partial: half credit
+      else if (correct) { cur.correct = (cur.correct || 0) + 1; }
+      else { cur.lapses = (cur.lapses || 0) + 1; }
       cur.last = today();
       rec.concepts[c] = cur;
     }
@@ -123,7 +118,7 @@
   /* ---- Interactive learning (js/oksat/learn.js) ----
      One record per guide: { v, done:{sectionId:1}, checks:{'<section>:<id>':grade 0-3},
      practice:{'<module>:<item>':{a|g, ok}}, ui:{mode, core, last} }. Separate from the
-     modules' own progress/SRS: a guide is the first pass, the module is the record. */
+     modules' own progress: a guide is the first pass, the module is the record. */
   function learnKey(slug, who) { return 'oksat:learn:' + slug + ':' + norm(who); }
   function getLearn(slug, who) {
     var rec = load(learnKey(slug, who), null) || {};
@@ -143,7 +138,7 @@
   function resetLocal(who) {
     var r = norm(who);
     var n = 0;
-    /* conf/session: retired families, still cleared if an old browser holds them */
+    /* srs, conf, session: retired families, still cleared if an old browser holds them */
     ['oksat:progress:', 'oksat:srs:', 'oksat:cmastery:', 'oksat:conf:', 'oksat:session:', 'oksat:learn:']
       .forEach(function (prefix) {
         keysWithPrefix(prefix).forEach(function (k) {
@@ -156,7 +151,7 @@
 
   window.OKSATStore = {
     load: load, save: save, setRaw: setRaw, remove: remove, keysWithPrefix: keysWithPrefix, norm: norm,
-    reviewer: reviewer, resetLocal: resetLocal, today: today, addDays: addDays,
+    reviewer: reviewer, resetLocal: resetLocal, today: today,
     recordConceptResult: recordConceptResult, getConceptMastery: getConceptMastery,
     getLearn: getLearn, saveLearn: saveLearn,
   };

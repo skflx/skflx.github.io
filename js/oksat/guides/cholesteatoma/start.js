@@ -62,7 +62,7 @@ window.__OKSAT_CHAPTER = {
             items: [
                 'Each section teaches the core concepts and pediatric-vs-adult contrasts, asks you to predict before revealing (**Check yourself**), puts module questions in front of you, and links to drill that concept.',
                 'Where textbooks disagree (such as pediatric mastoid pneumatization, mandatory CWD indications, or second-look timing), read the **Source conflict** box for the keyed board rule.',
-                'The companion question module keeps your locked first-attempt record and Leitner spaced-repetition schedule.',
+                'The companion question module keeps your locked first-attempt record.',
             ],
         },
         { t: 'h', x: 'Rate yourself first (optional)' },

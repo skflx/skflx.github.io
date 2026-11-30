@@ -9,11 +9,11 @@ are answered in place. Both halves are data files; the viewer is
 
 | | Question module | Guide |
 |---|---|---|
-| Purpose | practice record: locked first attempt, Leitner | first pass: read, predict, reveal, apply |
+| Purpose | practice record: locked first attempt | first pass: read, predict, reveal, apply |
 | Unit | item (`q1`…) | chapter → section → blocks |
 | Data | `js/oksat/modules/<slug>.js` | `js/oksat/guides/<slug>/<chapter>.js` |
 | Registry | `OKSAT_MANIFEST` | `OKSAT_GUIDES` (both in `js/oksat/manifest.js`) |
-| Progress | `oksat:progress:` / `oksat:srs:` (engine) | `oksat:learn:<slug>:<rev>` (`OKSATStore.getLearn`) |
+| Progress | `oksat:progress:` (engine) | `oksat:learn:<slug>:<rev>` (`OKSATStore.getLearn`) |
 
 A guide never writes a module's progress or schedule. An item answered in a
 guide is stored in the guide's own record, so the module's first-attempt record

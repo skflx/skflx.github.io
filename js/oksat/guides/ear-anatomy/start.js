@@ -54,7 +54,7 @@ window.__OKSAT_CHAPTER = {
         {
             t: 'ul',
             items: [
-                'Each section teaches, then asks you to predict before revealing (**Check yourself**), then puts a module question in front of you, then links to drill it. The module keeps the Leitner schedule.',
+                'Each section teaches, then asks you to predict before revealing (**Check yourself**), then puts a module question in front of you, then links to drill it. The module keeps your first-attempt record.',
                 'The figures are interactive. **Explore** names a structure and lists its neighbours by direction; **Find** calls a name and you tap it. Layer figures stack overlays you switch on and off.',
                 'Every figure is a schematic of a **right** ear unless its caption says otherwise.',
             ],

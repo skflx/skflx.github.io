@@ -293,7 +293,7 @@ async function main() {
     const rec = await ls(page, KEY);
     check('4d: the attempt is stored under the module reference', rec.practice['crs-ars:q8'] && rec.practice['crs-ars:q8'].a === 'b' && rec.practice['crs-ars:q8'].ok === false, JSON.stringify(rec.practice));
     const modRec = await ls(page, `oksat:progress:crs-ars:${REVIEWER}`);
-    check('4e: the module\'s own progress and SRS are untouched', modRec === null && (await ls(page, `oksat:srs:crs-ars:${REVIEWER}`)) === null);
+    check('4e: the module\'s own progress is untouched', modRec === null);
     const links = await page.$$eval('#rs-4 .lr-drill-link', (a) => a.map((x) => ({ href: x.getAttribute('href'), t: x.textContent })));
     check('4f: drill links point at the module and concept', links.some((l) => l.href === 'oksat-study.html?m=crs-ars&c=chandler'), JSON.stringify(links));
     check('4g: drill links show a live question count', links.every((l) => /\(\d+\)$/.test(l.t)), JSON.stringify(links));
@@ -442,13 +442,7 @@ async function main() {
       await page.goto(base + '/' + url, { waitUntil: 'domcontentloaded' });
       return { context, page, errors };
     };
-    /* 3 due items on the unlisted module, 1 on the listed crs-ars: the banner must count only the 1 */
-    const seed = [
-      `try{localStorage.setItem('oksat:srs:${UNL_MOD}:${REVIEWER}',JSON.stringify({items:{p1:{nextReview:'2000-01-01'},p2:{nextReview:'2000-01-01'},p3:{nextReview:'2000-01-01'}}}));}catch(e){}`,
-      `try{localStorage.setItem('oksat:srs:crs-ars:${REVIEWER}',JSON.stringify({items:{c1:{nextReview:'2000-01-01'}}}));}catch(e){}`,
-    ].join('');
-
-    const hub = await routed('oksat.html', seed);
+    const hub = await routed('oksat.html');
     await hub.page.waitForSelector('#guides .module-card', { timeout: 8000 });
     await hub.page.waitForSelector('#modules .module-card', { timeout: 8000 });
     const hrefs = await hub.page.$$eval('#guides a.module-card, #modules a.module-card', (as) => as.map((a) => a.getAttribute('href')));
@@ -457,10 +451,6 @@ async function main() {
     const modCards = await hub.page.$$eval('#modules a.module-card', (a) => a.length);
     const listedLen = await hub.page.evaluate(() => window.OKSAT_MANIFEST.filter((m) => !m.unlisted).length);
     check('10c: the module cards are exactly the listed modules', modCards === listedLen, `cards=${modCards} listed=${listedLen}`);
-    const dueCount = await hub.page.textContent('#review-count');
-    const dueWhere = await hub.page.textContent('#review-list');
-    const crsTitle = await hub.page.evaluate(() => window.OKSAT_MANIFEST.find((m) => m.slug === 'crs-ars').title);
-    check('10d: the due-review banner counts only the listed module (1, not 4)', dueCount === '1' && dueWhere === crsTitle + ' · 1' && !(await hub.page.$eval('#review-banner', (e) => e.hidden)), `count=${dueCount} where=${dueWhere}`);
     check('10e: no console errors on the hub', hub.errors.length === 0, JSON.stringify(hub.errors.slice(0, 2)));
     await hub.context.close();
 

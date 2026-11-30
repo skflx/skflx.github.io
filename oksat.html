@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>OKSAT — OHNS Knowledge Self-Assessment | skflx.MD</title>
-  <meta name="description" content="OKSAT — otolaryngology self-assessment modules with locked-first-attempt questions, free-response recall, and spaced repetition.">
+  <meta name="description" content="OKSAT — otolaryngology self-assessment modules with locked-first-attempt questions, and free-response recall.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
   <!-- Theme + typeface before paint (shares sk_theme with the main site) -->
@@ -14,7 +14,7 @@
 
   <!-- Optional typefaces for the "Aa" picker; only fetched when chosen -->
   <link rel="stylesheet" href="css/site.css?v=97e91d2e">
-  <link rel="stylesheet" href="css/oksat.css?v=dbab9a0d">
+  <link rel="stylesheet" href="css/oksat.css?v=fda7216b">
 
 </head>
 <body>
@@ -45,14 +45,6 @@
         <span class="hub-resume-meta"></span>
         <span class="hub-resume-go" aria-hidden="true">&rarr;</span>
       </a>
-      <!-- What's due, if anything -->
-      <div class="hub-review" id="review-banner" hidden>
-        <div class="rv-text">
-          <span class="rv-count" id="review-count"></span> <span id="review-word">questions</span> due for review
-          <span class="rv-sub" id="review-list"></span>
-        </div>
-      </div>
-
       <!-- Lowest-accuracy concepts, from stored mastery -->
       <div class="hub-review" id="weak" hidden>
         <div class="rv-text">
@@ -87,7 +79,7 @@
       <div class="ok-modal-section">
         <h3>Local data</h3>
         <div class="ok-field">
-          <span class="ok-note" style="flex:1">Clear every answer and review date stored in this browser. This cannot be undone.</span>
+          <span class="ok-note" style="flex:1">Clear every answer stored in this browser. This cannot be undone.</span>
           <button type="button" class="ok-btn ok-btn--sm" id="reset-local" style="border-color:var(--ok-incorrect);color:var(--ok-incorrect)">Reset…</button>
         </div>
         <div class="ok-status" id="reset-status"></div>
@@ -103,8 +95,8 @@
   </div>
 
   <script src="js/oksat/manifest.js?v=dd7a41cb"></script>
-  <script src="js/oksat/store.js?v=22d7ab49"></script>
+  <script src="js/oksat/store.js?v=8b4fdfff"></script>
   <script src="js/oksat/prefs.js?v=660f2ea8"></script>
-  <script src="js/oksat/hub.js?v=238ea243"></script>
+  <script src="js/oksat/hub.js?v=555a9153"></script>
 </body>
 </html>
