@@ -2,7 +2,6 @@
    Methods, process by process
    OKSAT · Interactive learning · jc-whisking-auditory-cortex · chapter 2
    Guide data (docs/authoring-oksat-guide.md). Draft: the owner verifies.
-   Plan: plans/2026-11-10-jc-whisking-auditory-cortex.md.
    ============================================================= */
 
 window.__OKSAT_CHAPTER = {

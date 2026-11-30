@@ -87,9 +87,6 @@ The owner's `sk.oto` vault is published as a Quartz wiki from the separate repo 
 ### Skull-base atlas
 SSB and OLSB are developed in `skflx/skull-base-atlas`.
 
-### `archive/`
-Kept content, **served by nothing**: no page fetches it, no test checks it. Currently the OHNS knowledge graph from the retired atlas viewers, as JSON and a flat text rendering. Read `archive/README.md` first; most nodes are unverified scaffolding, not a clinical reference. Do not wire it back into a page, and do not delete or rewrite it, without the owner.
-
 ## Conventions
 
 - **Routine decisions are pre-answered.** For which CSS or JS a new page uses, retiring a page, the localStorage key registry, adding a module or subspecialty, and what must be escalated, follow `docs/decisions.md` instead of inferring from precedent. How to prove a change works: `docs/verification.md`.

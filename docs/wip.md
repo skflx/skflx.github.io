@@ -87,12 +87,11 @@ Interactive learning guides (`docs/authoring-oksat-guide.md`):
   vetted and listed without a Draft notice. Figures and CT slices
   are credited in `images/oksat/ear-anatomy/ATTRIBUTION.md`. A region is a
   pointer at UW's label tip, not a segmentation.
-- **Whisking and auditory cortex** (`jc-whisking-auditory-cortex`, plan
-  `plans/2026-11-10-jc-whisking-auditory-cortex.md`): vetted and listed without a Draft notice. Reads one
+- **Whisking and auditory cortex** (`jc-whisking-auditory-cortex`): vetted and listed without a Draft notice. Reads one
   open-access paper figure by figure, with cropped paper figures under CC BY 4.0
   (`images/oksat/jc-whisking-auditory-cortex/ATTRIBUTION.md`). No question module, so
   no drill rows.
-- **IAC anatomy** (`iac-anatomy`, plan `plans/2026-11-23-iac-anatomy-guide.md`):
+- **IAC anatomy** (`iac-anatomy`):
   vetted and listed without a Draft notice; every chapter and its companion module are built.
 - **Cholesteatoma & Chronic Ear** (`cholesteatoma`, brief `plans/quiz/2026-11-30-cholesteatoma-chronic-ear.md`):
   vetted and listed without a Draft notice, with its companion module; textbook figures credited in `images/oksat/cholesteatoma/ATTRIBUTION.md`.
@@ -162,15 +161,6 @@ unspecified. No storage.
 the owner vets them. Source `tools/atlas/anatomy.json`, baked by `tools/atlas.mjs`.
 
 **Next:** owner vetting of control points and sources (`docs/atlas.md`).
-
----
-
-## Archive (`archive/`)
-
-**State:** kept content, served by nothing (`archive/README.md`). Only the
-temporal-bone seed set is owner-vetted.
-
-**Next:** optional. Vetting nodes, or mining them into OKSAT modules, is not scheduled.
 
 ---
 
