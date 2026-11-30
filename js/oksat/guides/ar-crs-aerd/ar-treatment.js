@@ -311,7 +311,7 @@ window.__OKSAT_CHAPTER = {
         },
         {
             id: 'mg-5',
-            ref: ['Sinus/Allergen immunotherapy via subcutaneous injections or sublingual dosing induces regulatory T cells and allergen-specific IgG4 blocking antibodies to restore immune tolerance'],
+            ref: ['Sinus/Allergen immunotherapy induces regulatory T cells and IgG4 blocking antibodies to modulate allergic rhinitis and prevent asthma progression'],
             n: '4.5',
             title: 'Immunotherapy routes and safety',
             blocks: [

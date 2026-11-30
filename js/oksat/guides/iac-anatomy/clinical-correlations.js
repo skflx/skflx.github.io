@@ -99,7 +99,7 @@ window.__OKSAT_CHAPTER = {
             id: 'cc-grades',
             ref: [
                 'Otology/Koos grading system classifies vestibular schwannomas from Stage I intracanalicular to Stage IV brainstem compression',
-                'Otology/House-Brackmann grading system stratifies facial nerve function from Grade I normal to Grade VI total paralysis',
+                'FPRS/The House-Brackmann facial nerve grading system standardizes facial paralysis severity',
             ],
             n: '6.4',
             title: 'Grading by anatomy',

@@ -70,7 +70,7 @@ window.__OKSAT_CHAPTER = {
         },
         {
             id: 'facial-nerve-complications',
-            ref: ['Otology/House-Brackmann grading system stratifies facial nerve function from Grade I normal to Grade VI total paralysis'],
+            ref: ['FPRS/The House-Brackmann facial nerve grading system standardizes facial paralysis severity'],
             n: '4.2',
             title: 'Facial nerve paralysis and intraoperative nerve injury',
             blocks: [
