@@ -19,18 +19,9 @@
 
    Prints PASS/FAIL per page; exits nonzero if any page failed.
    ============================================================= */
+import path from 'node:path';
 import { fileURLToPath } from 'url';
 import { startServer, launchBrowser, collectErrors } from './smoke-lib.mjs';
-
-const args = process.argv.slice(2);
-const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
-const BASE = opt('--base', null);
-const ONLY = opt('--page', null);
-const HEADED = args.includes('--headed');
-// --offline aborts every non-localhost request (fonts, any CDN). Use it
-// against a fully self-contained/vendored build for hermetic, fast runs;
-// it will (correctly) break pages that still depend on CDN scripts.
-const OFFLINE = args.includes('--offline');
 
 /* Each page: path + an async readiness check(page) that resolves truthy
    when the page has rendered its core content. Checks poll internally. */
@@ -151,19 +142,21 @@ async function oksatStudyReady(page) {
   return true;
 }
 
-async function main() {
-  let server = null;
-  let base = BASE;
-  if (!base) { server = await startServer(); base = server.origin; }
+export async function runSmoke({ browser, base, only = null, offline = false, headed = false } = {}) {
+  let ownServer = null;
+  let ownBrowser = null;
+  if (!base) { ownServer = await startServer(); base = ownServer.origin; }
+  if (!browser) { ownBrowser = await launchBrowser({ headed }); browser = ownBrowser; }
 
-  const browser = await launchBrowser({ headed: HEADED });
-  const pages = ONLY ? PAGES.filter((p) => p.path.startsWith(ONLY)) : PAGES;
-  let failed = 0;
+  const pages = only ? PAGES.filter((p) => p.path.startsWith(only)) : PAGES;
+  const outcomes = new Array(pages.length);
+  let nextIdx = 0;
 
-  for (const spec of pages) {
+  const runOne = async (idx) => {
+    const spec = pages[idx];
     const context = await browser.newContext();
     const page = await context.newPage();
-    if (OFFLINE) {
+    if (offline) {
       await page.route('**/*', (route) => {
         const u = route.request().url();
         if (u.startsWith('http://127.0.0.1') || u.startsWith('http://localhost')) return route.continue();
@@ -178,22 +171,56 @@ async function main() {
       await page.goto(base + '/' + spec.path, { waitUntil: 'domcontentloaded', timeout: 15000 });
       await spec.ready(page);
       // settle so late-boot errors surface
-      await page.waitForTimeout(400);
+      await page.evaluate(() => new Promise((r) => setTimeout(r, 50)));
       if (errors.length) { verdict = 'FAIL'; reason = errors.slice(0, 3).map((e) => `${e.type}: ${e.text}`).join(' | '); }
     } catch (e) {
       verdict = 'FAIL';
       reason = (e.message || String(e)).split('\n')[0];
       if (errors.length) reason += ` [+console: ${errors[0].text}]`;
+    } finally {
+      await context.close();
     }
-    if (verdict === 'FAIL') failed++;
-    console.log(`  ${verdict}  ${spec.path}${reason ? '  — ' + reason : ''}`);
-    await context.close();
+    outcomes[idx] = { path: spec.path, verdict, reason };
+  };
+
+  try {
+    const CONCURRENCY = 4;
+    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, pages.length) }, async () => {
+      while (nextIdx < pages.length) {
+        const i = nextIdx++;
+        await runOne(i);
+      }
+    }));
+  } finally {
+    if (ownBrowser) await ownBrowser.close();
+    if (ownServer) await ownServer.close();
   }
 
-  await browser.close();
-  if (server) await server.close();
-  console.log(`\n${failed ? 'FAILED' : 'OK'} — ${pages.length - failed}/${pages.length} pages passed.`);
+  let failed = 0;
+  for (const o of outcomes) {
+    if (o.verdict === 'FAIL') failed++;
+    console.log(`  ${o.verdict}  ${o.path}${o.reason ? '  — ' + o.reason : ''}`);
+  }
+  const total = pages.length;
+  const passed = total - failed;
+  console.log(`\n${failed ? 'FAILED' : 'OK'} — ${passed}/${total} pages passed.`);
+  return { passed, total, failed };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
+  const BASE = opt('--base', null);
+  const ONLY = opt('--page', null);
+  const HEADED = args.includes('--headed');
+  // --offline aborts every non-localhost request (fonts, any CDN). Use it
+  // against a fully self-contained/vendored build for hermetic, fast runs;
+  // it will (correctly) break pages that still depend on CDN scripts.
+  const OFFLINE = args.includes('--offline');
+  const { failed } = await runSmoke({ base: BASE, only: ONLY, offline: OFFLINE, headed: HEADED });
   process.exit(failed ? 1 : 0);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}

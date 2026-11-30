@@ -57,10 +57,13 @@ From the guides (Gen 2 and 3):
 3. **`tldr` of 3 to 6 bullets** opening every chapter, and a `src` line naming its sources.
 4. **Section `ref` rows to sk.oto notes** (validated against `tools/skoto-notes.json`; refresh it
    with `node tools/skoto-notes.mjs` when the wiki has new notes), plus the top-bar map link.
-5. **Source conflicts shown, not averaged**: a `trap` callout labelled "Source conflict" in the guide,
-   **Discrepancy:** / **Caveat:** in item explanations.
-6. **Practice refs into existing modules** where a fact is already an item (for this topic:
-   `ear-anatomy` spaces, mastoid and Eustachian tube; `temporal-bone-trauma`), instead of a duplicate.
+5. **Source conflicts and range synthesis (#406 item 10)**: when sources disagree on a numeric threshold or
+   newer guidelines supersede older decks, synthesize the explicit clinical range or weight the newer,
+   higher-ranked source rather than averaging silently; surface conflicts in a `trap` callout labelled
+   "Source conflict" in the guide and **Discrepancy:** / **Caveat:** in item explanations.
+6. **Practice refs into existing modules** (`guide-for-existing-module` fast path) where a fact is already
+   an item (for cholesteatoma: `ear-anatomy` spaces, mastoid and Eustachian tube; `temporal-bone-trauma`),
+   instead of a duplicate. Each `module:item` ref appears in at most one section per guide.
 
 From the modules (Gen 1):
 
@@ -86,30 +89,26 @@ Kept (owner, round 1): **Claude and Gemini in tandem** (division of labour in §
 
 ## 5. The pipeline
 
-One thread, one brief, one GitHub issue (steps as its task list), two executor PRs per quiz. Day 0 is
-the Monday a week before the quiz. The step table and the executor protocol are in
-`.claude/skills/quiz-prep/SKILL.md`; in short: intake (owner) → source map and grill (orchestrator) →
-brief → step A (Hydrogen) → spot-check (orchestrator) → step B (Hydrogen) → other-family review →
-merge with `draft: true` (owner).
+One thread, one blueprint brief (`<=250` lines), one GitHub issue, and a **single executor PR (`gemini/<slug>`)**
+by default for units with `<=6` chapters and `<=75` items (split into A/B only when a topic exceeds 6
+chapters or 75 items). Day 0 is the Monday a week before the quiz. The step table and executor protocol are
+in `.claude/skills/quiz-prep/SKILL.md`; in short: intake (owner) → source map and grill (orchestrator) →
+brief → execute (Hydrogen) → other-family review → merge with `draft: true` (owner).
 
 **Roles.** Orchestrator: Opus, or a frontier Gemini (Neon, Argon, Carbon are interchangeable by price).
 Executor: Hydrogen. Reviewer: a frontier model of the other family. Sonnet or a frontier Gemini at low
-effort: mechanical sessions, and the executor's stand-in. The judgment (source reading, keying, the
-brief) stays with the orchestrator; delegation saves the writing and verification loop.
+effort: mechanical sessions, and the executor's stand-in. The judgment (source reading, keying, range
+rulings, the brief) stays with the orchestrator; delegation saves the writing and verification loop.
 
 Sources rank, for keying an answer: **the faculty's own material** (what the quiz writer teaches) >
-board-review text > the RR deck > vault notes. Anything no source states is checked on PubMed or the web
-and recorded in `meta.sources`, or labelled "added".
+board-review text > the RR deck > vault notes, weighting newer guidelines over older decks (#406 item 10).
+Anything no source states is checked on PubMed or the web and recorded in `meta.sources`, or labelled "added".
 
-## 6. Verification (unchanged; listed here so the playbook is one page)
+## 6. Verification
 
 ```bash
-node tools/check-data.mjs
-node tools/lint-oksat.mjs <slug>
-node tools/lint-oksat-guide.mjs <slug>
-node tools/test-oksat-learn.mjs
-node tools/test-oksat-engine.mjs
-node tools/smoke-pages.mjs
+node tools/verify.mjs --slug <slug>   # static checks + targeted slug browser smoke
+node tools/verify.mjs                 # full changed-file / full suite before PR
 ```
 
 ## 7. Decisions

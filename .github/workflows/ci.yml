@@ -15,21 +15,29 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
           cache: npm
 
-      # Zero-dependency checks first: data, security rules, stamps; the clinical protocol; OKSAT content shape.
-      - run: node tools/check-data.mjs
-      - run: node tools/test-hypocalcemia.mjs
-      - run: node tools/lint-oksat.mjs
-      - run: node tools/lint-oksat-guide.mjs
-
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
 
-      - run: node tools/smoke-pages.mjs
-      - run: node tools/test-oksat-engine.mjs
-      - run: node tools/test-oksat-learn.mjs
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright Chromium (cache miss)
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Playwright OS deps (cache hit)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - run: node tools/verify.mjs --full

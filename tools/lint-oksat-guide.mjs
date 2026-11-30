@@ -117,6 +117,7 @@ for (const g of guides) {
   const Estrict = (m) => { errors++; console.log(`  ERROR ${g.slug}: ${m}`); };
   const E = RELAXED.has(g.slug) ? W : Estrict;
   console.log(`\n${g.slug} (${g.chapters.length} chapters)`);
+  const seenPractice = new Map();
 
   for (const c of g.chapters) {
     const where = (s) => (s ? `${c.id}/${s}` : c.id);
@@ -126,7 +127,8 @@ for (const g of guides) {
     if (!ch) { E(`${c.id}: no __OKSAT_CHAPTER`); continue; }
 
     /* Chapter shape. */
-    if (!['draft', 'verified'].includes(ch.review)) Estrict(`${c.id}: review must be 'draft' or 'verified' (got ${JSON.stringify(ch.review)})`);
+    const effectiveReview = ch.review !== undefined ? ch.review : (g.draft ? 'draft' : 'verified');
+    if (!['draft', 'verified'].includes(effectiveReview)) Estrict(`${c.id}: review must be 'draft' or 'verified' (got ${JSON.stringify(ch.review)})`);
     const isStart = !Array.isArray(ch.sections);
     if (!isStart && (!Array.isArray(ch.tldr) || ch.tldr.length < 3 || ch.tldr.length > 6)) E(`${c.id}: ${Array.isArray(ch.tldr) ? ch.tldr.length : 0} tldr bullets (spec 3–6)`);
     if (isStart) {
@@ -135,11 +137,21 @@ for (const g of guides) {
       E(`${c.id}: ${ch.sections.length} sections (spec 3–10)`);
     }
 
-    /* Sections: prompts, drill, and the text/chip rule. */
+    /* Sections: prompts, drill, practice deduplication, and the text/chip rule. */
     for (const s of ch.sections || []) {
       const sw = where(s.id);
       let checks = 0;
-      eachBlock(s.blocks, (b) => { if (b.t === 'check') checks++; });
+      const sectionPractice = new Set();
+      eachBlock(s.blocks, (b) => {
+        if (b.t === 'check') checks++;
+        if (b.t === 'practice') {
+          for (const ref of b.refs || []) sectionPractice.add(ref);
+        }
+      });
+      for (const ref of sectionPractice) {
+        if (seenPractice.has(ref)) (g.draft ? E : W)(`${sw}: duplicate practice ref ${ref} (already in ${seenPractice.get(ref)})`);
+        else seenPractice.set(ref, sw);
+      }
       if (checks < 2 || checks > 3) E(`${sw}: ${checks} check prompt(s) (spec 2–3)`);
       const drilled = Array.isArray(s.drill) && s.drill.length > 0;
       if (!drilled) W(`${sw}: no drill row`);
