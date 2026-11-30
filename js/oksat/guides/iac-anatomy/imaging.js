@@ -462,11 +462,6 @@ window.__OKSAT_CHAPTER = {
                     q: 'Two CT signs of IP-III?',
                     a: 'Bulbous IAC and absent bony modiolus.',
                 },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['pediatrics:q22'],
-                },
             ],
             drill: [{ m: 'iac-anatomy', c: ['im-ip3'] }],
         },
@@ -534,7 +529,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['vestibular-schwannoma:q26'],
+                    refs: ['pediatrics:q22', 'vestibular-schwannoma:q26'],
                 },
             ],
             drill: [{ m: 'iac-anatomy', c: ['im-lesions'] }],

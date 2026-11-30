@@ -20,7 +20,7 @@ Target: `js/oksat/modules/cholesteatoma.js` (55 items, `draft: true`). Content s
 5. Distractors reuse brief facts (neighbouring lists, source conflicts, inverted ratios). A new claim outside the brief is marked "added - verify" in the table, and the executor tags it `Caveat:` in `detailed`.
 6. Keyed letters stay where they are for items that keep their id (a=11, b=13, c=11, d=11 now). New items: q56=a, q57=c, q58=d. Run `lint-oksat` to confirm no letter exceeds 40%.
 7. No markdown in the module. `\n` and `• ` only. `detailed` ends with "Pearl:". Where sources disagree, add "Discrepancy:" (brief conflicts #1-#7).
-8. Ids stay. Reordering options or changing `correct` resets study history, which is acceptable because the module is `draft: true`. Owner to confirm. New items get new ids, appended.
+8. Ids stay. Reusing ids does NOT reset stored history by itself; bump `rev` on rewritten items so the engine clears their stale progress and SRS (acceptable because the module is `draft: true`; owner to confirm). New items get new ids, appended.
 9. Never test a single cut-off age, month, or ET angle (brief conflicts #5, #6, #7).
 
 ## 1. Case items (q44-q55): new vignettes

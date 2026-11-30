@@ -70,11 +70,6 @@ window.__OKSAT_CHAPTER = {
                 },
                 { t: 'check', id: 'c1', q: 'Which symptom replaces smell loss in the pediatric definition?', a: 'Cough.' },
                 { t: 'check', id: 'c2', q: 'Define recurrent ARS and the EPOS proviso.', a: '≥4 ARS episodes per year with complete resolution between; at least one episode should be confirmed by endoscopy and/or CT.' },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['crs-ars:q2'],
-                },
             ],
             drill: [
                 {
@@ -125,7 +120,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['crs-ars:q4'],
+                    refs: ['crs-ars:q2'],
                 },
             ],
             drill: [
@@ -185,7 +180,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['crs-ars:q6'],
+                    refs: ['crs-ars:q4', 'crs-ars:q6'],
                 },
             ],
             drill: [

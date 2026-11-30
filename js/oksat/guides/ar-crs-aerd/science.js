@@ -193,11 +193,6 @@ window.__OKSAT_CHAPTER = {
                 },
                 { t: 'check', id: 'c1', q: 'Which receptor–ligand pair delivers the contact signal for IgE class switching?', a: 'CD40 ligand on the Th2 cell binding CD40 on the B cell, together with IL-4/IL-13.' },
                 { t: 'check', id: 'c2', q: 'Which costimulatory pair is needed for Th0 → Th2 differentiation?', a: 'CD28 (T cell) with CD80/CD86 (antigen-presenting cell), plus IL-4.' },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['allergy-testing:q84'],
-                },
             ],
             drill: [
                 {
@@ -332,6 +327,11 @@ window.__OKSAT_CHAPTER = {
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'A patient sneezes within minutes of mowing and is congested and anosmic that evening. Explain both in one sentence each.', a: 'Minutes: IgE cross-linking on mast cells releases histamine and other preformed mediators (early phase). 4–8 h later: recruited eosinophils, basophils and Th2 cells cause mucosal edema and hyposmia (late phase).' },
+                {
+                    t: 'practice',
+                    title: 'Apply it',
+                    refs: ['allergy-testing:q84'],
+                },
             ],
             drill: [
                 {
@@ -403,7 +403,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['allergy-testing:q92', 'allergy-testing:q93'],
+                    refs: ['allergy-testing:q93'],
                 },
             ],
             drill: [
@@ -437,6 +437,11 @@ window.__OKSAT_CHAPTER = {
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'SPT and serum sIgE are negative but symptoms are seasonal and itchy. Which test confirms local AR?', a: 'Nasal allergen provocation test (supported by nasal sIgE or BAT).' },
+                {
+                    t: 'practice',
+                    title: 'Apply it',
+                    refs: ['allergy-testing:q92'],
+                },
             ],
             drill: [
                 {
@@ -476,11 +481,6 @@ window.__OKSAT_CHAPTER = {
                 },
                 { t: 'check', id: 'c1', q: 'What enzyme does IL-13 suppress to produce the fibrin-rich polyp stroma?', a: 'Tissue plasminogen activator (t-PA).' },
                 { t: 'check', id: 'c2', q: 'Why can smell stay poor after a technically complete polypectomy?', a: 'Surgery relieves mechanical cleft obstruction, but the inflammatory injury to olfactory epithelium persists until type 2 inflammation is controlled.' },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['allergy-testing:q85'],
-                },
             ],
             drill: [
                 {
@@ -513,6 +513,11 @@ window.__OKSAT_CHAPTER = {
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'Which tissue element in the nose, absent in the bronchi, explains rapid congestion and decongestion?', a: 'Venous cavernous sinusoids (capacitance vessels) under sympathetic α-adrenergic control.' },
+                {
+                    t: 'practice',
+                    title: 'Apply it',
+                    refs: ['allergy-testing:q85'],
+                },
             ],
             drill: [
                 {

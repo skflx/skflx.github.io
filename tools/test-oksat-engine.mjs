@@ -443,6 +443,99 @@ async function main() {
     await context.close();
   }
 
+  /* ---- Case 13: synchronous flush on pagehide before LOCK_MS ---- */
+  {
+    const { context, page } = await openStudy(browser, base);
+    await begin(page);
+    await openChoices(page);
+    await (await page.$$(optionButtons))[0].click();
+    // Dispatch pagehide immediately (no LOCK_WAIT) and read localStorage synchronously
+    const flushed = await page.evaluate(([progKey, srsKey]) => {
+      window.dispatchEvent(new Event('pagehide'));
+      try {
+        return {
+          prog: JSON.parse(localStorage.getItem(progKey)),
+          srs: JSON.parse(localStorage.getItem(srsKey)),
+        };
+      } catch (e) { return null; }
+    }, [PROGRESS, SRS]);
+    check('13a: pagehide synchronously writes pending MCQ answer to progress',
+      flushed && flushed.prog && flushed.prog.answers && flushed.prog.answers.q1 === 'a' && flushed.prog.revs && flushed.prog.revs.q1 === 1,
+      JSON.stringify(flushed && flushed.prog));
+    check('13b: pagehide synchronously writes SRS entry',
+      flushed && flushed.srs && flushed.srs.items && flushed.srs.items.q1 && flushed.srs.items.q1.box === 1,
+      JSON.stringify(flushed && flushed.srs));
+    await context.close();
+  }
+
+  /* ---- Case 14: rev bump clears stale progress & SRS on load ---- */
+  {
+    const patchPediatricsRev = async (page) => {
+      await page.route(`**/js/oksat/modules/${SLUG}.js*`, async (route) => {
+        const resp = await route.fetch();
+        const body = await resp.text();
+        await route.fulfill({
+          response: resp,
+          body: body.replace("id: 'q1',", "id: 'q1', rev: 2,"),
+        });
+      });
+    };
+    // Subcase A: legacy progress without `revs` + SRS for q1 (rev 2) and q2 (rev 1)
+    {
+      const context = await browser.newContext();
+      await context.addInitScript(`try{if(!sessionStorage.getItem('s14a')){sessionStorage.setItem('s14a','1');localStorage.setItem('oksat:reviewer','${REVIEWER}');` +
+        `localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'a',q2:'b'},firstCorrect:{q1:false,q2:true},modes:{q1:'mcq',q2:'mcq'}}));` +
+        `localStorage.setItem('${SRS}',JSON.stringify({v:1,items:{q1:{box:2,nextReview:'2099-01-01'},q2:{box:2,nextReview:'2099-01-01'}}}));}}catch(e){}`);
+      const page = await context.newPage();
+      await patchPediatricsRev(page);
+      await page.goto(base + `/oksat-study.html?m=${SLUG}`, { waitUntil: 'domcontentloaded' });
+      await mounted(page);
+      await page.waitForTimeout(400);
+      const prog = await ls(page, PROGRESS);
+      const srs = await ls(page, SRS);
+      check('14a: item with rev:2 clears legacy progress without revs while keeping rev:1 item',
+        prog && !prog.answers.q1 && !('q1' in (prog.firstCorrect || {})) && !('q1' in (prog.modes || {})) && prog.answers.q2 === 'b',
+        JSON.stringify(prog));
+      check('14b: item with rev:2 clears stale SRS while keeping rev:1 SRS',
+        srs && !srs.items.q1 && srs.items.q2 && srs.items.q2.box === 2,
+        JSON.stringify(srs));
+      await context.close();
+    }
+    // Subcase B: stored revs:{q1:1,q2:1} -> q1 cleared, answering q1 stores revs:{q1:2}, reload keeps it
+    {
+      const context = await browser.newContext();
+      await context.addInitScript(`try{if(!sessionStorage.getItem('s14b')){sessionStorage.setItem('s14b','1');localStorage.setItem('oksat:reviewer','${REVIEWER}');` +
+        `localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'a',q2:'b'},firstCorrect:{q1:false,q2:true},modes:{q1:'mcq',q2:'mcq'},revs:{q1:1,q2:1}}));` +
+        `localStorage.setItem('${SRS}',JSON.stringify({v:1,items:{q1:{box:2,nextReview:'2099-01-01'},q2:{box:2,nextReview:'2099-01-01'}}}));}}catch(e){}`);
+      const page = await context.newPage();
+      await patchPediatricsRev(page);
+      await page.goto(base + `/oksat-study.html?m=${SLUG}`, { waitUntil: 'domcontentloaded' });
+      await mounted(page);
+      await page.waitForTimeout(400);
+      const progBefore = await ls(page, PROGRESS);
+      check('14c: item with rev:2 clears progress with revs:{q1:1}',
+        progBefore && !progBefore.answers.q1 && (!progBefore.revs || !progBefore.revs.q1) && progBefore.answers.q2 === 'b' && progBefore.revs.q2 === 1,
+        JSON.stringify(progBefore));
+      // Now answer q1 (Continue opens Q1 since Q1 was cleared!)
+      await begin(page);
+      await openChoices(page);
+      await (await page.$$(optionButtons))[1].click();
+      await page.waitForTimeout(LOCK_WAIT);
+      const progAfter = await ls(page, PROGRESS);
+      check('14d: answering bumped item records rev:2 in revs',
+        progAfter && progAfter.answers.q1 === 'b' && progAfter.revs && progAfter.revs.q1 === 2,
+        JSON.stringify(progAfter));
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await mounted(page);
+      await page.waitForTimeout(400);
+      const progReload = await ls(page, PROGRESS);
+      check('14e: matching rev:2 survives reload without clearing',
+        progReload && progReload.answers.q1 === 'b' && progReload.revs && progReload.revs.q1 === 2,
+        JSON.stringify(progReload));
+      await context.close();
+    }
+  }
+
   await browser.close();
   if (server) await server.close();
 

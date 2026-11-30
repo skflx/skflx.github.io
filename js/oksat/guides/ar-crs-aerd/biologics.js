@@ -105,11 +105,6 @@ window.__OKSAT_CHAPTER = {
                 },
                 { t: 'check', id: 'c1', q: 'Why does one antibody (dupilumab) block both IL-4 and IL-13?', a: 'It binds IL-4Rα, which is part of both the type I IL-4 receptor and the type II receptor that IL-13 also uses.' },
                 { t: 'check', id: 'c2', q: 'How does benralizumab deplete eosinophils?', a: 'It binds IL-5Rα; its afucosylated Fc enhances NK-cell antibody-dependent cell-mediated cytotoxicity.' },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['aerd-biologics:q32'],
-                },
             ],
             drill: [
                 {
@@ -174,6 +169,11 @@ window.__OKSAT_CHAPTER = {
                 },
                 { t: 'p', x: 'A network meta-analysis put dupilumab\'s NPS reduction at −2.0, omalizumab −1.1, mepolizumab −0.9. [[src|Wu 2022 via CTA]] In 2019 the NEJM review could only say small trials of omalizumab, mepolizumab, and dupilumab reduced symptoms and polyp size, with clinically significant NPS reductions in 60% (mepolizumab) and 70% (dupilumab) of participants.' },
                 { t: 'check', id: 'c1', q: 'Which CRSwNP trial showed a 57% reduction in need for surgery, and with which drug?', a: 'SYNAPSE, mepolizumab.' },
+                {
+                    t: 'practice',
+                    title: 'Apply it',
+                    refs: ['aerd-biologics:q32'],
+                },
             ],
             drill: [
                 {
@@ -235,11 +235,6 @@ window.__OKSAT_CHAPTER = {
                 },
                 { t: 'check', id: 'c1', q: 'List the five EPOS 2020 biologic criteria with cut-offs.', a: 'Type 2 (tissue eos ≥10/hpf, blood eos ≥250, or IgE ≥100); systemic steroids (≥2 courses/yr, >3 months, or contraindicated); SNOT-22 ≥40; anosmia on testing; asthma on regular ICS. Need ≥3, plus bilateral polyps after ESS.' },
                 { t: 'check', id: 'c2', q: 'How many response criteria define an “excellent” and a “moderate” response?', a: 'Excellent 5; moderate 3–4; poor 1–2; none 0 (discontinue).' },
-                {
-                    t: 'practice',
-                    title: 'Apply it',
-                    refs: ['crs-ars:q51', 'crs-ars:q53'],
-                },
             ],
             drill: [
                 {
@@ -334,7 +329,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['aerd-biologics:q45'],
+                    refs: ['crs-ars:q51', 'crs-ars:q53'],
                 },
             ],
             drill: [
@@ -420,7 +415,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['aerd-biologics:q36'],
+                    refs: ['aerd-biologics:q45', 'aerd-biologics:q36'],
                 },
             ],
             drill: [

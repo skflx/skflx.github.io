@@ -255,7 +255,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['ear-anatomy:q108', 'ear-anatomy:q109'],
+                    refs: ['ear-anatomy:q108'],
                 },
             ],
             drill: [
@@ -478,7 +478,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['ear-anatomy:q111', 'ear-anatomy:q112'],
+                    refs: ['ear-anatomy:q109', 'ear-anatomy:q111'],
                 },
             ],
             drill: [
@@ -570,7 +570,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'practice',
                     title: 'Apply it',
-                    refs: ['ear-anatomy:q113', 'ear-anatomy:q114'],
+                    refs: ['ear-anatomy:q112', 'ear-anatomy:q114'],
                 },
             ],
             drill: [
