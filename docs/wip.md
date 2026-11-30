@@ -3,6 +3,16 @@
 One section per living system: state and next steps. A status document, not a
 changelog. Detail lives in the owning doc named under each heading. Last reviewed: 2026-11-29.
 
+## Handoff: what is open
+
+- **Owner vetting** (live = listed with a Draft notice; vetted = claims verified page by page):
+  `review.html` is the list. Draft OKSAT guides and modules carry `draft: true` in `js/oksat/manifest.js`.
+- **Owner decisions:** ZETA frame accept (#301); IAC listing (#353); cholesteatoma q50 (#407);
+  SSB/OLSB unify decisions U1–U4, only when unfrozen (#410).
+- **Agent work open:** IAC wiring and reviews (#347–#352); guide practice spacing (#408); quiz-prep
+  queue (#386 and its sub-issues); OKSAT engine inline styles, incremental (#321).
+- **Frozen:** SSB, OLSB and `tbone/` (`docs/decisions.md` §9).
+
 ---
 
 ## Design system (`css/site.css`, `css/oksat.css`)
@@ -12,8 +22,6 @@ Mono (self-hosted). Surgical red signal colours calibrated to `#941B1B` (light,
 WCAG AAA 7.62:1) and `#F03E4D` (dark, WCAG AA 5.06:1), synchronized with the
 `sk.oto` clinical wiki (`quartz.config.yaml`). OKSAT mirrors it as `--ok-*`;
 Airway's stage follows the site theme on `--aw-*` tokens (see `AGENTS.md`).
-
-**Next:** single-source design token pipeline (`tokens/theme.json` + `tools/sync-tokens.mjs`).
 
 ---
 
@@ -79,7 +87,7 @@ Interactive learning guides (`docs/authoring-oksat-guide.md`):
   re-read line by line. One cross-source
   difference is flagged in `allergy-testing` q95 (NARES eosinophil cutoff).
 - **Normal Ear Anatomy** (`ear-anatomy`, plan `plans/2026-11-02-ear-anatomy-guide.md`):
-  listed as **Draft**; the owner removes the notice (#237). Figures and CT slices
+  listed as **Draft**; removing the notice is the owner's call. Figures and CT slices
   are credited in `images/oksat/ear-anatomy/ATTRIBUTION.md`. A region is a
   pointer at UW's label tip, not a segmentation.
 - **Whisking and auditory cortex** (`jc-whisking-auditory-cortex`, plan
@@ -88,11 +96,15 @@ Interactive learning guides (`docs/authoring-oksat-guide.md`):
   (`images/oksat/jc-whisking-auditory-cortex/ATTRIBUTION.md`). No question module, so
   no drill rows.
 - **IAC anatomy** (`iac-anatomy`, plan `plans/2026-11-23-iac-anatomy-guide.md`, issue #326):
-  planned and fully pinned, no chapter built. Ledger, chapter briefs (`plans/iac-briefs/`) and figure
-  specs (`plans/iac-figures/`) are done; Gemini executes the serial queue in
-  `plans/2026-11-23-iac-anatomy-handoff.md`, one PR per step, with a Sonnet review after each wave.
+  listed as **Draft**; every chapter and its companion module are built. Open: the wiring passes and
+  Sonnet reviews (#347–#352), then the owner's listing call (#353).
 - **Cholesteatoma & Chronic Ear** (`cholesteatoma`, brief `plans/quiz/2026-11-30-cholesteatoma-chronic-ear.md`, issue #385):
-  listed as **Draft**; four content chapters plus start and 55-item companion module contrasting pediatric vs adult management, with textbook figures credited in `images/oksat/cholesteatoma/ATTRIBUTION.md`.
+  listed as **Draft**, with its companion module; textbook figures credited in `images/oksat/cholesteatoma/ATTRIBUTION.md`.
+
+Question module without a guide: **Congenital neck masses** (`congenital-neck-masses`, brief
+`plans/quiz/2026-12-07-congenital-neck-masses.md`), listed as **Draft**.
+
+Images under `images/oksat/` are WebP (capped at 1600 px), except the generated CT slices, which stay PNG.
 
 None of the newer modules is clinically verified except where its explanations say so.
 Otoplasty's explanations flag vault-versus-StatPearls discrepancies for owner review.

@@ -5,11 +5,9 @@ All files in this folder are crops, otherwise unaltered, of figures from: Zimmer
 | File | Source figure | Authors | Licence |
 |---|---|---|---|
 | movie1.webp | Movie 1 (still frame: face camera, eye camera, whisking, pupil and wheel traces) | Zimmer-Harwood P, Picard S, King AJ, Dahmen JC | CC BY 4.0 |
-| fig1.webp | Fig. 1, panels A–J (whole figure) | Zimmer-Harwood P, Picard S, King AJ, Dahmen JC | CC BY 4.0 |
 | fig1-ae.webp | Fig. 1, panels A–E | Zimmer-Harwood P, Picard S, King AJ, Dahmen JC | CC BY 4.0 |
 | fig1-fh.webp | Fig. 1, panels F–H | Zimmer-Harwood P, Picard S, King AJ, Dahmen JC | CC BY 4.0 |
 | fig1-ij.webp | Fig. 1, panels I–J | Zimmer-Harwood P, Picard S, King AJ, Dahmen JC | CC BY 4.0 |
-| fig2.webp | Fig. 2, panels A–E (whole figure) | Zimmer-Harwood P, Picard S, King AJ, Dahmen JC | CC BY 4.0 |
 | fig2-a.webp | Fig. 2, panel A | Zimmer-Harwood P, Picard S, King AJ, Dahmen JC | CC BY 4.0 |
 | fig2-b.webp | Fig. 2, panel B | Zimmer-Harwood P, Picard S, King AJ, Dahmen JC | CC BY 4.0 |
 | fig2-ce.webp | Fig. 2, panels C–E | Zimmer-Harwood P, Picard S, King AJ, Dahmen JC | CC BY 4.0 |

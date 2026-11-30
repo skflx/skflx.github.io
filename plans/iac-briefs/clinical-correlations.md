@@ -28,7 +28,7 @@
 - **Ref:** `Otology/Intraoperative facial nerve and cochlear nerve monitoring minimize cranial nerve morbidity in skull base surgery`.
 - **Practice:** `vestibular-schwannoma:q7`. **Drill:** `cc-fn-displacement`.
 - **Items:** (a) anterior most common. (b) adherence at the porus.
-- **Figure:** `figure` `images/oksat/iac-anatomy/stanford-fig-6.jpg`. The drawing shows nerve positions around a
+- **Figure:** `figure` `images/oksat/iac-anatomy/stanford-fig-6.webp`. The drawing shows nerve positions around a
   superior vs an inferior vestibular schwannoma, with the middle fossa, translabyrinthine and retrosigmoid
   views marked (MF middle fossa, TL translabyrinthine, PF posterior fossa, i.e. retrosigmoid). Caption (from the atlas caption, ST6): "As a general rule the facial nerve is
   displaced opposite to the vestibular nerve of origin. An inferior vestibular schwannoma puts the facial nerve

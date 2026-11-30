@@ -26,7 +26,7 @@
    verifies them.
 
    Figures in images/oksat/aerd-biologics/:
-   • priessnitz-fig2-algorithm.png — Priessnitz et al. 2026, Figure 2,
+   • priessnitz-fig2-algorithm.webp — Priessnitz et al. 2026, Figure 2,
      reproduced (resized, grayscale) under CC BY 4.0 with attribution.
    • Eleven more SVG diagrams drawn for this module (schematic), attached
      as explanation images to the harder items: type2-cascade-targets,
@@ -779,7 +779,7 @@ const ITEMS = [
         correct: 'b',
         brief: 'Severe CRSwNP → dupilumab; allergic or IgE-mediated asthma → omalizumab; eosinophilic asthma → mepolizumab if the nose matters, benralizumab if it does not; mixed phenotype → tezepelumab; any failure → dupilumab or tezepelumab.',
         detailed: `Priessnitz Figure 2 and §3.6: the selection should follow the dominant clinical phenotype as well as overall severity.\n\nRationale for the eosinophilic split: mepolizumab has CRSwNP trial data and approval (SYNAPSE), so it is placed where the nose matters; benralizumab depletes eosinophils most completely but has mixed sinonasal results and no CRSwNP approval.\n\nCaveat: the authors state the framework illustrates current evidence and is not a new guideline (§2). It is a narrative synthesis; two authors list consulting relationships with biologic manufacturers in the paper’s conflict-of-interest statement.\n\nPearl: every path ends at the same rescue box. When a targeted agent fails, move upstream or to IL-4Rα.`,
-        explanationImage: IMG + 'priessnitz-fig2-algorithm.png',
+        explanationImage: IMG + 'priessnitz-fig2-algorithm.webp',
         explanationImageAlt: 'Flow chart titled Predominant clinical phenotype with four branches: Severe CRSwNP to Dupilumab; Allergic or IgE-mediated asthma to Omalizumab; Severe eosinophilic asthma splitting into Prominent sinonasal disease to Mepolizumab and No prominent sinonasal disease to Benralizumab; Mixed inflammatory phenotype to Tezepelumab. Omalizumab, mepolizumab, benralizumab and tezepelumab all lead to Biologic failure, which leads to Dupilumab or Tezepelumab.',
         concepts: ['phenotype-algorithm'],
     },
@@ -984,7 +984,7 @@ const ITEMS = [
         correct: 'd',
         brief: 'Biologic failure → dupilumab or tezepelumab. Dupilumab has a real-world switch cohort after anti-IL-5 failure and the most consistent sinonasal evidence.',
         detailed: `Rungs used: the failure box of the phenotype framework (q47); Bavaro 2021, AERD patients with inadequate response to anti-IL-5 or anti-IL-5Rα who improved in SNOT-22, ACT and exacerbations after switching to dupilumab (Priessnitz §3.6); Wangberg persistence (q45); EVEREST (q46).\n\nWhy the distractors fail: more IL-5 blockade cannot help when IL-5 is already neutralized; stacking two IL-5-pathway agents adds nothing mechanistic; omalizumab is matched to allergic asthma, not chosen by default.\n\nPearl: revision surgery may still be needed, but it should not be the substitute for an effective biologic.`,
-        explanationImage: IMG + 'priessnitz-fig2-algorithm.png',
+        explanationImage: IMG + 'priessnitz-fig2-algorithm.webp',
         explanationImageAlt: 'Priessnitz Figure 2 flow chart: severe CRSwNP to dupilumab; allergic or IgE-mediated asthma to omalizumab; severe eosinophilic asthma to mepolizumab with prominent sinonasal disease or benralizumab without; mixed phenotype to tezepelumab; biologic failure to dupilumab or tezepelumab.',
         concepts: ['case-switch', 'phenotype-algorithm', 'real-world'],
     },
@@ -1014,7 +1014,7 @@ const ITEMS = [
         correct: 'd',
         brief: 'Her problem is severe eosinophilic asthma without prominent sinonasal disease: benralizumab. Dupilumab’s advantage is mostly in the nose, which is already controlled.',
         detailed: `Rungs used: phenotype framework (q47); anti-IL-5Rα mechanism and depth of depletion (q39); a subset with eosinophil-driven disease does well on benralizumab alone (q45 pearl); biomarkers (q48): very high eosinophils, low FeNO, no atopy.\n\nThe naive answer is dupilumab, "the best AERD biologic". Mepolizumab is also reasonable and has CRSwNP data if the nose relapses; the framework places it where sinonasal disease is prominent.\n\nKnowledge addition: the dupilumab asthma trials excluded baseline eosinophils above 1,500 cells/µL, and the label cautions about eosinophilic conditions; at 1,250 the transient rise on dupilumab is a further reason to prefer an eosinophil-depleting agent.`,
-        explanationImage: IMG + 'priessnitz-fig2-algorithm.png',
+        explanationImage: IMG + 'priessnitz-fig2-algorithm.webp',
         explanationImageAlt: 'Priessnitz Figure 2 flow chart: severe CRSwNP to dupilumab; allergic or IgE-mediated asthma to omalizumab; severe eosinophilic asthma to mepolizumab with prominent sinonasal disease or benralizumab without; mixed phenotype to tezepelumab; biologic failure to dupilumab or tezepelumab.',
         concepts: ['case-eos-asthma', 'phenotype-algorithm', 'anti-il5'],
     },

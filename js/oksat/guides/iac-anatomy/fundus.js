@@ -43,7 +43,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/iac-anatomy/stanford-fig-5.jpg',
+                    src: 'images/oksat/iac-anatomy/stanford-fig-5.webp',
                     alt: 'Cross-section of the lateral IAC with S superior, I inferior, P posterior, and A anterior, showing the horizontal transverse crest (TC) separating the upper SV (superior vestibular) and 7 (facial) nerves divided by the vertical crest (VC) from the lower IV (inferior vestibular) and C (cochlear) nerves.',
                     cap: "The lateral IAC (superior vestibular, inferior vestibular, facial, and cochlear nerves, transverse crest, and Bill's bar). Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission.",
                 },

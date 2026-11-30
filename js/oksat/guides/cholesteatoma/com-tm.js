@@ -57,7 +57,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/tm-vascular-strip.png',
+                    src: 'images/oksat/cholesteatoma/tm-vascular-strip.webp',
                     alt: 'Otoscopic illustration showing the posterior-superior ear canal vascular strip supplying the central tympanic membrane.',
                     cap: 'Posterior-superior EAC vascular strip supplying the central TM. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 5.4.',
                 },
@@ -106,13 +106,13 @@ window.__OKSAT_CHAPTER = {
                 { t: 'p', x: 'In the **Tos classification** of pars flaccida retraction, **Type IV** shows distinct bone resorption of the osseous annulus with retraction extending to the malleus head. Patients with **myringostapedopexy** generally maintain good hearing, so surgery is not indicated unless CHL or frequent otorrhea develops; long-term ventilation tubes do not alter the further evolution of atelectasis. Cartilage-perichondrial tympanoplasty for severe RPs achieved **0% graft failure** in grafted areas, though **13%** developed new pockets elsewhere. [[src|E33]] [[src|K18]]' },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/tm-posterior-marginal-perf.png',
+                    src: 'images/oksat/cholesteatoma/tm-posterior-marginal-perf.webp',
                     alt: 'Illustration of a posterior marginal tympanic membrane perforation overlying the round window niche.',
                     cap: 'Posterior marginal TM perforation over the round window niche. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 5.9.',
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/retraction-staging.jpg',
+                    src: 'images/oksat/cholesteatoma/retraction-staging.webp',
                     alt: 'Diagram illustrating staging of pars flaccida and pars tensa tympanic membrane retraction pockets relative to middle ear structures.',
                     cap: 'Pars flaccida and pars tensa retraction pocket staging. Kirtane, de Souza & Sanna, Otology and Neurotology (Thieme, 2013), Fig. 18.2.',
                 },
@@ -178,13 +178,13 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/tympanoplasty-lateral-graft.png',
+                    src: 'images/oksat/cholesteatoma/tympanoplasty-lateral-graft.webp',
                     alt: 'Cross-section of lateral graft tympanoplasty showing fascia placed lateral to the tympanic membrane remnant and medial to the malleus handle.',
                     cap: 'Lateral graft placement lateral to TM remnant and medial to malleus handle. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 5.71.',
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/tympanoplasty-anterior-blunting.png',
+                    src: 'images/oksat/cholesteatoma/tympanoplasty-anterior-blunting.webp',
                     alt: 'Illustration of anterior tympanomeatal angle blunting following lateral graft tympanoplasty.',
                     cap: 'Anterior tympanomeatal angle blunting after lateral graft tympanoplasty. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 5.79.',
                 },
@@ -224,7 +224,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/cholesteatoma/post-tube-perforation.png',
+                    src: 'images/oksat/cholesteatoma/post-tube-perforation.webp',
                     alt: 'Illustration of a small residual anterior tympanic membrane perforation following tympanostomy tube extrusion.',
                     cap: 'Residual anterior TM perforation after tympanostomy tube extrusion. Jackler, Ear Surgery Illustrated (Thieme, 2019), Fig. 5.7.',
                 },

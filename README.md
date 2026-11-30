@@ -46,7 +46,7 @@ Current state of each system: `docs/wip.md`. Architecture and agent rules: `AGEN
 - **Security:** a Content-Security-Policy on every page, `script-src 'self'`, no inline
   script, no third-party script (`docs/security.md`)
 
-The only npm package is dev-only test tooling (`playwright`). Nothing shipped
+The only npm packages are dev-only test tooling (`playwright`, `axe-core`). Nothing shipped
 touches `node_modules`.
 
 ## Local development

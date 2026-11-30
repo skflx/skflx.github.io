@@ -25,7 +25,7 @@ The owner decides the roster for each wave. Protocol: `docs/delegation.md`.
 
 ## What this is
 
-A static GitHub Pages site (skflx.github.io): a personal one-pager for an otolaryngology resident plus a small set of self-contained clinical study tools. **There is no build step, no framework build, no bundler, ever.** Every page is plain HTML, CSS and vanilla JS served as-is. The only npm dependencies are dev-only test tooling: `playwright`, and `axe-core` (pinned to 4.10.2 for the accessibility scan; pending owner approval, `docs/decisions.md` §12). Nothing shipped touches `node_modules`.
+A static GitHub Pages site (skflx.github.io): a personal one-pager for an otolaryngology resident plus a small set of self-contained clinical study tools. **There is no build step, no framework build, no bundler, ever.** Every page is plain HTML, CSS and vanilla JS served as-is. The only npm dependencies are dev-only test tooling: `playwright`, and `axe-core` (pinned to 4.10.2 for the accessibility scan; owner-approved, `docs/decisions.md` §12). Nothing shipped touches `node_modules`.
 
 ## Commands
 
@@ -65,7 +65,7 @@ The browser suites need only a real Chromium: all page scripts are same-origin (
 
 ## Architecture
 
-Three independent systems share the repo, plus two in progress (the wiki scaffold, and SSB) and one shared component (the figures). They share no state, only the design tokens, the theme key, and the figure engine.
+Three independent systems share the repo, plus SSB and OLSB (both **frozen**: bug fixes, deletions and owner-vetting edits only; target `plans/2026-11-29-ssb-olsb-unify.md`, issue #410) and one shared component (the figures). They share no state, only the design tokens, the theme key, and the figure engine.
 
 ### Design system
 `css/site.css` is the one palette, type and chrome: paper and ink, hairline rules, Archivo and IBM Plex Mono self-hosted in `fonts/`, and two audiogram signal colours (`--signal` red = act/emphasis, `--signal-2` blue = science). OKSAT pages load it first; `css/oksat.css`'s `--ok-*` tokens are aliases of its tokens. Theme is `html[data-theme]`, applied pre-paint by `js/theme-boot.js` (every page, in `<head>`) and toggled by `js/site.js`, persisted as `sk_theme`. Rules: `docs/decisions.md` §5.
@@ -107,7 +107,7 @@ Unlisted (`noindex`; the only page that links to `ssb.html`; `OLSB.html` is also
 - `ssb.html`, `ssb/`: see SSB below.
 
 ### SSB — Sinus & Skull Base 3D (`ssb.html`)
-**Unlisted**: only `atlas.html` links to it. Three stages over one typed knowledge graph (`ssb/content/`), every fact a node with typed edges and sources, geometry keyed by the same ids: **Specimen** (pick, tree and search identify structures), **CT** (labelled slices, UW's arrow tips as the reference) and **Scope** (a rigid endoscope through the specimen, for traversal). **Read `docs/ssb.md` before any SSB work.** Status is GitHub issue #266 and its sub-issues; the spec is `plans/2026-10-07-ssb-roadmap.md`; content rules are `docs/authoring-ssb.md`.
+**Unlisted**: only `atlas.html` links to it. Three stages over one typed knowledge graph (`ssb/content/`), every fact a node with typed edges and sources, geometry keyed by the same ids: **Specimen** (pick, tree and search identify structures), **CT** (labelled slices, UW's arrow tips as the reference) and **Scope** (a rigid endoscope through the specimen, for traversal). **Frozen; Scope is on hold.** **Read `docs/ssb.md` before any SSB work.** Status is GitHub issue #266; the decision record is `plans/2026-10-07-ssb-roadmap.md`; content rules are `docs/authoring-ssb.md`.
 
 Rules that bite:
 - **Generated data is never hand-edited.** `ssb/ct/`, `ssb/geometry/` and `ssb/models/` come from `tools/ssb-pipeline/`; the UW ground truth it reads is in `tools/ssb-pipeline/uw/reference/`, never served. Regenerate them; never hand-place a cut, a carved voxel, a pose or a mesh.

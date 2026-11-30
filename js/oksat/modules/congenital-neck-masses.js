@@ -131,7 +131,7 @@ const ITEMS = [
     brief: 'Pouch 1 forms the middle ear/eustachian tube, pouch 2 the tonsillar fossa, pouch 3 the inferior parathyroids and thymus, and pouch 4 the superior parathyroids and C-cell ultimobranchial body.',
     detailed:
       'Pharyngeal pouches are endodermal foregut outpouchings, while the 5th pharyngeal arch degenerates during embryogenesis [P23 Ch 23]. Pouch 3 migrates further inferiorly with the thymus, carrying the inferior parathyroids past the superior parathyroids of pouch 4 [P23 Ch 23]. For the lower arches: arch 4 forms the thyroid and cuneiform cartilages, cricothyroid and pharyngeal constrictor muscles (superior laryngeal nerve), and the aortic arch or right subclavian artery, while arch 6 forms the cricoid, arytenoid, and corniculate cartilages, intrinsic laryngeal muscles (recurrent laryngeal nerve), ductus arteriosus, and pulmonary artery roots [P23 Ch 23, KJ Ch 47].\nPearl: Pouch 3 descends further with the thymus (inferior parathyroids) past Pouch 4 (superior parathyroids); Arch 4 = SLN/thyroid cartilage and Arch 6 = RLN/cricoid.',
-    explanationImage: 'images/oksat/congenital-neck-masses/arches-pouches-floor.png',
+    explanationImage: 'images/oksat/congenital-neck-masses/arches-pouches-floor.webp',
     explanationImageAlt:
       'Coronal embryologic line drawing of the developing pharyngeal floor showing four paired pharyngeal arches lined externally by blue ectodermal epithelium and internally by pink endodermal epithelium, with red artery, yellow nerve, and gray cartilage cross-sections inside each arch and the midline laryngeal opening inferiorly; labels on the right margin are partially clipped.',
     concepts: ['arch-derivatives'],
@@ -252,7 +252,7 @@ const ITEMS = [
     brief: 'Elevation with tongue protrusion is pathognomonic for a thyroglossal duct cyst because the residual tract tethers the cyst to the foramen cecum via the hyoid bone.',
     detailed:
       'Failure of the thyroglossal duct to obliterate leaves epithelial rests along the thyroid descent path from the foramen cecum at the tongue base, around or through the hyoid bone, down to the thyroid isthmus (where the distal remnant forms the pyramidal lobe) [Q p4, P23 Ch 23, V-Thyroglossal duct cyst - QA]. Most thyroglossal duct cysts (66%) sit adjacent to the hyoid bone and are best seen with neck extension [Q p4]. Because the tract is tethered to the tongue base, the cyst elevates with both swallowing and tongue protrusion, whereas thyroid nodules elevate only with swallowing [Q p4, V-Thyroglossal duct cyst - QA].\nCaveat: Sources differ on the exact gestational week of thyroid origin (Q p2 states week 3, P23 Ch 23 states week 5, and KJ states weeks 3-4); never test a single week — focus on origin at the foramen cecum and path relative to the hyoid.\nPearl: Midline mass rising on tongue protrusion = tethered to the foramen cecum via the hyoid (66% adjacent to hyoid; pyramidal lobe is the distal remnant); thyroid nodules rise only on swallowing.',
-    explanationImage: 'images/oksat/congenital-neck-masses/tongue-development.png',
+    explanationImage: 'images/oksat/congenital-neck-masses/tongue-development.webp',
     explanationImageAlt:
       'Two-panel embryologic line drawing (A and B) of tongue development from the pharyngeal arches, showing the lateral lingual swellings, tuberculum impar, copula (hypobranchial eminence), epiglottal swelling, laryngeal orifice, terminal sulcus, and the midline foramen cecum at the junction of the body and root of the tongue.',
     concepts: ['tgdc-dx'],
@@ -273,7 +273,7 @@ const ITEMS = [
     brief: 'Preoperative neck ultrasound characterizes the cyst, its hyoid relationship, and the presence of a normal orthotopic thyroid, making routine TFTs or nuclear scans unnecessary once a normal gland is confirmed.',
     detailed:
       'Ultrasonography is the best imaging modality for pediatric thyroglossal duct cysts because it delineates the cyst, its relationship to the hyoid bone, and an orthotopic thyroid gland so the patient\'s sole functioning thyroid tissue is not inadvertently removed [Q p4, CR6 p.125, KJ Ch 47]. Uncomplicated TGDCs have thin walls with anechoic or heterogeneous internal septations and possible solid components, whereas infected cysts show thick walls and may be hypoechoic if hemorrhage is present [Q p4]. Preoperative TFTs or nuclear medicine scans are no longer routinely obtained once ultrasound confirms a normal thyroid gland [P23 Ch 23].\nPearl: One preoperative neck ultrasound answers all three questions — cyst character, hyoid proximity, and an orthotopic thyroid — sparing routine TFTs and nuclear scans.',
-    explanationImage: 'images/oksat/congenital-neck-masses/tgdc-ultrasound.jpg',
+    explanationImage: 'images/oksat/congenital-neck-masses/tgdc-ultrasound.webp',
     explanationImageAlt:
       'Grayscale neck ultrasound showing a well-defined anechoic cystic mass with a thin internal septation indicated by a short white arrow and an adjacent deeper echogenic interface indicated by a longer white arrow.',
     concepts: ['tgdc-dx', 'imaging-choice'],
@@ -294,7 +294,7 @@ const ITEMS = [
     brief: 'Malignancy arises in fewer than 1% of TGDCs (indolent, reported down to age 6) and carries a 6.6% risk of occult thyroid microcarcinoma, managed with lifelong thyroid monitoring rather than routine thyroidectomy.',
     detailed:
       'Differentiated thyroid carcinoma within a thyroglossal duct cyst is rare (fewer than 1% of cases) and indolent; it is more common in adults but has been reported in children as young as 6 years old [Q p4, P23 Ch 23]. Identifying differentiated thyroid carcinoma in a TGDC carries a 6.6% risk of microcarcinoma in the normal-appearing thyroid gland, which warrants lifelong thyroid monitoring rather than routine total thyroidectomy [P23 Ch 23]. On cross-sectional imaging, a midline cystic mass within the base of the tongue is pathognomonic for a thyroglossal duct cyst [CR12 p.278].\nPearl: TGDC carcinoma is rare (<1%), indolent, and carries a 6.6% occult thyroid microcarcinoma risk — follow the normal-appearing thyroid lifelong rather than performing routine thyroidectomy.',
-    explanationImage: 'images/oksat/congenital-neck-masses/thyroid-descent.png',
+    explanationImage: 'images/oksat/congenital-neck-masses/thyroid-descent.webp',
     explanationImageAlt:
       'Sagittal line drawing of a child profile showing the tongue, foramen cecum, thyroglossal duct descending past the hyoid bone and thyroid cartilage to the pink thyroid gland, with dashed circles marking lingual thyroid and two accessory thyroid sites along the tract.',
     concepts: ['tgdc-dx'],
@@ -313,7 +313,7 @@ const ITEMS = [
     brief: 'Ectopic thyroid shows a 4:1 female predominance (1:3,000 to 1:10,000), is the only functional thyroid in ~75% of cases, and is mapped with a Tc-99m sodium thyroid scan.',
     detailed:
       'Confirming a normal orthotopic thyroid gland before excising any suspected thyroglossal duct cyst is mandatory because removing a midline mass that contains the patient\'s sole functioning thyroid tissue causes permanent hypothyroidism [Q p4, V-Thyroglossal duct cyst - QA]. When ultrasound fails to identify a normal orthotopic gland, surgical excision is contraindicated and a Tc-99m sodium thyroid scan determines whether the ectopic mass is the only functioning thyroid tissue [Q p10, V-Sistrunk procedure].\nPearl: Three out of four ectopic thyroids are the patient\'s only thyroid — never excise a midline neck mass until ultrasound confirms an orthotopic gland (or Tc-99m maps function).',
-    explanationImage: 'images/oksat/congenital-neck-masses/thyroid-descent.png',
+    explanationImage: 'images/oksat/congenital-neck-masses/thyroid-descent.webp',
     explanationImageAlt:
       'Sagittal line drawing of a child profile showing the tongue, foramen cecum, thyroglossal duct descending past the hyoid bone and thyroid cartilage to the pink thyroid gland, with dashed circles marking lingual thyroid and two accessory thyroid sites along the tract.',
     concepts: ['ectopic-thyroid'],
@@ -413,7 +413,7 @@ const ITEMS = [
     brief: 'Midline cervical dermoid cysts are treated with intact simple cystectomy (plus any attached periosteum) rather than a Sistrunk procedure.',
     detailed:
       'Dermoid cysts contain ectoderm and mesoderm (hair follicles, sebaceous glands), whereas epidermoid cysts contain ectoderm only [Q p6]. Dermoid cysts occur in 3 per 10,000 pediatric patients (40% noted at birth, 70% diagnosed by age 5; 7% in the head and neck, most commonly the outer third of the eyebrow) [Q p6]. In the neck they most often arise in the parahyoid region (mimicking a TGDC) or the suprasternal area [Q p6]. Needle aspiration can distinguish them because dermoids contain sebaceous material whereas TGDCs are fluid-filled [CR6 p.125]. Unlike TGDCs, midline cervical dermoids are treated with simple cystectomy rather than a Sistrunk procedure, excising the cyst intact without rupturing the wall or spilling contents and removing any attached periosteum to prevent recurrence [Q p7, KJ Ch 47].\nPearl: Parahyoid or suprasternal midline sebaceous cyst = dermoid (ectoderm + mesoderm) — shell it out intact with attached periosteum, no hyoid cut needed.',
-    explanationImage: 'images/oksat/congenital-neck-masses/dermoid-specimen.jpg',
+    explanationImage: 'images/oksat/congenital-neck-masses/dermoid-specimen.webp',
     explanationImageAlt:
       'Excised surgical specimen photograph showing a small, intact, smooth-walled yellowish-tan round cyst resting on a strip of white gauze over a blue surgical drape.',
     concepts: ['dermoid-teratoma'],
@@ -476,7 +476,7 @@ const ITEMS = [
     brief: 'In pediatric head and neck teratomas, both mature and immature lesions are considered benign and maturity does not correlate with prognosis; monitor for recurrence with serum AFP and beta-hCG.',
     detailed:
       'In head and neck teratomas, both mature and immature lesions are considered benign, and the degree of histologic maturity does not correlate with prognosis [P26 Ch 26]. Even when malignant foci such as a yolk sac tumor are identified, prognosis is not necessarily worsened if complete surgical resection is achieved [P26 Ch 26]. Cervical teratomas carry a surgical mortality risk up to 15% and a 5% malignancy risk with increasing age at resection, and patients are monitored for recurrence with serum alpha-fetoprotein (AFP) and beta-hCG [Q p10, P26 Ch 26].\nPearl: In pediatric head and neck teratomas, completeness of resection matters — not histologic maturity — and surveillance tracks AFP and beta-hCG.',
-    explanationImage: 'images/oksat/congenital-neck-masses/teratoma-histology.jpg',
+    explanationImage: 'images/oksat/congenital-neck-masses/teratoma-histology.webp',
     explanationImageAlt:
       'Three-panel H&E histopathology micrograph (A, B, C) of a teratoma showing mixed tissue types: panel A with cystic spaces, glandular structures (arrowhead), and cartilage (arrow); panel B with densely packed blue immature neuroectodermal cells forming a rosette (white arrow); panel C with adipose tissue (asterisk) adjacent to respiratory-type epithelium (black arrow).',
     concepts: ['dermoid-teratoma'],
@@ -500,7 +500,7 @@ const ITEMS = [
     brief: 'Bilateral preauricular pits or branchial anomalies warrant screening for branchio-oto-renal (BOR) syndrome with an audiogram and renal evaluation.',
     detailed:
       'Lateral congenital neck masses favor branchial cleft anomalies, lymphatic or vascular malformations, and thyroid nodules [Q p1]. Bilateral preauricular pits or branchial cleft anomalies should prompt screening for branchio-oto-renal (BOR) syndrome, which presents with branchial cleft anomalies, preauricular pits, hearing loss (conductive, sensorineural, or mixed), and renal malformations; an audiogram is recommended when there is a family history of branchial anomalies [Q p6, KJ Ch 47]. By site, second branchial arch anomalies account for 90% to 95% of cervical branchial cysts, first branchial cleft anomalies represent roughly 8% of branchial anomalies, and third or fourth arch anomalies represent less than 2% [Q p5, Q p6].\nCaveat: Q ranks TGDC most common overall and second arch most common branchial/lateral, whereas P23 lists branchial, TGDC, and dermoid without ranking.\nPearl: Bilateral preauricular pits or branchial anomalies = check ears (audiogram) and kidneys for BOR syndrome.',
-    explanationImage: 'images/oksat/congenital-neck-masses/pouch-derivatives-cervical-sinus.png',
+    explanationImage: 'images/oksat/congenital-neck-masses/pouch-derivatives-cervical-sinus.webp',
     explanationImageAlt:
       'Two-panel embryologic line drawing (A and B) showing the first through fourth pharyngeal arches, clefts, and pouches, with downward overgrowth of the second arch forming the cervical sinus and differentiation of pouch derivatives (eustachian tube, palatine tonsil, inferior parathyroid, thymus, superior parathyroid, ultimobranchial body).',
     concepts: ['branchial-overview'],
@@ -566,7 +566,7 @@ const ITEMS = [
     brief: 'Excise first branchial cleft anomalies through a parotidectomy approach (often with superficial parotidectomy for Type II) to identify and preserve CN VII because the tract course relative to the nerve is variable.',
     detailed:
       'Work Type II first branchial cleft anomalies involve both ectoderm and mesoderm (skin adnexae and cartilage), open in the anterior neck above the hyoid, and traverse the parotid gland [Q p5]. Because the tract\'s position relative to the facial nerve cannot be assumed preoperatively, excision requires a parotidectomy incision (often superficial parotidectomy) to identify and preserve CN VII [P23 Ch 23].\nDiscrepancy: Q p5 states Type I lesions are lateral and Type II cysts are medial to CN VII, whereas KJ Ch 47 reports Type II passes superficial (57%), deep (30%), or between (13%) facial nerve branches, and CR6 p.123 states either type may be medial or lateral; keyed to the variable relationship requiring CN VII identification.\nPearl: Never assume a first branchial tract sits safely on one side of CN VII — identify the facial nerve through a parotidectomy approach every time.',
-    explanationImage: 'images/oksat/congenital-neck-masses/first-cleft-work-ii.jpg',
+    explanationImage: 'images/oksat/congenital-neck-masses/first-cleft-work-ii.webp',
     explanationImageAlt:
       'Three-panel clinical and operative photograph (A, B, C) of a Work Type II first branchial cleft anomaly: panel A shows an erythematous draining sinus opening below the left ear and mandible; panel B shows an otoscopic view of an external auditory canal web/band; panel C shows an intraoperative parotidectomy dissection with a black arrow pointing to a branch of the facial nerve crossing over the deeper tract.',
     concepts: ['first-cleft'],
@@ -809,7 +809,7 @@ const ITEMS = [
     section: 'Vascular & Lymphatic',
     type: 'mcq',
     stem: 'A child presents with the compressible bluish lateral neck and auricular mass shown, present since birth, which expands with dependent head positioning or Valsalva and contains firm, tender nodules (phleboliths). Which coagulation disorder and laboratory pattern should be suspected in large lesions?',
-    image: 'images/oksat/congenital-neck-masses/venous-malformation.jpg',
+    image: 'images/oksat/congenital-neck-masses/venous-malformation.webp',
     imageAlt:
       'Two clinical photographs labeled A and B: A shows a localized cluster of dark bluish-purple subcutaneous nodules on the lateral neck; B shows diffuse bluish-purple discoloration and swelling involving the helix, lobule, and adjacent upper lateral neck',
     options: [
@@ -840,7 +840,7 @@ const ITEMS = [
     brief: 'Symptomatic venous malformations are managed multimodally with sclerotherapy (often alcohol-based over up to 4 sessions), surgery, and Nd:YAG laser for mucosal involvement.',
     detailed:
       'Because venous malformations are true vascular malformations rather than vascular tumors, they are present at birth, grow proportionately with the child, and do not involute spontaneously (P25, Q p12). Oral propranolol is ineffective for venous malformations and is reserved for infantile hemangiomas (P25).\nManagement is multimodal, combining sclerotherapy (often alcohol-based agents over up to 4 sessions) to shrink the venous channels, surgical resection where anatomically favorable, and Nd:YAG laser therapy for mucosal lesions (Q p12).\nPearl: Venous malformations do not involute; plan multimodal care with alcohol-based sclerotherapy (up to 4 sessions), surgery, and Nd:YAG laser for mucosal surfaces.',
-    explanationImage: 'images/oksat/congenital-neck-masses/venous-malformation.jpg',
+    explanationImage: 'images/oksat/congenital-neck-masses/venous-malformation.webp',
     explanationImageAlt:
       'Two clinical photographs labeled A and B: A shows a localized cluster of dark bluish-purple subcutaneous nodules on the lateral neck; B shows diffuse bluish-purple discoloration and swelling involving the helix, lobule, and adjacent upper lateral neck',
     concepts: ['venous-malformation'],
@@ -869,7 +869,7 @@ const ITEMS = [
     section: 'Vascular & Lymphatic',
     type: 'mcq',
     stem: 'A 3-month-old infant with an infantile hemangioma in a "beard" distribution develops biphasic stridor; bronchoscopy reveals the left posterolateral subglottic mass shown. What is the first-line systemic therapy?',
-    image: 'images/oksat/congenital-neck-masses/subglottic-hemangioma-endoscopy.jpg',
+    image: 'images/oksat/congenital-neck-masses/subglottic-hemangioma-endoscopy.webp',
     imageAlt:
       'Endoscopic view of the infant larynx and subglottis showing a smooth, deep red submucosal mass bulging into the left posterolateral subglottic airway below the vocal folds',
     options: [
@@ -882,7 +882,7 @@ const ITEMS = [
     brief: 'Oral propranolol (2 mg/kg/day) is first-line systemic therapy for symptomatic subglottic infantile hemangioma; visualize the subglottis before intubating and avoid CO2/KTP laser in circumferential disease.',
     detailed:
       'Infantile hemangiomas in a "beard" distribution require airway evaluation for subglottic hemangioma, which classically presents with biphasic stridor in the left posterolateral subglottis (CR6 p.124). During bronchoscopy, intubation prior to visualization must be avoided because the endotracheal tube can compress and obscure the lesion (KJ Ch 47).\nOral propranolol (first reported in 2008, typically dosed at 2 mg/kg/day divided TID; AAP 2019 guideline cites 2 to 3 mg/kg/day for at least 6 months and often to 12 months) is the first-line systemic therapy, though up to 50% of patients still require a procedure eventually (P25, PM-30584062). Endoscopic CO2 or KTP laser ablation should be avoided in circumferential subglottic hemangiomas because of the high risk of subglottic stenosis (KJ Ch 35).\nDiscrepancy: Reported rates of subglottic involvement in beard-distribution IH differ between Q p11 (up to 20%) and KJ Ch 47 (60%); the primary series by Orlow et al. (J Pediatr 1997;131:643-6, PM-9386676) found 10 of 16 (63%) beard-distribution patients had symptomatic airway involvement, matching KJ. Regardless of the exact percentage, beard distribution mandates airway evaluation.\nPearl: Beard-distribution IH means look in the airway before intubating (expect left posterolateral subglottis), start propranolol, and never circumferentially laser the subglottis.',
-    explanationImage: 'images/oksat/congenital-neck-masses/subglottic-hemangioma.jpg',
+    explanationImage: 'images/oksat/congenital-neck-masses/subglottic-hemangioma.webp',
     explanationImageAlt:
       'Two endoscopic subglottic views labeled A and B: A shows a rounded reddish-pink submucosal mass narrowing the subglottic lumen before treatment; B shows a widely patent subglottic airway with marked regression of the mass after propranolol therapy',
     concepts: ['infantile-hemangioma'],
@@ -927,7 +927,7 @@ const ITEMS = [
     brief: 'Cervical thymic cysts arise from the third branchial pouch along the thymopharyngeal duct (angle of mandible to thoracic inlet, adjacent to the carotid sheath) and require complete surgical excision.',
     detailed:
       'The thymus derives from the inferior portion of the third pharyngeal pouch and descends along the thymopharyngeal duct from the angle of the mandible to the thoracic inlet, running adjacent to the carotid sheath (P23, Q p9). Failure of this duct to obliterate produces a cervical thymic cyst; two-thirds present in the first decade of life, and complete surgical excision is required (Q p9).\nBy contrast, cervical bronchogenic cysts arise from anomalous foregut development, occur near the suprasternal notch or lower neck with possible mediastinal extension, and can present with dyspnea, dysphagia, or abscess (Q p9).\nPearl: Angle of mandible to thoracic inlet along the carotid sheath is a third-pouch thymic cyst (complete excision); suprasternal notch or lower neck with mediastinal reach is a foregut bronchogenic cyst.',
-    explanationImage: 'images/oksat/congenital-neck-masses/pouch-migration.png',
+    explanationImage: 'images/oksat/congenital-neck-masses/pouch-migration.webp',
     explanationImageAlt:
       'Color-coded embryologic sequence from mid-6th week to 6 weeks, 7 weeks, and final position showing the migration of parathyroid III (red), parathyroid IV (blue), ultimobranchial body (orange), thymus (purple), and thyroid (black) along the pharynx and trachea into the lower neck and mediastinum',
     concepts: ['thymic-bronchogenic-ranula'],
@@ -1018,7 +1018,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'The spinal accessory nerve separates IIa (anterior) from IIb (posterior); CN XI is the key structure to identify and protect, with IIb dissection riskier.',
     detailed: 'Level II (upper jugular) runs from skull base to the hyoid, bounded laterally by the SCM and medially toward the carotid/hyoglossus, with the posterior belly of digastric superiorly. The spinal accessory nerve (CN XI) divides IIa (anteromedial to the nerve) from IIb (posterolateral, behind the nerve) — IIb sits in the nerve\'s descending path and is higher-risk. Other structures in/near the field: internal jugular vein (lateral, drains the chain, with the facial vein entering superiorly), vagus within the carotid sheath, common/internal carotid medially, and hypoglossal (CN XII) crossing anterior to the ICA. Identify CN XI early before nodal dissection.',
-    explanationImage: 'images/oksat/congenital-neck-masses/neck-levels.png',
+    explanationImage: 'images/oksat/congenital-neck-masses/neck-levels.webp',
     explanationImageAlt:
       'Lateral neck line drawing with cervical lymph node levels labeled IA, IB, IIA, IIB, III, IV, VA, VB, VI, and VII relative to the mandible, sternocleidomastoid, digastric, omohyoid, and clavicle, with a dashed line separating IIA and IIB',
     concepts: ['level-ii-anatomy'],
@@ -1214,7 +1214,7 @@ const ITEMS = [
     brief: 'Neck ultrasound is the best initial imaging study for a suspected pediatric thyroglossal duct cyst, delineating the cyst, hyoid relationship, and normal orthotopic thyroid gland.',
     detailed:
       'Ultrasonography is the preferred initial imaging modality for pediatric neck masses because it is low cost, avoids ionizing radiation, and requires no sedation (P23). For a suspected thyroglossal duct cyst, ultrasound specifically establishes three preoperative essentials: cyst character (thin walls and septations vs thick infected walls), relationship to the hyoid bone, and presence of a normal orthotopic thyroid gland (Q p4).\nRoutine preoperative thyroid function tests or nuclear medicine scans are no longer needed once ultrasound confirms a normal thyroid gland (P23). CT carries unnecessary radiation (Q p2), and MRI often requires sedation in young children (P23).\nPearl: Every suspected pediatric thyroglossal duct cyst starts with neck ultrasound—confirm cyst character, hyoid proximity, and a normal thyroid in its normal bed.',
-    explanationImage: 'images/oksat/congenital-neck-masses/tgdc-ultrasound.jpg',
+    explanationImage: 'images/oksat/congenital-neck-masses/tgdc-ultrasound.webp',
     explanationImageAlt:
       'Grayscale neck ultrasound showing a well-circumscribed anechoic midline cystic lesion with a thin internal linear septation indicated by a short white arrow and a deeper echogenic wall border indicated by a longer white arrow',
     concepts: ['case-midline-mass-thyroid', 'tgdc-dx', 'imaging-choice'],
@@ -1235,7 +1235,7 @@ const ITEMS = [
     brief: 'When no orthotopic thyroid is seen on ultrasound, withhold excision (ectopic thyroid is the sole thyroid in ~75% of cases), confirm function with a Tc-99m scan, and observe if asymptomatic and euthyroid.',
     detailed:
       'Ectopic thyroid tissue shows a 4:1 female-to-male predominance, occurs in 1:3,000 to 1:10,000 individuals, and represents the only functional thyroid tissue in approximately 75% of cases (Q p9). Excising a midline mass that contains the patient\'s sole functioning thyroid tissue causes permanent hypothyroidism and is therefore contraindicated (Q p4, V-Thyroglossal duct cyst - QA, V-Sistrunk procedure).\nA technetium-99m sodium thyroid scan determines whether the ectopic mass is the sole functioning thyroid tissue (Q p10). Asymptomatic, euthyroid patients require no treatment beyond surveillance; thyroid hormone replacement may slowly shrink a symptomatic mass, and radioiodine ablation is avoided in children (Q p10).\nPearl: Empty thyroid bed on ultrasound means stop the knife—obtain a Tc-99m scan, observe if euthyroid and asymptomatic, and avoid radioiodine in children.',
-    explanationImage: 'images/oksat/congenital-neck-masses/thyroid-descent.png',
+    explanationImage: 'images/oksat/congenital-neck-masses/thyroid-descent.webp',
     explanationImageAlt:
       'Midsagittal line drawing of a child\'s head and neck showing the path of the thyroglossal duct from the tongue and foramen cecum past the hyoid bone and thyroid cartilage to the thyroid gland, with dashed circles marking lingual thyroid and two accessory thyroid sites',
     concepts: ['case-midline-mass-thyroid', 'ectopic-thyroid'],

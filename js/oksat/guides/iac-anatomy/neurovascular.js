@@ -29,7 +29,7 @@ window.__OKSAT_CHAPTER = {
                 { t: 'p', x: 'In the canal, the cochlear division runs anteroinferiorly beneath the facial nerve, while the vestibular nerves lie in the posterior half. [[src|K31]] In retrosigmoid surgery the facial nerve is found more anteriorly along the brainstem, and the courses vary. [[src|HCA5 p65]]' },
                 {
                     t: 'figure',
-                    src: 'images/oksat/iac-anatomy/stanford-fig-3.jpg',
+                    src: 'images/oksat/iac-anatomy/stanford-fig-3.webp',
                     alt: 'Retrosigmoid illustration of the right cerebellopontine angle showing the retracted cerebellum, brainstem, cranial nerves V and VII through XI, sigmoid sinus, jugular bulb, endolymphatic sac, vestibular aqueduct, semicircular canals, cochlea and petrous apex.',
                     cap: "CPA through a retrosigmoid view. Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission.",
                 },
@@ -156,7 +156,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/iac-anatomy/stanford-fig-4.jpg',
+                    src: 'images/oksat/iac-anatomy/stanford-fig-4.webp',
                     alt: 'Retrosigmoid surgical illustration of the right cerebellopontine angle showing the cerebellar retractor, cranial nerves, sigmoid sinus, labyrinth, and an arterial loop entering the porus with a branch coursing toward the inner ear.',
                     cap: "CPA arteries, AICA loop and internal auditory artery. Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas's educational permission.",
                 },

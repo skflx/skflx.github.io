@@ -238,7 +238,7 @@ window.__OKSAT_CHAPTER = {
                 },
                 {
                     t: 'figure',
-                    src: 'images/oksat/iac-anatomy/stanford-fig-8.jpg',
+                    src: 'images/oksat/iac-anatomy/stanford-fig-8.webp',
                     alt: 'Coronal illustration of the right ear and temporal bone showing the eighth cranial nerve inside the internal auditory canal divided by the transverse crest (TC), with the cochlea, semicircular canals, jugular bulb, carotid artery, petrous apex, and brainstem labelled.',
                     cap: 'Coronal view of the temporal bone showing CN VIII and the transverse crest in the internal auditory canal. Stanford Skull Base Surgery Atlas, © RK Jackler; used with the atlas\'s educational permission.',
                 },
