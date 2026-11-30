@@ -122,11 +122,10 @@ pass in `AGENTS.md`.
 
 ## 7. Escalate to the owner: do NOT decide these yourself
 
-- Any claim about medical correctness in module, figure or archive content. Figures with invented
+- Any claim about medical correctness in module or figure content. Figures with invented
   shapes or data say "schematic" in the caption.
 - Adding a subspecialty (a new hue) or changing `OKSAT_SUBSPECIALTIES`.
 - Changing Leitner scheduling semantics (`LEITNER_INTERVALS`, box math).
-- Deleting or rewriting anything under `archive/`: it is kept content.
 - Adding an API-key field, or any new third-party or network dependency (CDN, font service, analytics).
 - Loosening a page's Content-Security-Policy (`docs/security.md`).
 - Changing the device or measurements in `js/diagrams/cochlea.js`: the owner's own cochlea and implant.

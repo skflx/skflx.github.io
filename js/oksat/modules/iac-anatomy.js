@@ -3,7 +3,7 @@
    OKSAT · Neurotology Module
    ================================================================= */
 /* Companion question module of the Interactive learning guide
-   `iac-anatomy` (plan plans/2026-11-23-iac-anatomy-guide.md). Concept
+   `iac-anatomy`. Concept
    keys match the guide's section ids, so every drill row resolves one
    to one. Items are appended by chapter (new ids, never renumbered).
 
