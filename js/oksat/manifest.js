@@ -82,6 +82,18 @@ window.OKSAT_MANIFEST = [
     v: '7f9bdc84',
   },
   {
+    slug: 'pediatric-osa',
+    title: 'Pediatric Obstructive Sleep Apnea',
+    kicker: 'Self-Assessment · Pediatric Otolaryngology',
+    subspecialty: 'pediatrics',
+    count: 69,
+    accent: '#5E7A4A',
+    draft: true,
+    desc: 'The SDB spectrum, high-risk children, pediatric PSG and when to order it, CHAT and adenotonsillectomy outcomes, perioperative safety, persistent OSA, the adult contrast, and three synthesis cases.',
+    data: 'js/oksat/modules/pediatric-osa.js',
+    v: 'b09775b7',
+  },
+  {
     slug: 'vestibular-schwannoma',
     title: 'Vestibular Schwannoma',
     kicker: 'Neurotology Module',
