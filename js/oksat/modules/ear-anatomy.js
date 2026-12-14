@@ -947,7 +947,9 @@ const ITEMS = [
     ],
     correct: 'a',
     brief: 'A blocked isthmus and a complete tensor fold together cut the attic off from the tube.',
-    detailed: 'Laryngoscope 2013: the isthmus was blocked in 98 of 102 ears with attic cholesteatoma or severe pars flaccida retraction, against 3 of 50 controls; a complete tensor fold was found in 99 of 102, against 9 of 46 controls. The earlier 2010 series (eight patients with normal tubal function) named the combination selective epitympanic dysventilation.\nApplication: a normal tympanogram does not clear the attic; its pressure depends on the isthmus.',
+    detailed: 'Laryngoscope 2013: the isthmus was blocked in 98 of 102 ears with attic cholesteatoma or severe pars flaccida retraction, against 3 of 50 controls; a complete tensor fold was found in 99 of 102, against 9 of 46 controls. The earlier 2010 series (eight patients with normal tubal function) named the combination selective epitympanic dysventilation.\nAnatomy: the tensor fold is the mucosal fold that runs from the tensor tympani tendon and cochleariform process to the anterior attic wall. It floors the supratubal recess, with the protympanum and tubal orifice below it, and it is part of the tympanic diaphragm. Cummings Review puts the cochleariform process below and the cog above as the posterior boundary of the recess. A complete fold seals the anterior attic off from the protympanum, so air reaches the anterior attic only through the isthmus.\nApplication: a normal tympanogram does not clear the attic; its pressure depends on the isthmus.',
+    explanationImage: 'images/oksat/ear-anatomy/diaphragm-blocked-complete.svg',
+    explanationImageAlt: 'Right tympanic diaphragm laid flat on the axial plane, seen from below, anterior up: the tensor fold complete in front of the malleus head, both isthmi blocked, and the attic retraction pocket marked. Schematic.',
     concepts: ['sp-isthmus'],
 },
 {
@@ -973,6 +975,8 @@ const ITEMS = [
     correct: 'c',
     brief: 'With the fold gone the anterior attic no longer depends on the isthmus alone.',
     detailed: 'Clujul Medical 2013: when the tensor fold is complete the only ventilation pathway to the anterior epitympanic space is through the isthmus, whereas its absence creates an efficient additional route from the tube to the epitympanum; the authors argue that surgery should restore attic and mastoid ventilation by removing the fold and restoring the isthmus.\nSupport: Laryngoscope 2010 reasoned that an open isthmus or an incomplete tensor fold may be necessary for ventilation of the attic.',
+    explanationImage: 'images/oksat/ear-anatomy/diaphragm-open-gap.svg',
+    explanationImageAlt: 'Right tympanic diaphragm laid flat on the axial plane, seen from below, anterior up: both isthmi open and a gap in the tensor fold, giving the attic two routes to the tube. Schematic.',
     concepts: ['sp-isthmus'],
 },
 {
