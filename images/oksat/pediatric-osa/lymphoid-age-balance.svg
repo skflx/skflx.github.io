@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 790" width="1100" height="790" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>Why pediatric OSA peaks twice, and why big tonsils are not the whole story (schematic)</title>
+<desc>Top: schematic curves against age from birth to 18 years. Lymphoid tissue of the Waldeyer ring enlarges between 2 and 8 years and is largest relative to the airway between 3 and 6 years. OSA prevalence peaks at 2 to 6 years and again in adolescence, with the adult body habitus and craniofacial structure. Bottom: a balance. Anatomic load (tonsils and adenoid, obesity, craniofacial narrowing such as micrognathia or midface hypoplasia, laryngomalacia) on one side; neuromotor compensation (pharyngeal dilator tone) on the other. In REM sleep tone falls and the beam tips toward collapse. Hypotonia in Down syndrome, cerebral palsy and neuromuscular disease weakens compensation.</desc>
+<rect width="1100" height="790" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" font-weight="bold">Two peaks, one balance</text>
+<text x="28" y="60" font-size="13.5" fill="#5f5a52">Schematic: curve shapes are illustrative, not data. Ages and mechanism from Cummings Pediatric Ch. 3.</text>
+<rect x="213.3" y="80" width="310.0" height="280" fill="#2F5D8A" fill-opacity=".06"/>
+<rect x="265.0" y="80" width="155.0" height="280" fill="#2F5D8A" fill-opacity=".12"/>
+<text x="342.5" y="96" font-size="12" text-anchor="middle" fill="#2F5D8A" font-weight="bold">3 to 6 y: largest</text>
+<text x="342.5" y="111" font-size="12" text-anchor="middle" fill="#2F5D8A">relative to airway</text>
+<text x="502.7" y="96" font-size="11.5" text-anchor="end" fill="#5f5a52">2 to 8 y: enlarging</text>
+<line x1="110" y1="360" x2="1040" y2="360" stroke="#5f5a52"/>
+<line x1="110" y1="360" x2="110" y2="80" stroke="#5f5a52"/>
+<line x1="110.0" y1="360" x2="110.0" y2="366" stroke="#5f5a52"/>
+<text x="110.0" y="381" font-size="12" text-anchor="middle" fill="#5f5a52">0</text>
+<line x1="213.3" y1="360" x2="213.3" y2="366" stroke="#5f5a52"/>
+<text x="213.3" y="381" font-size="12" text-anchor="middle" fill="#5f5a52">2</text>
+<line x1="316.7" y1="360" x2="316.7" y2="366" stroke="#5f5a52"/>
+<text x="316.7" y="381" font-size="12" text-anchor="middle" fill="#5f5a52">4</text>
+<line x1="420.0" y1="360" x2="420.0" y2="366" stroke="#5f5a52"/>
+<text x="420.0" y="381" font-size="12" text-anchor="middle" fill="#5f5a52">6</text>
+<line x1="523.3" y1="360" x2="523.3" y2="366" stroke="#5f5a52"/>
+<text x="523.3" y="381" font-size="12" text-anchor="middle" fill="#5f5a52">8</text>
+<line x1="626.7" y1="360" x2="626.7" y2="366" stroke="#5f5a52"/>
+<text x="626.7" y="381" font-size="12" text-anchor="middle" fill="#5f5a52">10</text>
+<line x1="730.0" y1="360" x2="730.0" y2="366" stroke="#5f5a52"/>
+<text x="730.0" y="381" font-size="12" text-anchor="middle" fill="#5f5a52">12</text>
+<line x1="833.3" y1="360" x2="833.3" y2="366" stroke="#5f5a52"/>
+<text x="833.3" y="381" font-size="12" text-anchor="middle" fill="#5f5a52">14</text>
+<line x1="936.7" y1="360" x2="936.7" y2="366" stroke="#5f5a52"/>
+<text x="936.7" y="381" font-size="12" text-anchor="middle" fill="#5f5a52">16</text>
+<line x1="1040.0" y1="360" x2="1040.0" y2="366" stroke="#5f5a52"/>
+<text x="1040.0" y="381" font-size="12" text-anchor="middle" fill="#5f5a52">18</text>
+<text x="575.0" y="402" font-size="12.5" text-anchor="middle" fill="#5f5a52">age (years)</text>
+<text x="96" y="235.0" font-size="12.5" text-anchor="middle" fill="#5f5a52" transform="rotate(-90 96 235.0)">relative size or prevalence</text>
+<path d="M110.0,339.8 L115.2,339.8 L120.3,339.7 L125.5,339.5 L130.7,339.3 L135.8,338.9 L141.0,338.4 L146.2,337.7 L151.3,336.7 L156.5,335.3 L161.7,333.3 L166.8,330.7 L172.0,327.2 L177.2,322.8 L182.3,317.3 L187.5,310.7 L192.7,303.1 L197.8,294.6 L203.0,285.6 L208.2,276.2 L213.3,266.8 L218.5,257.5 L223.7,248.4 L228.8,239.7 L234.0,231.4 L239.2,223.5 L244.3,215.9 L249.5,208.7 L254.7,201.8 L259.8,195.2 L265.0,188.9 L270.2,182.9 L275.3,177.2 L280.5,171.8 L285.7,166.7 L290.8,161.9 L296.0,157.4 L301.2,153.3 L306.3,149.6 L311.5,146.3 L316.7,143.3 L321.8,140.8 L327.0,138.8 L332.2,137.1 L337.3,136.0 L342.5,135.3 L347.7,135.0 L352.8,135.3 L358.0,135.9 L363.2,137.1 L368.3,138.7 L373.5,140.7 L378.7,143.2 L383.8,146.1 L389.0,149.4 L394.2,153.0 L399.3,157.0 L404.5,161.3 L409.7,165.9 L414.8,170.7 L420.0,175.8 L425.2,181.2 L430.3,186.6 L435.5,192.3 L440.7,198.0 L445.8,203.9 L451.0,209.7 L456.2,215.7 L461.3,221.6 L466.5,227.5 L471.7,233.3 L476.8,239.1 L482.0,244.7 L487.2,250.3 L492.3,255.7 L497.5,261.0 L502.7,266.1 L507.8,271.0 L513.0,275.8 L518.2,280.4 L523.3,284.7 L528.5,288.9 L533.7,292.8 L538.8,296.6 L544.0,300.1 L549.2,303.5 L554.3,306.6 L559.5,309.5 L564.7,312.3 L569.8,314.8 L575.0,317.2 L580.2,319.4 L585.3,321.4 L590.5,323.2 L595.7,325.0 L600.8,326.5 L606.0,328.0 L611.2,329.3 L616.3,330.4 L621.5,331.5 L626.7,332.5 L631.8,333.4 L637.0,334.1 L642.2,334.8 L647.3,335.5 L652.5,336.0 L657.7,336.5 L662.8,337.0 L668.0,337.4 L673.2,337.7 L678.3,338.0 L683.5,338.3 L688.7,338.5 L693.8,338.7 L699.0,338.9 L704.2,339.1 L709.3,339.2 L714.5,339.3 L719.7,339.4 L724.8,339.5 L730.0,339.6 L735.2,339.7 L740.3,339.7 L745.5,339.8 L750.7,339.8 L755.8,339.8 L761.0,339.9 L766.2,339.9 L771.3,339.9 L776.5,339.9 L781.7,339.9 L786.8,339.9 L792.0,340.0 L797.2,340.0 L802.3,340.0 L807.5,340.0 L812.7,340.0 L817.8,340.0 L823.0,340.0 L828.2,340.0 L833.3,340.0 L838.5,340.0 L843.7,340.0 L848.8,340.0 L854.0,340.0 L859.2,340.0 L864.3,340.0 L869.5,340.0 L874.7,340.0 L879.8,340.0 L885.0,340.0 L890.2,340.0 L895.3,340.0 L900.5,340.0 L905.7,340.0 L910.8,340.0 L916.0,340.0 L921.2,340.0 L926.3,340.0 L931.5,340.0 L936.7,340.0 L941.8,340.0 L947.0,340.0 L952.2,340.0 L957.3,340.0 L962.5,340.0 L967.7,340.0 L972.8,340.0 L978.0,340.0 L983.2,340.0 L988.3,340.0 L993.5,340.0 L998.7,340.0 L1003.8,340.0 L1009.0,340.0 L1014.2,340.0 L1019.3,340.0 L1024.5,340.0 L1029.7,340.0 L1034.8,340.0 L1040.0,340.0" fill="none" stroke="#2F5D8A" stroke-width="3.2"/>
+<path d="M110.0,334.1 L115.2,332.8 L120.3,331.4 L125.5,329.8 L130.7,328.1 L135.8,326.2 L141.0,324.2 L146.2,322.1 L151.3,319.8 L156.5,317.3 L161.7,314.7 L166.8,312.0 L172.0,309.1 L177.2,306.0 L182.3,302.8 L187.5,299.5 L192.7,296.0 L197.8,292.4 L203.0,288.7 L208.2,284.9 L213.3,281.1 L218.5,277.1 L223.7,273.2 L228.8,269.2 L234.0,265.2 L239.2,261.2 L244.3,257.3 L249.5,253.5 L254.7,249.7 L259.8,246.1 L265.0,242.6 L270.2,239.3 L275.3,236.2 L280.5,233.3 L285.7,230.6 L290.8,228.2 L296.0,226.1 L301.2,224.3 L306.3,222.7 L311.5,221.5 L316.7,220.7 L321.8,220.2 L327.0,220.0 L332.2,220.2 L337.3,220.7 L342.5,221.5 L347.7,222.7 L352.8,224.2 L358.0,226.1 L363.2,228.2 L368.3,230.6 L373.5,233.3 L378.7,236.2 L383.8,239.3 L389.0,242.6 L394.2,246.1 L399.3,249.7 L404.5,253.4 L409.7,257.3 L414.8,261.2 L420.0,265.2 L425.2,269.1 L430.3,273.1 L435.5,277.1 L440.7,281.0 L445.8,284.9 L451.0,288.6 L456.2,292.3 L461.3,295.9 L466.5,299.4 L471.7,302.7 L476.8,305.9 L482.0,308.9 L487.2,311.8 L492.3,314.6 L497.5,317.2 L502.7,319.6 L507.8,321.9 L513.0,324.0 L518.2,326.0 L523.3,327.8 L528.5,329.4 L533.7,331.0 L538.8,332.4 L544.0,333.7 L549.2,334.8 L554.3,335.8 L559.5,336.8 L564.7,337.6 L569.8,338.3 L575.0,338.9 L580.2,339.5 L585.3,339.9 L590.5,340.3 L595.7,340.6 L600.8,340.9 L606.0,341.0 L611.2,341.1 L616.3,341.2 L621.5,341.2 L626.7,341.1 L631.8,341.0 L637.0,340.8 L642.2,340.5 L647.3,340.2 L652.5,339.9 L657.7,339.4 L662.8,338.9 L668.0,338.4 L673.2,337.7 L678.3,337.0 L683.5,336.3 L688.7,335.4 L693.8,334.4 L699.0,333.4 L704.2,332.2 L709.3,331.0 L714.5,329.6 L719.7,328.2 L724.8,326.6 L730.0,324.9 L735.2,323.2 L740.3,321.3 L745.5,319.2 L750.7,317.1 L755.8,314.9 L761.0,312.6 L766.2,310.2 L771.3,307.8 L776.5,305.3 L781.7,302.7 L786.8,300.1 L792.0,297.5 L797.2,294.9 L802.3,292.3 L807.5,289.7 L812.7,287.2 L817.8,284.8 L823.0,282.4 L828.2,280.1 L833.3,277.9 L838.5,275.7 L843.7,273.7 L848.8,271.8 L854.0,270.0 L859.2,268.3 L864.3,266.8 L869.5,265.3 L874.7,263.9 L879.8,262.7 L885.0,261.5 L890.2,260.5 L895.3,259.5 L900.5,258.6 L905.7,257.8 L910.8,257.0 L916.0,256.3 L921.2,255.7 L926.3,255.1 L931.5,254.6 L936.7,254.2 L941.8,253.8 L947.0,253.4 L952.2,253.0 L957.3,252.7 L962.5,252.5 L967.7,252.2 L972.8,252.0 L978.0,251.8 L983.2,251.6 L988.3,251.4 L993.5,251.3 L998.7,251.2 L1003.8,251.0 L1009.0,250.9 L1014.2,250.8 L1019.3,250.7 L1024.5,250.7 L1029.7,250.6 L1034.8,250.5 L1040.0,250.5" fill="none" stroke="#8C2F22" stroke-width="3" stroke-dasharray="9 5"/>
+<line x1="585.3333333333333" y1="124" x2="637.0" y2="124" stroke="#2F5D8A" stroke-width="3.2"/><text x="647.3333333333334" y="128" font-size="13">Waldeyer ring (tonsils, adenoid, lingual tonsil) relative to airway</text>
+<line x1="585.3333333333333" y1="146" x2="637.0" y2="146" stroke="#8C2F22" stroke-width="3" stroke-dasharray="9 5"/><text x="647.3333333333334" y="150" font-size="13">OSA prevalence</text>
+<circle cx="327.0" cy="220.0" r="5" fill="#8C2F22"/>
+<text x="327.0" y="255.0" font-size="12.5" font-weight="bold" fill="#8C2F22" text-anchor="middle">peak 1: 2 to 6 y</text>
+<circle cx="962.5" cy="252.5" r="5" fill="#8C2F22"/>
+<rect x="709.3" y="168" width="338.7" height="58" rx="5" fill="#ffffff" stroke="#e3ddd1"/>
+<text x="719.3" y="188" font-size="12.5" font-weight="bold" fill="#8C2F22">peak 2: adolescence</text>
+<text x="719.3" y="204" font-size="12" fill="#5f5a52">adult body habitus and craniofacial</text>
+<text x="719.3" y="219" font-size="12" fill="#5f5a52">structure; weight matters more with age</text>
+<rect x="110" y="416" width="930" height="34" rx="5" fill="#F7F5F0" stroke="#d9d3c6"/>
+<text x="126" y="438" font-size="13.5"><tspan font-weight="bold">Preschooler:</tspan> look at the tonsils first.   <tspan font-weight="bold">Teenager:</tspan> ask about weight first.   Boys 50 to 100% more often; Black children 3.5 times.</text>
+<text x="28" y="505" font-size="15" font-weight="bold">Large tonsils and adenoids alone do not cause SDB: collapse = load that outweighs compensation</text>
+<path d="M550,589 L516,649 L584,649 Z" fill="#d9d3c6" stroke="#a39a89"/>
+<line x1="220" y1="621" x2="880" y2="549" stroke="#1d1d1b" stroke-width="6" stroke-linecap="round"/>
+<circle cx="550" cy="585" r="6" fill="#1d1d1b"/>
+<line x1="220" y1="621" x2="220" y2="635" stroke="#1d1d1b" stroke-width="2"/>
+<rect x="65.0" y="635" width="310" height="112" rx="6" fill="#FBF1E8" stroke="#C2621D" stroke-width="1.6"/>
+<text x="79.0" y="657" font-size="14" font-weight="bold" fill="#C2621D">Anatomic load (heavier)</text>
+<text x="79.0" y="678" font-size="12.5">tonsils and adenoid (largest 3 to 6 y)</text>
+<text x="79.0" y="696" font-size="12.5">obesity</text>
+<text x="79.0" y="714" font-size="12.5">micrognathia, midface hypoplasia</text>
+<text x="79.0" y="732" font-size="12.5">laryngomalacia, macroglossia</text>
+<line x1="880" y1="549" x2="880" y2="563" stroke="#1d1d1b" stroke-width="2"/>
+<rect x="725.0" y="563" width="310" height="112" rx="6" fill="#EEF3F8" stroke="#2F5D8A" stroke-width="1.6"/>
+<text x="739.0" y="585" font-size="14" font-weight="bold" fill="#2F5D8A">Neuromotor compensation</text>
+<text x="739.0" y="606" font-size="12.5">pharyngeal dilator tone</text>
+<text x="739.0" y="624" font-size="12.5">falls in REM sleep: events cluster there</text>
+<text x="739.0" y="642" font-size="12.5">weak in hypotonia: Down syndrome,</text>
+<text x="739.0" y="660" font-size="12.5">cerebral palsy, neuromuscular disease</text>
+<text x="550" y="673" font-size="12.5" text-anchor="middle" fill="#5f5a52">REM sleep: tone falls and the beam</text>
+<text x="550" y="690" font-size="12.5" text-anchor="middle" fill="#5f5a52">tips; symptoms can be absent much of the night</text>
+<text x="28" y="768" font-size="11.5" fill="#5f5a52">Snoring about 8% of children; OSA 1 to 4%. Tonsil size correlates poorly with AHI because compensation varies.</text>
+</svg>

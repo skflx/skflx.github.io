@@ -10,6 +10,7 @@
 // notes (V-*, unvetted).
 // Discrepancy policy: highest-ranked source is keyed; conflicts are noted
 // under Discrepancy: or Caveat: and contested thresholds are not tested.
+// Figures: purpose-drawn schematic SVGs in images/oksat/pediatric-osa/.
 // Schema: { meta, DOMAINS, CONCEPTS, ITEMS }
 // ─────────────────────────────────────────────────────────────────────
 
@@ -26,6 +27,7 @@ const meta = {
     'Tonsillectomy and Adenoidectomy Operative Review (anatomy, grading, technique) [TA]',
     'Mitchell RB et al. Clinical Practice Guideline: Tonsillectomy in Children (Update), Executive Summary. Otolaryngol Head Neck Surg 2019;160:187-205 (PMID 30921525) [PM-30921525]',
     'Marcus CL et al. A randomized trial of adenotonsillectomy for childhood sleep apnea (CHAT). N Engl J Med 2013;368:2366-2376 (PMID 23692173) [PM-23692173]',
+    'Miller and Kim, OHSU pediatric otolaryngology teaching notes (intracapsular tonsillectomy, regrowth and revision) [MK]',
     'Owner sk.oto vault notes (pediatric PSG criteria, admission criteria, McGill oximetry, first-line T&A; unvetted) [V-*]',
   ],
 };
@@ -107,6 +109,8 @@ const ITEMS = [
   },
   {
     id: 'q2',
+    explanationImage: 'images/oksat/pediatric-osa/lymphoid-age-balance.svg',
+    explanationImageAlt: 'Waldeyer ring size and OSA prevalence by age with two peaks, and a balance of anatomic load against neuromotor compensation.',
     section: 'Spectrum & Pathophysiology',
     type: 'mcq',
     stem: 'Why does the prevalence of pediatric obstructive sleep apnea peak at roughly 2 to 6 years of age?',
@@ -125,6 +129,8 @@ const ITEMS = [
   },
   {
     id: 'q3',
+    explanationImage: 'images/oksat/pediatric-osa/lymphoid-age-balance.svg',
+    explanationImageAlt: 'Waldeyer ring size and OSA prevalence by age with two peaks, and a balance of anatomic load against neuromotor compensation.',
     section: 'Spectrum & Pathophysiology',
     type: 'recall',
     stem: 'List the risk factors for obstructive sleep apnea in a child.',
@@ -137,6 +143,8 @@ const ITEMS = [
   },
   {
     id: 'q4',
+    explanationImage: 'images/oksat/pediatric-osa/lymphoid-age-balance.svg',
+    explanationImageAlt: 'Waldeyer ring size and OSA prevalence by age with two peaks, and a balance of anatomic load against neuromotor compensation.',
     section: 'Spectrum & Pathophysiology',
     type: 'mcq',
     stem: 'Tonsil size correlates poorly with apnea-hypopnea index in children. Which explanation is best supported?',
@@ -155,6 +163,8 @@ const ITEMS = [
   },
   {
     id: 'q5',
+    explanationImage: 'images/oksat/pediatric-osa/lymphoid-age-balance.svg',
+    explanationImageAlt: 'Waldeyer ring size and OSA prevalence by age with two peaks, and a balance of anatomic load against neuromotor compensation.',
     section: 'Spectrum & Pathophysiology',
     type: 'mcq',
     stem: 'In which sleep stage do obstructive events in children cluster, and why?',
@@ -308,6 +318,8 @@ const ITEMS = [
   },
   {
     id: 'q14',
+    explanationImage: 'images/oksat/pediatric-osa/psg-admission-pathway.svg',
+    explanationImageAlt: 'Pathway from snoring child to polysomnography, tonsillectomy and overnight admission under the 2019 AAO-HNS guideline, with AAP contrasts.',
     section: 'Presentation & High-Risk Groups',
     type: 'mcq',
     stem: 'The parents of a 3-year-old with Down syndrome report no snoring and no sleep problems. What is the recommended approach to screening for OSA?',
@@ -493,6 +505,8 @@ const ITEMS = [
   },
   {
     id: 'q25',
+    explanationImage: 'images/oksat/pediatric-osa/psg-thresholds.svg',
+    explanationImageAlt: 'Pediatric versus adult AHI severity bands, admission thresholds, and the two-breath versus 10-second apnea definition.',
     section: 'Polysomnography & Diagnosis',
     type: 'mcq',
     stem: 'How does the minimum duration of an obstructive apnea in pediatric polysomnography scoring differ from adult scoring?',
@@ -511,6 +525,8 @@ const ITEMS = [
   },
   {
     id: 'q26',
+    explanationImage: 'images/oksat/pediatric-osa/psg-thresholds.svg',
+    explanationImageAlt: 'Pediatric versus adult AHI severity bands, admission thresholds, and the two-breath versus 10-second apnea definition.',
     section: 'Polysomnography & Diagnosis',
     type: 'mcq',
     stem: 'A 6-year-old has an apnea-hypopnea index of 7 events per hour with an oxygen saturation nadir of 89%. How is this OSA classified by pediatric criteria?',
@@ -529,6 +545,8 @@ const ITEMS = [
   },
   {
     id: 'q27',
+    explanationImage: 'images/oksat/pediatric-osa/psg-thresholds.svg',
+    explanationImageAlt: 'Pediatric versus adult AHI severity bands, admission thresholds, and the two-breath versus 10-second apnea definition.',
     section: 'Polysomnography & Diagnosis',
     type: 'recall',
     stem: 'List the abnormal polysomnography values used to diagnose sleep-disordered breathing in a child.',
@@ -542,6 +560,8 @@ const ITEMS = [
   },
   {
     id: 'q28',
+    explanationImage: 'images/oksat/pediatric-osa/psg-admission-pathway.svg',
+    explanationImageAlt: 'Pathway from snoring child to polysomnography, tonsillectomy and overnight admission under the 2019 AAO-HNS guideline, with AAP contrasts.',
     section: 'Polysomnography & Diagnosis',
     type: 'recall',
     stem: 'Under the 2019 AAO-HNS tonsillectomy guideline, which children should have polysomnography before tonsillectomy for obstructive sleep-disordered breathing?',
@@ -555,6 +575,8 @@ const ITEMS = [
   },
   {
     id: 'q29',
+    explanationImage: 'images/oksat/pediatric-osa/psg-admission-pathway.svg',
+    explanationImageAlt: 'Pathway from snoring child to polysomnography, tonsillectomy and overnight admission under the 2019 AAO-HNS guideline, with AAP contrasts.',
     section: 'Polysomnography & Diagnosis',
     type: 'mcq',
     stem: 'An otherwise healthy 6-year-old has loud nightly snoring, witnessed apneas, and daytime hyperactivity, but the tonsils are 1+ and the adenoid is small on endoscopy. What is the next step?',
@@ -592,6 +614,8 @@ const ITEMS = [
 
   {
     id: 'q31',
+    explanationImage: 'images/oksat/pediatric-osa/chat-and-cure.svg',
+    explanationImageAlt: 'CHAT results: 79 versus 46 percent PSG normalization, no difference in the primary cognitive outcome, and cure rates by AHI cutoff.',
     section: 'Medical Therapy & T&A',
     type: 'mcq',
     stem: 'In the watchful-waiting arm of the Childhood Adenotonsillectomy Trial (CHAT), what happened to polysomnography over about 7 months?',
@@ -609,6 +633,8 @@ const ITEMS = [
   },
   {
     id: 'q32',
+    explanationImage: 'images/oksat/pediatric-osa/chat-and-cure.svg',
+    explanationImageAlt: 'CHAT results: 79 versus 46 percent PSG normalization, no difference in the primary cognitive outcome, and cure rates by AHI cutoff.',
     section: 'Medical Therapy & T&A',
     type: 'mcq',
     stem: 'What did CHAT show for its primary outcome, attention and executive function on neuropsychological testing (NEPSY)?',
@@ -627,6 +653,8 @@ const ITEMS = [
   },
   {
     id: 'q33',
+    explanationImage: 'images/oksat/pediatric-osa/chat-and-cure.svg',
+    explanationImageAlt: 'CHAT results: 79 versus 46 percent PSG normalization, no difference in the primary cognitive outcome, and cure rates by AHI cutoff.',
     section: 'Medical Therapy & T&A',
     type: 'mcq',
     stem: 'In CHAT, which group was least likely to normalize polysomnography after adenotonsillectomy?',
@@ -644,6 +672,8 @@ const ITEMS = [
   },
   {
     id: 'q34',
+    explanationImage: 'images/oksat/pediatric-osa/chat-and-cure.svg',
+    explanationImageAlt: 'CHAT results: 79 versus 46 percent PSG normalization, no difference in the primary cognitive outcome, and cure rates by AHI cutoff.',
     section: 'Medical Therapy & T&A',
     type: 'mcq',
     stem: 'A parent asks how often adenotonsillectomy cures OSA. Why do published cure rates range from under 30% to almost 80%?',
@@ -739,7 +769,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Leaving the capsule as a biologic dressing reduces pain, delayed bleeding, and dehydration readmissions at the cost of possible tonsil regrowth.',
     detailed:
-      'Powered intracapsular tonsillectomy and adenoidectomy (PITA) removes tonsil bulk with a microdebrider and preserves the capsule over the constrictors [CP3]. Studies and two meta-analyses show less pain, less analgesic use, and fewer delayed bleeds and dehydration readmissions, with more regrowth; one retrospective series of 559 found 6% regrowth and 0.1% completion tonsillectomy at a mean follow-up of only 6 months [CP3]. A Cochrane review found no difference in pain or recovery for coblation versus other techniques [CP3].\nDiscrepancy: regrowth figures vary by follow-up length; the companion ta-tubes module cites about 5 to 15%. The direction of the trade-off is tested, not the number.\nPearl: Intracapsular buys an easier recovery and accepts a small chance of doing it again.',
+      'Powered intracapsular tonsillectomy and adenoidectomy (PITA) removes tonsil bulk with a microdebrider and preserves the capsule over the constrictors [CP3]. Studies and two meta-analyses show less pain, less analgesic use, and fewer delayed bleeds and dehydration readmissions, with more regrowth; one retrospective series of 559 found 6% regrowth and 0.1% completion tonsillectomy at a mean follow-up of only 6 months [CP3]. A Cochrane review found no difference in pain or recovery for coblation versus other techniques [CP3].\nDiscrepancy: regrowth figures vary with follow-up length; local faculty notes give regrowth 3.8 to 6% and revision 0.4 to 1.39%, highest after surgery under age 2 [MK]. The direction of the trade-off is tested, not the number.\nPearl: Intracapsular buys an easier recovery and accepts a small chance of doing it again.',
     concepts: ['ta-technique'],
     skoto: ['Pediatrics/Extracapsular total tonsillectomy and intracapsular subtotal tonsillotomy differ in postoperative hemorrhage and recovery'],
   },
@@ -748,6 +778,8 @@ const ITEMS = [
 
   {
     id: 'q40',
+    explanationImage: 'images/oksat/pediatric-osa/psg-admission-pathway.svg',
+    explanationImageAlt: 'Pathway from snoring child to polysomnography, tonsillectomy and overnight admission under the 2019 AAO-HNS guideline, with AAP contrasts.',
     section: 'Perioperative Safety',
     type: 'mcq',
     stem: 'An otherwise healthy 5-year-old with OSA (AHI 12, nadir 86%) is scheduled for adenotonsillectomy. Per the 2019 AAO-HNS guideline, what disposition is indicated?',
@@ -766,6 +798,8 @@ const ITEMS = [
   },
   {
     id: 'q41',
+    explanationImage: 'images/oksat/pediatric-osa/psg-admission-pathway.svg',
+    explanationImageAlt: 'Pathway from snoring child to polysomnography, tonsillectomy and overnight admission under the 2019 AAO-HNS guideline, with AAP contrasts.',
     section: 'Perioperative Safety',
     type: 'recall',
     stem: 'List the risk factors that warrant overnight inpatient monitoring after adenotonsillectomy for OSA.',
@@ -915,6 +949,8 @@ const ITEMS = [
 
   {
     id: 'q50',
+    explanationImage: 'images/oksat/pediatric-osa/persistent-osa-sites.svg',
+    explanationImageAlt: 'Midsagittal child airway with eight numbered sites of persistent OSA after adenotonsillectomy and the site-directed procedure for each.',
     section: 'Persistent OSA & Adult Contrast',
     type: 'recall',
     stem: 'List the sites and causes of persistent obstructive sleep apnea after adenotonsillectomy.',
@@ -928,6 +964,8 @@ const ITEMS = [
   },
   {
     id: 'q51',
+    explanationImage: 'images/oksat/pediatric-osa/persistent-osa-sites.svg',
+    explanationImageAlt: 'Midsagittal child airway with eight numbered sites of persistent OSA after adenotonsillectomy and the site-directed procedure for each.',
     section: 'Persistent OSA & Adult Contrast',
     type: 'mcq',
     stem: 'DISE in a child with persistent OSA shows obstruction at the nasal cavity, tongue base, and supraglottis. Why is surgery in children usually staged rather than done at all levels in one operation, as in adults?',
@@ -946,6 +984,8 @@ const ITEMS = [
   },
   {
     id: 'q52',
+    explanationImage: 'images/oksat/pediatric-osa/persistent-osa-sites.svg',
+    explanationImageAlt: 'Midsagittal child airway with eight numbered sites of persistent OSA after adenotonsillectomy and the site-directed procedure for each.',
     section: 'Persistent OSA & Adult Contrast',
     type: 'mcq',
     stem: 'A 4-year-old with persistent OSA after adenotonsillectomy has sleep-state laryngomalacia on DISE and undergoes supraglottoplasty. Which outcome is realistic to quote?',
@@ -964,6 +1004,8 @@ const ITEMS = [
   },
   {
     id: 'q53',
+    explanationImage: 'images/oksat/pediatric-osa/persistent-osa-sites.svg',
+    explanationImageAlt: 'Midsagittal child airway with eight numbered sites of persistent OSA after adenotonsillectomy and the site-directed procedure for each.',
     section: 'Persistent OSA & Adult Contrast',
     type: 'mcq',
     stem: 'An overweight 10-year-old with persistent OSA after adenotonsillectomy has lingual tonsil hypertrophy on DISE. What success rate is reasonable to quote for lingual tonsillectomy?',
@@ -1104,6 +1146,8 @@ const ITEMS = [
 
   {
     id: 'q61',
+    explanationImage: 'images/oksat/pediatric-osa/psg-admission-pathway.svg',
+    explanationImageAlt: 'Pathway from snoring child to polysomnography, tonsillectomy and overnight admission under the 2019 AAO-HNS guideline, with AAP contrasts.',
     section: 'Synthesis Cases',
     type: 'mcq',
     stem: 'A 5-year-old girl with Down syndrome is seen for recurrent otitis media. Her parents deny snoring. Examination shows 2+ tonsils and macroglossia. What is the most appropriate step regarding sleep-disordered breathing?',
@@ -1138,6 +1182,8 @@ const ITEMS = [
   },
   {
     id: 'q63',
+    explanationImage: 'images/oksat/pediatric-osa/persistent-osa-sites.svg',
+    explanationImageAlt: 'Midsagittal child airway with eight numbered sites of persistent OSA after adenotonsillectomy and the site-directed procedure for each.',
     section: 'Synthesis Cases',
     type: 'mcq',
     stem: '(Same patient.) Three months after adenotonsillectomy she still snores and has witnessed pauses. The family asks to go straight to sleep endoscopy and tongue-base surgery. What comes first?',
@@ -1155,6 +1201,8 @@ const ITEMS = [
   },
   {
     id: 'q64',
+    explanationImage: 'images/oksat/pediatric-osa/psg-admission-pathway.svg',
+    explanationImageAlt: 'Pathway from snoring child to polysomnography, tonsillectomy and overnight admission under the 2019 AAO-HNS guideline, with AAP contrasts.',
     section: 'Synthesis Cases',
     type: 'mcq',
     stem: 'A healthy 22-month-old has loud nightly snoring, witnessed apneas, and 3+ tonsils. The family wants surgery soon. Before tonsillectomy, which step does the 2019 guideline call for?',
@@ -1172,6 +1220,8 @@ const ITEMS = [
   },
   {
     id: 'q65',
+    explanationImage: 'images/oksat/pediatric-osa/psg-admission-pathway.svg',
+    explanationImageAlt: 'Pathway from snoring child to polysomnography, tonsillectomy and overnight admission under the 2019 AAO-HNS guideline, with AAP contrasts.',
     section: 'Synthesis Cases',
     type: 'mcq',
     stem: '(Same patient.) PSG shows an AHI of 6 with a nadir of 89%, now at age 23 months. Adenotonsillectomy is scheduled. What disposition is indicated?',
@@ -1240,6 +1290,8 @@ const ITEMS = [
   },
   {
     id: 'q69',
+    explanationImage: 'images/oksat/pediatric-osa/persistent-osa-sites.svg',
+    explanationImageAlt: 'Midsagittal child airway with eight numbered sites of persistent OSA after adenotonsillectomy and the site-directed procedure for each.',
     section: 'Synthesis Cases',
     type: 'mcq',
     stem: '(Same patient.) Three months after adenotonsillectomy, PSG shows an AHI of 11. He has not lost weight. What is the most appropriate next treatment?',
