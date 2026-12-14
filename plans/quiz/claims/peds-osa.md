@@ -122,3 +122,18 @@ Tags: CP3 = Cummings Pediatric Otolaryngology 2021 Ch. 3 (Goldstein); CPG 2019 =
 - HGNS: six adolescents with Down syndrome, AHI fell 56 to 85%. | CP3 | p. 10 (chapter PDF)
 - Tracheotomy criteria; most remain dependent at 24 months. | CP3 | p. 10 (chapter PDF)
 - Turbinate reduction and revision adenoidectomy as the fix for those sites: standard practice, not stated in CP3. Owner to vet. | CP3 | p. 10 (chapter PDF)
+
+## Full-text additions, 2026-12-14 (guideline supporting text; q28, q40, q41, q63, new q70; guide 3.1)
+
+Tag: CPG 2019 FT = Mitchell RB et al., Clinical Practice Guideline: Tonsillectomy in Children (Update), Otolaryngol Head Neck Surg 2019;160(1S):S1–S42, PMID 30798778, full text. Paraphrased, not quoted.
+
+- KAS 5 (PSG list) and KAS 12 (admission) are Recommendations, not mandates. | CPG 2019 FT | Table 4
+- Obesity for KAS 5 = BMI at or above the 95th percentile for age and sex. | CPG 2019 FT | KAS 5 supporting text, p. S17
+- Age under 2 added: examination does not predict OSA; children under 14 kg have more respiratory complications. | CPG 2019 FT | KAS 5 supporting text, p. S17
+- Prudent to admit an obese child after tonsillectomy when no PSG was obtained. | CPG 2019 FT | KAS 5 supporting text, p. S17
+- KAS 12 names only age under 3 and severe OSA (AHI 10 or more, nadir below 80%, or both); two panel members dissented on the severe definition. | CPG 2019 FT | KAS 12, p. S26
+- Low threshold to observe: cardiac complications of OSA, Down syndrome, neuromuscular disorders, failure to thrive, craniofacial anomalies, current or recent respiratory infection; obese children (BMI over 95th percentile) without PSG; behavioral factors predicting poor intake or hard pain control. | CPG 2019 FT | KAS 12 supporting text, p. S26
+- Monitoring = continuous pulse oximetry with respiratory support available; PICU may be considered for AHI over 30, desaturation events, or known difficult airway. | CPG 2019 FT | KAS 12 supporting text, pp. S26–S27
+- Mild or moderate OSA does not rule out overnight monitoring after postoperative obstruction or desaturation. | CPG 2019 FT | p. S27
+- Low threshold for postoperative PSG in children at high risk of residual OSA. | CPG 2019 FT | KAS 8 supporting text, p. S22
+- Not in CPG 2019 or CP3 as admission criteria (vault note claims): sickle cell disease, BMI at or above 99th percentile, living more than 60 minutes away, McGill score 3 or 4. | CPG 2019 FT, CP3 | KAS 12; CP3 p. 8

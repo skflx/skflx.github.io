@@ -6,7 +6,8 @@
 // sleep apnea teaching notes (LAM, adult OSA), Tonsillectomy and
 // Adenoidectomy Operative Review (TA), all from the owner's study-guide
 // Drive folder; PubMed checks outside that folder (PM-30921525, the 2019
-// AAO-HNS tonsillectomy guideline update; PM-23692173, CHAT); owner vault
+// AAO-HNS tonsillectomy guideline update executive summary; PM-30798778,
+// its full text; PM-23692173, CHAT); owner vault
 // notes (V-*, unvetted).
 // Discrepancy policy: highest-ranked source is keyed; conflicts are noted
 // under Discrepancy: or Caveat: and contested thresholds are not tested.
@@ -26,6 +27,7 @@ const meta = {
     'Dr. Lam, Diagnosis of sleep apnea teaching notes (Friedman staging, DISE and VOTE, AASM 2017 diagnostic guideline, endotypes; adult OSA) [LAM]',
     'Tonsillectomy and Adenoidectomy Operative Review (anatomy, grading, technique) [TA]',
     'Mitchell RB et al. Clinical Practice Guideline: Tonsillectomy in Children (Update), Executive Summary. Otolaryngol Head Neck Surg 2019;160:187-205 (PMID 30921525) [PM-30921525]',
+    'Mitchell RB et al. Clinical Practice Guideline: Tonsillectomy in Children (Update). Otolaryngol Head Neck Surg 2019;160(1S):S1-S42 (PMID 30798778), full text including supporting text for each statement [PM-30798778]',
     'Marcus CL et al. A randomized trial of adenotonsillectomy for childhood sleep apnea (CHAT). N Engl J Med 2013;368:2366-2376 (PMID 23692173) [PM-23692173]',
     'Miller and Kim, OHSU pediatric otolaryngology teaching notes (intracapsular tonsillectomy, regrowth and revision) [MK]',
     'Owner sk.oto vault notes (pediatric PSG criteria, admission criteria, McGill oximetry, first-line T&A; unvetted) [V-*]',
@@ -569,7 +571,7 @@ const ITEMS = [
       '• Age under 2 years\n• Obesity\n• Down syndrome\n• Craniofacial abnormalities\n• Neuromuscular disorders\n• Sickle cell disease\n• Mucopolysaccharidoses\n• Advocated also when the need for surgery is uncertain or tonsil size and reported severity are discordant',
     brief: 'Under 2, obesity, Down syndrome, craniofacial, neuromuscular, sickle cell, mucopolysaccharidoses; plus uncertain need or exam-history discordance.',
     detailed:
-      'The 2019 update recommends PSG before tonsillectomy for these groups and advocates it when the need for surgery is uncertain or when tonsil size and the reported severity of SDB disagree [PM-30921525]. It also recommends tonsillectomy for children with PSG-documented OSA and counseling that SDB may persist [PM-30921525].\nDiscrepancy: CP3 cites the 2011 guideline, which omits age under 2; the 2019 update is keyed here. The AAP (2012) and ATS take a broader position and recommend PSG for snoring children before surgery [CP3].\nPearl: The list is the high-risk admission list plus age under 2.',
+      'The 2019 update recommends PSG before tonsillectomy for these groups and advocates it when the need for surgery is uncertain or when tonsil size and the reported severity of SDB disagree [PM-30921525]. It also recommends tonsillectomy for children with PSG-documented OSA and counseling that SDB may persist [PM-30921525].\nDiscrepancy: CP3 cites the 2011 guideline, which omits age under 2; the 2019 update is keyed here. The AAP (2012) and ATS take a broader position and recommend PSG for snoring children before surgery [CP3].\nCaveat: the PSG statement is a Recommendation, not a mandate; obesity means BMI at or above the 95th percentile for age and sex. Age under 2 was added because examination does not predict OSA at that age and children under 14 kg have more respiratory complications [PM-30798778].\nPearl: Age under 2 plus six conditions: obesity, Down syndrome, craniofacial, neuromuscular, sickle cell, mucopolysaccharidoses.',
     concepts: ['psg-indications'],
     skoto: ['Pediatrics/High-risk pediatric criteria mandate overnight inpatient admission following adenotonsillectomy'],
   },
@@ -792,7 +794,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'The AAO-HNS recommends overnight inpatient monitoring for children under 3 or with severe OSA (AHI 10 or more, nadir below 80%, or both).',
     detailed:
-      'The 2019 guideline recommends overnight inpatient monitoring after tonsillectomy for children under 3 years and for those with severe OSA, defined as AHI of 10 or more, a nadir below 80%, or both [PM-30921525]. The AAP uses higher cutoffs: AHI of 24 or more, nadir below 80%, or peak end-tidal CO2 of 60 mm Hg or more [CP3].\nDiscrepancy: AAO-HNS and AAP admission thresholds differ; the AAO-HNS threshold is keyed. CP3 Box 3.2 grades an AHI of exactly 10 as moderate, yet it meets the AAO-HNS admission threshold.\nPearl: For admission, AHI 10 is the otolaryngology line; AAP draws it at 24.',
+      'The 2019 guideline recommends overnight inpatient monitoring after tonsillectomy for children under 3 years and for those with severe OSA, defined as AHI of 10 or more, a nadir below 80%, or both [PM-30921525]. The AAP uses higher cutoffs: AHI of 24 or more, nadir below 80%, or peak end-tidal CO2 of 60 mm Hg or more [CP3].\nDiscrepancy: AAO-HNS and AAP admission thresholds differ; the AAO-HNS threshold is keyed. CP3 Box 3.2 grades an AHI of exactly 10 as moderate, yet it meets the AAO-HNS admission threshold.\nCaveat: mild or moderate OSA on PSG does not rule out overnight monitoring when the child obstructs or desaturates after surgery [PM-30798778].\nPearl: For admission, AHI 10 is the otolaryngology line; AAP draws it at 24.',
     concepts: ['admission'],
     skoto: ['Pediatrics/High-risk pediatric criteria mandate overnight inpatient admission following adenotonsillectomy'],
   },
@@ -802,14 +804,33 @@ const ITEMS = [
     explanationImageAlt: 'Pathway from snoring child to polysomnography, tonsillectomy and overnight admission under the 2019 AAO-HNS guideline, with AAP contrasts.',
     section: 'Perioperative Safety',
     type: 'recall',
-    stem: 'List the risk factors that warrant overnight inpatient monitoring after adenotonsillectomy for OSA.',
+    stem: 'List the risk factors that warrant overnight inpatient monitoring after adenotonsillectomy for OSA, separating the 2019 guideline statement from its "low threshold" groups.',
     answer:
-      '• Age under 3 years\n• Severe OSA on PSG (AAO-HNS: AHI 10 or more or nadir below 80%; AAP: AHI 24 or more, nadir below 80%, or peak end-tidal CO2 60 or more)\n• Cardiac complications of OSA (pulmonary hypertension, cor pulmonale)\n• Craniofacial anomalies\n• Failure to thrive\n• Hypotonia or neuromuscular disease\n• Morbid obesity\n• Acute airway obstruction at presentation',
-    brief: 'Young age, severe PSG, cardiac complications, craniofacial or neuromuscular disease, failure to thrive, morbid obesity, and acute obstruction.',
+      'Guideline statement (KAS 12):\n• Age under 3 years\n• Severe OSA on PSG (AAO-HNS: AHI 10 or more, nadir below 80%, or both; AAP: AHI 24 or more, nadir below 80%, or peak end-tidal CO2 60 or more)\nLow threshold to observe (supporting text):\n• Cardiac complications of OSA (pulmonary hypertension, cor pulmonale)\n• Down syndrome, craniofacial anomalies, neuromuscular disease or hypotonia\n• Failure to thrive\n• Current or recent respiratory infection\n• Obesity (BMI over the 95th percentile) without a preoperative PSG\n• Behavioral factors predicting poor oral intake or hard pain control\n• Acute airway obstruction at presentation [CP3]',
+    brief: 'The statement itself is only age under 3 or severe OSA; cardiac, syndromic, neuromuscular, failure to thrive, recent infection, obesity without PSG, and poor intake are low-threshold groups.',
     detailed:
-      'Respiratory complications after adenotonsillectomy occur in 0 to 1.3% of unselected children but 16 to 27% of children with OSA [CP3]. High-risk children need inpatient cardiorespiratory monitoring, and narcotics should be avoided; they may need oxygen, steroids, a nasopharyngeal airway, CPAP or BiPAP, or intubation [CP3]. Residual obstruction is common on the first postoperative night [CP3]. The vault admission note also lists Down syndrome, sickle cell disease, and a McGill oximetry score of 3 or 4 [V-admission criteria].\nPearl: Removing the tonsils does not remove the risk on night one.',
+      'Respiratory complications after adenotonsillectomy occur in 0 to 1.3% of unselected children but 16 to 27% of children with OSA [CP3]. High-risk children need inpatient cardiorespiratory monitoring, and narcotics should be avoided; they may need oxygen, steroids, a nasopharyngeal airway, CPAP or BiPAP, or intubation [CP3]. Residual obstruction is common on the first postoperative night [CP3]. The 2019 statement covers only age under 3 and severe OSA; it asks for a low threshold to observe children with complicated histories and lists the other groups in its supporting text. PICU admission may be considered for very severe OSA (AHI over 30), desaturation events, or a known difficult airway; otherwise the requirement is continuous pulse oximetry with respiratory support available [PM-30798778].\nDiscrepancy: the vault admission notes call these criteria an AAO-HNS mandate and add sickle cell disease, BMI at or above the 99th percentile, living more than 60 minutes away, and a McGill score of 3 or 4. None of these is in the 2019 guideline or CP3 as an admission criterion; sickle cell disease is a PSG indication [V-admission criteria, PM-30798778, CP3].\nPearl: Two tiers: the statement (under 3, severe) and the low-threshold list.',
     concepts: ['admission'],
     skoto: ['Pediatrics/Postoperative airway management in sleep surgery requires continuous pulse oximetry and avoidance of oversedation'],
+  },
+  {
+    id: 'q70',
+    explanationImage: 'images/oksat/pediatric-osa/psg-admission-pathway.svg',
+    explanationImageAlt: 'Pathway from snoring child to polysomnography, tonsillectomy and overnight admission under the 2019 AAO-HNS guideline, with AAP contrasts.',
+    section: 'Perioperative Safety',
+    type: 'mcq',
+    stem: 'An 8-year-old with a BMI at the 97th percentile, loud snoring, and 3+ tonsils had no preoperative sleep study, and adenotonsillectomy is done. What disposition does the 2019 AAO-HNS guideline support?',
+    options: [
+      { id: 'a', text: 'Discharge home the same day, since the child is over 3' },
+      { id: 'b', text: 'Discharge after 4 hours if recovery oximetry is normal' },
+      { id: 'c', text: 'Overnight inpatient monitoring with continuous oximetry' },
+      { id: 'd', text: 'Planned PICU admission, since obesity alone is high risk' },
+    ],
+    correct: 'c',
+    brief: 'An obese child who never had a PSG cannot be shown not to have severe OSA, so overnight monitoring is prudent.',
+    detailed:
+      'Obesity (BMI at or above the 95th percentile) is an indication for PSG before tonsillectomy; when that PSG was not obtained, the guideline calls it prudent to admit the obese child overnight after surgery [PM-30798778]. Monitoring means continuous pulse oximetry with respiratory support available; PICU is reserved for very severe OSA (AHI over 30), desaturation events, or a known difficult airway [PM-30798778].\nCaveat: this sits in the supporting text, not in the KAS 12 statement, which names only age under 3 and severe OSA.\nPearl: No study in an obese child means you treat the OSA as possibly severe.',
+    concepts: ['admission', 'obesity'],
   },
   {
     id: 'q42',
@@ -1196,7 +1217,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Persistent symptoms after adenotonsillectomy need a repeat PSG to confirm and grade residual OSA before DISE or further surgery.',
     detailed:
-      'PSG is mandatory for persistent symptoms after adenotonsillectomy; it confirms residual OSA and sets the baseline for CPAP or DISE-directed surgery [CP3]. HGNS data in Down syndrome are from adolescents, so it is not the next step at age 5 [CP3].\nPearl: The naive answer is DISE; the right answer is a sleep study first.',
+      'PSG is indicated for persistent symptoms after adenotonsillectomy; it confirms residual OSA and sets the baseline for CPAP or DISE-directed surgery [CP3]. The 2019 guideline advises a low threshold for postoperative PSG in children at high risk of residual OSA [PM-30798778]. HGNS data in Down syndrome are from adolescents, so it is not the next step at age 5 [CP3].\nPearl: The naive answer is DISE; the right answer is a sleep study first.',
     concepts: ['case-down-syndrome', 'persistent-workup'],
   },
   {

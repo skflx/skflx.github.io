@@ -86,12 +86,12 @@ window.OKSAT_MANIFEST = [
     title: 'Pediatric Obstructive Sleep Apnea',
     kicker: 'Self-Assessment · Pediatric Otolaryngology',
     subspecialty: 'pediatrics',
-    count: 69,
+    count: 70,
     accent: '#7C7A3A',
     draft: true,
     desc: 'The SDB spectrum, high-risk children, pediatric PSG and when to order it, CHAT and adenotonsillectomy outcomes, perioperative safety, persistent OSA, the adult contrast, and three synthesis cases.',
     data: 'js/oksat/modules/pediatric-osa.js',
-    v: '8f6d6e21',
+    v: 'a9c331f8',
   },
   {
     slug: 'vestibular-schwannoma',
@@ -401,7 +401,7 @@ window.OKSAT_GUIDES = [
       { id: 'start', short: 'Start here', data: 'js/oksat/guides/pediatric-osa/start.js', v: '4962ce1f' },
       { id: 'mechanism-dx', k: 1, short: 'Mechanism & diagnosis', min: 25, sections: 3, data: 'js/oksat/guides/pediatric-osa/mechanism-dx.js', v: '37f53b07' },
       { id: 'treatment', k: 2, short: 'PSG indications & treatment', min: 25, sections: 3, data: 'js/oksat/guides/pediatric-osa/treatment.js', v: '4961a943' },
-      { id: 'periop-persistent', k: 3, short: 'Periop & persistent OSA', min: 25, sections: 3, data: 'js/oksat/guides/pediatric-osa/periop-persistent.js', v: 'e982b58a' },
+      { id: 'periop-persistent', k: 3, short: 'Periop & persistent OSA', min: 25, sections: 3, data: 'js/oksat/guides/pediatric-osa/periop-persistent.js', v: '839f0297' },
     ],
   },
 ];
