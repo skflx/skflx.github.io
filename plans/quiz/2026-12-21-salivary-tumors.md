@@ -2,7 +2,7 @@
 
 Blueprint for `.claude/skills/quiz-prep/SKILL.md`. Issue: #386 (the per-quiz issue #389 was folded into it).
 
-**Status: DRAFT v2 (source map + outline + owner answers).** Waiting on the owner's folder of prior
+**Status: DRAFT v3 (source map + outline + owner answers + Cohen atlas).** Waiting on the owner's folder of prior
 teachings/lectures (step 1 intake), then the claim table and full item blueprints. Nothing below is vetted;
 every number is what the tagged source says.
 
@@ -27,8 +27,9 @@ salivary RR deck is added as a source (`RR`); a folder of prior teachings/lectur
 
 | Tag | Source | Rank | Covers | Readable |
 |---|---|---|---|---|
-| `AND` | Drive *Study Guides/Parotidectomy ala Andersen.md* (Andersen's technique with Burkey, Eisele, Kraus, Friedlander comments) | 1 (faculty) | positioning, incision, flaps, safe zones, trunk ID, superficial/deep lobe, PPS steps, closure | yes, all |
-| `FAC` | owner's folder of prior teachings/lectures | 1 | TBD | **pending** |
+| `AND` | Cohen JI, Clayman GL, *Atlas of Head & Neck Surgery* (Saunders 2011), Unit II §B, all by **Peter E. Andersen**: Ch 24 Superficial Parotidectomy (commentary Eisele, Kraus), Ch 25 Submandibular Gland Excision (Gross, Wax), Ch 27 Parapharyngeal Space Tumor (Burkey, Friedlander). Drive PDFs; owner's summary *Study Guides/Parotidectomy ala Andersen.md* | 1 (faculty) | positioning, incision, flaps, safe zones, trunk ID, superficial/deep lobe, SMG excision nerves, PPS steps, closure | yes, all three chapters |
+| `OWN` | owner, 2026-12-14: Andersen **now monitors the facial nerve** in parotid surgery whenever he dissects the nerve | 1 | updates the atlas stance | yes |
+| `FAC` | owner's folder of prior teachings/lectures (no Andersen slides exist) | 2 | TBD | **pending** |
 | `RR` | *Salivary Gland Disease & Surgery* RR deck (Colcord, 1/8/2024; adapted from March, Gerecci, Gu), 71 slides | 2 (RR deck, local) | anatomy, innervation, rule of 80s, PA/Warthin/monomorphic, MEC/ACC grading, AciCC, EMC, SDC, PLGA, CexPA, lymphoma, metastases, imaging, FNA (Batsakis), elective neck, PORT, recurrent PA, 5 landmarks, Frey, sialocele, sialadenitis; 4 board-style MCQs (s62–70) | yes, text + MCQ slides |
 | `CR5` | *Cummings Review* 2017 Ch 5 pp. 99–102 (`cummings_raw/ch05_head_neck_raw.md`) | 3 | distribution, histology %, malignancy signs, FNA, MRI signal, PPS, AJCC 7 table, MEC/ACC/PLGA/AciCC/CexPA/SDC, landmarks, nerve mgmt, complications, PORT, neutrons | yes |
 | `CR11` `CR12` | same book Ch 11 pathology, Ch 12 radiology (salivary sections) | 3 | histology look-alikes, imaging signs | located |
@@ -55,8 +56,12 @@ credit unknown: use only if its source is found).
 4. **Trunk depth.** `AND` ~1 cm deep to the tragal pointer; `CR5`/`RR` 1–1.5 cm deep and inferior; TM suture
    6–8 mm (`CR5`, `RR`). Key a range. `RR` adds the styloid (5–8 mm deep to TM suture) and "stylomastoid
    foramen is the single most constant landmark".
-5. **Nerve monitoring / great auricular nerve.** Andersen: no monitoring (full relaxation, visual watch),
-   divides GAN routinely; co-authors monitor and preserve GAN's posterior branch. Teach as a contrast; no key.
+5. **Nerve monitoring.** `AND` (2011): Andersen relaxes fully and watches the face, no monitor; Eisele,
+   Kraus, Friedlander monitor. **Keyed to `OWN`: Andersen now monitors when dissecting the nerve.** The
+   editor's point stands for any item: landmarks and wide exposure, not technology, make it safe.
+   **GAN, EJV, deep lobe** stay contrasts with no key: Andersen divides GAN (Friedlander too; Eisele, Kraus,
+   Burkey preserve its posterior branch); Andersen spares the EJV, Kraus divides it; Andersen removes the
+   superficial lobe for deep lobe tumors, Kraus and Eisele preserve or imbricate it.
 6. **Frey incidence.** `CR5` 35–60%; `RR` 2–80%. Never test a percentage; test mechanism, Minor
    starch-iodine, treatment ladder, and prevention (`RR` s55: thick flap + partial superficial
    parotidectomy; SCM flap/implants did not change incidence).
@@ -67,8 +72,9 @@ credit unknown: use only if its source is found).
    48% exact-type accuracy. Key `RR`'s numbers as "specificity > sensitivity; poor subtype accuracy".
 9. **ACC rank.** `CR5`: second most common in the parotid; `RR`: second overall, most common in minor
    glands (2/3, palate). Compatible; key "MEC first overall; ACC most common in minor glands/SMG".
-10. **Benign extent.** `V` (PA note) says superficial parotidectomy with a cuff; current practice also uses
-    partial superficial parotidectomy and extracapsular dissection. Needs `EXT` and Andersen's stance (`FAC`).
+10. **Benign extent.** `AND` Ch 24 describes superficial parotidectomy only; `V` (PA note) says superficial
+    with a cuff; current practice also uses partial superficial parotidectomy and extracapsular dissection
+    (`RR` s55 credits partial superficial with less Frey). Key from `EXT`; Andersen's chapter is silent.
 
 ## 3. Touch List
 
@@ -121,7 +127,7 @@ neck → elective treatment for T3–4; smoking → Warthin; Sjögren → MALT) 
 | 4.3 | `trunk-id` | tragal pointer, TM suture, PBD, styloid, stylomastoid foramen; four cardinal rules; artery mimicking the trunk; retrograde branches; mastoidectomy last resort | trunk landmarks note |
 | 4.4 | `extent` | extracapsular, partial superficial, superficial, total, radical; deep lobe delivery (Andersen vs Kraus vs Eisele) | total parotidectomy note |
 | 4.5 | `pps-surgery` | transcervical(-parotid) steps; stylomandibular ligament (deep to the nerve); ECA loop vs ligation; poststyloid: XI, XII, IJV, ICA, X first | — |
-| 4.6 | `submandibular-minor` | SMG excision nerves (marginal mandibular, lingual, XII); minor gland wide excision; palate | SMG excision note |
+| 4.6 | `submandibular-minor` | `AND` Ch 25: marginal branch in the gland's fascia, protected by ligating facial vessels low and reflecting up; mylohyoid in view protects XII and lingual (deep to it); digastric as the floor; divide the submandibular ganglion, ligate the duct distal to any stone; facial artery ligated above PBD. Minor gland wide excision; palate | SMG excision note |
 
 ### 5. Nerve, neck, RT, complications, recurrence (`RR`, `CR5`, `AND`, `EXT`)
 
@@ -156,5 +162,7 @@ into this brief before the executor pass (schematic, owner vets):
 
 ## 7. Still open
 
-- `FAC` folder: Andersen's own slides or teaching set the keying for conflicts 5 and 10.
-- Which book `AND` is from, so it can be cited.
+- `FAC` folder (prior RR teachings/lectures): read and rank on arrival.
+- Optional: Bell, **Andersen**, Fernandes, *Oral, Head and Neck Oncology and Reconstructive Surgery*
+  (Elsevier 2017) is in Drive; Andersen co-edited it, so its salivary chapters could key conflict 10.
+- Cohen Ch 26 (Excision of Ranula, also Andersen) is out of scope (not a tumor) unless the owner wants it.
