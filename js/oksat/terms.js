@@ -270,6 +270,30 @@
         'SCM': 'sternocleidomastoid',
         'TM': 'tympanic membrane',
         'TORP': 'total ossicular replacement prosthesis',
+
+        /* ---- pediatric OSA guide ---- */
+        'AHI': 'apnea-hypopnea index (events per hour of sleep)',
+        'PSG': 'polysomnography; overnight sleep study',
+        'SDB': 'sleep-disordered breathing',
+        'UARS': 'upper airway resistance syndrome',
+        'DISE': 'drug-induced sleep endoscopy',
+        'CPAP': 'continuous positive airway pressure',
+        'BiPAP': 'bilevel positive airway pressure',
+        'RDI': 'respiratory disturbance index',
+        'RFA': 'radiofrequency ablation',
+        'VOTE': 'velum, oropharynx, tongue base, epiglottis (DISE scoring system)',
+        'PSQ': 'Pediatric Sleep Questionnaire',
+        'NEPSY': 'Developmental Neuropsychological Assessment',
+        'CHAT': 'Childhood Adenotonsillectomy Trial (NEJM 2013)',
+        'PATS': 'Pediatric Adenotonsillectomy Trial for Snoring',
+        'AAP': 'American Academy of Pediatrics',
+        'ATS': 'American Thoracic Society',
+        'AASM': 'American Academy of Sleep Medicine',
+        'CPG': 'clinical practice guideline',
+        'CP3': 'Cummings Pediatric Otolaryngology (2021), Ch. 3',
+        'MK': 'Miller and Kim, OHSU pediatric otolaryngology teaching notes',
+        'LAM': 'Dr. Lam, diagnosis of sleep apnea teaching notes',
+        'OHSU': 'Oregon Health & Science University',
     };
 
     const PLAIN = new Set([
@@ -288,6 +312,8 @@
         '3D', 'EMG', 'RK',
         /* cholesteatoma guide: proliferation marker & general clinical terms */
         'EAONO', 'GA', 'ICP', 'JOS', 'Ki-67', 'LP', 'OKSAT',
+        /* pediatric OSA guide: gases, units, general clinical terms */
+        'EtCO₂', 'SpO₂', 'CO₂', 'H₂O', 'REM', 'PMID', 'CYP2D6', 'C1', 'dL', 'PEEP', 'OR', 'ADH',
     ]);
     /* Roman numerals (Draf IIa, type III), interleukins and their chains by number, figure panels (1A, S4). */
     const PLAIN_RE = /^(?:(?:I{1,3}|IV|VI{0,3}|IX|XI{0,3})[ab]?|IL-\d+[A-F]?|[DE]4|S?\d[A-J]?)$/;

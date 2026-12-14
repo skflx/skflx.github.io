@@ -96,9 +96,12 @@ Interactive learning guides (`docs/authoring-oksat-guide.md`):
   vetted and listed without a Draft notice; every chapter and its companion module are built.
 - **Cholesteatoma & Chronic Ear** (`cholesteatoma`, brief `plans/quiz/2026-11-30-cholesteatoma-chronic-ear.md`):
   vetted and listed without a Draft notice, with its companion module; textbook figures credited in `images/oksat/cholesteatoma/ATTRIBUTION.md`.
+- **Pediatric Obstructive Sleep Apnea** (`pediatric-osa`, brief `plans/quiz/2026-12-14-peds-osa.md`): guide and
+  companion module, both **Draft**; `practice` blocks reuse `ta-tubes` items in place; purpose-drawn schematic SVGs in
+  `images/oksat/pediatric-osa/`.
 
-Question modules without a guide, listed as **Draft**: **Congenital neck masses** (`congenital-neck-masses`, brief
-`plans/quiz/2026-12-07-congenital-neck-masses.md`) and **Pediatric OSA** (`pediatric-osa`, no brief).
+Question module without a guide: **Congenital neck masses** (`congenital-neck-masses`, brief
+`plans/quiz/2026-12-07-congenital-neck-masses.md`), listed as **Draft**.
 
 Images under `images/oksat/` are WebP (capped at 1600 px), except the generated CT slices, which stay PNG.
 

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 880" width="1100" height="880" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>Where OSA persists after adenotonsillectomy, and the site-directed fix (schematic)</title>
+<desc>Left: schematic midsagittal view of a child's head and upper airway, facing left, with eight numbered sites. Right: a key giving each site, what drug-induced sleep endoscopy shows, the procedure that addresses it and the outcome reported in Cummings Pediatric Ch. 3. 1 nose, inferior turbinate hypertrophy, turbinate reduction, septoplasty deferred before adolescence. 2 nasopharynx, adenoid regrowth, revision adenoidectomy. 3 velum, persistent palatal obstruction, UPPP in selected children. 4 oropharyngeal lateral walls and tonsil regrowth after intracapsular surgery, completion tonsillectomy. 5 lingual tonsil hypertrophy, lingual tonsillectomy, AHI under 1 in 17 percent and under 5 in 51 percent. 6 tongue, macroglossia or glossoptosis, genioglossus advancement with tongue-base radiofrequency 61 percent, posterior midline glossectomy 59 percent, hypoglossal nerve stimulation in adolescents with Down syndrome. 7 supraglottis, sleep-state laryngomalacia, supraglottoplasty, cure to AHI under 1 in only 10.5 to 19 percent. 8 mandible, micrognathia, mandibular distraction. Footer: stage surgery in children; tracheotomy criteria.</desc>
+<rect width="1100" height="880" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" font-weight="bold">OSA after T&amp;A: find the level, then fix one at a time</text>
+<text x="28" y="60" font-size="13.5" fill="#5f5a52">Schematic midsagittal child airway, facing left. Sites from Cummings Pediatric Ch. 3 (DISE, cine MRI); outcomes are that chapter's cited series.</text>
+<g transform="translate(0,30)">
+<path d="M300,70 C200,70 126,108 118,168 C116,190 124,204 132,212 L80,262 C74,270 78,282 92,284 L104,290 L100,318 L106,334 L100,350 L112,370 L104,400 C104,420 118,436 140,440 L210,470 L218,690 L436,690 L430,420 C470,380 500,300 490,220 C480,120 400,66 300,70 Z" fill="#FBF8F3" stroke="#BFB29A" stroke-width="2"/>
+<rect x="356" y="262" width="56" height="46" rx="7" fill="#EFEBE3" stroke="#CFC6B5"/>
+<rect x="356" y="320" width="56" height="46" rx="7" fill="#EFEBE3" stroke="#CFC6B5"/>
+<rect x="356" y="378" width="56" height="46" rx="7" fill="#EFEBE3" stroke="#CFC6B5"/>
+<rect x="356" y="436" width="56" height="46" rx="7" fill="#EFEBE3" stroke="#CFC6B5"/>
+<rect x="356" y="494" width="56" height="46" rx="7" fill="#EFEBE3" stroke="#CFC6B5"/>
+<rect x="356" y="552" width="56" height="46" rx="7" fill="#EFEBE3" stroke="#CFC6B5"/>
+<rect x="356" y="610" width="56" height="46" rx="7" fill="#EFEBE3" stroke="#CFC6B5"/>
+<path d="M100,284 L130,236 L240,226 C262,228 300,236 330,250 C344,280 344,330 340,360 L340,688 L318,688 L318,520 C314,500 312,490 308,476 C300,460 300,440 300,420 C300,395 300,380 296,366 C318,360 330,346 330,330 C328,312 316,300 300,300 L104,300 Z" fill="#E3EEF7"/>
+<path d="M330,250 C344,280 344,330 340,360 L340,688" fill="none" stroke="#B9786D" stroke-width="1.6"/>
+<path d="M104,304 L262,304" stroke="#A39A89" stroke-width="9" stroke-linecap="round"/>
+<text x="150" y="324" font-size="11" fill="#8a847a" display="none">hard palate</text>
+<path d="M260,300 C284,302 300,316 306,334 C310,346 306,358 298,358 C290,356 286,344 280,332 C272,320 266,312 258,308 Z" fill="#E7B7AE" stroke="#B9786D" stroke-width="1.4"/>
+<ellipse cx="185" cy="283" rx="56" ry="11" fill="#E7B7AE" stroke="#B9786D" stroke-width="1.4"/>
+<path d="M300,250 C316,236 340,240 342,262 C344,282 330,292 316,284 C306,278 298,266 300,250 Z" fill="#D59A88" stroke="#A8685A" stroke-width="1.4"/>
+<path d="M112,346 C140,322 200,312 250,316 C280,320 296,340 296,368 C298,396 298,430 304,456 C290,462 262,462 240,456 C200,446 150,420 120,396 C108,384 104,362 112,346 Z" fill="#E9A99C" stroke="#B9786D" stroke-width="1.6"/>
+<circle cx="296" cy="392" r="7.5" fill="#D59A88" stroke="#A8685A" stroke-width="1.2"/>
+<circle cx="298" cy="410" r="7.5" fill="#D59A88" stroke="#A8685A" stroke-width="1.2"/>
+<circle cx="300" cy="428" r="7.5" fill="#D59A88" stroke="#A8685A" stroke-width="1.2"/>
+<circle cx="302" cy="444" r="7.5" fill="#D59A88" stroke="#A8685A" stroke-width="1.2"/>
+<ellipse cx="318" cy="372" rx="14" ry="26" fill="#D59A88" fill-opacity=".35" stroke="#A8685A" stroke-dasharray="4 3"/>
+<path d="M116,402 C140,430 190,452 236,460 L242,474 C186,468 132,446 110,420 Z" fill="#E6E0D3" stroke="#A39A89" stroke-width="1.4"/>
+<ellipse cx="282" cy="492" rx="16" ry="6" fill="#E6E0D3" stroke="#A39A89"/>
+<path d="M300,480 C306,462 312,446 322,432 C326,438 320,456 312,486 Z" fill="#F0C4BA" stroke="#B9786D" stroke-width="1.4"/>
+<path d="M340,500 C326,500 322,516 326,528 C332,536 340,534 340,534 Z" fill="#F0C4BA" stroke="#B9786D" stroke-width="1.4"/>
+<path d="M308,486 L318,520 L318,688" fill="none" stroke="#B9786D" stroke-width="1.6"/>
+<path d="M302,560 h14" stroke="#CFC6B5" stroke-width="4" stroke-linecap="round"/>
+<path d="M302,582 h14" stroke="#CFC6B5" stroke-width="4" stroke-linecap="round"/>
+<path d="M302,604 h14" stroke="#CFC6B5" stroke-width="4" stroke-linecap="round"/>
+<path d="M302,626 h14" stroke="#CFC6B5" stroke-width="4" stroke-linecap="round"/>
+<path d="M302,648 h14" stroke="#CFC6B5" stroke-width="4" stroke-linecap="round"/>
+<path d="M302,670 h14" stroke="#CFC6B5" stroke-width="4" stroke-linecap="round"/>
+<text x="40" y="250" font-size="11.5" fill="#5f5a52">nose</text>
+<text x="140" y="500" font-size="11.5" fill="#5f5a52">mandible</text>
+<text x="420" y="300" font-size="11.5" fill="#5f5a52">C-spine</text>
+<text x="236" y="660" font-size="11.5" fill="#5f5a52">trachea</text>
+<circle cx="185" cy="262" r="12" fill="#B03A2E" stroke="#fff" stroke-width="2"/><text x="185" y="266.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<circle cx="318" cy="224" r="12" fill="#B03A2E" stroke="#fff" stroke-width="2"/><text x="318" y="228.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<circle cx="262" cy="348" r="12" fill="#B03A2E" stroke="#fff" stroke-width="2"/><text x="262" y="352.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<circle cx="350" cy="380" r="12" fill="#B03A2E" stroke="#fff" stroke-width="2"/><text x="350" y="384.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<circle cx="272" cy="420" r="12" fill="#B03A2E" stroke="#fff" stroke-width="2"/><text x="272" y="424.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<circle cx="200" cy="378" r="12" fill="#B03A2E" stroke="#fff" stroke-width="2"/><text x="200" y="382.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+<circle cx="362" cy="512" r="12" fill="#B03A2E" stroke="#fff" stroke-width="2"/><text x="362" y="516.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">7</text>
+<circle cx="170" cy="470" r="12" fill="#B03A2E" stroke="#fff" stroke-width="2"/><text x="170" y="474.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">8</text>
+</g>
+<text x="488" y="98" font-size="12" fill="#5f5a52" font-weight="bold">SITE · DISE FINDING · FIX AND REPORTED RESULT</text>
+<line x1="488" y1="112" x2="1072" y2="112" stroke="#e7e2d8"/>
+<circle cx="502" cy="136" r="12" fill="#B03A2E"/><text x="502" y="140.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="524" y="134" font-size="14" font-weight="bold">Nose</text>
+<text x="638" y="134" font-size="13">inferior turbinate hypertrophy</text>
+<text x="524" y="158" font-size="12.5" fill="#5f5a52">turbinate reduction; septoplasty deferred before adolescence (midface growth)</text>
+<line x1="488" y1="184" x2="1072" y2="184" stroke="#e7e2d8"/>
+<circle cx="502" cy="208" r="12" fill="#B03A2E"/><text x="502" y="212.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="524" y="206" font-size="14" font-weight="bold">Nasopharynx</text>
+<text x="638" y="206" font-size="13">adenoid regrowth</text>
+<text x="524" y="230" font-size="12.5" fill="#5f5a52">revision adenoidectomy</text>
+<line x1="488" y1="256" x2="1072" y2="256" stroke="#e7e2d8"/>
+<circle cx="502" cy="280" r="12" fill="#B03A2E"/><text x="502" y="284.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="524" y="278" font-size="14" font-weight="bold">Velum</text>
+<text x="638" y="278" font-size="13">persistent palatal obstruction</text>
+<text x="524" y="302" font-size="12.5" fill="#5f5a52">UPPP may be considered in selected children</text>
+<line x1="488" y1="328" x2="1072" y2="328" stroke="#e7e2d8"/>
+<circle cx="502" cy="352" r="12" fill="#B03A2E"/><text x="502" y="356.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="524" y="350" font-size="14" font-weight="bold">Lateral walls</text>
+<text x="638" y="350" font-size="13">lateral pharyngeal wall collapse; tonsil regrowth</text>
+<text x="524" y="374" font-size="12.5" fill="#5f5a52">after intracapsular: regrowth 6%, completion surgery 0.1% (6-month series)</text>
+<line x1="488" y1="400" x2="1072" y2="400" stroke="#e7e2d8"/>
+<circle cx="502" cy="424" r="12" fill="#B03A2E"/><text x="502" y="428.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<text x="524" y="422" font-size="14" font-weight="bold">Lingual tonsil</text>
+<text x="638" y="422" font-size="13">lingual tonsil hypertrophy</text>
+<text x="524" y="446" font-size="12.5" fill="#5f5a52">lingual tonsillectomy: AHI &lt; 1 in 17%, &lt; 5 in 51%; worse if overweight</text>
+<line x1="488" y1="472" x2="1072" y2="472" stroke="#e7e2d8"/>
+<circle cx="502" cy="496" r="12" fill="#B03A2E"/><text x="502" y="500.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+<text x="524" y="494" font-size="14" font-weight="bold">Tongue</text>
+<text x="638" y="494" font-size="13">macroglossia, glossoptosis</text>
+<text x="524" y="518" font-size="12.5" fill="#5f5a52">GGA + tongue-base RFA 61%; midline glossectomy 59%; HGNS in Down syndrome teens</text>
+<line x1="488" y1="544" x2="1072" y2="544" stroke="#e7e2d8"/>
+<circle cx="502" cy="568" r="12" fill="#B03A2E"/><text x="502" y="572.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">7</text>
+<text x="524" y="566" font-size="14" font-weight="bold">Supraglottis</text>
+<text x="638" y="566" font-size="13">sleep-state laryngomalacia (&gt; 2 y)</text>
+<text x="524" y="590" font-size="12.5" fill="#5f5a52">supraglottoplasty: AHI falls, but cure (AHI &lt; 1) only 10.5 to 19%</text>
+<line x1="488" y1="616" x2="1072" y2="616" stroke="#e7e2d8"/>
+<circle cx="502" cy="640" r="12" fill="#B03A2E"/><text x="502" y="644.5" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">8</text>
+<text x="524" y="638" font-size="14" font-weight="bold">Mandible</text>
+<text x="638" y="638" font-size="13">micrognathia</text>
+<text x="524" y="662" font-size="12.5" fill="#5f5a52">MDO: 7 of 8 infants avoided tracheotomy; best if nonsyndromic</text>
+<rect x="28" y="740" width="1044" height="118" rx="6" fill="#F7F5F0" stroke="#d9d3c6"/>
+<text x="46" y="768" font-size="14"><tspan font-weight="bold">Order:</tspan> persistent symptoms → repeat PSG → DISE or cine MRI to find the level(s) → CPAP/BiPAP or site-directed surgery.</text>
+<text x="46" y="794" font-size="14"><tspan font-weight="bold" fill="#B03A2E">Stage it in children:</tspan> multilevel surgery risks oropharyngeal scarring and stenosis, and fixing one level often improves the others.</text>
+<text x="46" y="820" font-size="14"><tspan font-weight="bold">Last resort:</tspan> tracheotomy is curative; consider it if CPAP fails, RDI &gt; 60, or SpO2 &lt; 70%. Most children with one are still dependent at 24 months.</text>
+<text x="46" y="844" font-size="12" fill="#5f5a52">Predictors of residual OSA after T&amp;A: age &gt; 7 y, obesity, severe OSA, asthma; plus Down syndrome, craniofacial and neuromuscular disease.</text>
+</svg>

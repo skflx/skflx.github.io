@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="1100" height="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>CHAT and the meaning of "cure" after adenotonsillectomy</title>
+<desc>Left: the Childhood Adenotonsillectomy Trial, 464 children aged 5 to 9 with OSA without prolonged desaturation, randomized to early adenotonsillectomy or watchful waiting, outcomes at 7 months. Polysomnography normalized (AHI under 2) in 79 percent after surgery and 46 percent with watchful waiting. The primary outcome, attention and executive function on NEPSY, did not differ (improvement 7.1 versus 5.1 points, P 0.16). Behavior, quality of life, symptoms and polysomnography improved more with surgery. Normalization was less frequent in Black children, obese children and those with baseline AHI above the median. Right: reported cure after adenotonsillectomy depends on the cutoff: 66.3 percent with study-defined cure of AHI under 1 to 5 and 59.8 percent with AHI under 1 in the Friedman 2009 meta-analysis; 27.2 percent with AHI under 1 in the Bhattacharjee multicenter review of 578 children.</desc>
+<rect width="1100" height="700" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" font-weight="bold">CHAT: surgery fixes the sleep study, not the test score</text>
+<text x="28" y="60" font-size="13.5" fill="#5f5a52">Marcus et al., NEJM 2013 (PMID 23692173) and Cummings Pediatric Ch. 3. Bars drawn to scale.</text>
+<rect x="28" y="84" width="520" height="66" rx="6" fill="#F7F5F0" stroke="#d9d3c6"/>
+<text x="44" y="110" font-size="13.5"><tspan font-weight="bold">464 children, 5 to 9 y,</tspan> OSA without prolonged desaturation</text>
+<text x="44" y="132" font-size="13.5">randomized: early T&amp;A vs watchful waiting · reassessed at 7 months</text>
+<text x="44" y="176" font-size="14" font-weight="bold">PSG normalized (AHI &lt; 2)</text>
+<line x1="60" y1="420.0" x2="330" y2="420.0" stroke="#ece8df"/>
+<text x="52" y="424.0" font-size="11" text-anchor="end" fill="#5f5a52">0</text>
+<line x1="60" y1="305.0" x2="330" y2="305.0" stroke="#ece8df"/>
+<text x="52" y="309.0" font-size="11" text-anchor="end" fill="#5f5a52">50</text>
+<line x1="60" y1="190.0" x2="330" y2="190.0" stroke="#ece8df"/>
+<text x="52" y="194.0" font-size="11" text-anchor="end" fill="#5f5a52">100</text>
+<rect x="80" y="238.3" width="120" height="181.7" fill="#2F5D8A" rx="3"/>
+<text x="140" y="228.3" font-size="22" font-weight="bold" text-anchor="middle" fill="#2F5D8A">79%</text>
+<text x="140" y="442" font-size="13" text-anchor="middle">early T&amp;A</text>
+<rect x="210" y="314.2" width="120" height="105.8" fill="#A39A89" rx="3"/>
+<text x="270" y="304.2" font-size="22" font-weight="bold" text-anchor="middle" fill="#A39A89">46%</text>
+<text x="270" y="442" font-size="13" text-anchor="middle">watchful waiting</text>
+<text x="210" y="460" font-size="12" fill="#5f5a52" text-anchor="middle">nearly half normalized with no surgery</text>
+<text x="350" y="176" font-size="14" font-weight="bold">Outcomes</text>
+<text x="350" y="214" font-size="20" font-weight="bold" fill="#5f5a52">=</text>
+<text x="378" y="210" font-size="13" font-weight="bold">Attention, executive function</text>
+<text x="378" y="228" font-size="12" fill="#5f5a52">primary outcome: arms equal</text>
+<text x="350" y="270" font-size="20" font-weight="bold" fill="#2F5D8A">▲</text>
+<text x="378" y="266" font-size="13" font-weight="bold">Behavior and quality of life</text>
+<text x="378" y="284" font-size="12" fill="#5f5a52">better with surgery</text>
+<text x="350" y="326" font-size="20" font-weight="bold" fill="#2F5D8A">▲</text>
+<text x="378" y="322" font-size="13" font-weight="bold">Symptoms</text>
+<text x="378" y="340" font-size="12" fill="#5f5a52">better with surgery</text>
+<text x="350" y="382" font-size="20" font-weight="bold" fill="#2F5D8A">▲</text>
+<text x="378" y="378" font-size="13" font-weight="bold">Polysomnography</text>
+<text x="378" y="396" font-size="12" fill="#5f5a52">79% vs 46% normalized</text>
+<rect x="28" y="480" width="520" height="86" rx="6" fill="#FBEDEA" stroke="#B03A2E"/>
+<text x="44" y="506" font-size="14" font-weight="bold" fill="#B03A2E">Less likely to normalize after surgery</text>
+<text x="44" y="530" font-size="13.5">Black children · obese children · baseline AHI above the median</text>
+<text x="44" y="552" font-size="12.5" fill="#5f5a52">the same groups carry persistent OSA risk in counseling questions</text>
+<text x="28" y="600" font-size="12.5" fill="#5f5a52">Trap: the primary outcome, cognition, showed no difference (7.1 vs 5.1 points, P = 0.16).</text>
+<line x1="578" y1="84" x2="578" y2="640" stroke="#e7e2d8"/>
+<text x="600" y="104" font-size="15" font-weight="bold">"Cure" depends on the cutoff</text>
+<text x="600" y="126" font-size="12.5" fill="#5f5a52">Post-T&amp;A cure in published series ranges from 25 to 100%</text>
+<text x="600" y="156" font-size="13" font-weight="bold">AHI &lt; 1 to 5 (each study's own cutoff)</text>
+<rect x="600" y="166" width="440" height="24" rx="3" fill="#F1EEE7"/>
+<rect x="600" y="166" width="291.7" height="24" rx="3" fill="#2F5D8A"/>
+<text x="899.7" y="184" font-size="15" font-weight="bold" fill="#2F5D8A">66.3%</text>
+<text x="600" y="208" font-size="12" fill="#5f5a52">Friedman 2009 meta-analysis, 23 studies, 1079 children</text>
+<text x="600" y="252" font-size="13" font-weight="bold">AHI &lt; 1</text>
+<rect x="600" y="262" width="440" height="24" rx="3" fill="#F1EEE7"/>
+<rect x="600" y="262" width="263.1" height="24" rx="3" fill="#2F5D8A"/>
+<text x="871.1" y="280" font-size="15" font-weight="bold" fill="#2F5D8A">59.8%</text>
+<text x="600" y="304" font-size="12" fill="#5f5a52">same meta-analysis, strict-cutoff studies</text>
+<text x="600" y="348" font-size="13" font-weight="bold">AHI &lt; 1</text>
+<rect x="600" y="358" width="440" height="24" rx="3" fill="#F1EEE7"/>
+<rect x="600" y="358" width="119.7" height="24" rx="3" fill="#B03A2E"/>
+<text x="727.7" y="376" font-size="15" font-weight="bold" fill="#B03A2E">27.2%</text>
+<text x="600" y="400" font-size="12" fill="#5f5a52">Bhattacharjee, multicenter review, 578 children</text>
+<text x="600" y="444" font-size="13" font-weight="bold">AHI &lt; 2 (CHAT surgery arm)</text>
+<rect x="600" y="454" width="440" height="24" rx="3" fill="#F1EEE7"/>
+<rect x="600" y="454" width="347.6" height="24" rx="3" fill="#6E8FB3"/>
+<text x="955.6" y="472" font-size="15" font-weight="bold" fill="#6E8FB3">79%</text>
+<text x="600" y="496" font-size="12" fill="#5f5a52">randomized, no prolonged desaturation, 7 months</text>
+<rect x="600" y="548" width="472" height="92" rx="6" fill="#F7F5F0" stroke="#d9d3c6"/>
+<text x="616" y="574" font-size="13.5" font-weight="bold">Predictors of residual OSA after T&amp;A</text>
+<text x="616" y="597" font-size="13.5">age &gt; 7 years · obesity · severe OSA · asthma</text>
+<text x="616" y="620" font-size="12.5" fill="#5f5a52">persistent OSA: 33 to 76% if obese vs 15 to 37% if not (Andersen review)</text>
+<text x="28" y="676" font-size="11.5" fill="#5f5a52">PATS, the trial in mild SDB that the chapter lists as ongoing, is not drawn here.</text>
+</svg>
