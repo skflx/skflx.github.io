@@ -572,7 +572,7 @@ const ITEMS = [
       'Three-panel clinical and operative photograph (A, B, C) of a Work Type II first branchial cleft anomaly: panel A shows an erythematous draining sinus opening below the left ear and mandible; panel B shows an otoscopic view of an external auditory canal web/band; panel C shows an intraoperative parotidectomy dissection with a black arrow pointing to a branch of the facial nerve crossing over the deeper tract.',
     concepts: ['first-cleft'],
     skoto: [
-      'Pediatrics/First branchial cleft Work Type I and Type II anomalies require superficial parotidectomy with facial nerve dissection',
+      'Pediatrics/First branchial cleft anomalies present as periauricular cysts or sinus tracts parallel to the external auditory canal',
       'Pediatrics/First branchial cleft anomalies present as periauricular cysts or sinus tracts parallel to the external auditory canal',
     ],
   },
@@ -591,7 +591,7 @@ const ITEMS = [
       'Schematic left lateral view of the neck illustrating the four branchial tracts, with the first branchial cleft tract ascending from below the angle of the mandible through the parotid gland to the external auditory canal.',
     concepts: ['first-cleft'],
     skoto: [
-      'Pediatrics/First branchial cleft Work Type I and Type II anomalies require superficial parotidectomy with facial nerve dissection',
+      'Pediatrics/First branchial cleft anomalies present as periauricular cysts or sinus tracts parallel to the external auditory canal',
       'Pediatrics/First branchial cleft anomalies present as periauricular cysts or sinus tracts parallel to the external auditory canal',
     ],
   },
@@ -625,7 +625,7 @@ const ITEMS = [
     type: 'mcq',
     stem: 'Contrast CT of a child\'s lateral neck shows a unilocular cyst displacing the submandibular gland anteriorly and the sternocleidomastoid posteriorly, with a medial beak ("teat sign") and a long fistula tract. What surgical incision counseling is needed?',
     options: [
-      { id: 'a', text: 'Parotidectomy incision with superficial parotidectomy to expose the facial nerve', skoto: 'Pediatrics/First branchial cleft Work Type I and Type II anomalies require superficial parotidectomy with facial nerve dissection' },
+      { id: 'a', text: 'Parotidectomy incision with superficial parotidectomy to expose the facial nerve', skoto: 'Pediatrics/First branchial cleft anomalies present as periauricular cysts or sinus tracts parallel to the external auditory canal' },
       { id: 'b', text: 'Direct laryngoscopy with endoscopic cauterization of the piriform sinus opening', skoto: 'Pediatrics/Third and fourth branchial pouch anomalies present as recurrent left thyroid bed abscesses and piriform sinus fistulas' },
       { id: 'c', text: 'Intraoral floor-of-mouth incision with ipsilateral sublingual gland excision', skoto: 'Head_and_Neck/Plunging ranula is a sublingual mucus extravasation pseudocyst herniating around the mylohyoid free edge' },
       { id: 'd', text: 'Potential need for multiple stair-step (stepladder) cervical incisions' },
@@ -1167,7 +1167,7 @@ const ITEMS = [
     options: [
       { id: 'a', text: 'Piriform sinus' },
       { id: 'b', text: 'Tonsillar fossa', skoto: 'Pediatrics/Second branchial cleft anomalies represent the most common branchial anomaly situated anterior to the sternocleidomastoid' },
-      { id: 'c', text: 'External auditory canal', skoto: 'Pediatrics/First branchial cleft Work Type I and Type II anomalies require superficial parotidectomy with facial nerve dissection' },
+      { id: 'c', text: 'External auditory canal', skoto: 'Pediatrics/First branchial cleft anomalies present as periauricular cysts or sinus tracts parallel to the external auditory canal' },
       { id: 'd', text: 'Foramen cecum' },
     ],
     correct: 'a',
