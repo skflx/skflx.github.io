@@ -34,6 +34,12 @@
     };
 
     const SOURCES = {
+        'congenital-hearing-loss': {
+            'MK': 'Miller and Kim, pediatric otolaryngology teaching notes, OHSU (Dr. Yuna Kim: congenital CMV and Oregon House Bill 2685)',
+            'JCIH19': 'Joint Committee on Infant Hearing. Year 2019 position statement. J Early Hear Detect Interv 2019;4(2):1-44',
+            'NAD13': 'Nadaraja GS, Gurgel RK, Kim J, Chang KW. Atresia surgery vs osseointegrated bone conduction device in congenital aural atresia: a systematic review. Otol Neurotol 2013;34:1394-9 (PMID 24005171)',
+            'OTOF26': 'Selvasingh, Shinn. OTOF gene therapy. Otolaryngol Head Neck Surg 2026;175:1165-8 (PMID 42470357)',
+        },
         'ar-crs-aerd': {
             'ICAR': 'Wise SK, et al. International Consensus Statement on Allergy and Rhinology: Allergic Rhinitis 2023. Int Forum Allergy Rhinol 2023 (PMID 36878860)',
             'EPOS': 'Fokkens WJ, et al. European Position Paper on Rhinosinusitis and Nasal Polyps 2020. Rhinology 2020;58(Suppl 29):1–464 (PMID 32077450)',

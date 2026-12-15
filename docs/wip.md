@@ -104,6 +104,11 @@ Interactive learning guides (`docs/authoring-oksat-guide.md`):
   Cohen-atlas chapters plus the owner's update, and to ASCO 2021 where older sources disagree; `practice` blocks reuse
   `facial-reanimation`, `ear-anatomy` and `congenital-neck-masses` items in place; purpose-drawn schematic SVGs in
   `images/oksat/salivary-tumors/`.
+- **Congenital Hearing Loss** (`congenital-hearing-loss`, brief `plans/quiz/2026-12-28-congenital-hearing-loss.md`,
+  claims `plans/quiz/claims/congenital-hearing-loss.md`): guide **Draft**; its companion module is the old `pediatrics`
+  module rebuilt in place (slug kept for saved progress and the engine tests; changed items carry `rev: 2`), also
+  **Draft**; keyed to Dr. Kim's notes for congenital CMV; `practice` blocks reuse `iac-anatomy` and `cholesteatoma`
+  items in place; purpose-drawn schematic SVGs in `images/oksat/congenital-hearing-loss/`.
 
 Question module without a guide: **Congenital neck masses** (`congenital-neck-masses`, brief
 `plans/quiz/2026-12-07-congenital-neck-masses.md`), listed as **Draft**.
