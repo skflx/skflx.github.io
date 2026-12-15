@@ -68,7 +68,7 @@ window.OKSAT_MANIFEST = [
     accent: '#A0635E',
     desc: 'Myringotomy and tubes, adenotonsillectomy (extra- and intracapsular), and operative complications.',
     data: 'js/oksat/modules/ta-tubes.js',
-    v: '987ecfe6',
+    v: 'd1322302',
   },
   {
     slug: 'congenital-neck-masses',

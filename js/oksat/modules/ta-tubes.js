@@ -149,6 +149,7 @@ const ITEMS = [
     brief: 'The dominant tonsillar artery is a branch of the facial artery (external carotid system) entering at the inferior pole.',
     detailed: 'Tonsillar blood supply is all external-carotid: the tonsillar branch of the facial artery (dominant, inferior pole), ascending pharyngeal, lesser palatine, lingual (dorsal lingual), and ascending palatine branches. The internal carotid carries no tonsillar branches but sits ~2–3 cm deep and lateral to the fossa — catastrophic if the dissection strays lateral to the superior constrictor. The lingual artery runs deep to the tongue base, not within the fossa, but is at risk with overly deep inferior-pole dissection. Knowing the inferior pole is the vascular pedicle drives proactive hemostasis there.',
     concepts: ['tonsil-anatomy', 'tonsillar-artery', 'carotid'],
+    skoto: ['Laryngology/Post-tonsillectomy secondary hemorrhage occurs seven to ten days postoperatively from eschar sloughing requiring urgent airway control'],
   },
   {
     id: 'q6',
@@ -198,6 +199,7 @@ const ITEMS = [
     brief: 'Tubes are indicated for chronic bilateral OME (≥3 months) with hearing loss or developmental impact; short-duration/unilateral disease without hearing loss is watched.',
     detailed: 'The guideline anchors on persistence + functional impact: bilateral OME ≥3 months with hearing loss (≥20 dB ABG) or documented speech/developmental concern favors tubes. Roughly half of effusions resolve spontaneously by 3 months, so brief or unilateral OME without hearing loss is watchful-waited. The critical-period argument sharpens this in toddlers — degraded auditory input during the explosive 12–24 month vocabulary window is itself a red flag, lowering the threshold to intervene even when formal audiometry is hard to obtain.',
     concepts: ['OME', 'tubes', 'workup'],
+    skoto: ['Otology/Tympanostomy tube placement follows guideline criteria for chronic effusion and recurrent acute otitis media'],
   },
   {
     id: 'q9',
@@ -262,6 +264,7 @@ const ITEMS = [
     brief: 'Grommets suit first-time, presumed self-limited OME; T-tubes are reserved for recurrent disease or syndromic ET dysfunction.',
     detailed: 'A short-term grommet (typical dwell 6–12 months) is standard for first-time tubes in presumed self-limited OME; it extrudes as TM epithelium migrates laterally. T-tubes (2–5 year dwell) are for recurrent/chronic OME after grommet extrusion or for syndromic ET dysfunction (Down, cleft) — but they carry a higher rate of persistent perforation. The mucoid character of the effusion is typical and does not by itself dictate a long-term tube; the fluid resorbs once ventilation is restored.',
     concepts: ['tubes', 'OME'],
+    skoto: ['Otology/Tympanostomy tube placement follows guideline criteria for chronic effusion and recurrent acute otitis media'],
   },
   {
     id: 'q13',
@@ -310,6 +313,7 @@ const ITEMS = [
     brief: 'A patent tube (or perforation) gives a flat trace with abnormally large equivalent volume, because the probe "sees" the middle ear and mastoid.',
     detailed: 'Distinguish the flat traces by volume: a flat Type B with large ear-canal volume means the probe is measuring the middle ear/mastoid through a patent tube or perforation — confirming the tube is open. A flat Type B with small/normal volume means an intact drum with effusion behind it (or an occluded tube). Type C (negative pressure) reflects ET dysfunction/retraction, and Type A is a normal aerated middle ear. So "tube working" is the large-volume flat curve — not Type A.',
     concepts: ['tympanometry', 'OME', 'physiology'],
+    skoto: ['Otology/Tympanometry classifies middle ear compliance and pressure into Jerger Types A, As, Ad, B, and C'],
   },
   {
     id: 'q16',
@@ -342,6 +346,10 @@ const ITEMS = [
     brief: 'SSCD creates a third window producing a low-frequency air-bone gap and vestibular signs (Tullio, Hennebert) that can be misread as simple OME.',
     detailed: 'SSCD opens a "third window" in the labyrinth, lowering bone thresholds (sometimes negative) and creating a low-frequency conductive-appearing gap with intact acoustic reflexes — features that distinguish it from middle-ear conductive loss. Clues are autophony, sound-induced vertigo (Tullio), and pressure-induced dizziness (Hennebert sign). Most pediatric SSCD is asymptomatic, but a disproportionate low-frequency gap or any vestibular symptom warrants HRCT temporal bones rather than reflexively attributing the loss to effusion.',
     concepts: ['SSCD', 'imaging', 'middle-ear'],
+    skoto: [
+      'Otology/Superior semicircular canal dehiscence SCDS presents with Tullio phenomenon and sound-induced vertigo',
+      'Otology/Third mobile window pathophysiology causes hyperacusis to bone-conducted sounds and acoustic energy dissipation',
+    ],
   },
   {
     id: 'q18',
@@ -358,6 +366,7 @@ const ITEMS = [
     brief: 'Some early drainage is common and expected (the tube is doing its job); persistent/infected otorrhea is treated with topical fluoroquinolone drops, water precautions help.',
     detailed: 'Acute otorrhea affects roughly 10–20% of tubes in the first 1–2 weeks, with chronic otorrhea in ~5–10%. Counsel that early drainage signals the tube is venting fluid rather than letting it pool. Topical ciprofloxacin (± dexamethasone) is first-line for persistent or infected drainage; systemic antibiotics are reserved for surrounding cellulitis or systemic illness. Reasonable water precautions reduce contamination. Most otorrhea settles by 4–8 weeks as the mucosa heals.',
     concepts: ['tube-complications', 'tubes'],
+    skoto: ['Otology/Tympanostomy tube placement follows guideline criteria for chronic effusion and recurrent acute otitis media'],
   },
   {
     id: 'q19',
@@ -390,6 +399,7 @@ const ITEMS = [
     brief: 'Grommets extrude around 6–12 months with >95% spontaneous closure; recurrent/persistent OME after extrusion defines COME and may warrant repeat tubes ± adenoidectomy.',
     detailed: 'Epithelial migration pushes grommets out at a median of 6–12 months (range ~3–18), and the great majority of drums heal completely (>95% closure). COME is effusion persisting >3 months despite appropriate management or recurring after extrusion; risk factors include Down syndrome, cleft palate, immunodeficiency, and cystic fibrosis. After a second set of tubes with ongoing symptoms, consider long-term (T-) tubes or adenoidectomy (especially if adenoid hypertrophy contributes to ET obstruction).',
     concepts: ['tube-complications', 'tubes', 'OME'],
+    skoto: ['Otology/Tympanostomy tube placement follows guideline criteria for chronic effusion and recurrent acute otitis media'],
   },
   // ─────────────── TONSILLECTOMY ───────────────
   {
@@ -407,6 +417,10 @@ const ITEMS = [
     brief: 'Pediatric bands (Cummings Pediatric Box 3.2): AHI >1 abnormal; mild 1–4, moderate 5–10, severe >10. The 2019 AAO-HNS guideline recommends tonsillectomy for PSG-documented OSA; cure is about 60% at AHI <1.',
     detailed: 'Pediatric severity bands (apneas + hypopneas per hour) are AHI 1–4 mild, 5–10 moderate and >10 severe, and any AHI >1 is abnormal: far lower than the adult 5/15/30 cutoffs (Cummings Pediatric Ch. 3, Box 3.2). The 2019 AAO-HNS guideline recommends tonsillectomy for children with OSA documented by overnight PSG, without an AHI floor; AHI 10.8 is severe and the clearest surgical case here. Cure depends on how it is defined: 66.3% for each study\'s own cutoff (AHI <1 to 5) and 59.8% for AHI <1 in the Friedman meta-analysis, but only 27.2% reached AHI <1 in a multicenter review. Mild OSA may reasonably be watched or treated medically (in CHAT, 46% normalized with watchful waiting). AHI alone does not capture severity: a low AHI with profound desaturation or marked daytime symptoms can still justify surgery.',
     concepts: ['OSA', 'workup'],
+    skoto: [
+      'Pediatrics/Pediatric polysomnography criteria define obstructive sleep apnea with an obstructive apnea-hypopnea index exceeding one',
+      'Pediatrics/Adenotonsillectomy is the first-line surgical treatment for pediatric obstructive sleep apnea',
+    ],
   },
   {
     id: 'q22',
@@ -455,6 +469,7 @@ const ITEMS = [
     brief: 'Brodsky: 0 within the fossa, 1+ under 25%, 2+ 25–50%, 3+ 50–75%, 4+ over 75% of the oropharyngeal width; size alone underestimates obstruction risk.',
     detailed: 'Brodsky grading by the share of the transverse oropharyngeal airway between the anterior pillars: 0 within the tonsillar fossa, 1+ under 25%, 2+ 25–50%, 3+ 50–75%, 4+ over 75%. A stem placed exactly on a boundary (50%) has no single answer, so the grade is tested inside a band. A 2+ tonsil is mild-to-moderate and low obstructive risk in isolation, but the picture changes with concurrent adenoid hypertrophy, retrognathia, hypotonia, or documented SDB. Size alone is an imperfect predictor — schemes like the Friedman staging add palate position and BMI — so tonsil grade must be integrated with the sleep/airway phenotype, not read in isolation.',
     concepts: ['brodsky', 'OSA', 'tonsil-anatomy'],
+    skoto: ['Pediatrics/Adenotonsillectomy is the first-line surgical treatment for pediatric obstructive sleep apnea'],
   },
   {
     id: 'q25',
@@ -471,6 +486,7 @@ const ITEMS = [
     brief: 'Total tonsillectomy "peels" the tonsil off the superior constrictor along the capsule plane; seeing clean muscle fibers means you are correct, pulsatile deep tissue means too lateral/deep.',
     detailed: 'The extracapsular plane lies between the tonsillar capsule (pharyngeal-wall fascia) and the superior pharyngeal constrictor. Staying on the capsule "peels" the tonsil cleanly off muscle; the fossa is bounded by palatoglossus (anterior pillar) and palatopharyngeus (posterior pillar). If you see clear muscle fibers you are in plane; if you encounter deep red, pulsatile tissue you have strayed lateral/deep toward the constrictor and the internal carotid — stop and reorient. The same "find and respect the plane" principle recurs in intracapsular surgery and neck dissection.',
     concepts: ['extracapsular', 'tonsil-dissection', 'dissection-plane'],
+    skoto: ['Pediatrics/Extracapsular total tonsillectomy and intracapsular subtotal tonsillotomy differ in postoperative hemorrhage and recovery'],
   },
   {
     id: 'q26',
@@ -551,6 +567,7 @@ const ITEMS = [
     brief: 'Paradise criteria: 7 in one year, 5/year × 2 years, or 3/year × 3 years, with adequately documented qualifying episodes.',
     detailed: 'The Paradise criteria set the modern bar for infection-indicated tonsillectomy: 7 episodes in one year, 5 per year over two years, or 3 per year over three years, with each qualifying episode documented (fever, exudate, adenopathy, or positive culture). Recurrent pharyngitis is now a comparatively weak indication versus obstruction, reflecting modest benefit over watchful waiting in children who do not meet threshold.',
     concepts: ['counseling', 'tonsil-anatomy'],
+    skoto: ['Pediatrics/Paradise criteria define evidence-based indications for pediatric tonsillectomy in recurrent throat infections'],
   },
   {
     id: 'q31',
@@ -567,6 +584,10 @@ const ITEMS = [
     brief: 'Young age (<3), severe OSA, low O2 nadir, and major comorbidity drive overnight monitoring during the highest-risk first 24 hours.',
     detailed: 'Overnight admission is standard for age under ~3–4 years, severe OSA (AHI >10), preoperative oxygen nadir below ~85%, or significant cardiac/neurologic comorbidity — these predict post-op airway edema, hypoxia, and need for re-intervention, all clustering in the first 12–24 hours. Discharge criteria are stable saturations on room air, no stridor/distress, tolerating oral liquids, controlled pain, no bleeding signs, and a reliable caregiver. The same severe-OSA toddler is also the highest hemorrhage- and airway-risk patient on the list.',
     concepts: ['OSA', 'airway-edema'],
+    skoto: [
+      'Pediatrics/High-risk pediatric criteria mandate overnight inpatient admission following adenotonsillectomy',
+      'Pediatrics/Pediatric polysomnography criteria define obstructive sleep apnea with an obstructive apnea-hypopnea index exceeding one',
+    ],
   },
   {
     id: 'q32',
@@ -600,6 +621,7 @@ const ITEMS = [
     brief: 'Leaving the capsule keeps the major (inferior-pole) tonsillar artery covered and exposes only small, easily controlled capsular vessels — and spares bare muscle from scab-separation bleeds.',
     detailed: 'Intracapsular surgery ablates/removes the lymphoid core within the capsule, which remains as a protective lining over the superior constrictor. The dominant tonsillar artery stays embedded rather than transected and exposed, so bleeding sources are small capsular vessels (minor ooze). The intact capsule also acts as a healing scaffold, reducing the secondary (scab-separation) bleeds that arise when extracapsular surgery leaves bare muscle with eroding vessels. Net effect: primary hemorrhage ~0.3–0.5% versus ~1% for total.',
     concepts: ['intracapsular', 'capsule', 'hemostasis'],
+    skoto: ['Pediatrics/Extracapsular total tonsillectomy and intracapsular subtotal tonsillotomy differ in postoperative hemorrhage and recovery'],
   },
   {
     id: 'q34',
@@ -664,6 +686,7 @@ const ITEMS = [
     brief: 'Intracapsular: less pain and bleeding with equal AHI and quality-of-life benefit, regrowth about 4–6%, revision about 1%; extracapsular: no regrowth but more hemorrhage.',
     detailed: 'Frame it plainly: intracapsular surgery keeps the capsule as a biologic dressing over the constrictors, so pain on days 5–6 and postoperative bleeding are lower (often about one third of the 2–4% after total tonsillectomy) and recovery is quicker, while AHI and OSA-18 improvement match total tonsillectomy (Miller and Kim, OHSU). The cost is regrowth in 3.8–6%, with revision in only 0.4–1.39%, most often after surgery under age 2, with GERD, or with severe OSA. Extracapsular dissection removes the capsule, so regrowth is negligible, at the price of more pain and bleeding.',
     concepts: ['intracapsular', 'extracapsular', 'counseling'],
+    skoto: ['Pediatrics/Extracapsular total tonsillectomy and intracapsular subtotal tonsillotomy differ in postoperative hemorrhage and recovery'],
   },
   // ─────────────── COMPLICATIONS ───────────────
   {
@@ -681,6 +704,10 @@ const ITEMS = [
     brief: 'Primary = within 24 h (often 0–6 h); secondary = after 24 h, peaking ~day 5–7 as the eschar separates; overall bleeding risk is a few percent, higher under age 3.',
     detailed: 'Primary hemorrhage (within 24 hours, usually 0–6 h) is the most dangerous because of aspiration/airway risk — the explicit reason for overnight admission in high-risk children. Secondary hemorrhage occurs after 24 hours and peaks around day 5–7 when the fibrin eschar separates, classically triggered by hot fluids, vigorous coughing, or infection. Rough incidences: primary ~0.5–1%, secondary ~1–4%. Risk rises with coagulopathy (e.g., von Willebrand disease), thrombocytopenia, young age (<3), difficult/large-gland dissection, and post-op infection.',
     concepts: ['hemorrhage', 'counseling'],
+    skoto: [
+      'Pediatrics/Post-tonsillectomy hemorrhage is classified into primary within twenty-four hours and secondary beyond twenty-four hours',
+      'Laryngology/Post-tonsillectomy secondary hemorrhage occurs seven to ten days postoperatively from eschar sloughing requiring urgent airway control',
+    ],
   },
   {
     id: 'q46',
@@ -697,6 +724,9 @@ const ITEMS = [
     brief: 'Stabilize NPO and upright with IV access and labs, suction gently; take to the OR for active/pulsatile bleeding, hemodynamic instability, or any airway involvement.',
     detailed: 'Initial steps: NPO, position upright and forward-leaning to protect the airway, secure large-bore IV access with CBC/coags/type-and-cross, and suction gently (aggressive suction dislodges protective clot). Avoid definitive bedside management — visualization and control are poor and aspiration risk is high. Return to the OR for active or pulsatile bleeding, hemodynamic instability, or airway compromise; minor blood-tinged saliva in a stable, closely monitored child may be observed with cool liquids and head-up positioning. Anticipate a difficult airway (blood, swelling) on re-exploration.',
     concepts: ['hemorrhage', 'airway-edema'],
+    skoto: [
+      'Pediatrics/Severe secondary post-tonsillectomy hemorrhage requires urgent airway stabilization and surgical electrocautery',
+    ],
   },
   {
     id: 'q47',
@@ -713,6 +743,10 @@ const ITEMS = [
     brief: 'Persistent VPI is <1%; transient edema-related VPI resolves over weeks, and lasting VPI suggests occult neuromuscular pathology (e.g., 22q11/velocardiofacial).',
     detailed: 'VPI is failure of the soft palate to seal against the posterior pharyngeal wall, giving hypernasal speech and nasal regurgitation. The relevant motor supply is the vagus (CN X) via levator veli palatini and the pharyngeal plexus — not the spinal accessory nerve. Post-T&A persistent VPI is <1%; acute VPI from edema usually clears within 1–3 weeks. VPI lasting beyond ~3 months warrants nasendoscopy/videofluoroscopy and a search for an underlying cause such as 22q11 deletion (velocardiofacial syndrome) or a submucous cleft. Prevention: avoid deep superior dissection into the palatal musculature and over-superior adenoidectomy.',
     concepts: ['VPI', 'cranial-nerves'],
+    skoto: [
+      'Pediatrics/Velopharyngeal incompetence following sleep surgery causes transient or permanent hypernasality and nasal regurgitation',
+      'Pediatrics/Velopharyngeal insufficiency VPI causes hypernasal resonance and nasal air emission during speech',
+    ],
   },
   {
     id: 'q48',
