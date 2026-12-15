@@ -198,7 +198,7 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
         await page.waitForFunction(() => [...document.querySelectorAll('#sci-1 .lr-drill-link')].every((l) => /\(\d+\)$/.test(l.textContent)), null, { timeout: 12000 });
         check('1l: drill links from two different modules both load (each module in its own frame)', (await page.$$eval('#sci-1 .lr-drill-link', (e) => e.length)) === 2);
         await page.goto(base + '/oksat.html', { waitUntil: 'domcontentloaded' });
-        await page.waitForSelector('.module-card[data-kind="guide"]', { timeout: 8000 });
+        await page.waitForSelector('.hub-act[data-kind="guide"]', { state: 'attached', timeout: 8000 });
         const resume = await page.$eval('#resume', (e) => ({ hidden: e.hidden, href: e.getAttribute('href') }));
         check('1n: hub Resume banner shows the guide after marking a section done', !resume.hidden && resume.href && resume.href.startsWith(`oksat-learn.html?g=${SLUG}`), JSON.stringify(resume));
         check('1m: no console errors', errors.length === 0, JSON.stringify(errors.slice(0, 2)));
@@ -371,13 +371,21 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
       const seed = `try{localStorage.setItem('${KEY}',JSON.stringify({v:1,done:{'science/sci-1':1,'science/sci-2':1}}));}catch(e){}`;
       const { context, page, errors } = await open(browser, base, 'oksat.html', seed);
       try {
-        await page.waitForSelector('.module-card[data-kind="guide"]', { timeout: 8000 });
-        const t = await page.$eval('.module-card[data-kind="guide"][href*="ar-crs-aerd"]', (e) => e.textContent);
-        const dr = await page.$$eval('.module-draft', (e) => e.map((x) => x.textContent));
-        check('8-draft: the draft guide and module cards carry a Draft badge, the finished guide none', dr.length >= 1 && !/Draft/.test(t), JSON.stringify(dr));
-        check('8a: the hub lists the guide under Interactive learning', /Allergic Rhinitis, CRS & AERD/.test(t) && /10 chapters/.test(t), t.slice(0, 120));
-        check('8b: its meter counts sections marked done', /2 \/ 54 sections/.test(t) && /Resume/.test(t), t.slice(-80));
-        check('8c: the question modules are still listed', (await page.$$eval('.module-card[data-kind="module"]', (e) => e.length)) >= 15);
+        await page.waitForSelector('.hub-act[data-kind="guide"]', { state: 'attached', timeout: 8000 });
+        const row = (sel) => page.$eval(sel, (e) => e.closest('.hub-topic').textContent);
+        const t = await row('.hub-act[data-kind="guide"][href*="ar-crs-aerd"]');
+        const g = await page.$eval('.hub-act[data-kind="guide"][href*="ar-crs-aerd"]', (e) => ({ text: e.textContent, title: e.title }));
+        const dr = await page.$$eval('.hub-topic .module-draft', (e) => e.map((x) => x.textContent));
+        check('8-draft: draft topics carry a Draft badge, the finished guide none', dr.length >= 1 && !/Draft/.test(t), JSON.stringify(dr));
+        check('8a: the guide is one topic row with its three rhinology modules', /Allergic Rhinitis, CRS & AERD/.test(t) && /10 chapters/.test(g.title)
+          && (await page.$$eval('.hub-act[data-kind="guide"][href*="ar-crs-aerd"]', (e) => e[0].closest('.hub-topic').querySelectorAll('.hub-act[data-kind="module"]').length)) === 3, t.slice(0, 120));
+        check('8b: its meter counts sections marked done', /2 \/ 54/.test(g.text) && /2 \/ 54 sections/.test(g.title), g.text);
+        check('8c: the question modules are still listed', (await page.$$eval('.hub-act[data-kind="module"]', (e) => e.length)) >= 15);
+        await page.fill('#hub-filter', 'parotid');
+        const vis = await page.$$eval('.hub-topic', (rs) => rs.filter((r) => r.offsetParent !== null).map((r) => r.querySelector('.hub-topic-title a').textContent));
+        check('8e: the filter shows only matching topics, in open folds', vis.length >= 1 && vis.every((x) => /Salivary/.test(x)), JSON.stringify(vis));
+        await page.fill('#hub-filter', 'zzzz');
+        check('8f: no match shows the empty note', !(await page.$eval('#hub-empty', (e) => e.hidden)));
         check('8d: no console errors', errors.length === 0, JSON.stringify(errors.slice(0, 2)));
       } finally { await context.close(); }
     },
@@ -457,12 +465,12 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
       };
       const hub = await routed('oksat.html');
       try {
-        await hub.page.waitForSelector('.module-card[data-kind="guide"]', { timeout: 8000 });
-        await hub.page.waitForSelector('.module-card[data-kind="module"]', { timeout: 8000 });
-        const hrefs = await hub.page.$$eval('a.module-card[data-kind="guide"], a.module-card[data-kind="module"]', (as) => as.map((a) => a.getAttribute('href')));
+        await hub.page.waitForSelector('.hub-act[data-kind="guide"]', { state: 'attached', timeout: 8000 });
+        await hub.page.waitForSelector('.hub-act[data-kind="module"]', { state: 'attached', timeout: 8000 });
+        const hrefs = await hub.page.$$eval('a.hub-act[data-kind="guide"], a.hub-act[data-kind="module"]', (as) => as.map((a) => a.getAttribute('href')));
         check('10a: an unlisted guide and an unlisted module get no hub card', !hrefs.some((h) => h.includes(UNL_GUIDE) || h.includes(UNL_MOD)), JSON.stringify(hrefs));
         check('10b: listed guide and module still get their cards', hrefs.includes('oksat-learn.html?g=ar-crs-aerd') && hrefs.includes('oksat-study.html?m=crs-ars'), JSON.stringify(hrefs));
-        const modCards = await hub.page.$$eval('a.module-card[data-kind="module"]', (a) => a.length);
+        const modCards = await hub.page.$$eval('a.hub-act[data-kind="module"]', (a) => a.length);
         const listedLen = await hub.page.evaluate(() => window.OKSAT_MANIFEST.filter((m) => !m.unlisted).length);
         check('10c: the module cards are exactly the listed modules', modCards === listedLen, `cards=${modCards} listed=${listedLen}`);
         check('10e: no console errors on the hub', hub.errors.length === 0, JSON.stringify(hub.errors.slice(0, 2)));

@@ -15,6 +15,9 @@
 
    OKSAT_GUIDES (below the modules) registers the Interactive learning
    guides the same way: one entry per guide, one data file per chapter.
+   The hub shows a guide and its question modules as one topic row: the
+   module of the guide's own slug, or the slugs in its optional
+   `modules: [...]`. A module no guide claims is a topic of its own.
    ============================================================= */
 
 /* OHNS subspecialty ring — one hue per domain, carried through
@@ -311,6 +314,7 @@ window.OKSAT_GUIDES = [
     title: 'Allergic Rhinitis, CRS & AERD',
     kicker: 'Rhinology / Allergy',
     subspecialty: 'rhinology',
+    modules: ['allergy-testing', 'crs-ars', 'aerd-biologics'],
     accent: '#6E4A6B',
     desc: 'One map from type 2 immunology to biologics: allergic rhinitis and its testing and treatment, acute and chronic rhinosinusitis, AERD, the biologics, and how to read the evidence. Retrieval prompts in every section; each section drills into the question modules.',
     chapters: [
@@ -439,6 +443,7 @@ window.OKSAT_GUIDES = [
     title: 'Congenital Hearing Loss',
     kicker: 'Pediatric Otolaryngology',
     subspecialty: 'pediatrics',
+    modules: ['pediatrics'],
     accent: '#7C7A3A',
     draft: true,
     desc: 'What the newborn screen catches and misses: 1-3-6 and the workup, congenital CMV, genetic and syndromic loss, inner ear malformations and EVA, microtia and aural atresia, and implants.',
