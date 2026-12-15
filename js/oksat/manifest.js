@@ -181,7 +181,7 @@ window.OKSAT_MANIFEST = [
     accent: '#6E4A6B',
     desc: 'The mediator cascade, skin and in vitro testing, pharmacotherapy and immunotherapy, biologics, and the OHNS crossovers — AFRS, AERD, angioedema, and food syndromes.',
     data: 'js/oksat/modules/allergy-testing.js',
-    v: '81d9854d',
+    v: '76bb4c58',
   },
   {
     slug: 'aerd-biologics',
