@@ -252,7 +252,7 @@ window.OKSAT_MANIFEST = [
     accent: '#2F6E6A',
     desc: 'Longitudinal versus transverse and otic capsule-sparing versus -disrupting fractures, sequelae, facial nerve injury and decompression, CSF otorrhea, and cases.',
     data: 'js/oksat/modules/temporal-bone-trauma.js',
-    v: '2374086f',
+    v: '3dc628e1',
   },
   {
     slug: 'crs-ars',
