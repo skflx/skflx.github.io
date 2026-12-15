@@ -24,6 +24,7 @@
 | `ECD` | Salzano G et al. Extracapsular dissection vs superficial parotidectomy for PA: meta-analysis. *Med Sci* 2025;13:104. doi:10.3390/medsci13030104 |
 | `SGN` | Owner vault note `Salivary gland neoplasms.md` (benign/malignant tables; unvetted) |
 | `CLAY` | Owner vault note `Parotid pathology prep for Clayburgh - QA.md` (unvetted) |
+| `RRP` | Phillips A. *Salivary glands*, OHSU resident review Jeopardy deck (December 2026; owner upload 2026-12-14). Cites Cummings, Spiro, a Cleveland Clinic series (n=256) and Ruohoalho et al. (n=132); figures reproduced with owner permission (`images/oksat/salivary-tumors/ATTRIBUTION.md`) |
 
 ## 1 Approach to a salivary mass
 
@@ -167,6 +168,34 @@
 - Sialocele/fistula: usually self-limited; aspiration, pressure dressing, anticholinergics; Botox if persistent. | RR | s56; CR5 | p. 101
 - Recurrent PA: from capsular tear/spillage, pseudopods, multifocality; multinodular scar-bed recurrence; MRI; options observation → local resection → nerve sacrifice → wide-field resection → RT. | RR | s46–47
 - Recurrence risk with tumor spillage: irrigate extensively if the capsule ruptures (Burkey). | AND27 | step 11 comment
+
+## 6 Added from the Phillips deck (RRP), 2026-12-15
+
+- Pilocarpine (mainly M3) and cevimeline (M1/M3) are the FDA-approved sialogogues. | RRP | s8 | q71
+- Pluripotent reserve cells live in the intercalated duct. | RRP | s7 | q72
+- PA: PLAG1 most common alteration (IGF, WNT upregulation); HMGA2 second. | RRP | s10 | q73
+- PA is the most common lacrimal gland tumor; minor-gland PA favors hard palate, then upper lip. | RRP | s11
+- PA transformation 1.5% in first 5 y, 9.5% if observed >15 y; mets to lung and bone. | RRP | s11 notes | q18 (agrees with RR)
+- Spiro: PA 45.4%, Warthin 6.5%, benign cyst 1.0% of benign lesions. | RRP | s12 | not taught (series-specific)
+- Warthin aka papillary cystadenoma lymphomatosum, adenolymphoma; rarely intranodal; ~10% bilateral. | RRP | s9 + notes | q74
+- HIV: benign lymphoepithelial cysts. | RRP | s12 | q22 (corroborates CLAY)
+- Oncocytoma: exclude metastatic RCC and oncocytic thyroid carcinoma. | RRP | s13 + notes | q75
+- ACC grade by % solid (>30% = grade 3); PNI 70–75%; distant (lung) > nodal mets; t(6;9) MYB-NFIB. | RRP | s15 notes | q27
+- PAC: "eye of the storm" whorl; 2x female; palate junction; low grade. | RRP | s16 | q29
+- MALT lymphoma with Sjögren. | RRP | s17 | q35
+- SDC: CK, CEA, AR+, ERBB2 in a minority; intraductal growth, comedo necrosis; breast-like. | RRP | s18 | q32
+- FN weakness: Cleveland 46% immediate / 4% permanent; Ruohoalho 40.2% d1, 28.3% 2 wk, 3.9% 6 mo, 1.6% 12 mo. | RRP | s19 | q77
+- First bite risk: sympathetic chain sacrifice OR 4.7, PPS dissection OR 8.7, deep-lobe-only resection OR 4.2. | RRP | s20 | q58 context
+- IMRT reduces toxicity; neutron therapy compared, heavy ions under study. | RRP | s21 | not taught
+- Frey: incidence 2–80% (Cummings 35–60%); thick flap + partial SP prevent; SCM flap/implants do not change incidence. | RRP | s23–24 | agrees with RR
+- Recurrent PA: thin capsule; ~1/4 show satellite nodules or pseudopodia. | RRP | s25 | q15
+- END for cN0 at ≥4 cm (20% occult). | RRP | s26 | agrees with ARM92
+- Five trunk landmarks (tragal pointer 1–1.5 cm deep/inferior, TM suture 6–8 mm, digastric, styloid, retrograde). | RRP | s27–28 | agrees with RR/AND24
+- Milan system for cytology. | RRP | s29 | MIL2
+- RT indications and the 9-row prognosis table (site, T3–4, age >50, palsy/pain, histology, PNI/bone, margins, Ki-67, HER2). | RRP | s30–31 | q76
+
+Source conflict: Warthin bilaterality is ~10% in RRP notes, ~5% in RR, 10–15% in the vault note. The guide keeps RR's figure until the owner keys it.
+Not used: the deck's starch-iodine clinical photograph (identifiable patient).
 
 ## Audit 2026-12-15: claims vs module, guide and linked sk.oto notes
 

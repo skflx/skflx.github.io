@@ -334,7 +334,7 @@
         /* pediatric OSA guide: gases, units, general clinical terms */
         'EtCO₂', 'SpO₂', 'CO₂', 'H₂O', 'REM', 'PMID', 'CYP2D6', 'C1', 'dL', 'PEEP', 'OR', 'ADH',
         /* salivary tumors guide: imaging, gene symbols, receptors, T categories */
-        'PET', 'FDG', 'CRTC1', 'MAML2', 'MECT1', 'MYB', 'NFIB', 'ETV6', 'NTRK3', 'ER', 'PR', 'T3', 'T4', 'T4a', 'T4b',
+        'PET', 'FDG', 'CRTC1', 'MAML2', 'MECT1', 'MYB', 'NFIB', 'ETV6', 'NTRK3', 'ER', 'PR', 'T3', 'T4', 'T4a', 'T4b', 'M1', 'M3', 'PLAG1', 'HMGA2',
     ]);
     /* Roman numerals (Draf IIa, type III), interleukins and their chains by number, figure panels (1A, S4). */
     const PLAIN_RE = /^(?:(?:I{1,3}|IV|VI{0,3}|IX|XI{0,3})[ab]?|IL-\d+[A-F]?|[DE]4|S?\d[A-J]?)$/;

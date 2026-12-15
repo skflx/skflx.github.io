@@ -45,6 +45,13 @@ window.__OKSAT_CHAPTER = {
                         { t: 'p', x: 'Frey syndrome is the parotid\'s parasympathetic fibers regrowing into skin sweat glands, which is why tympanic neurectomy is on its treatment list. [[src|RR]]' },
                     ],
                 },
+                { t: 'p', x: 'Dry mouth is treated by imitating the parasympathetics: the two FDA-approved sialogogues are **pilocarpine** (mainly M3) and **cevimeline** (M1 and M3), both muscarinic agonists. The gland\'s pluripotent reserve cells sit in the **intercalated duct**. [[src|RRP]]' },
+                {
+                    t: 'figure',
+                    src: 'images/oksat/salivary-tumors/parotid-secretomotor.webp',
+                    alt: 'Line diagram: CN IX gives the tympanic nerve and lesser petrosal nerve to the otic ganglion, whose fibers ride V3 (auriculotemporal) to the parotid gland.',
+                    cap: 'The parotid secretomotor path. From Alisa Phillips\' resident review deck (2026), used with the owner\'s permission; original source not credited in the deck.',
+                },
                 { t: 'check', id: 'c1', q: 'Trace the parotid secretomotor path from the brainstem.', a: 'Inferior salivatory nucleus, CN IX, Jacobson nerve, lesser petrosal nerve, otic ganglion, auriculotemporal nerve.' },
                 { t: 'check', id: 'c2', q: 'Which gland makes most resting saliva, and which nerve carries its secretomotor fibers to the ganglion?', a: 'Submandibular (about 70%); the chorda tympani, riding the lingual nerve to the submandibular ganglion.' },
                 { t: 'practice', title: 'Apply it', refs: ['salivary-tumors:q1', 'salivary-tumors:q2', 'ear-anatomy:q36'] },

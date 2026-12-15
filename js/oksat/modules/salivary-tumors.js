@@ -8,7 +8,10 @@
 // Faculty source: Andersen's chapters in Cohen & Clayman, Atlas of Head &
 // Neck Surgery (2011) Ch 24, 25, 27 [AND24/25/27], updated by the owner
 // [OWN]. Conflicts are keyed per the brief §2 and noted under Discrepancy:.
-// Figures: purpose-drawn schematic SVGs in images/oksat/salivary-tumors/.
+// Figures: purpose-drawn schematic SVGs in images/oksat/salivary-tumors/, plus
+// histology, diagram and MRI images reproduced from Alisa Phillips' resident
+// review deck (December 2026) with the owner's permission [RRP]; their original
+// sources are not credited in the deck. The deck's clinical photo is not used.
 // Draft: nothing here is clinically vetted.
 // Schema: { meta, DOMAINS, CONCEPTS, ITEMS }
 // ─────────────────────────────────────────────────────────────────────
@@ -35,6 +38,7 @@ const meta = {
     'Armstrong JG et al. Elective treatment of the neck in major salivary gland cancer. Cancer 1992;69:615-9 [ARM92]',
     'Boon E et al. 177 salivary duct carcinoma patients. Int J Cancer 2018;143:758-66 [BOON18]',
     'Update on salivary gland surgery (review), PMC13518466 [UPD]',
+    'Phillips A. Salivary glands, OHSU resident review (Jeopardy deck), December 2026; cites Cummings, Spiro, and series from the Cleveland Clinic and Ruohoalho et al. Histology, diagram and MRI figures reproduced from the deck [RRP]',
     'Owner sk.oto note: Salivary gland neoplasms (benign and malignant tables; unvetted) [SGN]',
     'Owner sk.oto note: Parotid pathology prep for Clayburgh, Q&A (unvetted) [CLAY]',
   ],
@@ -133,6 +137,8 @@ const ITEMS = [
     brief: 'Inferior salivatory nucleus, CN IX, Jacobson nerve, lesser petrosal nerve, otic ganglion, auriculotemporal nerve.',
     detailed:
       'Parasympathetic fibers drive high-volume watery saliva; sympathetic fibers give a low-volume, protein-rich secretion [RR]. The parotid\'s parasympathetics leave the inferior salivatory nucleus with CN IX, cross the middle ear as the tympanic (Jacobson) nerve, become the lesser petrosal nerve, synapse in the otic ganglion, and reach the gland with the auriculotemporal nerve [RR].\nPearl: Frey syndrome is these same fibers regrowing into sweat glands, which is why tympanic neurectomy is one of its treatments [RR].',
+    explanationImage: 'images/oksat/salivary-tumors/parotid-secretomotor.webp',
+    explanationImageAlt: 'Line diagram of the parotid secretomotor path: CN IX gives the tympanic nerve and lesser petrosal nerve to the otic ganglion, which sends fibers with V3 (auriculotemporal) to the parotid gland.',
     concepts: ['anatomy-physiology'],
     skoto: [SK.petrosal],
   },
@@ -382,6 +388,8 @@ const ITEMS = [
     brief: 'About a quarter of pleomorphic adenomas have pseudopodia or satellite nodules beyond the capsule, left behind by enucleation.',
     detailed:
       'About one quarter of pleomorphic adenomas show satellite nodules or pseudopodia beyond the capsule [RR]. Recurrent pleomorphic adenoma comes from capsular tear or spillage, pseudopods, and multifocality [RR]. There is no evidence of FNA needle-track seeding [CR5].\nPearl: The capsule is incomplete, so the tumor never comes out by shelling it.',
+    explanationImage: 'images/oksat/salivary-tumors/pleomorphic-adenoma-histology.webp',
+    explanationImageAlt: 'H&E of pleomorphic adenoma: pale blue chondromyxoid stroma beside epithelial ducts and myoepithelial cells, with a thin fibrous capsule.',
     concepts: ['pleomorphic-adenoma'],
     skoto: [SK.pa],
   },
@@ -432,7 +440,7 @@ const ITEMS = [
       '• Risk rises with duration: about 1.5% at 5 years, about 10% at 15 years\n• The result is carcinoma ex pleomorphic adenoma',
     brief: 'Rises with time (about 1.5% at 5 years, 10% at 15 years); carcinoma ex pleomorphic adenoma.',
     detailed:
-      'The malignant transformation risk of pleomorphic adenoma rises with time: about 1.5% at 5 years and about 10% at 15 years [RR]. Carcinoma ex pleomorphic adenoma is the most common malignant mixed tumor and presents as rapid growth of a long-standing mass [RR].\nPearl: The longer it sits, the more it costs to wait.',
+      'The malignant transformation risk of pleomorphic adenoma rises with time: about 1.5% at 5 years and about 10% at 15 years [RR] (9.5% when observed beyond 15 years [RRP]). Carcinoma ex pleomorphic adenoma is the most common malignant mixed tumor and presents as rapid growth of a long-standing mass [RR].\nPearl: The longer it sits, the more it costs to wait.',
     concepts: ['pleomorphic-adenoma', 'high-grade'],
     skoto: [SK.cexpa],
   },
@@ -451,6 +459,8 @@ const ITEMS = [
     brief: 'Warthin tumor (papillary cystadenoma lymphomatosum): tail of the parotid, smokers, often multifocal.',
     detailed:
       'Warthin tumor (papillary cystadenoma lymphomatosum) occurs almost only in the parotid, usually the tail; it is the second most common benign salivary tumor, linked to smoking, multifocal in up to 20%, and bilateral in about 5% [RR].\nPearl: Old smoker, tail of the parotid, soft or cystic: Warthin.',
+    explanationImage: 'images/oksat/salivary-tumors/warthin-histology.webp',
+    explanationImageAlt: 'Low-power H&E: papillary fronds of pink epithelium lining cystic spaces, each frond with a dense blue lymphoid core.',
     concepts: ['warthin'],
     skoto: [SK.warthin],
   },
@@ -503,7 +513,9 @@ const ITEMS = [
     correct: 'b',
     brief: 'Benign lymphoepithelial cysts cause bilateral cystic parotid enlargement in HIV.',
     detailed:
-      'HIV causes bilateral cystic parotid enlargement from benign lymphoepithelial cysts [CLAY].\nCaveat: single owner-notes source; owner to confirm.\nPearl: Young adult, bilateral cystic parotids: test for HIV before planning surgery.',
+      'HIV causes bilateral cystic parotid enlargement from benign lymphoepithelial cysts [CLAY] [RRP].\nPearl: Young adult, bilateral cystic parotids: test for HIV before planning surgery.',
+    explanationImage: 'images/oksat/salivary-tumors/lymphoepithelial-cyst-histology.webp',
+    explanationImageAlt: 'H&E of a benign lymphoepithelial cyst: a cyst (C) lined by epithelium (E) and surrounded by dense lymphoid tissue (L).',
     concepts: ['other-benign'],
     skoto: [SK.hiv],
   },
@@ -525,6 +537,8 @@ const ITEMS = [
     brief: 'High grade: squamoid, solid, few cysts. Low grade: mucous cells, cystic.',
     detailed:
       'Mucoepidermoid carcinoma, the most common salivary malignancy and usually parotid, contains mucous, intermediate, and squamoid (epidermoid) cells [RR]. Grade predicts behavior: low grade is mucous-rich and cystic; high grade is squamoid, solid, with few cysts [RR]. Treatment is surgery, with radiotherapy for high grade, positive margins, or nodes [RR].\nPearl: Cysts and mucin are reassuring; solid squamoid sheets are not.',
+    explanationImage: 'images/oksat/salivary-tumors/mec-histology.webp',
+    explanationImageAlt: 'Two H&E panels of mucoepidermoid carcinoma: mucin-filled cystic spaces with mucous, intermediate and epidermoid cells, and a more solid area.',
     concepts: ['mec'],
     skoto: [SK.mec],
   },
@@ -595,7 +609,9 @@ const ITEMS = [
     correct: 'c',
     brief: 'Solid pattern is worst; over 30% solid makes the tumor grade III.',
     detailed:
-      'Adenoid cystic carcinoma patterns run from tubular (best) through cribriform ("Swiss cheese") to solid (worst); a tumor more than 30% solid is grade III [RR]. High-grade (solid) adenoid cystic carcinoma belongs to the high-grade group with more locoregional failure [CR5].\nPearl: Tubular, cribriform, solid: best to worst, in that order.',
+      'Adenoid cystic carcinoma patterns run from tubular (best) through cribriform ("Swiss cheese") to solid (worst); a tumor more than 30% solid is grade III [RR] [RRP]. Perineural invasion is seen in about 70 to 75%, and metastases are usually distant (lung) rather than nodal [RRP]. High-grade (solid) adenoid cystic carcinoma belongs to the high-grade group with more locoregional failure [CR5].\nPearl: Tubular, cribriform, solid: best to worst, in that order.',
+    explanationImage: 'images/oksat/salivary-tumors/acc-patterns.webp',
+    explanationImageAlt: 'Three H&E panels of adenoid cystic carcinoma: A tubular, B cribriform ("Swiss cheese"), C solid sheets.',
     concepts: ['acc'],
     skoto: [SK.acc],
   },
@@ -631,7 +647,9 @@ const ITEMS = [
     correct: 'a',
     brief: 'Polymorphous adenocarcinoma (formerly polymorphous low-grade adenocarcinoma).',
     detailed:
-      'Polymorphous adenocarcinoma (formerly polymorphous low-grade adenocarcinoma) arises in minor glands at the hard and soft palate junction, is the second most common minor gland and oral cavity salivary carcinoma, is low grade, and can spread along nerves [RR] [CR5] [WHO22].\nPearl: Palate, low grade, perineural spread possible, and not adenoid cystic: polymorphous adenocarcinoma.',
+      'Polymorphous adenocarcinoma (formerly polymorphous low-grade adenocarcinoma) arises in minor glands at the hard and soft palate junction, is the second most common minor gland and oral cavity salivary carcinoma, is low grade, and can spread along nerves [RR] [CR5] [WHO22]. Histology shows a concentric whorled \"eye of the storm\" (targetoid) pattern, and it is about twice as common in women [RRP].\nPearl: Palate, low grade, perineural spread possible, and not adenoid cystic: polymorphous adenocarcinoma.',
+    explanationImage: 'images/oksat/salivary-tumors/pac-histology.webp',
+    explanationImageAlt: 'H&E of polymorphous adenocarcinoma: uniform cells in cords and tubules streaming in a concentric whorl around a nerve (N).',
     concepts: ['low-grade-others'],
   },
   {
@@ -680,6 +698,8 @@ const ITEMS = [
     brief: 'Salivary duct carcinoma: androgen receptor positive (about 96%), HER2 positive (about 29%), ER and PR negative.',
     detailed:
       'Salivary duct carcinoma is high grade by definition, resembles breast ductal carcinoma, affects elderly men, and is androgen receptor positive with a HER2-positive subset; ER and PR are negative; nodes come early and distant metastases are common [CR5] [RR]. In 177 patients, androgen receptor was positive in about 96% and HER2 in about 29%, about 68% were node-positive at diagnosis, and the number of positive nodes predicted survival [BOON18].\nPearl: Elderly man, fast parotid mass, nodes: salivary duct carcinoma; test androgen receptor and HER2.',
+    explanationImage: 'images/oksat/salivary-tumors/sdc-histology.webp',
+    explanationImageAlt: 'H&E of salivary duct carcinoma: large ducts filled with pleomorphic tumor cells and central comedo necrosis, resembling breast ductal carcinoma.',
     concepts: ['high-grade'],
     skoto: [SK.sdc],
   },
@@ -734,6 +754,8 @@ const ITEMS = [
     brief: 'Sjogren syndrome raises the risk of MALT lymphoma, the most common extranodal parotid lymphoma.',
     detailed:
       'Sjogren patients are at higher risk of parotid lymphoma, and MALT lymphoma is the most common extranodal type [RR]. FNA is most useful when lymphoma is suspected because it can spare an operation [CR5].\nPearl: A Sjogren patient whose parotid stops waxing and waning and just grows needs tissue.',
+    explanationImage: 'images/oksat/salivary-tumors/malt-histology.webp',
+    explanationImageAlt: 'H&E of a parotid MALT lymphoma: sheets of small lymphoid cells effacing the gland, with arrows marking lymphoepithelial lesions.',
     concepts: ['secondary'],
     skoto: [SK.sjogren],
   },
@@ -1133,6 +1155,8 @@ const ITEMS = [
     brief: 'Frey syndrome: aberrant regeneration of parotid parasympathetic fibers into cholinergic sweat glands; Minor starch-iodine test.',
     detailed:
       'Frey syndrome is gustatory sweating and flushing from aberrant regeneration of parotid parasympathetic fibers into sweat glands, which are sympathetic but cholinergic [RR] [CR5]. It is diagnosed with the Minor starch-iodine test and treated with antiperspirant, glycopyrrolate 1% roll-on, botulinum toxin, or tympanic neurectomy [RR]. A thick skin flap and partial superficial parotidectomy best prevent it [RR].\nDiscrepancy: incidence ranges widely by source and definition; the number is not tested.\nPearl: Both sweat glands and salivary glands answer to acetylcholine, which is why the wrong nerve can drive them.',
+    explanationImage: 'images/oksat/salivary-tumors/frey-mechanism.webp',
+    explanationImageAlt: 'Diagram of the proposed mechanism of Frey syndrome: normally sympathetic fibers go to sweat glands and parasympathetic fibers to the parotid; after surgery, cut parasympathetic fibers regrow into the sweat gland pathway.',
     concepts: ['complications'],
     skoto: [SK.frey, SK.freyTx],
   },
@@ -1151,6 +1175,131 @@ const ITEMS = [
     brief: 'First-bite syndrome: sympathetic denervation with parasympathetic hypersensitivity of myoepithelial cells.',
     detailed:
       'First-bite syndrome follows deep lobe and parapharyngeal surgery; loss of sympathetic input leaves the myoepithelial cells hypersensitive to parasympathetic stimulation; botulinum toxin helps and most patients improve [CR5]. Andersen retracts rather than ligates the external carotid partly to avoid it [AND27].\nPearl: Frey is sweat while eating; first bite is pain at the start of eating.',
+    concepts: ['complications'],
+  },
+
+  // ── Added from the Phillips resident review deck [RRP] ──
+  {
+    id: 'q71',
+    section: 'Approach to a Salivary Mass',
+    type: 'mcq',
+    stem: 'A patient with radiation-induced xerostomia asks about a pill to increase saliva. On which receptor do the two FDA-approved sialogogues act?',
+    options: [
+      { id: 'a', text: 'Beta-1 adrenergic, as agonists' },
+      { id: 'b', text: 'Nicotinic, at the otic ganglion' },
+      { id: 'c', text: 'Muscarinic M3, as agonists' },
+      { id: 'd', text: 'Alpha-1 adrenergic, as agonists' },
+    ],
+    correct: 'c',
+    brief: 'Pilocarpine (mainly M3) and cevimeline (M1 and M3) are muscarinic agonists.',
+    detailed:
+      'The two FDA-approved drugs for hyposalivation are pilocarpine, predominantly an M3 agonist, and cevimeline, an M1 and M3 agonist [RRP]. Parasympathetic (cholinergic) drive gives high-volume watery saliva [RR], which is what these drugs mimic.\nPearl: Dry mouth is treated by imitating the parasympathetics.',
+    concepts: ['anatomy-physiology'],
+  },
+  {
+    id: 'q72',
+    section: 'Approach to a Salivary Mass',
+    type: 'mcq',
+    stem: 'In which part of the salivary duct system do the pluripotent reserve cells live?',
+    options: [
+      { id: 'a', text: 'The intercalated duct' },
+      { id: 'b', text: 'The serous acinus itself' },
+      { id: 'c', text: 'The striated duct' },
+      { id: 'd', text: 'The main excretory duct' },
+    ],
+    correct: 'a',
+    brief: 'The intercalated duct holds the reserve (stem) cells.',
+    detailed:
+      'Pluripotent reserve cells sit in the intercalated duct [RRP], between the acinus and the striated duct. The parotid is the serous gland that makes watery saliva [RRP].\nPearl: Intercalated means in between, and the stem cells sit in between.',
+    concepts: ['anatomy-physiology'],
+  },
+  {
+    id: 'q73',
+    section: 'Benign Tumors',
+    type: 'mcq',
+    stem: 'Which gene is most often rearranged in pleomorphic adenoma?',
+    options: [
+      { id: 'a', text: 'MYB, fused with NFIB' },
+      { id: 'b', text: 'CRTC1, fused with MAML2' },
+      { id: 'c', text: 'ETV6, fused with NTRK3' },
+      { id: 'd', text: 'PLAG1, then HMGA2' },
+    ],
+    correct: 'd',
+    brief: 'PLAG1 (pleomorphic adenoma gene 1), then HMGA2.',
+    detailed:
+      'PLAG1 is the most common gene alteration in pleomorphic adenoma, upregulating insulin-like growth factor and WNT signaling; HMGA2 is second [RRP]. The distractors are the signature fusions of adenoid cystic carcinoma (MYB-NFIB), mucoepidermoid carcinoma (CRTC1-MAML2) and secretory carcinoma (ETV6-NTRK3) [WHO22].\nPearl: The gene is named for the tumor: pleomorphic adenoma gene 1.',
+    concepts: ['pleomorphic-adenoma'],
+  },
+  {
+    id: 'q74',
+    section: 'Benign Tumors',
+    type: 'mcq',
+    stem: 'A parotid tail tumor in a smoker shows papillae of eosinophilic epithelium projecting into cystic spaces over a lymphoid stroma. Besides its eponym, what is it also called?',
+    image: 'images/oksat/salivary-tumors/warthin-histology.webp',
+    imageAlt: 'Low-power H&E: papillary fronds of pink epithelium lining cystic spaces, each frond with a dense blue lymphoid core.',
+    options: [
+      { id: 'a', text: 'Myoepithelioma or basal cell adenoma' },
+      { id: 'b', text: 'Papillary cystadenoma lymphomatosum or adenolymphoma' },
+      { id: 'c', text: 'Benign lymphoepithelial cyst or branchial cleft cyst' },
+      { id: 'd', text: 'Sebaceous lymphadenoma or oncocytoma' },
+    ],
+    correct: 'b',
+    brief: 'Warthin tumor: papillary cystadenoma lymphomatosum, or adenolymphoma.',
+    detailed:
+      'Papillae of eosinophilic (oncocytic) epithelium projecting into cysts over a lymphoid matrix is pathognomonic of Warthin tumor, also called papillary cystadenoma lymphomatosum or adenolymphoma [RRP]. It is rarely found inside cervical lymph nodes, which supports the theory that it arises from salivary tissue trapped in nodes [RRP].\nPearl: Each name lists the parts: papillae, cysts, lymphoid tissue.',
+    concepts: ['warthin'],
+  },
+  {
+    id: 'q75',
+    section: 'Benign Tumors',
+    type: 'mcq',
+    stem: 'A parotid mass is an oncocytoma: large cells with granular eosinophilic cytoplasm from mitochondrial hyperplasia. Which two metastatic cancers should be ruled out?',
+    image: 'images/oksat/salivary-tumors/oncocytoma-histology.webp',
+    imageAlt: 'H&E: sheets of large cells with abundant granular pink cytoplasm, separated by thin fibrous bands.',
+    options: [
+      { id: 'a', text: 'Melanoma and cutaneous squamous cell' },
+      { id: 'b', text: 'Breast ductal and prostate adenocarcinoma' },
+      { id: 'c', text: 'Renal cell and oncocytic thyroid' },
+      { id: 'd', text: 'Small cell lung and colorectal' },
+    ],
+    correct: 'c',
+    brief: 'Renal cell carcinoma and oncocytic (formerly Hurthle cell) thyroid carcinoma.',
+    detailed:
+      'Oncocytoma is benign but can be locally destructive and mimic malignancy because of its many oncocytes; metastatic renal cell carcinoma and oncocyte-rich thyroid carcinoma (oncocytic carcinoma, formerly Hurthle cell carcinoma) must be excluded [RRP]. Melanoma and cutaneous squamous cell carcinoma are the common metastases to parotid nodes, but they do not mimic oncocytes [CR5].\nPearl: Pink granular cells: think kidney and thyroid before calling it benign.',
+    concepts: ['other-benign'],
+  },
+  {
+    id: 'q76',
+    section: 'Malignant Tumors',
+    type: 'mcq',
+    stem: 'Beyond stage and grade, which tumor marker is linked to shorter disease-free survival in adenoid cystic and mucoepidermoid carcinoma?',
+    options: [
+      { id: 'a', text: 'A CRTC1-MAML2 fusion' },
+      { id: 'b', text: 'Pertechnetate uptake' },
+      { id: 'c', text: 'PLAG1 gene expression' },
+      { id: 'd', text: 'High Ki-67 index' },
+    ],
+    correct: 'd',
+    brief: 'High Ki-67; HER2 overexpression also shortens disease-free survival in SDC and MEC.',
+    detailed:
+      'Poor-prognosis features in one review table: submandibular or sublingual primary, T3 or T4, age over 50, facial nerve paralysis or pain, high-grade histology, perineural or bone invasion, positive margins, high Ki-67 (adenoid cystic and mucoepidermoid) and HER2 overexpression (salivary duct and mucoepidermoid) [RRP]. A CRTC1-MAML2 fusion marks mucoepidermoid carcinoma and is usually low grade [WHO22].\nPearl: Proliferation index up, survival down.',
+    concepts: ['staging-prognosis'],
+  },
+  {
+    id: 'q77',
+    section: 'Nerve, Neck, RT & Complications',
+    type: 'mcq',
+    stem: 'Before a superficial parotidectomy for a benign tumor, a patient asks about facial weakness. What should you quote?',
+    options: [
+      { id: 'a', text: 'About 40% early, under 5% permanent' },
+      { id: 'b', text: 'About 5% early, 1% permanent' },
+      { id: 'c', text: 'About 40% early, 25% permanent' },
+      { id: 'd', text: 'About 90% early, 10% permanent' },
+    ],
+    correct: 'a',
+    brief: 'Temporary weakness is common (about 40 to 46%); permanent weakness is uncommon (about 2 to 4%).',
+    detailed:
+      'In 256 Cleveland Clinic parotidectomies, immediate facial dysfunction occurred in 46% and permanent dysfunction in 4%. In a prospective series of 132 superficial parotidectomies for benign tumors (Ruohoalho et al.), palsy was 40.2% on day 1, 28.3% at 2 weeks, 3.9% at 6 months and 1.6% at 12 months [RRP].\nPearl: Warn about early weakness often; promise recovery usually.',
     concepts: ['complications'],
   },
 
@@ -1244,6 +1393,8 @@ const ITEMS = [
     brief: 'MRI maps multinodular recurrence and its relation to the nerve.',
     detailed:
       'Recurrent pleomorphic adenoma is imaged with MRI before choosing among the options [RR]. MRI is the modality of choice for suspected neoplasm [RR].\nPearl: Recurrences are multiple; only MRI shows how many and where.',
+    explanationImage: 'images/oksat/salivary-tumors/recurrent-pa-mri.webp',
+    explanationImageAlt: 'Coronal MRI showing a multinodular, bright, grape-like cluster of recurrent pleomorphic adenoma in the parotid bed.',
     concepts: ['case-pa-recurrence', 'recurrent-pa'],
   },
   {
