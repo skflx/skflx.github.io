@@ -88,6 +88,7 @@ const ITEMS = [
     brief: 'CN VII arises from the second (hyoid) branchial arch, which also contributes the stapes superstructure, styloid process, stylohyoid ligament, and lesser cornu of the hyoid.',
     detailed: 'Each pharyngeal arch has its own nerve, vasculature, and skeletal derivatives. The second (hyoid) arch carries CN VII and gives rise to the facial muscles, stapes superstructure, styloid process, stylohyoid ligament, and lesser cornu of the hyoid. The first arch (mandibular) → CN V, malleus, incus, tensor tympani, tensor veli palatini. Confusing arches I and II is a classic exam trap: the tensor muscles and ossicular heads belong to arch I despite their proximity to arch-II derivatives. The arch derivation anchors why CN VII enters the temporal bone at a predictable location — at the internal acoustic meatus, where the arch-II nerve makes its intratemporal course.',
     concepts: ['pharyngeal-arch'],
+    skoto: ['Pediatrics/Each branchial arch packages one nerve, one artery, one cartilage bar, and one muscle group'],
   },
 
   {
@@ -105,6 +106,10 @@ const ITEMS = [
     brief: 'The labyrinthine segment (3–5 mm, IAC to geniculate ganglion) is the narrowest. Inflammatory edema or traumatic forces cause a compartment-syndrome equivalent within its confining canal.',
     detailed: 'The labyrinthine segment traverses the narrowest portion of the fallopian canal, from the lateral IAC to the geniculate ganglion (first genu). Because it has zero room for edema-related expansion, any swelling (Bell\'s palsy, herpes zoster) or fracture force produces immediate axonal compression — explaining the highest incidence of facial nerve injury in temporal bone fractures through this segment. The tympanic (horizontal) segment is also vulnerable but by a different mechanism: bony dehiscence over the oval window in ~30% of individuals makes it the highest-risk segment in iatrogenic middle-ear surgery. The meatal segment lacks epineurium/perineurium and is vulnerable to inflammatory infiltration but is not the narrowest. The mastoid segment courses vertically between the second genu and the stylomastoid foramen.',
     concepts: ['nerve-segments'],
+    skoto: [
+      'Otology/The labyrinthine segment is the narrowest portion of the Fallopian canal and most vulnerable to edema',
+      'Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland',
+    ],
   },
 
   {
@@ -122,6 +127,10 @@ const ITEMS = [
     brief: 'The GSPN synapses in the pterygopalatine ganglion and provides parasympathetic secretomotor innervation to the lacrimal, nasal, and palatine glands.',
     detailed: 'Three branches arise at the geniculate ganglion: (1) the GSPN, which carries parasympathetics to the pterygopalatine ganglion → lacrimal, nasal, and palatine glands; (2) the lesser petrosal nerve, which travels with CN IX (Jacobson\'s nerve) to the otic ganglion and the parotid (not a facial nerve branch to salivary glands in the traditional sense); and (3) the external petrosal nerve, which carries sympathetics to the middle meningeal artery. The submandibular and sublingual glands are supplied by the chorda tympani (mastoid segment), not the GSPN. The clinical relevance: skull-base surgery that sacrifices the GSPN eliminates lacrimal secretion, dramatically worsening exposure keratopathy in a patient with existing lagophthalmos — a critical risk-factor combination named explicitly in the module.',
     concepts: ['geniculate-branches', 'corneal'],
+    skoto: [
+      'Otology/The first genu marks the location of the geniculate ganglion and origin of the greater superficial petrosal nerve',
+      'Otology/The greater and lesser petrosal nerves function as parasympathetic couriers connecting middle ear nerves to the lacrimal and parotid glands',
+    ],
   },
 
   {
@@ -139,6 +148,7 @@ const ITEMS = [
     brief: 'Dehiscence most commonly occurs in the tympanic (horizontal) segment, particularly over the oval window niche, leaving the nerve unprotected and at highest iatrogenic risk during ossiculoplasty, stapedectomy, or tympanoplasty.',
     detailed: 'The tympanic segment courses horizontally from the geniculate ganglion to the second genu (above the pyramidal eminence). Bony dehiscence in this segment occurs in approximately 30% of temporal bones, most commonly over the oval window niche. The nerve is anatomically present and follows its expected trajectory — it simply lacks bony coverage and may protrude into the middle-ear space. Preoperative CT temporal bone is essential to identify this variant and alert the surgeon. Dehiscence should not be confused with aberrant (ectopic) facial nerve, which follows an abnormal course and is associated with congenital aural atresia. The labyrinthine segment, though narrowest, has a much lower dehiscence rate. Mastoid segment dehiscence is less common and usually iatrogenic.',
     concepts: ['tympanic-segment'],
+    skoto: ['Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland'],
   },
 
   {
@@ -190,6 +200,7 @@ const ITEMS = [
     brief: "Pitanguy's line approximates the temporal (frontal) branch crossing the zygomatic arch, approximately 4 cm behind the lateral canthus (10–19 mm anterior to the EAC).",
     detailed: "Pitanguy's line is drawn from 0.5 cm below the tragus to 1.5 cm superior to the lateral eyebrow. This corresponds to the temporal branch of the facial nerve as it crosses the zygomatic arch. Injury here produces frontalis paralysis with brow ptosis — a highly visible and functionally significant deficit. The landmark guides surgical dissection in browlifts, lateral facelifts, and coronal flaps. Zuker's point is the companion landmark for the zygomatic/buccal branch: the midpoint of a line from the root of the helix to the lateral oral commissure, where the branch innervating the zygomaticus major is reliably identified for nerve transfers and CFNG harvest. Neither the marginal mandibular nor buccal branches cross the zygomatic arch.",
     concepts: ['surface-landmarks'],
+    skoto: ['FPRS/Pitanguy\'s line defines the danger zone for the frontal branch of the facial nerve'],
   },
 
   {
@@ -207,6 +218,10 @@ const ITEMS = [
     brief: 'The Hayes-Martin maneuver protects the marginal mandibular nerve, which dips into the submandibular triangle deep to the platysma and can be elevated out of harm\'s way by lifting the deep cervical fascia superiorly.',
     detailed: 'The marginal mandibular nerve runs deep to the platysma, coursing inferior to the mandible before looping back up into the submandibular triangle in many individuals. Injury produces paralysis of the depressor anguli oris, depressor labii inferioris, and mentalis — causing inability to depress the oral commissure and lower lip, with visible asymmetry during smiling and lip separation. The Hayes-Martin maneuver (ligation of facial artery and vein at the inferior border of the mandible with upward elevation of the fascial plane) mobilizes the nerve superiorly and is the key protective maneuver during submandibular gland excision and Level I neck dissection. The cervical branch (platysma innervation) and hypoglossal nerve are anatomically separate and are not the targets of this specific maneuver.',
     concepts: ['extratemporal', 'surface-landmarks'],
+    skoto: [
+      'FPRS/The marginal mandibular nerve courses deep to platysma over the facial vessels',
+      'Head_and_Neck/Subplatysmal flap elevation and Martin\'s maneuver protect the marginal mandibular nerve',
+    ],
   },
 
   // ════════════════ PHYSIOLOGY ════════════════
@@ -243,6 +258,10 @@ const ITEMS = [
     brief: 'Synkinesis results from co-contraction: after Wallerian degeneration, sprouting motor axons reinnervate unintended muscles, so volitional activation of one muscle group simultaneously activates the misdirected co-innervated group.',
     detailed: 'The two classic patterns are (1) oro-ocular synkinesis — eye closes involuntarily with smiling (most common and socially disabling) — and (2) oculo-oral synkinesis — oral commissure twitches with blinking. Both arise from the same mechanism: aberrant axonal sprouting after Wallerian degeneration, where an axon originally innervating one muscle group sends new branches to a different group. The result is simultaneous, unwanted contraction — this is co-contraction, not a reflex arc. Ephaptic transmission (direct electrical cross-talk between adjacent nerve fibers) has been proposed as an additional contributor in the compressed labyrinthine segment but is not the dominant mechanism for synkinesis in postparalytic patients. Treatment of oro-ocular synkinesis primarily targets the overactive orbicularis oculi with chemodenervation and neuromuscular retraining.',
     concepts: ['synkinesis', 'NFFP'],
+    skoto: [
+      'FPRS/Facial synkinesis is managed with selective neurolysis, myectomy, and botulinum toxin titration',
+      'Otology/The Seddon and Sunderland classifications grade peripheral nerve injury from Class I neuropraxia to Class V neurotmesis',
+    ],
   },
 
   // ════════════════ PATIENT EVALUATION ════════════════
@@ -296,6 +315,7 @@ const ITEMS = [
     brief: 'HB Grade VI is total paralysis — no movement whatsoever. Grade V differs in that barely perceptible movement is still present. The clinical distinction matters for prognosis and reanimation planning.',
     detailed: 'House-Brackmann scale: I = Normal; II = Mild (slight weakness, normal closure, slight asymmetry of smile); III = Moderate (obvious asymmetry, complete eye closure with effort, good forehead); IV = Moderately severe (obvious asymmetry, incomplete eye closure, no forehead); V = Severe (barely perceptible movement, asymmetry at rest, incomplete eye closure); VI = Total paralysis (no movement, no symmetry at rest or with movement). The key discriminators: III vs IV — completeness of eye closure (III closes with effort; IV does not) and forehead movement (III has it; IV does not). IV vs V — both have incomplete closure, but V has barely any voluntary movement at all. V vs VI — barely perceptible movement is present in V; VI has truly none. This matters clinically: Grade VI cannot generate voluntary signals to provide ENoG data and drives the most urgent corneal protection and surgical planning.',
     concepts: ['house-brackmann'],
+    skoto: ['FPRS/The House-Brackmann facial nerve grading system standardizes facial paralysis severity'],
   },
 
   {
@@ -349,6 +369,7 @@ const ITEMS = [
     brief: "For new-onset Bell's palsy, oral corticosteroids within 72 hours are the evidence-based intervention. MRI, labs, and ENoG are not routinely indicated for a straightforward presentation.",
     detailed: "AAO-HNSF Quality Measure #13 explicitly advises against routine imaging and lab testing for uncomplicated Bell's palsy. Steroids (prednisone, 10-day course) are the only intervention with strong evidence of benefit — and the 72-hour window is critical; delaying beyond this substantially diminishes anti-inflammatory effect within the confined labyrinthine segment. Antivirals alone have no standalone evidence; the combination with steroids has modest supporting data in severe (HB V–VI) cases. ENoG should NOT be performed in patients with incomplete facial paralysis (it is reserved for complete paralysis cases when surgical decompression is being considered, ideally at 3–21 days). Imaging is indicated when red flags are present: bilateral palsy, other cranial neuropathies, hearing loss, no recovery by 4–6 months, recurrent ipsilateral palsy, or history of malignancy.",
     concepts: ['bells-palsy', 'imaging', 'electrodiagnostics'],
+    skoto: ['Otology/Acute Bell\'s palsy presents with unilateral lower motor neuron facial paralysis treated with early oral steroids'],
   },
 
   {
@@ -383,6 +404,7 @@ const ITEMS = [
     brief: 'ENoG is valid from 72 hours (when Wallerian degeneration has reached the extratemporal nerve) to 21 days (before reinnervation potentials begin to confound the CMAP signal).',
     detailed: 'Within the first 72 hours of acute facial palsy, Wallerian degeneration has not yet reached the extratemporal nerve — the distal nerve still conducts and ENoG may appear falsely normal despite a severe proximal lesion. After 21 days, early reinnervation potentials begin to contribute to the CMAP, making the amplitude reduction appear artificially smaller (falsely improved). The 72-hour to 21-day window is therefore the validated period. Interpretation: ≥90% reduction in CMAP amplitude compared to the normal side within this window correlates with a poor prognosis for spontaneous recovery and, in traumatic complete palsy, is a relative indication for surgical decompression at some centers (though this remains controversial). ENoG cannot distinguish neurapraxia from axonotmesis — needle EMG is needed for that.',
     concepts: ['electrodiagnostics'],
+    skoto: ['Otology/Electroneuronography showing greater than ninety percent degeneration within fourteen days indicates severe facial nerve axonal injury'],
   },
 
   {
@@ -400,6 +422,7 @@ const ITEMS = [
     brief: 'nEMG uniquely differentiates neurapraxia (intact axon, no fibrillations, good prognosis) from axonotmesis/neurotmesis (fibrillation potentials, requires surgical planning), and reveals nascent MUAPs of early reinnervation before clinical movement appears.',
     detailed: 'ENoG and nEMG are complementary. ENoG (optimal at 3–21 days) gives the severity index via CMAP amplitude reduction. nEMG (optimal at 2–3 weeks to 3 months) characterizes the injury type: neurapraxia = conduction block, intact axon, no Wallerian degeneration, no fibrillation potentials, good prognosis for full spontaneous recovery; axonotmesis = disrupted axon with intact Schwann tube, fibrillation potentials present, regeneration possible along the original path; neurotmesis = complete nerve disruption, fibrillation potentials, no voluntary MUAPs, surgical repair required for any recovery. nEMG also detects nascent (polyphasic) MUAPs — the electrophysiologic signature of early reinnervation — before any visible facial movement returns, providing early prognostic optimism. Neither test is appropriate in incomplete Bell\'s palsy at initial presentation.',
     concepts: ['electrodiagnostics'],
+    skoto: ['Otology/Electromyography EMG detects voluntary motor unit potentials and fibrillations indicating denervation'],
   },
 
   // ════════════════ TREATMENT ════════════════
@@ -419,6 +442,11 @@ const ITEMS = [
     brief: 'Tension-free primary epineural coaptation is the gold standard when achievable; a cable graft (great auricular, sural, or lateral antebrachial cutaneous nerve) is used when a gap exists. The expected outcome is HB Grade III in at least 50% of cases.',
     detailed: 'The 72-hour window offers a critical intraoperative advantage: before Wallerian degeneration, the distal nerve branches can still be electrically stimulated and visually identified — essential when working in an edematous, complex surgical field. Tension is the enemy of nerve repair — a well-tensioned interposition graft outperforms a direct repair under tension. Cable graft donor options include great auricular nerve (most accessible, harvested from the ipsilateral neck simultaneously), sural nerve, lateral antebrachial cutaneous nerve, or the motor nerve to vastus lateralis for larger caliber mismatches. HB Grade III is the realistic benchmark for nerve repair outcomes — not HB I or II. Setting appropriate expectations prevents patient disappointment when surgical success does not yield a "normal" face. NTM transfer is appropriate when the proximal facial nerve is unavailable, not as a substitute for primary repair when the proximal nerve is present.',
     concepts: ['acute-repair'],
+    skoto: [
+      'Otology/Immediate direct epineurial end-to-end repair is the gold standard for transected facial nerve injury',
+      'FPRS/Epineural neurorrhaphy and cable nerve grafting restore facial continuity within twelve months',
+      'Head_and_Neck/Immediate facial nerve grafting with the great auricular or sural nerve restores facial reanimation',
+    ],
   },
 
   {
@@ -436,6 +464,10 @@ const ITEMS = [
     brief: 'NTM\'s advantage is high axonal load and minimal donor deficit (when the anterior branch to masseter bulk is preserved); hypoglossal\'s advantage is superior resting tone compared to NTM, though traditional complete transection risks tongue hemiatrophy.',
     detailed: 'NTM (masseteric nerve): contains >2,700 myelinated fibers; located 3 cm anterior to the tragus, 1 cm inferior to the zygomatic arch; its main advantage is strong dynamic smile excursion with minimal donor morbidity when the anterior masseteric branch is preserved. Disadvantage: limited resting tone and volitional activation (patient must clench jaw to smile). Hypoglossal (CN XII): advantage is superior resting tone compared to NTM; used when resting symmetry is the dominant deficit. Disadvantage: traditional complete transection causes ipsilateral tongue hemiatrophy and dysphagia; modern partial (end-to-side or "split") techniques mitigate this. NTM has become the preferred first-line at most centers. Hypoglossal is chosen for resting tone dominance or combined dual transfer. Neither NTM nor hypoglossal restores spontaneous, emotionally-driven smile — only CFNG can provide that potential.',
     concepts: ['nerve-transfer'],
+    skoto: [
+      'FPRS/The masseteric nerve provides a dense motor donor for single-stage facial reanimation',
+      'FPRS/Hypoglossal-facial nerve transfer restores resting facial symmetry and basal muscle tone',
+    ],
   },
 
   {
@@ -453,6 +485,10 @@ const ITEMS = [
     brief: 'CFNG\'s main limitation is substantial axonal loss across the long graft distance, reducing reinnervation amplitude. Its unique advantage is that it drives from the contralateral cortex via the contralateral facial nerve — the only way to restore spontaneous, emotionally-driven smile.',
     detailed: 'CFNG traverses the upper lip, crossing from the contralateral intact facial nerve (redundant zygomatic/buccal branches — their sacrifice causes no detectable deficit due to overlapping innervation) to the affected side via a sural nerve graft. The major limitation is axonal attrition: by the time regenerating axons cross the long graft and reach their target, axonal density is substantially reduced. This limits movement amplitude and is why CFNG alone rarely produces strong excursion. However, CFNG is the only technique driven by the contralateral motor cortex during spontaneous emotional expression — making it the only path to truly spontaneous smile. In contemporary dual-innervation gracilis free muscle transfer, NTM provides reliable axonal load for resting tone and volitional movement, while CFNG is coapted to a separate intramuscular nerve branch to provide spontaneity potential — combining the advantages of both.',
     concepts: ['CFNG', 'nerve-transfer'],
+    skoto: [
+      'FPRS/Cross-facial nerve grafting provides coordinated spontaneous smile excursion in children',
+      'FPRS/Cross-facial nerve grafting combined with free gracilis muscle transfer restores spontaneous emotional smile excursion in established facial paralysis',
+    ],
   },
 
   {
@@ -470,6 +506,7 @@ const ITEMS = [
     brief: 'Temporalis tendon transfer (TTT) is single-stage, requires shorter anesthesia, provides immediate resting symmetry improvement, and has minimal donor morbidity — the optimal profile for frail or elderly patients.',
     detailed: 'TTT transfers the temporalis tendon (with or without a fascia lata extension) to the oral commissure, using the trigeminal-innervated temporalis muscle to animate the corner of the mouth. Key advantages: single-stage, immediate resting symmetry improvement, short operative time, minimal donor morbidity. Disadvantages: movement requires volitional jaw clenching (no spontaneity); fixed single vector; does not preclude future GFMT. GFMT is the gold standard for comprehensive reanimation in younger, motivated patients willing to wait 6–12 months for reinnervation. Dual-innervation GFMT (NTM + CFNG) is the most common contemporary approach at high-volume centers for maximizing both excursion quality and spontaneity, but it requires staged surgery and long anesthesia. TTT and GFMT are complementary — TTT can be performed first for immediate functional rehabilitation, with GFMT added later if additional smile quality is desired.',
     concepts: ['muscle-transfer'],
+    skoto: ['FPRS/Temporalis muscle tendon transfer provides regional dynamic smile reanimation'],
   },
 
   {
@@ -487,6 +524,7 @@ const ITEMS = [
     brief: 'Platinum\'s higher density means a smaller-volume implant delivers the same gravitational force, resulting in a lower-profile lid contour, lower extrusion rate, and lower allergic reaction and capsule formation rates.',
     detailed: 'Upper eyelid weighting works via gravity-assisted lid closure: the weight helps close the lid when the patient is upright; Bell\'s reflex (upward globe rotation during attempted closure) provides additional corneal protection in supine position. Gold weights are not ineffective — they work — but platinum\'s higher density (~21.4 g/cm³ vs gold\'s ~19.3 g/cm³) allows a smaller footprint for the same mass. Smaller implant footprint → less visible lid contour deformity → better cosmesis in a patient already dealing with facial asymmetry. Additional advantages of platinum over gold: lower extrusion rate, lower allergic/inflammatory reaction rate, and lower thickened capsule formation rate. Tarsorrhaphy (partial or complete lid fusion) is reserved for refractory lagophthalmos or when the patient cannot tolerate an implant — it is a separate procedure, not an alternative weight material.',
     concepts: ['eyelid'],
+    skoto: ['FPRS/Upper eyelid platinum weights and lateral tarsal strips protect the cornea in flaccid facial paralysis'],
   },
 
   {
@@ -504,6 +542,7 @@ const ITEMS = [
     brief: 'Physical therapy — including patient education, soft tissue mobilization, facial neuromuscular retraining, and relaxation techniques — is the first-line treatment for NFFP regardless of cause.',
     detailed: 'The NFFP treatment algorithm: Step 1 — Physical therapy (always first-line, non-invasive, reversible). A comprehensive PT regimen includes: patient education about synkinesis mechanism and realistic expectations; soft tissue mobilization to reduce muscular hypertonicity; facial neuromuscular retraining with biofeedback strategies to suppress co-contracting muscles; and relaxation/meditation techniques to reduce overall facial tension. Step 2 — Botulinum toxin chemodenervation when PT is insufficient or in combination; repeat every 3–4 months to maintain effect. Step 3 — Surgery (modified selective neurectomy/neurolysis, targeted myectomies, or free muscle augmentation) for refractory cases. PT is preferred first because it targets the aberrant motor program directly — not just masking it — and its gains can persist between botulinum toxin cycles. Nerve transfer would worsen synkinesis by adding more disorganized input to an already aberrantly reinnervated system.',
     concepts: ['NFFP-treatment'],
+    skoto: ['FPRS/Facial synkinesis is managed with selective neurolysis, myectomy, and botulinum toxin titration'],
   },
 
   {
@@ -576,6 +615,7 @@ const ITEMS = [
     brief: 'The universal minimum: (1) artificial tears and lubricating ointment; (2) eyelid taping or moisture chamber at night; (3) ophthalmology referral for baseline corneal assessment — regardless of cause or severity.',
     detailed: 'These three measures protect against exposure keratopathy — the most devastating and preventable complication of facial paralysis — and should be initiated at the moment of diagnosis for every patient. (1) Frequent artificial tears (daytime) and lubricating ointment (nocturnal) keep the corneal surface lubricated; (2) Eyelid taping or moisture chamber prevents nocturnal desiccation when Bell\'s reflex and voluntary closure are absent; (3) Ophthalmology referral ensures baseline corneal surface assessment and establishes specialist co-management. These apply to a Bell\'s palsy Grade II presentation with mild weakness and equally to a Grade VI total paralysis post-acoustic neuroma resection. Surgical escalation (platinum eyelid weight, ectropion repair, tarsorrhaphy) is added when these conservative measures are insufficient. Oral steroids are appropriate for Bell\'s palsy specifically but not universally for all facial paralysis. Audiometry, PT, and botulinum toxin are important in specific contexts but are not universal immediate corneal-protection measures.',
     concepts: ['corneal', 'eyelid'],
+    skoto: ['Otology/Lagophthalmos in facial nerve paralysis requires aggressive corneal lubrication, moisture chambers, and eyelid taping'],
   },
 
   {
@@ -593,6 +633,10 @@ const ITEMS = [
     brief: 'Redundant innervation of mid-face muscles by both zygomatic and buccal branches means sacrificing one branch on the contralateral donor side causes no detectable clinical deficit — the anatomical basis for CFNG harvest without donor morbidity.',
     detailed: 'The zygomatic and buccal branches converge on the same mid-face muscles (zygomaticus major, orbicularis oris, levator labii) with considerable redundancy. Clinical consequence: injury to a single zygomatic or buccal branch is often functionally unnoticeable because the partner branch maintains motor input. Surgical exploitation: (1) during CFNG, expendable contralateral zygomatic or buccal branches are coapted to the sural nerve graft — the contralateral face shows no meaningful weakness because the remaining branch provides functional coverage; (2) in distal nerve transfers on the affected side, a redundant branch can be used as a donor for nerve-to-nerve coaptation without creating a new motor deficit. This redundancy is what makes CFNG feasible as a technique — otherwise sacrificing any facial nerve branch would produce visible paresis on the "good" side.',
     concepts: ['CFNG', 'nerve-transfer'],
+    skoto: [
+      'FPRS/Cross-facial nerve grafting provides coordinated spontaneous smile excursion in children',
+      'FPRS/Cross-facial nerve grafting combined with free gracilis muscle transfer restores spontaneous emotional smile excursion in established facial paralysis',
+    ],
   },
 
   {
@@ -610,6 +654,10 @@ const ITEMS = [
     brief: 'The labyrinthine segment traverses the narrowest bony canal with no tolerance for swelling. Viral neuritis (HSV-1 reactivation) causes edema that compresses the nerve in its own closed canal — a compartment-syndrome equivalent reversed by steroids.',
     detailed: 'The labyrinthine segment (3–5 mm) is the narrowest intratemporal segment and occupies the most constricted portion of the fallopian canal. When HSV-1 reactivation triggers viral neuritis and inflammatory edema, the nerve swells within a fixed bony channel with zero room for expansion — analogous to a compartment syndrome. This results in axonal compression and conduction block. Corticosteroids reduce this inflammatory edema within the confined canal, relieving axonal compression and improving recovery rates. This is also why temporal bone fractures through the labyrinthine segment produce the highest rate of immediate facial nerve injury (from direct compression) — the same anatomical feature that creates vulnerability to both inflammatory and traumatic insults. The tympanic segment\'s dehiscence rate (30%) is a different phenomenon and relates to iatrogenic, not inflammatory, risk. The meatal segment\'s lack of connective tissue sheaths contributes to vulnerability to inflammatory infiltration but is not the narrowest canal.',
     concepts: ['nerve-segments', 'bells-palsy'],
+    skoto: [
+      'Otology/The labyrinthine segment is the narrowest portion of the Fallopian canal and most vulnerable to edema',
+      'Otology/Acute Bell\'s palsy presents with unilateral lower motor neuron facial paralysis treated with early oral steroids',
+    ],
   },
 
   {
@@ -627,6 +675,10 @@ const ITEMS = [
     brief: 'At 35 days, ENoG is past its 21-day optimal window. nEMG is now the appropriate test — it can characterize the injury (neurapraxia vs axonotmesis), detect fibrillation potentials, and identify early reinnervation MUAPs before clinical movement returns.',
     detailed: 'ENoG is optimal from 72 hours to 21 days. Beyond 21 days, early reinnervation potentials confound the CMAP amplitude, making ENoG unreliable. At 35 days (5 weeks), nEMG (optimal 2–3 weeks to 3 months) is the appropriate test. nEMG provides: (1) injury characterization — neurapraxia (no fibrillations, intact axon, good prognosis), axonotmesis (fibrillation potentials, regeneration possible), or neurotmesis (fibrillations, no voluntary MUAPs, surgical repair needed); (2) early reinnervation detection — nascent polyphasic MUAPs appear before any visible movement returns; a single polyphasic MUAP is an excellent prognostic sign. At 35 days without improvement, nEMG helps decide whether to continue watchful waiting (early reinnervation potentials present) or escalate to imaging and surgical planning (no signs of recovery). Note: this patient\'s presentation is actually incomplete (no history given of HB grade) — if it were truly a complete HB VI palsy, ENoG within the first 21 days would have been appropriate to assess degeneration severity for surgical decompression consideration.',
     concepts: ['electrodiagnostics', 'bells-palsy'],
+    skoto: [
+      'Otology/Electroneuronography showing greater than ninety percent degeneration within fourteen days indicates severe facial nerve axonal injury',
+      'Otology/Electromyography EMG detects voluntary motor unit potentials and fibrillations indicating denervation',
+    ],
   },
 
 
@@ -645,6 +697,7 @@ const ITEMS = [
     brief: "Bell's palsy should show at least partial recovery within 4–6 months. Persistent complete flaccidity is a red flag. Prior cutaneous SCCa on the face/nose raises strong concern for perineural spread along CN VII or V branches.",
     detailed: 'Two red flags dominate this case: (1) No recovery at 4–5 months. Bell\'s palsy is expected to recover — the majority within weeks, and at the latest 4–6 months. Persistent complete flaccid palsy beyond 4 months is atypical and warrants imaging. (2) Prior cutaneous SCCa on the nasal skin. Cutaneous SCCa of the face and scalp is one of the most common causes of perineural invasion along CN V and CN VII branches. Mohs surgery removes the gross tumor but can leave microscopic perineural extension that spreads centripetally along the nerve, often silently, for months to years. The nasal skin drains to branches of both CN V (V2 infraorbital, V3 mental) and CN VII. A thorough work-up should include MRI with and without gadolinium (full facial nerve course, IAC to parotid bed), CT for fallopian canal widening, and PET-CT if malignancy recurrence or perineural spread is suspected. Age is not a diagnostic criterion for Bell\'s palsy.',
     concepts: ['case-scc', 'bells-palsy', 'imaging'],
+    skoto: ['Head_and_Neck/Perineural tumor spread along cranial nerves V2, V3, and VII follows retrograde skull base pathways through the pterygopalatine fossa, foramen ovale, and stylomastoid foramen'],
   },
 
   {
@@ -715,6 +768,7 @@ const ITEMS = [
     brief: 'The masseteric nerve (NTM) is the preferred first-line transfer when the distal nerve and native musculature are viable but the proximal nerve is unavailable — it delivers >2,700 myelinated axons with strong, predictable commissure excursion.',
     detailed: 'With intact distal facial nerve and viable native musculature, nerve transfer (not muscle transfer) is the appropriate approach. Options: (1) NTM (masseteric nerve to distal facial nerve) — preferred first-line at most centers; high axonal load (>2,700 myelinated fibers); located 3 cm anterior to the tragus, 1 cm below the zygomatic arch; minimal donor deficit when anterior branch preserved. (2) Hypoglossal nerve — superior resting tone vs. NTM; consider when resting symmetry is the dominant concern. (3) CFNG — for spontaneity potential; requires two stages and has high axonal attrition across graft length. (4) Combined dual transfer (NTM + CFNG) — most comprehensive approach at high-volume centers. CFNG alone has insufficient axonal load for strong commissure excursion. Primary cable graft requires an available proximal facial nerve stump (not present here after skull-base surgery). Free gracilis is not yet indicated because native muscle remains viable; it would be the option at >18–24 months when muscle viability is lost.',
     concepts: ['case-acoustic', 'nerve-transfer'],
+    skoto: ['FPRS/The masseteric nerve provides a dense motor donor for single-stage facial reanimation'],
   },
 
   {
@@ -732,6 +786,10 @@ const ITEMS = [
     brief: 'At 24 months with no residual motor units on EMG, native facial musculature has undergone fibrotic degeneration. Management shifts to free gracilis muscle transfer (with nerve supply) as the primary dynamic option.',
     detailed: 'The clock runs on muscle — not on the nerve. Nerve transfers to fibrotic muscle will not produce movement because there are no functional motor end-plates to reinnervate. At 24 months without any reinnervation signal on nEMG, the timeline for native muscle viability has expired. Management shifts to: (1) Free gracilis muscle transfer with NTM innervation (reliable excursion) or dual innervation (NTM + CFNG for spontaneity potential) — the gold standard for dynamic reconstruction when native muscle is gone; (2) Static suspension procedures (fascia lata sling, eyelid weight) for immediate functional and cosmetic improvement; (3) Combined staged approach: static first for eye/oral competence, then free muscle for smile. NTM transfer to native muscle at this stage would fail to produce movement. Nerve transfers can work even years after injury IF the distal nerve is still present AND there are living muscle end-plates to reinnervate — the key caveat that shifts the decision here.',
     concepts: ['case-acoustic', 'muscle-transfer', 'nerve-transfer'],
+    skoto: [
+      'FPRS/Free gracilis muscle transfer provides dynamic smile restoration in chronic facial paralysis',
+      'FPRS/Cross-facial nerve grafting combined with free gracilis muscle transfer restores spontaneous emotional smile excursion in established facial paralysis',
+    ],
   },
 
   {
@@ -749,6 +807,10 @@ const ITEMS = [
     brief: 'Within 72 hours, distal nerve branches retain electrical excitability before Wallerian degeneration — allowing intraoperative identification in a complex field. Immediate primary repair or cable grafting targets HB Grade III in ≥50% of patients.',
     detailed: 'Wallerian degeneration renders the distal nerve non-excitable approximately 48–72 hours post-transection. Within this window, a nerve stimulator can identify small distal branches even in an edematous, scarred, surgically disrupted field — a critical intraoperative advantage. After 72 hours, the surgeon must rely entirely on anatomical landmarks, making distal nerve identification far more challenging. The repair strategy: tension-free epineural coaptation if possible; interposition cable graft (great auricular nerve is most accessible from the ipsilateral neck) if a gap exists. Expected outcome: HB Grade III in at least 50% — the realistic benchmark for nerve repair, not Grade I or II. Setting appropriate expectations is part of informed consent. Every day past 72 hours reduces the quality of reinnervation through increased fibrosis and greater difficulty in nerve identification. Sural nerve grafts are harvested from the leg and are available at any time — not the reason for urgency.',
     concepts: ['case-acoustic', 'acute-repair'],
+    skoto: [
+      'Otology/The Seddon and Sunderland classifications grade peripheral nerve injury from Class I neuropraxia to Class V neurotmesis',
+      'Otology/Immediate direct epineurial end-to-end repair is the gold standard for transected facial nerve injury',
+    ],
   },
 
   // ════════════════ CASE 3 · Ramsay Hunt / NFFP ════════════════
@@ -768,6 +830,10 @@ const ITEMS = [
     brief: 'This is textbook NFFP: narrowed palpebral fissure (hypertonicity), deepened NLF, and orbicularis contraction with smile (oro-ocular synkinesis) — all hallmarks of aberrant nerve regeneration after Ramsay Hunt.',
     detailed: 'Ramsay Hunt syndrome (herpes zoster oticus) has a worse prognosis than Bell\'s palsy: only 20–50% fully recover without treatment vs. ~70–80% for Bell\'s palsy. Early treatment with steroids + antivirals within 72 hours (as this patient received) improves but does not guarantee full recovery. The patient\'s current exam shows: narrowed palpebral fissure (orbicularis oculi hypertonicity — opposite of flaccid widening), deepened NLF (hypertonicity), complete eye closure (the orbicularis did reinnervate, but aberrantly), and oro-ocular synkinesis (orbicularis oculi contracts when attempting to smile). These are the defining features of NFFP. Resting tone is present, confirming reinnervation has occurred — just aberrantly. This is not flaccid palsy (which would show widened fissure, effaced NLF, no tone). It is not central (no contralateral findings, no upper face sparing). NFFP after Ramsay Hunt follows the same aberrant-regeneration mechanism as after Bell\'s palsy.',
     concepts: ['case-ramsay', 'NFFP', 'synkinesis'],
+    skoto: [
+      'Otology/Ramsay Hunt syndrome herpes zoster oticus presents with severe facial paralysis, otalgia, and auricular vesicles',
+      'FPRS/Facial synkinesis is managed with selective neurolysis, myectomy, and botulinum toxin titration',
+    ],
   },
 
   {
@@ -785,6 +851,7 @@ const ITEMS = [
     brief: 'NFFP is treated with PT first (to address the aberrant motor program), then chemodenervation (to reduce hypertonicity and synkinesis). Nerve transfer is contraindicated — it would add more disorganized input to an already aberrantly reinnervated system, worsening synkinesis.',
     detailed: 'The treatment algorithms diverge fundamentally: Flaccid palsy → eye protection as immediate priority, then nerve repair/transfer to restore movement and tone; chemodenervation not indicated (no tone to reduce). NFFP → physical therapy first-line (neuromuscular retraining, biofeedback, soft tissue mobilization, relaxation); then chemodenervation (botulinum toxin to orbicularis oculi, DAO, platysma on ipsilateral side; DLI, frontalis on contralateral side); surgical options (selective neurectomy, myectomy) for refractory cases. Nerve transfer in NFFP adds more axons to muscles that are already overactive and aberrantly reinnervated — this increases, not decreases, hypertonicity and synkinesis. The surgical goal in NFFP is to reduce hyperactivity, not restore movement. The surgical goal in flaccid palsy is the opposite: restore movement from baseline zero. Chemodenervation is a central (not contraindicated) tool in NFFP.',
     concepts: ['case-ramsay', 'NFFP-treatment', 'nerve-transfer'],
+    skoto: ['FPRS/Facial synkinesis is managed with selective neurolysis, myectomy, and botulinum toxin titration'],
   },
 
   {

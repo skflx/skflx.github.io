@@ -126,7 +126,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7B5C3A',
     desc: 'Facial nerve anatomy, aberrant regeneration and synkinesis, evaluation scales, Bell’s palsy workup, electrodiagnostics, nerve repair, transfers, free-muscle reconstruction, and conference cases.',
     data: 'js/oksat/modules/facial-reanimation.js',
-    v: '5b6e0548',
+    v: '85f6dbcb',
   },
   {
     slug: 'dtc-risk-stratification',
