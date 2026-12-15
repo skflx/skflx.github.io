@@ -1,7 +1,9 @@
 /* =============================================================
    worker.js — Zero-login feedback relay (Cloudflare Worker)
    Accepts feedback JSON from allowed site origins and creates a
-   triaged GitHub issue on skflx/skflx.github.io or skflx/ohns-wiki-skflx.
+   triaged GitHub issue. Content fixes (error, outdated) and
+   every wiki report go to skflx/ohns-wiki-skflx, naming the OKSAT item
+   to fix alongside; wording and suggestions from OKSAT pages go to skflx/skflx.github.io.
    ============================================================= */
 
 const DEFAULT_ALLOW_ORIGIN = 'https://skflx.github.io,http://localhost:8000,http://127.0.0.1:8000';
@@ -12,6 +14,7 @@ const KINDS = new Map([
   ['wording', 'Wording / unclear'],
   ['suggestion', 'Suggestion'],
 ]);
+const CONTENT_KINDS = new Set(['error', 'outdated']);
 const AREA_MAP = {
   otology: 'area:otology',
   rhinology: 'area:rhinology',
@@ -137,32 +140,58 @@ export default {
     const slug = cleanStr(payload.slug, 160);
     const target = cleanStr(payload.target, 160);
     const title = cleanStr(payload.title, 200);
-    const noteUrl = cleanStr(payload.url, 1000);
+    const pageUrl = cleanStr(payload.url, 1000);
     const source = cleanStr(payload.source, 1000);
     const who = cleanStr(payload.who, 200);
     const area = mapArea(payload.subspecialty);
+    const section = cleanStr(payload.section, 200);
+    const concepts = cleanStr(payload.concepts, 300);
+    const stem = cleanStr(payload.stem, 200).replace(/\s+/g, ' ');
+    const file = cleanStr(payload.file, 200);
+    const notes = (Array.isArray(payload.notes) ? payload.notes : [])
+      .map((n) => cleanStr(n, 500))
+      .filter((n) => /^https:\/\/skflx\.github\.io\/ohns-wiki-skflx\//.test(n))
+      .slice(0, 8);
 
-    const repo = surface === 'wiki' ? 'skflx/ohns-wiki-skflx' : 'skflx/skflx.github.io';
+    const isWiki = surface === 'wiki';
+    const toWiki = isWiki || CONTENT_KINDS.has(kind);
+    const repo = toWiki ? 'skflx/ohns-wiki-skflx' : 'skflx/skflx.github.io';
     const kindLabel = KINDS.get(kind);
     const targetLine = target ? `${slug}#${target}` : (slug || '_No response_');
 
-    const body = [
-      `### Note\n\n${noteUrl || '_No response_'}`,
-      `### Target\n\n${targetLine}`,
+    // "### Note" stays a single URL: the wiki's triage workflow parses it for the area.
+    const noteLine = isWiki ? pageUrl : (notes[0] || '_No response_');
+    const sections = [`### Note\n\n${noteLine || '_No response_'}`];
+    if (!isWiki) {
+      const item = [
+        `- Item: \`${targetLine}\`${title ? ` (${title})` : ''}`,
+        section ? `- Section: ${section}` : '',
+        concepts ? `- Concepts: ${concepts}` : '',
+        stem ? `- Stem: "${stem}"` : '',
+        file ? `- File: \`${file}\`` : '',
+        pageUrl ? `- Open: ${pageUrl}` : '',
+        notes.length > 1 ? `- sk.oto notes:\n${notes.map((n) => `  - ${n}`).join('\n')}` : '',
+      ].filter(Boolean).join('\n');
+      sections.push(`### ${toWiki ? 'Also fix on site (skflx/skflx.github.io)' : 'Site item'}\n\n${item}`);
+    } else {
+      sections.push(`### Target\n\n${targetLine}`);
+    }
+    const body = sections.concat([
       `### Kind\n\n${kindLabel}`,
       `### What should change\n\n${message}`,
       `### Source\n\n${source || '_No response_'}`,
       `### You are\n\n${who || '_No response_'}`,
-    ].join('\n\n');
+    ]).join('\n\n');
 
     const labels = ['feedback', 'status:triage', `kind:${kind}`];
     if (area) labels.push(area);
     if ((kind === 'error' || kind === 'outdated') && !source) {
       labels.push('needs-source');
     }
+    if (toWiki && !isWiki && !notes.length) labels.push('needs-note');
 
     const issueTitle = title
-      ? `[feedback] ${title}`
+      ? `[feedback] ${title}${stem ? `: ${stem.slice(0, 60)}${stem.length > 60 ? '\u2026' : ''}` : ''}`
       : `[feedback] ${surface}: ${target ? `${slug}#${target}` : (slug || 'page')} (${kind})`;
 
     if (!env.GITHUB_TOKEN) {

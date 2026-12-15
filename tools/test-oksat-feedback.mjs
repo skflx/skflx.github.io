@@ -116,12 +116,37 @@ export async function runFeedbackTests({ browser: givenBrowser, base: givenBase 
         && posted.slug === SLUG
         && posted.target === 'q1'
         && posted.kind === 'error'
-        && posted.message === 'Check dose';
+        && posted.message === 'Check dose'
+        && posted.section === 'Foundations'
+        && /^During which embryonic weeks/.test(posted.stem || '')
+        && posted.file === 'js/oksat/modules/pediatrics.js'
+        && /\/oksat-study\.html\?m=pediatrics&q=q1$/.test(posted.url || '')
+        && Array.isArray(posted.notes) && posted.notes.length > 0
+        && posted.notes.every((n) => n.startsWith('https://skflx.github.io/ohns-wiki-skflx/'));
 
       check('fb-b1: pressing f opens panel, typing & Send posts expected payload', payloadOk, JSON.stringify(posted));
       check('fb-b2: renders Issue #499 opened confirmation', /Issue #499 opened/.test(sentText || ''), String(sentText));
       await page.waitForTimeout(200);
       check('fb-b3: zero console errors during feedback flow', errors.length === 0, errors.map((e) => e.text).join(' | '));
+      await context.close();
+    }
+
+    /* ---- Case C: ?q= opens that item directly ---- */
+    {
+      const context = await browser.newContext();
+      const page = await context.newPage();
+      const errors = collectErrors(page);
+      await page.goto(base + `/oksat-study.html?m=${SLUG}&q=q3`, { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => !!document.querySelector('.ok-stem'), null, { timeout: 12000 });
+      const stem = await page.evaluate(() => document.querySelector('.ok-stem').textContent);
+      const want = await page.evaluate(() => {
+        const m = window.OKSAT_MODULES && window.OKSAT_MODULES['pediatrics'];
+        const items = m && (m.ITEMS || m.QUESTIONS);
+        const q = items && items.find((x) => x.id === 'q3');
+        return q ? String(q.stem).replace(/\*/g, '').slice(0, 30) : '';
+      });
+      check('fb-c1: ?q=<id> opens that item', !!want && stem.replace(/\s+/g, ' ').includes(want.replace(/\s+/g, ' ')), `stem=${stem.slice(0, 60)} want=${want}`);
+      check('fb-c2: zero console errors on ?q= deep link', errors.length === 0, errors.map((e) => e.text).join(' | '));
       await context.close();
     }
   } finally {
