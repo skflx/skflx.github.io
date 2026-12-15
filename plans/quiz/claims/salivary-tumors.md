@@ -59,8 +59,9 @@
 - Poststyloid: schwannomas enhance; paragangliomas show flow voids (salt-and-pepper). | CR5 | p. 100
 - Deep lobe tumors enter the PPS through the stylomandibular tunnel (between mandible and stylomandibular ligament), giving a dumbbell shape. | RR | s62–63 notes
 - PPS approaches: transoral, transcervical ± mandibulotomy, transcervical-transparotid, infratemporal fossa, transcervical-transmastoid. | CR5 | p. 101
-- Hemangioma is the most common benign tumor of the parotid region in infants/children; PA the most common benign epithelial tumor. | P24 | intro bullets (spot-check)
-- Solid salivary masses in children are more likely malignant than in adults. | P24 | intro bullets (spot-check)
+- Hemangioma is the most common benign tumor of the parotid region in infants/children; PA the most common benign epithelial tumor. | P24 | p. 322 key points; p. 335 (verified 2026-12-15)
+- Solid salivary masses in children are more likely malignant than in adults. | P24 | p. 322 key points; p. 326 (verified 2026-12-15)
+- Pediatric: MEC >50% of salivary malignancies, ACC and acinic cell most of the rest; 80% of salivary hemangiomas in the parotid. | P24 | p. 322; p. 335
 - MEC is the most common salivary malignancy in adults and children; acinic cell carcinoma is second in children. | CR5 | pp. 100–101
 
 ## 2 Benign tumors
