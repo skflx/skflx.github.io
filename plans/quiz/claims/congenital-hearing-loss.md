@@ -179,6 +179,21 @@ JCIH19 = Joint Committee on Infant Hearing, Year 2019 Position Statement (J Earl
 - Systematic review (41 studies): osseointegrated device gain 38.0 dB vs atresiaplasty 24.1 dB; PTA <30 dB in 95.9% vs 60.3%; atresiaplasty results deteriorate over time. | NAD13 | abstract
 - FDA approved an AAV OTOF gene therapy for biallelic OTOF loss; 75% of evaluable children met the 24-week hearing endpoint in early trials; CI remains the bypass when restoration is not possible. | OTOF26 | abstract
 
+## 9b. Rows added during the build (2026-12-15)
+
+KIR10 is written `K10` in the unit, so the shared `K#` citation template resolves it.
+
+- Auricle begins in week 5 as six hillocks of His; first arch tragus and part of the helical root, second arch the bulk (contested); rises from the neck in weeks 8–12; lobule almost always present. | CP18 | p. 249
+- Microtia mostly unilateral (77–93%), male about 2.5:1. | CP18 | p. 249
+- Medpor possible at 3–5 years; rib cartilage needs about 8–9 years (Brent 6–7, Nagata about 10); osseointegrated device after microtia repair or at second-stage elevation; parents often think the auricle restores hearing. | CP18 | p. 251, Table 18.1
+- Meckel cartilage: malleus except manubrium, incus except long process; Reichert: manubrium, long process, stapes except footplate. | CR6 | p. 123
+- Normal vestibular aqueduct 0.4–1.0 mm at midpoint; larger aqueduct, more progression; narrow IAC under 3 mm with facial function predicts absent cochlear nerve. | CR6 | p. 115
+- ABR is an estimate, not a functional test; confirm with behavioral testing. | CR6 | p. 116
+- cCMV imaging: polymicrogyria, periventricular calcifications, white matter signal and cysts. | CP13; CP12 | p. 194, Fig 13.28; p. 173, Fig 12.5
+- Tonotopy: implant arrays give tonotopic stimulation. | CP17 | p. 236
+- WFS1 (DFNA6): low-frequency SNHL pointing to the apex; recessive form Wolfram syndrome. | K10 | DFNA6 section
+- Congenital cholesteatoma in CAA extremely rare. | CP19 | p. 261
+
 ## 10. Audit: old `pediatrics` module items vs this table (2026-12-15)
 
 | Item | Finding | Action |
@@ -193,4 +208,16 @@ JCIH19 = Joint Committee on Infant Hearing, Year 2019 Position Statement (J Earl
 | q32 | EVA commonest imaging finding. | Keep [CP12; CP13; CP14] |
 | q35 | MRI first. | Keep [CP12 p. 172–173: MRI now modality of choice]; note CR6 "usually one, not both" |
 | q40 | OTOF. | Keep; update explanation to FDA approval [OTOF26] |
-| others | Not yet re-read item by item. | Check during the rebuild; every item gets a tag or is rewritten |
+| q3 | Was meatal plug at week 21 (no held source). | Rewritten: microtia/CAA demographics [CP19 p. 260; CP18 p. 249] |
+| q6, q7, q9 | Owner: keep, tie physiology to congenital loss. | q6 atresia maximal 60 dB CHL [CP19]; q7 EVA third window [CP14]; q9 WFS1 low-frequency loss = apex [K10] |
+| q13 | Was atresia demographics (moved to q3). | Rewritten: CT timing in CAA [CP19 p. 261] |
+| q14 | Congenital cholesteatoma: not in a held source. | Kept; tagged CP16 as keyed in the cholesteatoma unit (not re-read here) |
+| q15 | "Stapes fixation commonest congenital ossicular anomaly": no held source. | Rewritten: canal stenosis and cholesteatoma [CP19] |
+| q16, q17, q21, q24, q33 | Numbers drifted from sources (symptomatic SNHL 50% vs 75%; DBS 70–80% vs 34%; GJB2 15–50% vs 30–60%; VRA to 2.5 y vs 2 y; Alport inheritance). | Fixed to the rows above |
+| q37 | Keyed softband BCD as standard for unilateral atresia; CP19 calls unilateral use controversial. | Rewritten as bilateral CAA; unilateral nuance in case q72 |
+| q20, q25, q39 | Unsourced numbers (1 in 500 carriers, JLN mortality, CI timing). | Removed |
+| all | Options rebalanced so the key is not systematically longest; keys moved across a–d, except q1, q2, q4 (engine tests) and items whose explanation names a letter. | Done 2026-12-15 |
+
+### Module vs sk.oto notes (to fix in the vault, not the wiki repo)
+
+Not yet read note by note. Known flags from the owner notes used as cross-checks: `Congenital CMV and hearing loss.md` gives a 6-week valganciclovir start window (MK and CP12: first month).

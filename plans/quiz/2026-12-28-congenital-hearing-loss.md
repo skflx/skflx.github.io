@@ -2,7 +2,7 @@
 
 Blueprint for `.claude/skills/quiz-prep/SKILL.md`. Issue: #386 (umbrella).
 
-**Status: v2 (claims).** Scope settled (§7). Claim table `plans/quiz/claims/congenital-hearing-loss.md`
+**Status: v3 (built, draft, 2026-12-15).** Guide (start + 5 chapters, 23 sections) and the rebuilt `pediatrics` module (73 items) are on the branch; built in the cloud thread without an executor. Scope settled (§7). Claim table `plans/quiz/claims/congenital-hearing-loss.md`
 (Cummings Peds Ch 12–14, 17, 19; MK; KIR10; CR6; JCIH19; NAD13) holds every fact the unit may teach. Goal of the unit:
 **OHNS boards and clinical knowledge** (owner, 2026-12-14). Owner (2026-12-15): existing sources suffice.
 

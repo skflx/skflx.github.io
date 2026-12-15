@@ -310,6 +310,33 @@
         'ENE': 'extranodal extension',
         'cN0': 'clinically node-negative neck',
         'cN': 'clinical nodal category',
+
+        /* ---- congenital hearing loss guide ---- */
+        'CMV': 'cytomegalovirus',
+        'cCMV': 'congenital cytomegalovirus infection',
+        'EVA': 'enlarged vestibular aqueduct',
+        'OAE': 'otoacoustic emission',
+        'TEOAE': 'transient evoked otoacoustic emission',
+        'ABR': 'auditory brainstem response',
+        'AABR': 'automated auditory brainstem response (screening)',
+        'ASSR': 'auditory steady-state response',
+        'VRA': 'visual reinforcement audiometry (about 6 months to 2 years)',
+        'NICU': 'neonatal intensive care unit',
+        'ECMO': 'extracorporeal membrane oxygenation',
+        'TORCH': 'toxoplasmosis, other, rubella, cytomegalovirus, herpes simplex (congenital infections)',
+        'JCIH': 'Joint Committee on Infant Hearing',
+        'AAA': 'American Academy of Audiology',
+        'JLN': 'Jervell and Lange-Nielsen syndrome',
+        'BOR': 'branchio-oto-renal syndrome',
+        'CHARGE': 'coloboma, heart defects, choanal atresia, retarded growth and development, genital and ear anomalies (CHD7)',
+        'ERG': 'electroretinography',
+        'IP-I': 'incomplete partition type I (cystic cochleovestibular malformation)',
+        'IP-II': 'incomplete partition type II; Mondini dysplasia',
+        'AAV': 'adeno-associated virus (gene therapy vector)',
+        'PCV13': '13-valent pneumococcal conjugate vaccine',
+        'PPSV23': '23-valent pneumococcal polysaccharide vaccine',
+        'SRT': 'speech reception threshold',
+        'M0': 'no mutant SLC26A4 allele found (EVA genotype)',
         'AJCC': 'American Joint Committee on Cancer (staging manual)',
         'ASCO': 'American Society of Clinical Oncology',
         'WHO': 'World Health Organization (tumor classification)',
@@ -335,6 +362,8 @@
         'EtCO₂', 'SpO₂', 'CO₂', 'H₂O', 'REM', 'PMID', 'CYP2D6', 'C1', 'dL', 'PEEP', 'OR', 'ADH',
         /* salivary tumors guide: imaging, gene symbols, receptors, T categories */
         'PET', 'FDG', 'CRTC1', 'MAML2', 'MECT1', 'MYB', 'NFIB', 'ETV6', 'NTRK3', 'ER', 'PR', 'T3', 'T4', 'T4a', 'T4b', 'M1', 'M3', 'PLAG1', 'HMGA2',
+        /* congenital hearing loss guide: gene symbols, loci, variants, general labs */
+        'OTOF', 'GJB2', 'SLC26A4', 'TCOF1', 'PAX3', 'MITF', 'CHD7', 'COL11A2', 'COL11A1', 'COL2A1', 'COL4A5', 'COL4A3', 'DFNB9', 'DFNB1', 'DFNA6', 'DFN3', 'WFS1', 'SIX1', 'MYO7A', 'KCNQ1', 'KCNE1', 'EYA1', 'MT', 'RNR1', '1555A', '35delG', 'QT', 'ECG', 'CBC', 'CMP', 'HL',
     ]);
     /* Roman numerals (Draf IIa, type III), interleukins and their chains by number, figure panels (1A, S4). */
     const PLAIN_RE = /^(?:(?:I{1,3}|IV|VI{0,3}|IX|XI{0,3})[ab]?|IL-\d+[A-F]?|[DE]4|S?\d[A-J]?)$/;
