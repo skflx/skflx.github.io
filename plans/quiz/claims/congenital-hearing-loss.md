@@ -144,3 +144,53 @@ Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a
 - CI raises meningitis risk (more with malformations); CDC: PCV13 series started before CI, then PPSV23 8 weeks later or at age 2. | CP17 | p. 240
 - CI for single-sided deafness: FDA approved for one manufacturer from age 5. | CP17 | p. 238
 - Bilateral access (bilateral CI or bimodal) gives better speech and language than unilateral; shorten the interval in sequential CI. | CP17 | pp. 237–238
+
+## 8. Genetic hearing loss (guide ch 3)
+
+CR6 = Cummings Review of Otolaryngology 2017, Ch 6 (Pediatric Otolaryngology). KIR10 locators are section headings (the extraction has no page numbers).
+
+- About 50% of congenital loss is genetic; of hereditary loss, 15–30% syndromic, about 70% nonsyndromic. | CP12; KIR10 | p. 172; chapter intro
+- Recessive hereditary loss: prelingual, severe to profound; dominant: later onset, milder. | KIR10 | chapter intro
+- GJB2 (connexin 26, 13q12, DFNB1): commonest cause of autosomal recessive nonsyndromic SNHL; 30–60% of AR isolated deafness (KIR10), 30–50% of recessive deafness and 50% of nonsyndromic severe-profound SNHL (CR6); 35delG up to 85% of mutant alleles in European populations; loss mild to profound, usually not progressive. | KIR10; CR6 | Connexin 26 section; p. 117
+- Connexons (hexamers of connexins) link supporting cells of the organ of Corti and cells of the stria vascularis (K⁺ recycling networks). | KIR10 | Connexin 26 section
+- OTOF (DFNB9): profound prelingual loss, recessive auditory neuropathy (normal OAEs); otoferlin works at the inner hair cell synapse; temperature-sensitive variant. | KIR10 | Otoferlin section
+- Pendred (SLC26A4/PDS, 7q31, AR): commonest syndromic form of SNHL (CR6); 4–10% of syndromal deafness (KIR10); goiter usually by about age 8 (KIR10) or second decade (CP14), mostly euthyroid; imaging shows bilateral EVA ± IP-II; diagnose by sequencing, not the perchlorate test. | CR6; KIR10; CP14 | p. 118; Pendred section; p. 202
+- Usher (AR): SNHL + retinitis pigmentosa; 50% of deaf-blindness (CR6); 3–6% of deaf children (KIR10). Type I congenital profound, vestibular areflexia (late sitting or walking), RP in first decade; type II moderate down-sloping, normal vestibular, commonest type; type III progressive, variable vestibular. Diagnose by electroretinography. USH1B (MYO7A) is about 75% of type I. | CR6; KIR10 | p. 119; Usher section
+- Jervell and Lange-Nielsen (AR; KCNQ1/KVLQT1, KCNE1 potassium channel): severe-profound congenital SNHL + long QT, syncope, sudden death; ECG in infants with severe-profound loss; β-blockers lower but do not remove risk. | CR6; KIR10 | p. 119; JLN section
+- Waardenburg (AD): dystopia canthorum in type 1 (PAX3), absent in type 2 (MITF; SNHL commoner in type 2), type 3 adds limb anomalies (PAX3), type 4 adds Hirschsprung (EDNRB, EDN3, SOX10); white forelock, heterochromia; melanocyte (stria) defect. | CR6; KIR10 | p. 118; Waardenburg section
+- BOR (AD, EYA1, also SIX1): ear pits about 80%, branchial cysts/fistulas up to 60%, renal dysplasia; conductive, sensorineural or mixed loss; near 100% penetrance. | KIR10; CR6 | BOR section; p. 118
+- Stickler (AD, COL2A1/COL11A1/COL11A2): myopia and retinal detachment, joint disease, Pierre Robin, SNHL/CHL/mixed; COL11A2 type has no eye findings. | CR6; KIR10 | p. 118; Stickler section
+- Treacher Collins (AD, TCOF1): mandibular and zygomatic hypoplasia, down-slanting fissures, lower-lid coloboma, microtia/atresia, CHL from ossicular anomalies; bilateral symmetry distinguishes it from hemifacial microsomia. | CR6; KIR10 | p. 118; TCS section
+- Alport (80% X-linked COL4A5; AR COL4A3/4): progressive high-frequency SNHL in late childhood or adolescence, hematuric nephritis, anterior lenticonus. | KIR10; CR6 | Alport section; p. 120
+- DFNX2/DFN3 (POU3F4, X-linked): males, mixed or conductive loss, dilated lateral IAC with deficient bone to the basal turn → gusher at stapes surgery. | KIR10 | DFNX2 section
+- MT-RNR1 1555A>G (12S rRNA, maternal transmission): aminoglycoside susceptibility; only 15–20% of carriers given aminoglycosides became deaf (KIR10). | KIR10 | MTRNR1 section
+- CHARGE: coloboma 75–90%, heart 50–85%, choanal atresia 35–65%, ear anomalies/deafness >90%; CHD7; SCC hypoplasia/agenesis the most specific imaging finding. | CR6; CP13 | p. 143; p. 188
+- Imaging: usually CT or MRI, not both (concordance 70–80%); image for asymmetric or progressive loss, trauma, CI planning, recurrent meningitis, suspected ANSD. | CR6 | p. 117
+- ANSD: OAEs and/or cochlear microphonic present, ABR absent; 20–30% later lose OHC function; trial of amplification, then CI if no progress. | CR6 | p. 117
+- Softband bone conduction device from 6–12 months; implantable BAHA FDA approved from 5 years (Europe 3); microtia repair usually done first. | CR6 | p. 140
+
+## 9. Guidelines and trials (checked 2026-12-15)
+
+JCIH19 = Joint Committee on Infant Hearing, Year 2019 Position Statement (J Early Hear Detect Interv 2019;4(2):1–44; executive summary at jcih.org). NAD13 = Nadaraja, Gurgel, Kim, Chang, Otol Neurotol 2013;34:1394–9 (PMID 24005171, doi 10.1097/MAO.0b013e3182a36065). OTOF26 = Selvasingh, Shinn, Otolaryngol Head Neck Surg 2026;175:1165–8 (PMID 42470357, doi 10.1002/ohn.70347).
+
+- 1-3-6 stays the benchmark; states that already meet it should strive for 1-2-3 months. | JCIH19 | executive summary
+- JCIH 2019 recognizes that cCMV has a larger impact than previously recognized. | JCIH19 | executive summary
+- Well-born infants screened by AABR who do not pass may be rescreened and pass by OAE. | JCIH19 | executive summary
+- Systematic review (41 studies): osseointegrated device gain 38.0 dB vs atresiaplasty 24.1 dB; PTA <30 dB in 95.9% vs 60.3%; atresiaplasty results deteriorate over time. | NAD13 | abstract
+- FDA approved an AAV OTOF gene therapy for biallelic OTOF loss; 75% of evaluable children met the 24-week hearing endpoint in early trials; CI remains the bypass when restoration is not possible. | OTOF26 | abstract
+
+## 10. Audit: old `pediatrics` module items vs this table (2026-12-15)
+
+| Item | Finding | Action |
+|---|---|---|
+| q5 | Keys otic capsule ossification "complete" at week 16; CP13 says complete by birth. | Rewrite (key: complete by birth; membranous labyrinth shaped by week 8) |
+| q10 | "90–95% of pediatric HL is conductive": no source. | Rewrite around a sourced fact or delete |
+| q12 | Cites "Shannon et al." with 34.4 vs 22.4 dB; the review is Nadaraja 2013, 38.0 vs 24.1 dB. Direction (BCD better) holds. | Fix citation and numbers [NAD13] |
+| q17 | 21 days. | Keep [MK; CP12] |
+| q18 | 6 months valganciclovir. | Keep; add "start within first month", symptomatic only [CP12] |
+| q29 | Verloes majors (coloboma, choanal atresia, SCC hypoplasia). CP13 supports SCC as most specific; Verloes criteria themselves not in a held source. | Keep; tag CP13; Verloes labelled "added" for vetting |
+| q30 | "Most common AR syndromic": CR6 says most common syndromic SNHL. | Keep [CR6] |
+| q32 | EVA commonest imaging finding. | Keep [CP12; CP13; CP14] |
+| q35 | MRI first. | Keep [CP12 p. 172–173: MRI now modality of choice]; note CR6 "usually one, not both" |
+| q40 | OTOF. | Keep; update explanation to FDA approval [OTOF26] |
+| others | Not yet re-read item by item. | Check during the rebuild; every item gets a tag or is rewritten |
