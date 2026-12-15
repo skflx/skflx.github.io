@@ -224,7 +224,7 @@ window.__OKSAT_CHAPTER = {
         },
         {
             id: 'ma-recess',
-            ref: ['Otology/The facial recess is bounded by the facial nerve, chorda tympani, and fossa incudis', 'Otology/Posterior tympanotomy facial recess approach opens the corridor between CN VII and chorda tympani'],
+            ref: ['Otology/Posterior tympanotomy facial recess approach opens the corridor between CN VII and chorda tympani'],
             n: '9.6',
             title: 'Facial recess',
             blocks: [

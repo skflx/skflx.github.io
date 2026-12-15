@@ -23,7 +23,6 @@ window.__OKSAT_CHAPTER = {
             id: 'mastoid-landmarks-recidivism',
             ref: [
                 'Otology/Posterior tympanotomy facial recess approach opens the corridor between CN VII and chorda tympani',
-                'Otology/The facial recess is bounded by the facial nerve, chorda tympani, and fossa incudis',
                 'Otology/Complete cortical mastoidectomy unroofs the mastoid antrum and establishes dependent middle ear drainage',
                 'Otology/The infant mastoid lacks a developed tip placing the facial nerve in a subcutaneous vulnerable position at the stylomastoid foramen',
             ],
