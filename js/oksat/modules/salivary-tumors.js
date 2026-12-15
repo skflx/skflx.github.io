@@ -295,7 +295,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Bilateral, high T2 and non-enhancing in a smoker: Warthin tumor.',
     detailed:
-      'MRI patterns: bilateral high-T2 non-enhancing lesions favor Warthin; a unilateral high-T2 enhancing lesion favors pleomorphic adenoma; intermediate to low T2 favors malignancy [CR5]. Warthin tumor is linked to smoking, multifocal in up to 20%, and bilateral in about 5% [RR]. MRI is the modality of choice for a palpable lesion or suspected neoplasm; CT suits inflammatory disease [RR].\nPearl: Bright T2 is benign-leaning; dark T2 is the worry.',
+      'MRI patterns: bilateral high-T2 non-enhancing lesions favor Warthin; a unilateral high-T2 enhancing lesion favors pleomorphic adenoma; intermediate to low T2 favors malignancy [CR5]. Warthin tumor is linked to smoking, multifocal in up to 20%, and bilateral in about 10% [RRP] [OWN]. MRI is the modality of choice for a palpable lesion or suspected neoplasm; CT suits inflammatory disease [RR].\nPearl: Bright T2 is benign-leaning; dark T2 is the worry.',
     concepts: ['fna-imaging', 'warthin'],
     skoto: [SK.warthin],
   },
@@ -458,7 +458,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Warthin tumor (papillary cystadenoma lymphomatosum): tail of the parotid, smokers, often multifocal.',
     detailed:
-      'Warthin tumor (papillary cystadenoma lymphomatosum) occurs almost only in the parotid, usually the tail; it is the second most common benign salivary tumor, linked to smoking, multifocal in up to 20%, and bilateral in about 5% [RR].\nPearl: Old smoker, tail of the parotid, soft or cystic: Warthin.',
+      'Warthin tumor (papillary cystadenoma lymphomatosum) occurs almost only in the parotid, usually the tail; it is the second most common benign salivary tumor, linked to smoking, multifocal in up to 20%, and bilateral in about 10% [RRP] [OWN].\nPearl: Old smoker, tail of the parotid, soft or cystic: Warthin.',
     explanationImage: 'images/oksat/salivary-tumors/warthin-histology.webp',
     explanationImageAlt: 'Low-power H&E: papillary fronds of pink epithelium lining cystic spaces, each frond with a dense blue lymphoid core.',
     concepts: ['warthin'],
@@ -1353,9 +1353,9 @@ const ITEMS = [
       { id: 'd', text: 'Recurrent pleomorphic adenoma' },
     ],
     correct: 'a',
-    brief: 'Warthin tumor is multifocal in up to 20% and bilateral in about 5%.',
+    brief: 'Warthin tumor is multifocal in up to 20% and bilateral in about 10%.',
     detailed:
-      'Warthin tumor is multifocal in up to 20% and bilateral in about 5% [RR]. Bilateral high-T2 non-enhancing lesions on MRI favor Warthin [CR5].\nPearl: Bilateral parotid masses in an older smoker are Warthin until proven otherwise.',
+      'Warthin tumor is multifocal in up to 20% and bilateral in about 10% [RRP] [OWN]. Bilateral high-T2 non-enhancing lesions on MRI favor Warthin [CR5].\nPearl: Bilateral parotid masses in an older smoker are Warthin until proven otherwise.',
     concepts: ['case-tail-mass', 'warthin'],
   },
 

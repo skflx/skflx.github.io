@@ -74,7 +74,7 @@ window.__OKSAT_CHAPTER = {
             n: '2.2',
             title: 'Warthin tumor',
             blocks: [
-                { t: 'p', x: 'Warthin tumor (papillary cystadenoma lymphomatosum) occurs almost only in the parotid, usually the tail. It is the second most common benign salivary tumor, linked to smoking, multifocal in up to **20%** and bilateral in about **5%**. [[src|RR]]' },
+                { t: 'p', x: 'Warthin tumor (papillary cystadenoma lymphomatosum) occurs almost only in the parotid, usually the tail. It is the second most common benign salivary tumor, linked to smoking, multifocal in up to **20%** and bilateral in about **10%**. [[src|RRP]] [[src|OWN]]' },
                 { t: 'p', x: 'Its oncocytes are packed with mitochondria, so it takes up Tc-99m pertechnetate and FDG. Histology: a double layer of oncocytes, papillae, lymphoid stroma and cysts. It can be observed if asymptomatic, or excised. [[src|RR]]' },
                 {
                     t: 'table',

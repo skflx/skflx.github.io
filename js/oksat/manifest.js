@@ -91,7 +91,7 @@ window.OKSAT_MANIFEST = [
     draft: true,
     desc: 'Work-up and FNA, the benign and malignant tumors that get tested, staging, Andersen\'s parotidectomy, parapharyngeal and submandibular surgery, nerve, neck and adjuvant decisions, complications, and four synthesis cases.',
     data: 'js/oksat/modules/salivary-tumors.js',
-    v: '7c36a994',
+    v: 'cd412a2d',
   },
   {
     slug: 'pediatric-osa',
@@ -412,7 +412,7 @@ window.OKSAT_GUIDES = [
     chapters: [
       { id: 'start', short: 'Start here', data: 'js/oksat/guides/salivary-tumors/start.js', v: '637b8f9d' },
       { id: 'approach', k: 1, short: 'Approach to a mass', min: 12, sections: 6, data: 'js/oksat/guides/salivary-tumors/approach.js', v: 'cf7e40e7' },
-      { id: 'benign', k: 2, short: 'Benign tumors', min: 8, sections: 3, data: 'js/oksat/guides/salivary-tumors/benign.js', v: 'fd0c94e2' },
+      { id: 'benign', k: 2, short: 'Benign tumors', min: 8, sections: 3, data: 'js/oksat/guides/salivary-tumors/benign.js', v: 'ec0bd0ca' },
       { id: 'malignant', k: 3, short: 'Malignant tumors', min: 14, sections: 6, data: 'js/oksat/guides/salivary-tumors/malignant.js', v: '9c8f7660' },
       { id: 'operation', k: 4, short: 'The operation', min: 14, sections: 6, data: 'js/oksat/guides/salivary-tumors/operation.js', v: '69ce6eba' },
       { id: 'nerve-neck', k: 5, short: 'Nerve, neck & aftercare', min: 12, sections: 4, data: 'js/oksat/guides/salivary-tumors/nerve-neck.js', v: 'ddcffa97' },

@@ -74,7 +74,7 @@
 - ECD vs SP (9 studies, 1,882 pts): recurrence not different; transient facial paresis 8.0% vs 20.4%; Frey 4.5% vs 26.1%; selection bias favors ECD (smaller, superficial tumors). | ALB12 | abstract
 - ECD and SP have similar PA recurrence; ECD has less transient facial weakness and less Frey syndrome; suited to mobile superficial PAs ≤3 cm. | ECD | abstract
 - ESGS/UPD: ECD needs ~4–5 mm margin; partial superficial parotidectomy is an option when ECD is unsuitable. | UPD | benign section
-- Warthin (papillary cystadenoma lymphomatosum): almost only parotid (tail), second most common benign tumor, smokers, up to 20% multifocal, ~5% bilateral. | RR | s22
+- Warthin (papillary cystadenoma lymphomatosum): almost only parotid (tail), second most common benign tumor, smokers, up to 20% multifocal, ~10% bilateral (owner-keyed; RR s22 said ~5%). | RR, RRP, OWN | s22
 - Warthin takes up Tc-99m pertechnetate and FDG (oncocytes, mitochondria); histology: double layer of oncocytes, papillae, lymphoid stroma, cysts. | RR | s23
 - Warthin can be observed if asymptomatic, or excised. | RR | s23
 - Monomorphic adenomas have one cell type: basal cell adenoma (mimics solid ACC), canalicular adenoma (upper lip minor glands, often multifocal), oncocytoma, myoepithelioma. | RR | s24
@@ -194,7 +194,7 @@
 - Milan system for cytology. | RRP | s29 | MIL2
 - RT indications and the 9-row prognosis table (site, T3–4, age >50, palsy/pain, histology, PNI/bone, margins, Ki-67, HER2). | RRP | s30–31 | q76
 
-Source conflict: Warthin bilaterality is ~10% in RRP notes, ~5% in RR, 10–15% in the vault note. The guide keeps RR's figure until the owner keys it.
+Source conflict resolved (owner, 2026-12-14): Warthin bilaterality is keyed at **~10%** (RRP notes; RR said ~5%, vault 10–15%).
 Not used: the deck's starch-iodine clinical photograph (identifiable patient).
 
 ## Audit 2026-12-15: claims vs module, guide and linked sk.oto notes
