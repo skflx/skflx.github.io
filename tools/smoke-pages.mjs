@@ -45,8 +45,8 @@ const PAGES = [
     return figureReady(p, 'fusion', { themeFlip: true });
   } },
   { path: 'Fusion.html', ready: (p) => wait(p, () => !!document.querySelector('.fusion-qr-svg')) },
-  { path: 'oksat.html', ready: (p) => wait(p, () => document.querySelectorAll('.module-card[data-kind="module"]').length > 0
-    && document.querySelectorAll('.module-card[data-kind="guide"]').length > 0) },
+  { path: 'oksat.html', ready: (p) => wait(p, () => document.querySelectorAll('.hub-act[data-kind="module"]').length > 0
+    && document.querySelectorAll('.hub-act[data-kind="guide"]').length > 0) },
   { path: 'oksat-study.html?m=pediatrics', ready: oksatStudyReady },
   { path: 'oksat-study.html?m=congenital-neck-masses', ready: oksatStudyReady },
   { path: 'oksat-study.html?m=pediatric-osa', ready: oksatStudyReady },

@@ -39,7 +39,10 @@ stays honest.
 3. Open `oksat-learn.html?g=<slug>[&c=<chapter>]#<section-id>`.
 4. `node tools/prep.mjs`, then `node tools/verify.mjs` (detail in `docs/verification.md`).
 
-The hub lists guides under **Interactive learning**, grouped by subspecialty.
+The hub shows a guide and its question modules as one topic row in its
+subspecialty's fold: the module with the guide's own slug, or the slugs listed
+in an optional `modules: ['…', …]` on the guide entry (`check-data` fails one that
+names no manifest entry). A module no guide claims is a topic of its own.
 
 ## Chapter file
 
