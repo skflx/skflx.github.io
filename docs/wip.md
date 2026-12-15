@@ -8,7 +8,7 @@ changelog. Detail lives in the owning doc named under each heading. Last reviewe
 - **Owner vetting:** parent issue #412, one sub-issue per guide/module (and the Atlas). Live = listed with a
   Draft notice; vetted = claims verified page by page.
 - **CV page (#422).** **Quiz prep** queue: #386.
-- **In-page feedback Worker (`OKSAT_FEEDBACK`):** Worker code and tests ready in `tools/feedback-worker/`; deploy via Wrangler and flip `OKSAT_FEEDBACK.live = true` (plus approve `connect-src` in CSP) to enable live submissions.
+- **In-page feedback Worker (`OKSAT_FEEDBACK`):** live. A change to `tools/feedback-worker/worker.js` reaches readers only after `npx wrangler deploy` from that folder (owner).
 
 ---
 
@@ -96,6 +96,19 @@ Interactive learning guides (`docs/authoring-oksat-guide.md`):
   vetted and listed without a Draft notice; every chapter and its companion module are built.
 - **Cholesteatoma & Chronic Ear** (`cholesteatoma`, brief `plans/quiz/2026-11-30-cholesteatoma-chronic-ear.md`):
   vetted and listed without a Draft notice, with its companion module; textbook figures credited in `images/oksat/cholesteatoma/ATTRIBUTION.md`.
+- **Pediatric Obstructive Sleep Apnea** (`pediatric-osa`, brief `plans/quiz/2026-12-14-peds-osa.md`): guide and
+  companion module, both **Draft**; `practice` blocks reuse `ta-tubes` items in place; purpose-drawn schematic SVGs in
+  `images/oksat/pediatric-osa/`.
+- **Salivary Gland Tumors and Malignancy** (`salivary-tumors`, brief `plans/quiz/2026-12-21-salivary-tumors.md`,
+  claims `plans/quiz/claims/salivary-tumors.md`): guide and companion module, both **Draft**; keyed to Andersen's
+  Cohen-atlas chapters plus the owner's update, and to ASCO 2021 where older sources disagree; `practice` blocks reuse
+  `facial-reanimation`, `ear-anatomy` and `congenital-neck-masses` items in place; purpose-drawn schematic SVGs in
+  `images/oksat/salivary-tumors/`.
+- **Congenital Hearing Loss** (`congenital-hearing-loss`, brief `plans/quiz/2026-12-28-congenital-hearing-loss.md`,
+  claims `plans/quiz/claims/congenital-hearing-loss.md`): guide **Draft**; its companion module is the old `pediatrics`
+  module rebuilt in place (slug kept for saved progress and the engine tests; changed items carry `rev: 2`), also
+  **Draft**; keyed to Dr. Kim's notes for congenital CMV; `practice` blocks reuse `iac-anatomy` and `cholesteatoma`
+  items in place; purpose-drawn schematic SVGs in `images/oksat/congenital-hearing-loss/`.
 
 Question module without a guide: **Congenital neck masses** (`congenital-neck-masses`, brief
 `plans/quiz/2026-12-07-congenital-neck-masses.md`), listed as **Draft**.

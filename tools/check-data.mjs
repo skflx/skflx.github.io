@@ -134,7 +134,7 @@ function checkOksat() {
 const DIRS6 = ['sup', 'inf', 'ant', 'post', 'lat', 'med'];
 const REVERSE_DIR = { sup: 'inf', inf: 'sup', ant: 'post', post: 'ant', med: 'lat', lat: 'med' };
 /* Slugs whose non-SVG files must all be listed in images/oksat/<slug>/ATTRIBUTION.md (rule 8). */
-const ATTRIBUTED = ['ear-anatomy', 'jc-whisking-auditory-cortex', 'iac-anatomy'];
+const ATTRIBUTED = ['ear-anatomy', 'jc-whisking-auditory-cortex', 'iac-anatomy', 'salivary-tumors'];
 /* Graded blocks share the check id key space (rule 1) and store a grade. */
 const GRADED_BLOCKS = new Set(['hotspot', 'neighbors', 'sequence']);
 const NEW_BLOCKS = new Set(['hotspot', 'layers', 'neighbors', 'sequence']);
@@ -542,6 +542,39 @@ function checkGuides() {
     }
     ok(problems.length === 0, `${tag}: ${g.chapters.length} chapters, blocks, markup, figures and module references resolve`,
       `${tag}: ${problems.length} problem(s):\n        ` + problems.slice(0, 12).join('\n        '));
+  }
+  /* Source tags (js/oksat/sources.js): every guide [[src|TAG]] chip, and every [TAG] bracket in a module
+     whose meta.sources declares tags, must resolve to a full citation, since the reader sees only the tag. */
+  {
+    let C = null;
+    const modWin = {};
+    for (const [k, m] of Object.entries(mods)) if (m) modWin[k] = m;
+    try { C = new Function('window', 'document', fs.readFileSync(rel('js/oksat/sources.js'), 'utf8') + '\n;return window;')({ OKSAT_MODULES: modWin }, {}).OKSATCite; }
+    catch (e) { fail('js/oksat/sources.js load: ' + e.message); }
+    if (C) {
+      const miss = [];
+      for (const g of guides) for (const c of g.chapters) {
+        if (!fs.existsSync(rel(c.data))) continue;
+        const text = fs.readFileSync(rel(c.data), 'utf8');
+        for (const m of text.matchAll(/\[\[src\|([^\]]+)\]\]/g)) {
+          const label = m[1].replace(/\\(['"\\])/g, '$1');
+          if (!C.resolve(label, [g.slug])) miss.push(`${g.slug}/${c.id}: [[src|${label}]]`);
+        }
+      }
+      let tagged = 0;
+      for (const [slug, mod] of Object.entries(modWin)) {
+        const srcs = (mod.meta && mod.meta.sources) || [];
+        if (!srcs.some((x) => /\[[^\[\]]+\]\s*$/.test(String(x)))) continue;
+        tagged++;
+        for (const it of mod.ITEMS || mod.QUESTIONS || []) for (const k of ['answer', 'brief', 'detailed']) {
+          for (const m of String(it[k] || '').matchAll(/\[([A-Z][^\[\]\n]{0,59})\]/g)) {
+            if (!C.resolve(m[1], [slug])) miss.push(`${slug}:${it.id}.${k}: [${m[1]}]`);
+          }
+        }
+      }
+      ok(miss.length === 0, `js/oksat/sources.js: every guide source chip and tagged-module bracket (${tagged} modules) resolves to a citation`,
+        `${miss.length} source tag(s) resolve to no citation (add them to js/oksat/sources.js or the module's meta.sources):\n        ` + miss.slice(0, 12).join('\n        '));
+    }
   }
   if (T) {
     const idle = T.keys().filter((k) => !used.has(k));

@@ -1,0 +1,177 @@
+/* =============================================================
+   Microtia, atresia and implants
+   OKSAT · Interactive learning · congenital-hearing-loss · chapter 5
+   Guide data (docs/authoring-oksat-guide.md). Draft: the owner verifies.
+   ============================================================= */
+
+window.__OKSAT_CHAPTER = {
+    id: 'outer-ear-implants',
+    title: 'Microtia, atresia and implants',
+    kicker: '5 · Habilitation',
+    lede: 'The conductive side of congenital loss (how the outer and middle ear form, microtia, atresia and when to operate) and the sensorineural endpoint: who gets a cochlear implant, how early, and where gene therapy now fits.',
+    src: 'CP18 · CP19 · CP17 · NAD13 · OTOF26 · CR6',
+    tldr: [
+        'Atresia: maximal 60 dB conductive loss, cochlea usually normal; ABR in the first 2–3 months.',
+        'Bilateral atresia: softband bone conduction device in infancy. Unilateral: device optional.',
+        'CT at 4–5 years when surgery is considered (earlier for stenosis: cholesteatoma). Atresiaplasty not before 6; after rib graft, before Medpor; never with an inner ear anomaly.',
+        'Jahrsdoerfer: stapes 2 points; 7 or more, 89% good result. Devices out-gain atresiaplasty (38 vs 24 dB).',
+        'CI from 9–12 months; only an absent cochlea or blocking ossification is absolute; implant fast after meningitis; PCV13 then PPSV23.',
+        'OTOF gene therapy is FDA approved for biallelic OTOF loss.',
+    ],
+    sections: [
+        {
+            id: 'chl-outer-ear-development',
+            ref: ['Otology/The six auricular hillocks of His derive from the first and second branchial arches to form the pinna'],
+            n: '5.1',
+            title: 'How the outer and middle ear form',
+            blocks: [
+                { t: 'p', x: 'The auricle starts in **week 5** as six hillocks of His on the first and second arches, then rises from the neck as the mandible grows (weeks 8 to 12). Some lobule is almost always present even in severe microtia. [[src|CP18 p. 249]]' },
+                { t: 'p', x: 'Meckel (first arch) cartilage makes the malleus except the manubrium and the incus except the long process; Reichert (second arch) makes the manubrium, the long process and the stapes except the footplate. [[src|CR6 p. 123]]' },
+                {
+                    t: 'call',
+                    k: 'mech',
+                    label: 'Why 60 dB',
+                    blocks: [
+                        { t: 'p', x: 'An atretic ear has no canal and an almost always fixed, malformed chain, so it loses the whole conductive path: a maximal loss of about **60 dB**, with bone conduction usually normal. About 5% of atretic ears have a cochlear deformity and 10% a canal malformation, so check bone conduction. [[src|CP19 p. 260]] [[src|CP13 p. 192]]' },
+                    ],
+                },
+                { t: 'check', id: 'c1', q: 'When does the auricle start to form, and what part survives even severe microtia?', a: 'Week 5 (hillocks of His); the lobule.' },
+                { t: 'check', id: 'c2', q: 'What hearing do you expect in a typical atretic ear?', a: 'About 60 dB conductive with normal bone conduction.' },
+                { t: 'practice', title: 'Apply it', refs: ['pediatrics:q1', 'pediatrics:q4', 'pediatrics:q6'] },
+            ],
+            drill: [{ m: 'pediatrics', c: ['ear-development', 'physiology-links'] }],
+        },
+        {
+            id: 'chl-microtia-canal',
+            ref: [
+                'FPRS/Microtia autologous costal cartilage framework stages balance four-stage Brent and two-stage Nagata reconstruction protocols',
+                'Otology/Congenital aural atresia candidacy is graded by the ten-point Jahrsdoerfer scale',
+            ],
+            n: '5.2',
+            title: 'Microtia, stenosis and cholesteatoma',
+            blocks: [
+                { t: 'p', x: 'Microtia with atresia is mostly unilateral, right 58%, male 63%. Look at the face: facial asymmetry 36.5%, facial nerve weakness 15.2%, and 40% of "isolated" cases are hemifacial microsomia; think of Treacher Collins and Goldenhar. [[src|CP19 p. 260]]' },
+                { t: 'p', x: 'Get **ABR with air and bone conduction in the first 2 to 3 months**: the normal ear if unilateral, the cochleae if bilateral. [[src|CP19 p. 260]]' },
+                {
+                    t: 'call',
+                    k: 'trap',
+                    label: 'Stenosis is the risky one',
+                    blocks: [
+                        { t: 'p', x: 'Canal cholesteatoma is very rare in complete atresia but occurs in about 1 in 5 stenotic canals, and in 50% by age 20 when the canal is under 4 mm. So stenosis gets a CT at 4 to 5 years. [[src|CP19 pp. 259, 261, 269]]' },
+                    ],
+                },
+                { t: 'check', id: 'c1', q: 'Complete atresia or a 3-mm stenotic canal: which needs CT at 4–5 years regardless of surgical plans?', a: 'The stenotic canal: about half develop cholesteatoma by 20.' },
+                { t: 'check', id: 'c2', q: 'Name two syndromes to look for in a child with microtia.', a: 'Hemifacial microsomia (Goldenhar) and Treacher Collins.' },
+                { t: 'practice', title: 'Apply it', refs: ['pediatrics:q3', 'pediatrics:q15', 'cholesteatoma:q12'] },
+            ],
+            drill: [{ m: 'pediatrics', c: ['auricle-canal'] }],
+        },
+        {
+            id: 'chl-atresia-decisions',
+            ref: [
+                'Otology/Congenital aural atresia candidacy is graded by the ten-point Jahrsdoerfer scale',
+                'Pediatrics/Congenital aural atresiaplasty utilizes an anterior surgical approach along the glenoid fossa with split-thickness skin grafting to reconstruct the external auditory canal',
+            ],
+            n: '5.3',
+            title: 'Atresia: score and timing',
+            blocks: [
+                { t: 'p', x: 'CT waits until canal surgery is considered, about **4 to 5 years** (later if after rib-graft auricular repair), unless cholesteatoma is suspected. Atresiaplasty is generally not before **6 to 10 years**. [[src|CP19 pp. 259, 261]]' },
+                {
+                    t: 'table',
+                    head: ['Jahrsdoerfer item', 'Points'],
+                    rows: [
+                        ['Stapes present', '2 [[src|CP19 Table 19.1]]'],
+                        ['Oval window, middle ear space, facial nerve, malleus-incus complex, incus-stapes connection, mastoid pneumatization, round window, external ear', '1 each [[src|CP19 Table 19.1]]'],
+                        ['Grade 7 or more', '89% reach SRT 30 dB or better (6 or less: 45%) [[src|CP19 p. 267]]'],
+                    ],
+                },
+                {
+                    t: 'call',
+                    k: 'trap',
+                    label: 'The exclusion',
+                    blocks: [
+                        { t: 'p', x: '**Any inner ear anomaly excludes atresiaplasty**, whatever the score. Risks otherwise: transient facial palsy about 6%, stenosis, TM lateralization, persistent conductive loss, rarely SNHL. [[src|CP19 pp. 259, 263, 266]]' },
+                    ],
+                },
+                { t: 'check', id: 'c1', q: 'How many points is the stapes worth, and what score predicts a good result?', a: '2 points; 7 or more (89% reach SRT 30 dB or better).' },
+                { t: 'check', id: 'c2', q: 'Score 8, but CT shows a hypoplastic cochlea. Operate?', a: 'No: any inner ear anomaly excludes atresiaplasty.' },
+                { t: 'practice', title: 'Apply it', refs: ['pediatrics:q13', 'pediatrics:q11', 'pediatrics:q65'] },
+            ],
+            drill: [{ m: 'pediatrics', c: ['atresia-decisions'] }],
+        },
+        {
+            id: 'chl-atresia-amplification',
+            ref: [
+                'Otology/Transcutaneous and percutaneous bone conduction implants bypass conductive and mixed hearing losses',
+                'FPRS/Porcine and porous polyethylene Medpor frameworks provide synthetic alternatives in microtia repair',
+            ],
+            n: '5.4',
+            title: 'Device or surgery, and in what order',
+            blocks: [
+                { t: 'p', x: '**Bilateral** atresia: a bone conduction device on a soft band early in infancy, once bone thresholds are normal. **Unilateral**: device use is debated; no treatment, a softband device, or a hearing aid if there is an auricle are all options. Osseointegrated devices are FDA approved from **age 5**. [[src|CP19 pp. 259, 270]] [[src|CR6 p. 140]]' },
+                { t: 'p', x: 'A systematic review found more gain with osseointegrated devices than atresiaplasty (**38.0 vs 24.1 dB**), PTA under 30 dB in 95.9% vs 60.3%, and atresiaplasty results that decline with time. Atresiaplasty localizes sound better. [[src|NAD13]] [[src|CP19 p. 270]]' },
+                {
+                    t: 'call',
+                    k: 'pearl',
+                    label: 'Sequence with the auricle',
+                    blocks: [
+                        { t: 'p', x: 'Atresiaplasty comes **after** autologous rib reconstruction (build the ear in unscarred skin) but **before** a Medpor framework (implant exposure). A bone conduction implant goes in after the microtia repair or at the second-stage elevation. [[src|CP19 p. 259]] [[src|CP18 p. 251]]' },
+                    ],
+                },
+                { t: 'check', id: 'c1', q: 'Bilateral atresia at 2 months with normal bone conduction. Amplification?', a: 'Softband bone conduction device now.' },
+                { t: 'check', id: 'c2', q: 'Rib graft or Medpor: which goes before the canal surgery?', a: 'Rib graft first, then canal; with Medpor, canal first.' },
+                { t: 'practice', title: 'Apply it', refs: ['pediatrics:q37', 'pediatrics:q12', 'pediatrics:q64'] },
+            ],
+            drill: [{ m: 'pediatrics', c: ['atresia-decisions', 'case-atresia'] }],
+        },
+        {
+            id: 'chl-cochlear-implants',
+            ref: [
+                'Otology/Cochlear implant candidacy criteria include severe to profound bilateral sensorineural hearing loss',
+                'Otology/Streptococcus pneumoniae vaccination is mandatory prior to cochlear implantation to prevent post-implantation bacterial meningitis',
+            ],
+            n: '5.5',
+            title: 'Pediatric cochlear implants',
+            blocks: [
+                { t: 'p', x: 'FDA labelling supports implantation from **9 or 12 months**; candidacy is limited benefit from a hearing aid trial and missed auditory milestones. Implanted before 12 months, children reach language comparable to hearing peers; bilateral access beats one implant, so keep sequential intervals short. [[src|CP17 pp. 236–238]]' },
+                {
+                    t: 'table',
+                    head: ['Situation', 'Rule'],
+                    rows: [
+                        ['Absolute contraindications', 'only an absent cochlea or ossification that prevents insertion [[src|CP17 p. 238]]'],
+                        ['Cochlear nerve deficiency', 'not absolute; with bilateral deficiency try CI in one ear before an ABI [[src|CP17 p. 238]]'],
+                        ['After pneumococcal meningitis', 'serial testing; fibrosis shows first as lost T2 fluid signal; implant promptly, even outside FDA criteria [[src|CP17 p. 238]]'],
+                        ['Vaccines', 'PCV13 series before CI, then PPSV23 8 weeks later or at age 2 [[src|CP17 p. 240]]'],
+                        ['Single-sided deafness', 'FDA approved for one manufacturer from age 5 [[src|CP17 p. 238]]'],
+                    ],
+                },
+                { t: 'check', id: 'c1', q: 'Is cochlear nerve deficiency an absolute contraindication?', a: 'No; only an absent cochlea or insertion-blocking ossification is.' },
+                { t: 'check', id: 'c2', q: 'Why the urgency after meningitis, and which scan shows it first?', a: 'Fibrosis then ossification can block insertion; T2 MRI shows lost fluid signal before CT shows bone.' },
+                { t: 'practice', title: 'Apply it', refs: ['pediatrics:q66', 'pediatrics:q36', 'pediatrics:q67'] },
+            ],
+            drill: [{ m: 'pediatrics', c: ['cochlear-implants', 'case-gjb2'] }],
+        },
+        {
+            id: 'chl-gene-therapy',
+            ref: ['Otology/Otoacoustic emissions evaluate outer hair cell integrity and differentiate cochlear from auditory neuropathy spectrum disorder'],
+            n: '5.6',
+            title: 'OTOF gene therapy',
+            blocks: [
+                { t: 'p', x: 'OTOF (DFNB9) causes profound prelingual recessive auditory neuropathy with normal emissions: the hair cells are alive but the synapse fails. [[src|K10]]' },
+                { t: 'p', x: 'The FDA has approved an AAV OTOF gene therapy for biallelic OTOF loss; in early trials 75% of evaluable children met the 24-week hearing endpoint. The implant remains the bypass when restoration is not possible. [[src|OTOF26]]' },
+                {
+                    t: 'call',
+                    k: 'pearl',
+                    label: 'What changes',
+                    blocks: [
+                        { t: 'p', x: 'A child with ANSD and a normal cochlear nerve now needs OTOF testing before the implant decision. [[src|OTOF26]] [[src|CP12 p. 173]]' },
+                    ],
+                },
+                { t: 'check', id: 'c1', q: 'Which deafness gene has an FDA-approved gene therapy, and what phenotype does it cause?', a: 'OTOF; prelingual auditory neuropathy with normal OAEs.' },
+                { t: 'check', id: 'c2', q: 'Why does OTOF loss suit gene replacement?', a: 'The hair cells are intact; only the synaptic protein is missing.' },
+                { t: 'practice', title: 'Apply it', refs: ['pediatrics:q40'] },
+            ],
+            drill: [{ m: 'pediatrics', c: ['gene-therapy'] }],
+        },
+    ],
+};

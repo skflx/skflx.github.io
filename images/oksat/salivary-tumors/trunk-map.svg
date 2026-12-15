@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>Finding the facial nerve trunk: fast-and-safe strips and the slow zone (schematic)</title>
+<desc>Lateral schematic of the right parotid region, face to the right. Three strips where the facial nerve never runs are shaded as fast and safe: the anterior border of the sternocleidomastoid, the posterior belly of the digastric, and the tragal cartilage down to the tragal pointer. They converge on a hatched slow zone where the trunk leaves the stylomastoid foramen. Landmarks: the trunk lies about 1 to 1.5 centimeters deep and inferior to the tragal pointer, 6 to 8 millimeters deep to the tympanomastoid suture, just above the cephalic edge of the posterior belly of the digastric, and posterolateral to the base of the styloid. After the trunk, the pes anserinus divides into upper and lower divisions. Fallback when the trunk is blocked: retrograde dissection from the marginal mandibular branch over the retromandibular vein or the buccal branch along the parotid duct.</desc>
+<defs>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#FBEDEA"/><line x1="0" y1="0" x2="0" y2="8" stroke="#B03A2E" stroke-width="3"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f5a52"/></marker>
+</defs>
+<rect width="960" height="640" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" font-weight="bold">Finding the facial nerve trunk: go fast where it never is</text>
+<text x="28" y="60" font-size="13.5" fill="#5f5a52">Schematic, right side, lateral view, not to scale. Andersen (Cohen atlas Ch 24); landmark depths from</text>
+<text x="28" y="78" font-size="13.5" fill="#5f5a52">the RR deck and Cummings Review Ch 5.</text>
+
+<!-- parotid outline -->
+<path d="M300,150 C380,120 520,130 560,190 C590,240 585,330 560,390 C540,440 470,470 420,470 C380,470 350,440 330,400 C305,350 280,250 300,150 z" fill="#F7F5F0" stroke="#d9d3c6" stroke-width="1.6"/>
+<text x="470" y="160" font-size="12.5" fill="#5f5a52">parotid (superficial lobe)</text>
+
+<!-- mastoid -->
+<path d="M150,190 C200,180 250,210 262,270 C272,320 250,355 225,360 C195,365 170,320 150,270 z" fill="#ECE7DC" stroke="#CFC6B5" stroke-width="1.6"/>
+<text x="150" y="235" font-size="13" fill="#5f5a52">mastoid</text>
+<text x="168" y="345" font-size="12" fill="#5f5a52">tip</text>
+
+<!-- SCM safe strip -->
+<path d="M200,360 L250,352 L330,620 L270,628 z" fill="#2F5D8A" fill-opacity="0.16" stroke="#2F5D8A" stroke-width="1.4"/>
+<text x="206" y="560" font-size="13" fill="#2F5D8A" font-weight="bold" transform="rotate(-73 206 560)">sternocleidomastoid</text>
+
+<!-- posterior belly digastric safe strip -->
+<path d="M232,348 L262,330 L600,520 L585,548 z" fill="#2F5D8A" fill-opacity="0.16" stroke="#2F5D8A" stroke-width="1.4"/>
+<text x="400" y="455" font-size="13" fill="#2F5D8A" font-weight="bold" transform="rotate(29 400 455)">posterior belly of digastric</text>
+<circle cx="610" cy="540" r="9" fill="#ECE7DC" stroke="#CFC6B5"/>
+<text x="560" y="580" font-size="12" fill="#5f5a52">to hyoid</text>
+
+<!-- EAC and tragal cartilage strip -->
+<ellipse cx="300" cy="190" rx="34" ry="30" fill="#ffffff" stroke="#5f5a52" stroke-width="1.8"/>
+<text x="300" y="194" font-size="11" fill="#5f5a52" text-anchor="middle">ear canal</text>
+<path d="M326,170 L352,176 L344,262 L326,256 z" fill="#2F5D8A" fill-opacity="0.16" stroke="#2F5D8A" stroke-width="1.4"/>
+<path d="M326,256 L344,262 L330,282 z" fill="#2F5D8A" stroke="#2F5D8A"/>
+<text x="362" y="214" font-size="13" fill="#2F5D8A" font-weight="bold">tragal cartilage</text>
+<text x="362" y="232" font-size="12" fill="#2F5D8A">keep its perichondrium</text>
+
+<!-- tympanomastoid suture -->
+<line x1="284" y1="220" x2="276" y2="292" stroke="#B03A2E" stroke-width="2.2" stroke-dasharray="6 4"/>
+
+<!-- styloid (deep) -->
+<line x1="300" y1="300" x2="376" y2="410" stroke="#5f5a52" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="382" y="418" font-size="12" fill="#5f5a52">styloid (deep)</text>
+
+<!-- slow zone -->
+<ellipse cx="300" cy="300" rx="34" ry="24" fill="url(#hatch)" stroke="#B03A2E" stroke-width="1.6"/>
+
+<!-- nerve -->
+<path d="M292,300 C320,305 360,318 400,325" fill="none" stroke="#B03A2E" stroke-width="5" stroke-linecap="round"/>
+<path d="M400,325 C440,300 480,250 540,215" fill="none" stroke="#B03A2E" stroke-width="3" stroke-linecap="round"/>
+<path d="M400,325 C450,345 500,385 545,420" fill="none" stroke="#B03A2E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="292" cy="300" r="5" fill="#ffffff" stroke="#B03A2E" stroke-width="2"/>
+<circle cx="400" cy="325" r="4.5" fill="#B03A2E"/>
+<text x="548" y="212" font-size="12.5" fill="#B03A2E">upper division</text>
+<text x="552" y="430" font-size="12.5" fill="#B03A2E">lower division</text>
+<text x="352" y="356" font-size="12" fill="#B03A2E">pes anserinus</text>
+
+<!-- callouts -->
+<line x1="278" y1="262" x2="120" y2="140" stroke="#5f5a52" stroke-width="1"/>
+<text x="28" y="116" font-size="13" font-weight="bold" fill="#B03A2E">Tympanomastoid suture</text>
+<text x="28" y="134" font-size="12.5">trunk 6 to 8 mm deep to it</text>
+
+<line x1="336" y1="276" x2="656" y2="104" stroke="#5f5a52" stroke-width="1"/>
+<text x="664" y="92" font-size="13" font-weight="bold" fill="#2F5D8A">Tragal pointer tip</text>
+<text x="664" y="110" font-size="12.5">trunk about 1 to 1.5 cm deep and inferior</text>
+
+<line x1="262" y1="322" x2="60" y2="420" stroke="#5f5a52" stroke-width="1"/>
+<text x="28" y="438" font-size="13" font-weight="bold" fill="#2F5D8A">Digastric (posterior belly)</text>
+<text x="28" y="456" font-size="12.5">trunk just above its cephalic edge;</text>
+<text x="28" y="474" font-size="12.5">the nerve never crosses it</text>
+
+<line x1="296" y1="306" x2="120" y2="520" stroke="#5f5a52" stroke-width="1"/>
+<text x="28" y="538" font-size="13" font-weight="bold" fill="#B03A2E">Stylomastoid foramen</text>
+<text x="28" y="556" font-size="12.5">most constant landmark;</text>
+<text x="28" y="574" font-size="12.5">mastoidectomy is the last resort</text>
+
+<!-- legend -->
+<rect x="660" y="150" width="272" height="250" rx="8" fill="#F7F5F0" stroke="#CFC6B5" stroke-width="1.4"/>
+<rect x="676" y="168" width="22" height="14" fill="#2F5D8A" fill-opacity="0.16" stroke="#2F5D8A"/>
+<text x="706" y="180" font-size="13" font-weight="bold">Fast and safe</text>
+<text x="676" y="200" font-size="12">nerve never enters SCM, never</text>
+<text x="676" y="216" font-size="12">crosses the digastric, is not met</text>
+<text x="676" y="232" font-size="12">before the tragal pointer; monopolar</text>
+<rect x="676" y="250" width="22" height="14" fill="url(#hatch)" stroke="#B03A2E"/>
+<text x="706" y="262" font-size="13" font-weight="bold">Slow and meticulous</text>
+<text x="676" y="282" font-size="12">broad front, no deep hole; divide</text>
+<text x="676" y="298" font-size="12">nothing unless sure it is not nerve;</text>
+<text x="676" y="314" font-size="12">never clamp blindly; bipolar, scalpel</text>
+<text x="676" y="340" font-size="12" font-weight="bold">Mimic</text>
+<text x="676" y="356" font-size="12">a small artery runs parallel and</text>
+<text x="676" y="372" font-size="12">superficial to the trunk</text>
+
+<rect x="660" y="420" width="272" height="150" rx="8" fill="#ffffff" stroke="#CFC6B5" stroke-width="1.4"/>
+<text x="676" y="444" font-size="13" font-weight="bold">Trunk blocked by tumor?</text>
+<text x="676" y="464" font-size="12">Go retrograde from a branch:</text>
+<text x="676" y="482" font-size="12">• marginal mandibular, superficial</text>
+<text x="688" y="498" font-size="12">to the retromandibular vein</text>
+<text x="676" y="516" font-size="12">• buccal, along the parotid duct</text>
+<text x="676" y="534" font-size="12">• temporal, with the superficial</text>
+<text x="688" y="550" font-size="12">temporal vessels</text>
+</svg>
