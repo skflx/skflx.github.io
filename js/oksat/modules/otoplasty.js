@@ -155,6 +155,7 @@ const ITEMS = [
     brief: 'Hillocks 1–3 are first-arch (tragus, helical crus, helix); hillocks 4–6 are second-arch. Hillock 1 is the tragus.',
     detailed: 'The first row of hillocks (1–3) shares its first-arch origin with Meckel cartilage, which is why microtia travels with hemifacial microsomia. Hillock 1 → tragus, 2 → helical crus, 3 → helix — sources agree on these. The second-arch assignments are contested: StatPearls gives 4 → antihelical crura, 5 → antihelical stem, 6 → antitragus, and states that the cartilage-free lobule does not arise from the hillocks at all; the sk.oto vault and the Pediatric Hearing Loss module (following Cummings) give 4 → antihelix, 5 → antitragus, 6 → lobule. Pearl: commit the uncontested half (1–3, first arch, tragus first) and know that the 4–6 mapping is a known point of disagreement rather than a fact to argue on an exam.',
     concepts: ['hillocks'],
+    skoto: ['Otology/The six auricular hillocks of His derive from the first and second branchial arches to form the pinna'],
 },
 {
     id: 'q5', type: 'mcq', section: 'Anatomy & Embryology',
@@ -182,6 +183,10 @@ const ITEMS = [
     brief: 'Five nerves from three cranial nerves plus the cervical plexus reach the ear — which is why a single-site injection never anesthetizes it completely.',
     detailed: 'Mechanism: the auricle sits at a watershed of trigeminal, cervical plexus, and branchial (VII, IX, X) sensory territories. Application: under local anesthesia, a circumauricular ring ("diamond") covers the auriculotemporal, great auricular, and lesser occipital nerves, but the conchal bowl and meatus need a separate injection for the VII/X territory. Pearl: Arnold nerve stimulation is the ear–cough reflex you trigger with the speculum.',
     concepts: ['sensory-innervation'],
+    skoto: [
+        'Otology/The six auricular hillocks of His derive from the first and second branchial arches to form the pinna',
+        'Head_and_Neck/Referred otalgia originates from shared sensory pathways of cranial nerves V, VII, IX, X, and cervical roots C2-C3',
+    ],
 },
 {
     id: 'q7', type: 'mcq', section: 'Anatomy & Embryology',
@@ -198,6 +203,7 @@ const ITEMS = [
     brief: 'The ring covers V3 and the cervical plexus; the conchal injection covers the facial nerve’s sensory auricular branch near the meatus.',
     detailed: 'The diamond’s anterior limbs block the auriculotemporal nerve; the posterior and inferior limbs block the great auricular and lesser occipital nerves. None of those reaches the meatus and conchal floor, which is supplied by the sensory auricular branch of CN VII — the StatPearls target for the X — with overlapping Arnold (CN X) territory in the vault’s account. Inject before measuring? No: measure prominence first, because large volumes distort the auricle, especially anteriorly. Pearl: an adult with prominauris or Stahl ear can be done entirely under this block.',
     concepts: ['auricular-block', 'sensory-innervation'],
+    skoto: ['Otology/The six auricular hillocks of His derive from the first and second branchial arches to form the pinna'],
 },
 
 // ════════════════ ANALYSIS & INDICATIONS ════════════════
@@ -244,6 +250,7 @@ const ITEMS = [
     brief: 'Antihelical effacement → Mustardé sutures; conchal excess → Furnas sutures ± conchal resection. Most ears need both in some proportion.',
     detailed: 'Prominauris affects about 5% of White individuals and is often autosomal dominant, so ask about family history. Deformity analysis drives the operation: an unfolded antihelix (obtuse conchoscaphal angle) is corrected by conchoscaphal (Mustardé) sutures; an overdeep bowl (increased conchomastoid angle) by conchomastoid (Furnas) setback, with Davis conchal resection when the bowl is bulky. Option b describes Stahl ear; c, cryptotia. Pearl: grade each component separately — the weighting of the two techniques is the plan.',
     concepts: ['prominauris'],
+    skoto: ['FPRS/Mustarde and Furnas sutures correct antihelical effacement and conchal hypertrophy'],
 },
 {
     id: 'q11', type: 'mcq', section: 'Analysis & Indications',
@@ -274,6 +281,7 @@ const ITEMS = [
     brief: 'Past the 2–3-week molding window, the next window is age 5–6: near-adult ear size, cooperation, and before school-age teasing.',
     detailed: 'Neonatal molding exploits maternal estrogen-driven cartilage plasticity and should start by 3 weeks of age; beyond that, most children wait until 5–6 years. Surgery is elective because isolated auricular deformities do not cause meaningful hearing loss unless the canal is stenotic or atretic. High-grade microtia is different — autologous reconstruction may wait until about age 10 for enough costal cartilage. Pearl: a missed molding window means a multi-year wait, which is why early referral of newborn ear deformities matters.',
     concepts: ['surgical-timing'],
+    skoto: ['FPRS/Mustarde and Furnas sutures correct antihelical effacement and conchal hypertrophy'],
 },
 {
     id: 'q13', type: 'mcq', section: 'Analysis & Indications',
@@ -434,6 +442,7 @@ const ITEMS = [
     brief: 'Score the anterior surface and the cartilage folds backward — the antihelix forms on the side away from the scoring.',
     detailed: 'Gibson and Davis described the principle in 1958; it underlies both anterior-scoring otoplasty and costal-cartilage warping in rhinoplasty. In Stahl ear, the same principle is used in reverse — scoring the posterior Stahl bar lets it unroll. Pearl: suture techniques are reversible with higher recurrence; scoring techniques recur less but carry contour and chronic-pain risk.',
     concepts: ['cartilage-modifying', 'suture-extrusion'],
+    skoto: ["FPRS/Stenstrom and Chongchet cartilage scoring utilizes Gibson's principle to fold the antihelix"],
 },
 {
     id: 'q24', type: 'mcq', section: 'Prominauris Technique',
@@ -567,6 +576,7 @@ const ITEMS = [
     brief: 'Strip the perichondrium off avascular cartilage and it dies; the perichondrium then lays down disorganized fibrocartilage.',
     detailed: 'Blunt shear (wrestling, rugby, martial arts) separates the tightly adherent anterior skin–perichondrium from cartilage. Without its diffusion source, cartilage necroses; stagnant blood also invites perichondritis. The acute treatment (vault notes) is evacuation — incision within a natural contour or aspiration — followed by through-and-through bolster compression for 5–7 days to obliterate the dead space. Pearl: the bolster is the treatment; drainage without compression reaccumulates.',
     concepts: ['cauliflower-ear'],
+    skoto: ['Otology/Auricular hematoma evacuation and bolster compression prevents permanent cauliflower ear deformity'],
 },
 {
     id: 'q33', type: 'mcq', section: 'Other Deformities & Molding',
@@ -613,6 +623,7 @@ const ITEMS = [
     brief: 'Start by 3 weeks: maternal estrogen keeps cartilage moldable, and malleability falls quickly after that.',
     detailed: 'With appropriate selection, 4–6 weeks of splinting gives a better than 90% chance of substantial improvement or a normal contour; the main exception is high-grade microtia, which molding cannot build. Commercial systems use a silastic cradle adherent to the skin, retractors/conformers to shape the auricle, and an outer cover. Pearl: miss the window and the next opportunity is surgery at 5–6 years.',
     concepts: ['ear-molding', 'surgical-timing'],
+    skoto: ['FPRS/Mustarde and Furnas sutures correct antihelical effacement and conchal hypertrophy'],
 },
 {
     id: 'q36', type: 'recall', section: 'Other Deformities & Molding',
@@ -658,6 +669,10 @@ const ITEMS = [
     brief: 'Autologous rib is living, durable tissue with less exposure/extrusion; alloplastic frameworks start earlier but carry lifetime exposure risk.',
     detailed: 'Porous polyethylene (Medpor / Su-Por; the Reinisch method) avoids rib harvest and can start earlier — the vault notes 3–5 years — but must be wrapped in a temporoparietal fascia flap and skin graft, and remains vulnerable to exposure and fracture with trauma for life. Autologous reconstruction waits for sufficient costal cartilage (often until about age 10 for high-grade microtia). Other media: adhesive or magnetic prostheses, osseointegrated prostheses (acquired defects, radiated fields, failed reconstructions), 3D-printed implants, and — since 2022 — a bioprinted autologous construct. Pearl: framework choice is a values conversation about donor-site morbidity versus lifetime implant risk.',
     concepts: ['framework-choice', 'tpf-flap'],
+    skoto: [
+        'FPRS/Porcine and porous polyethylene Medpor frameworks provide synthetic alternatives in microtia repair',
+        'FPRS/Microtia autologous costal cartilage framework stages balance four-stage Brent and two-stage Nagata reconstruction protocols',
+    ],
 },
 {
     id: 'q39', type: 'recall', section: 'Microtia Reconstruction',
@@ -682,6 +697,7 @@ Nagata (2 stages):
     explanationImage: 'images/oksat/otoplasty/rib-reconstruction-stages.webp',
     explanationImageAlt: 'Table comparing autologous rib reconstruction: Tanzer four stages, Brent four stages, and Nagata two stages, with the rib sources and the order of lobule transposition, implantation, elevation, and tragus formation',
     concepts: ['microtia-staging'],
+    skoto: ['FPRS/Microtia autologous costal cartilage framework stages balance four-stage Brent and two-stage Nagata reconstruction protocols'],
 },
 {
     id: 'q40', type: 'mcq', section: 'Microtia Reconstruction',
@@ -698,6 +714,7 @@ Nagata (2 stages):
     explanationImage: 'images/oksat/otoplasty/nagata-reconstruction.webp',
     explanationImageAlt: 'Four photographs: a carved costal cartilage construct; the ear after Nagata stage 1 with construct placement and lobule transposition; after stage 2 with elevation using temporoparietal fascia and skin graft; and the final result',
     concepts: ['microtia-staging'],
+    skoto: ['FPRS/Microtia autologous costal cartilage framework stages balance four-stage Brent and two-stage Nagata reconstruction protocols'],
 },
 
 // ════════════════ COMPLICATIONS ════════════════
@@ -731,6 +748,7 @@ Nagata (2 stages):
     brief: 'Lobule-sparing inflammation after day 2–3 is perichondritis; Pseudomonas is the most common isolate, and ciprofloxacin is the drug even in pediatrics.',
     detailed: 'The lobule has no cartilage, so an infection of the perichondrium spares it — cellulitis and erysipelas do not. Pain, erythema, and edema appearing more than 2–3 days after surgery favor perichondritis over hematoma. Oral or IV therapy depends on severity and early response; the vault adds incision, drainage, and bolstering if a subperichondrial abscess forms. The vault’s ">90% Pseudomonas" figure refers to piercing-related chondritis, a different population — StatPearls says only that Pseudomonas is the most common isolate after otoplasty. Pearl: antistaphylococcal cephalosporins do not cover Pseudomonas.',
     concepts: ['perichondritis'],
+    skoto: ['Otology/Acute perichondritis of the auricle requires antipseudomonal therapy to prevent cartilage necrosis'],
 },
 {
     id: 'q43', type: 'recall', section: 'Complications',
@@ -758,6 +776,7 @@ Nagata (2 stages):
     brief: 'Telephone ear = middle-third overcorrection, usually from the central Furnas suture (less often from excess central conchal resection).',
     detailed: 'The deformity reads as a handset because the middle third is set back more than the poles. The reverse telephone ear (option c) is the opposite error — poles overcorrected, middle protruding. Overtightened Mustardé sutures produce a hidden helix; an unresected cauda helicis leaves an outstanding lobule. Pearl: place all three Furnas sutures before tying any, then modulate tension across them.',
     concepts: ['contour-deformities'],
+    skoto: ['FPRS/Mustarde and Furnas sutures correct antihelical effacement and conchal hypertrophy'],
 },
 {
     id: 'q45', type: 'mcq', section: 'Complications',
@@ -873,6 +892,7 @@ Nagata (2 stages):
     brief: 'Past 2–3 weeks, molding loses efficacy; the next window is surgery at 5–6 years.',
     detailed: 'Cartilage malleability declines as maternal estrogen wanes, so molding outcomes fall quickly after the first weeks. Surgery waits for near-adult ear size and the child’s cooperation with postoperative care. For Stahl ear, expect a less predictable operation (scoring, excision, or splinting of the Stahl bar). Pearl: this case is the argument for newborn-nursery screening of ear shape.',
     concepts: ['case-neonate', 'surgical-timing', 'stahl-ear'],
+    skoto: ['FPRS/Mustarde and Furnas sutures correct antihelical effacement and conchal hypertrophy'],
 },
 {
     id: 'q53', type: 'mcq', section: 'Case · Grade III Microtia',
@@ -889,6 +909,10 @@ Nagata (2 stages):
     explanationImage: 'images/oksat/otoplasty/marx-classification.webp',
     explanationImageAlt: 'Marx classification panel; grade III shows a small cartilage remnant with an anterosuperiorly rotated lobule',
     concepts: ['case-microtia', 'framework-choice', 'microtia-staging'],
+    skoto: [
+        'FPRS/Microtia autologous costal cartilage framework stages balance four-stage Brent and two-stage Nagata reconstruction protocols',
+        'FPRS/Porcine and porous polyethylene Medpor frameworks provide synthetic alternatives in microtia repair',
+    ],
 },
 {
     id: 'q54', type: 'mcq', section: 'Case · Grade III Microtia',
@@ -903,6 +927,11 @@ Nagata (2 stages):
     brief: 'Framework before canal: atresia surgery scars the virgin mastoid skin the framework depends on.',
     detailed: 'The framework needs an unscarred, well-vascularized skin envelope; drilling a canal first creates dense scar, disrupts the subdermal plexus, and obscures landmarks for positioning the ear. The vault’s integrated sequence places framework inset and lobule transposition before the otologist’s drill-out. This comes from the sk.oto notes (Baker, Ch 22–23) rather than the StatPearls article. Pearl: the ear is built first, then the canal is placed into it.',
     concepts: ['case-microtia', 'microtia-sequencing'],
+    skoto: [
+        'FPRS/Microtia autologous costal cartilage framework stages balance four-stage Brent and two-stage Nagata reconstruction protocols',
+        'Pediatrics/Congenital aural atresiaplasty utilizes an anterior surgical approach along the glenoid fossa with split-thickness skin grafting to reconstruct the external auditory canal',
+        'Otology/Congenital aural atresia candidacy is graded by the ten-point Jahrsdoerfer scale',
+    ],
 },
 {
     id: 'q55', type: 'mcq', section: 'Case · Grade III Microtia',
@@ -917,6 +946,7 @@ Nagata (2 stages):
     brief: 'Superior-helix necrosis is the classic microtia wound complication; a TPF flap restores blood supply and a graftable bed.',
     detailed: 'Pressure and tenuous perfusion at the superior helix make it the usual site of skin and cartilage necrosis; Pseudomonas infection can follow. The TPF flap brings vascularized tissue to cover cartilage and accept a skin graft. Late risks of any construct include trauma-related necrosis and exposure, with resorption (cartilage) or infection (synthetic), and migration or extrusion — lower with costal cartilage than porous polyethylene. Pearl: the TPF flap is the "insurance policy" of auricular reconstruction — do not burn it with a careless temporal incision.',
     concepts: ['case-microtia', 'construct-complications'],
+    skoto: ['FPRS/Microtia autologous costal cartilage framework stages balance four-stage Brent and two-stage Nagata reconstruction protocols'],
 },
 ];
 

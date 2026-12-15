@@ -88,6 +88,10 @@ const ITEMS = [
         brief: 'Rapid weight loss can atrophy Ostmann fat pad, causing patulous ET; the primary ET dilator is tensor veli palatini.',
         detailed: 'The Eustachian tube is two-thirds cartilaginous and one-third bony, growing from 18 mm and horizontal at birth to 35 mm with a 45-degree inclination in adults. Tensor veli palatini is its primary dilator, and loss of Ostmann fat pad after rapid weight loss leaves the lumen patulous. Caveat: Levator veli palatini distractor (added — verify).\n\nPearl: Two-thirds cartilaginous, one-third bony, opened by tensor veli palatini; loss of Ostmann fat pad leaves the lumen patulous. Discrepancy: Kirtane Ch. 14 gives 45° in adults; Jackler Ch. 5 mentions ~30°.',
         concepts: ['com-et-anatomy'],
+        skoto: [
+            'Otology/Patulous Eustachian tube manifests with autophony, respiratory-synchronous tinnitus, and tympanic membrane excursions on nasal breathing',
+            'Otology/Eustachian tube dysfunction divides into dilatory and patulous forms with opposite treatment goals',
+        ],
     },
     {
         id: 'q3',
@@ -180,6 +184,7 @@ const ITEMS = [
         brief: 'TM lateralization produces maximal CHL, a shortened EAC, and a featureless drum; a lateral graft must sit lateral to the TM remnant and medial to the malleus handle.',
         detailed: 'In lateral graft tympanoplasty, placing fascia lateral to the malleus handle risks TM lateralization (maximal CHL, shortened canal, featureless membrane), while insufficient contouring of the anterior canal risks anterior blunting. Proper placement is lateral to the TM remnant and medial to the malleus handle.\n\nPearl: Keep the lateral graft medial to the malleus handle and contour the anterior canal wall to avoid lateralization and blunting.',
         concepts: ['tympanoplasty-technique'],
+        skoto: ['Otology/Underlay and overlay tympanoplasty techniques have distinct advantages and complication profiles'],
     },
     {
         id: 'q9',
@@ -257,6 +262,7 @@ const ITEMS = [
         brief: 'Early protympanic congenital cholesteatoma can be removed in a single stage via extended tympanotomy (0–13% recurrence), whereas advanced disease requires staging and recurs up to two-thirds of the time.',
         detailed: 'When detected in the first few years of life, congenital cholesteatoma remains confined to the protympanum and can be removed in toto in a single stage preserving the TM and ossicles; older children show ossicular or epitympanic spread requiring staged CWU.\n\nPearl: Early detection keeps congenital cholesteatoma confined to the anterosuperior protympanum, sparing both the ossicles and a second stage.',
         concepts: ['congenital-cholesteatoma'],
+        skoto: ['Otology/Congenital cholesteatoma presents as an anterosuperior white mass behind an intact tympanic membrane'],
     },
     {
         id: 'q14',
@@ -316,6 +322,10 @@ const ITEMS = [
         brief: 'A keratin mass can bridge an eroded ossicular gap to preserve hearing, and a 30-degree rigid endoscope reveals hidden epitympanic pocket margins.',
         detailed: 'Because the cholesteatoma sac itself conducts vibrations from the drum to the stapes, patients may report no preoperative hearing loss despite ossicular erosion and must be counseled that hearing can drop once disease is cleared.\n\nPearl: Never reassure a patient that good preoperative hearing means intact ossicles—counsel on possible postoperative conductive loss before removing the sac.',
         concepts: ['growth-pathways'],
+        skoto: [
+            'Otology/Primary acquired cholesteatoma arises from retraction pocket invagination of the pars flaccida into Prussak space',
+            'Otology/Transcanal endoscopic ear surgery TEES provides line-of-sight visualization into the sinus tympani and epitympanum',
+        ],
     },
     {
         id: 'q18',
@@ -333,6 +343,7 @@ const ITEMS = [
         brief: 'Both tympanosclerosis and attic cholesteatoma show soft-tissue density on CT, but attic cholesteatoma erodes the scutum whereas tympanosclerosis spares it.',
         detailed: 'Cholesteatoma is diagnosed clinically on physical exam; noncontrast axial and coronal temporal bone CT is used for surgical planning and red flags. On CT, tympanosclerosis has the same soft-tissue density as cholesteatoma, but unlike attic cholesteatoma, tympanosclerosis does not erode the scutum.\n\nPearl: Both look like soft tissue on CT—scutum erosion points to attic cholesteatoma rather than tympanosclerosis. Discrepancy: Cummings Review Ch. 2 lists temporal bone CT as the imaging study of choice, while Sanna §52 and Kirtane Ch. 16 emphasize that diagnosis is clinical and CT is for planning/complications.',
         concepts: ['cholesteatoma-imaging'],
+        skoto: ['Otology/Primary acquired cholesteatoma arises from retraction pocket invagination of the pars flaccida into Prussak space'],
     },
     {
         id: 'q19',
@@ -350,6 +361,7 @@ const ITEMS = [
         brief: 'Non-EPI single-shot turbo spin-echo DWI (HASTE) shows cholesteatoma as a bright hyperintense lesion from restricted water diffusion.',
         detailed: 'Non-EPI DWI (HASTE) avoids skull-base susceptibility artifact (which degrades echo-planar DWI) and demonstrates keratin pearls as bright hyperintense foci of restricted diffusion, whereas granulation tissue enhances on contrast T1. Surveillance with non-EPI DWI reduces routine second-look CWU procedures.\n\nPearl: Non-EPI DWI (HASTE) lights up trapped keratin without skull-base susceptibility distortion, sparing many CWU patients a second-look operation.',
         concepts: ['cholesteatoma-imaging'],
+        skoto: ['Otology/Non-echo-planar diffusion-weighted MRI detects recurrent and residual cholesteatoma as small as two millimeters'],
     },
 
     /* ---- 3 · Mastoidectomy & OCR ---- */
@@ -368,6 +380,10 @@ const ITEMS = [
         brief: 'Residual cholesteatoma is squamous epithelium left behind at surgery, most commonly under the tympanic CN VII, around the stapes/oval window, facial recess, and sinus tympani.',
         detailed: 'Residual cholesteatoma arises from a fragment of squamous epithelium left during surgery, whereas recurrent cholesteatoma is a new retraction pouch forming de novo. The four most common residual sites are under the tympanic facial nerve, around the stapes/oval window, the facial recess, and the sinus tympani.\n\nPearl: A pearl behind an intact healed drum is residual disease—always double-check under the tympanic nerve, around the stapes, facial recess, and sinus tympani.',
         concepts: ['mastoid-landmarks-recidivism'],
+        skoto: [
+            'Otology/Second-look surgery or non-EPI DWI MRI is indicated twelve to eighteen months after canal wall up mastoidectomy',
+            'Otology/The retrotympanum is partitioned into sinus tympani, facial sinus, and subtympanic sinus by the ponticulus and subiculum',
+        ],
     },
     {
         id: 'q21',
@@ -385,6 +401,7 @@ const ITEMS = [
         brief: 'Koerner septum (petrosquamous septum) is a flat bony false bottom lateral to the antrum that must be penetrated to enter the true mastoid antrum.',
         detailed: 'Koerner septum (petrosquamous septum) is a flat bony sheet that must be penetrated to enter the true mastoid antrum. Citelli angle is the sinodural angle between tegmen and sigmoid sinus, and the cog separates the anterior and posterior epitympanum. During posterior tympanotomy through the facial recess, the lateral semicircular canal lies just superomedial to the second genu and must not be opened.\n\nPearl: Penetrate Koerner septum to reach the true antrum, stay between chorda and facial nerve in the facial recess, and never drift superomedial to the second genu into the LSCC.',
         concepts: ['mastoid-landmarks-recidivism'],
+        skoto: ['Otology/Complete cortical mastoidectomy unroofs the mastoid antrum and establishes dependent middle ear drainage'],
     },
     {
         id: 'q22',
@@ -402,6 +419,7 @@ const ITEMS = [
         brief: 'Incomplete mastoid tip development places the infant facial nerve superficially in the lower limb of a postauricular incision.',
         detailed: 'In infants and toddlers, incomplete mastoid tip development leaves the extratemporal facial nerve superficial at the lower limb of a postauricular incision. At closure, Silastic sheeting placed through the facial recess toward the Eustachian tube prevents adhesions between the graft and denuded wall and promotes mucosal regeneration. Caveat: Greater auricular nerve and posterior auricular artery distractors (added — verify).\n\nPearl: In infants and toddlers, keep the postauricular incision away from the undeveloped mastoid tip where CN VII sits near the skin.',
         concepts: ['mastoid-landmarks-recidivism'],
+        skoto: ['Otology/The infant mastoid lacks a developed tip placing the facial nerve in a subcutaneous vulnerable position at the stylomastoid foramen'],
     },
     {
         id: 'q23',
@@ -450,6 +468,7 @@ const ITEMS = [
         brief: 'Adult indications favoring primary CWD include an only-hearing ear, extensive canal wall destruction, large labyrinthine fistula, bilateral disease, and severe mastoid hypopneumatization.',
         detailed: 'In adults, CWD carries lower recidivism than CWU and is favored for an only-hearing ear, large labyrinthine fistula, bilateral cholesteatoma (high recurrence after ICW), extensive canal wall destruction, or severe mastoid hypopneumatization (where the resulting cavity is small).\n\nPearl: In adults, an only-hearing ear, large fistula, bilateral disease, extensive canal wall erosion, or a tiny sclerotic mastoid (small dry cavity) all push toward primary CWD.',
         concepts: ['cwu-vs-cwd'],
+        skoto: ['Otology/Canal wall down mastoidectomy lowers the facial ridge and exteriorizes the mastoid into the ear canal'],
     },
     {
         id: 'q26',
@@ -494,6 +513,7 @@ const ITEMS = [
         brief: 'A failed wet CWD cavity results from a narrow meatus, high facial ridge, overhanging edges, and a prominent mastoid tip (sink trap).',
         detailed: 'In CWD tympanoplasty, the cochleariform process and digastric ridge are the two consistent landmarks for the facial nerve; lowering the facial ridge leaves 2 to 3 mm of bone over CN VII to preserve middle ear space. Widening the meatus, beveling overhangs, and amputating a prominent mastoid tip prevent dependent debris pooling.\n\nPearl: A dry CWD cavity is saucerized, tipless (no sink trap), widely opened laterally, and lowered cleanly to within 2–3 mm of CN VII using the cochleariform process and digastric ridge.',
         concepts: ['cwd-mechanics-variants'],
+        skoto: ['Otology/Canal wall down mastoidectomy lowers the facial ridge and exteriorizes the mastoid into the ear canal'],
     },
     {
         id: 'q29',
@@ -592,6 +612,10 @@ const ITEMS = [
         brief: 'Infants develop postauricular subperiosteal abscesses via open newborn cribriform channels, with tenderness over the fossa mastoidea.',
         detailed: 'Intratemporal and intracranial complications occur in a 9:1 ratio favoring COM/cholesteatoma over AOM (7–25% postantibiotic mortality). Young children have open cribriform channels leading to postauricular subperiosteal abscess and fossa mastoidea tenderness, whereas adults have developed mastoid tips where pus breaks through the thin medial tip cortex medial to the SCM (Bezold abscess).\n\nPearl: Open cribriform channels drain pus straight out behind an infant ear; in adults with developed tips, pus breaks medially under the SCM (Bezold).',
         concepts: ['mastoiditis-apicitis'],
+        skoto: [
+            'Otology/Subperiosteal mastoid abscesses are categorized into postauricular, Bezold, Citelli, and zygomatic abscesses based on anatomical planes of pus tracking',
+            'Otology/Acute coalescent mastoiditis causes trabecular osteoclasis and subperiosteal abscess formation',
+        ],
     },
     {
         id: 'q35',
@@ -626,6 +650,7 @@ const ITEMS = [
         brief: 'The classic iatrogenic mastoidectomy injury is a cutting-burr swipe at the second genu.',
         detailed: 'The classic iatrogenic facial nerve injury during mastoidectomy is a cutting-burr swipe at the second genu. Posterior epitympanic cholesteatoma erodes the fallopian canal just superior to the stapes, whereas anterior epitympanic cholesteatoma erodes near the geniculate ganglion; the tympanic segment is naturally dehiscent in 25–55% of temporal bones.\n\nPearl: Respect the second genu with a cutting burr, and expect bare tympanic nerve just superior to the stapes in attic disease (or at the geniculate in anterior attic disease).',
         concepts: ['facial-nerve-complications'],
+        skoto: ['Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland'],
     },
     {
         id: 'q37',
@@ -687,6 +712,7 @@ const ITEMS = [
         brief: 'Lateral sinus thrombosis features picket-fence fevers, Griesinger sign, and the empty delta sign on contrast CT.',
         detailed: 'Lateral sinus thrombosis presents with picket-fence fevers, Griesinger sign (postauricular tenderness/edema from mastoid emissary vein thrombosis), and the empty delta sign on contrast CT (with MRI/MRV for intracranial evaluation).\n\nPearl: Picket-fence fever + Griesinger sign + empty delta sign on contrast CT = lateral sinus thrombosis.',
         concepts: ['tegmen-meningitis-lst'],
+        skoto: ['Otology/Lateral sinus thrombophlebitis presents with picket fence fevers and Griesinger sign requiring intravenous antibiotics and mastoidectomy'],
     },
     {
         id: 'q41',
@@ -714,6 +740,7 @@ const ITEMS = [
         brief: 'Otitic hydrocephalus presents with elevated ICP, papilledema, and CN VI palsy with normal CSF and non-enlarged ventricles; worsening vision/ophthalmologic exam indicates optic nerve decompression.',
         detailed: 'Otitic hydrocephalus causes elevated ICP, papilledema, and CN VI palsy despite normal CSF composition and non-enlarged ventricles on neuroimaging. Progressive visual loss or worsening ophthalmologic exam is an indication for optic nerve decompression.\n\nPearl: Otitic hydrocephalus = elevated ICP + papilledema + CN VI palsy + normal CSF + normal-sized ventricles; watch the eyes closely and decompress the optic nerve if vision worsens.',
         concepts: ['intracranial-abscess-hydrocephalus'],
+        skoto: ['Otology/Lateral sinus thrombophlebitis presents with picket fence fevers and Griesinger sign requiring intravenous antibiotics and mastoidectomy'],
     },
     {
         id: 'q43',
@@ -747,6 +774,10 @@ const ITEMS = [
         brief: 'A Bezold abscess results from pus perforating the thin medial cortex of the mastoid tip and tracking medial to the sternocleidomastoid into the neck.',
         detailed: 'In adults with developed mastoid tips, coalescent mastoiditis causes tenderness over the mastoid tip and pus can break through the thin medial tip cortex medial to the SCM, forming a Bezold abscess.\n\nPearl: Adult mastoid tip perforation tracking medial to SCM = Bezold abscess.',
         concepts: ['mastoiditis-apicitis'],
+        skoto: [
+            'Otology/Subperiosteal mastoid abscesses are categorized into postauricular, Bezold, Citelli, and zygomatic abscesses based on anatomical planes of pus tracking',
+            'Otology/Acute coalescent mastoiditis causes trabecular osteoclasis and subperiosteal abscess formation',
+        ],
     },
     {
         id: 'q57',
@@ -763,6 +794,10 @@ const ITEMS = [
         brief: 'Persistent otorrhea, retrobulbar pain, and ipsilateral CN VI palsy (Gradenigo syndrome) point most likely to petrous apicitis; cavernous sinus thrombosis is a close differential that typically adds proptosis, chemosis, or multiple/bilateral cranial neuropathies.',
         detailed: 'Gradenigo syndrome (diplopia from ipsilateral CN VI palsy, retrobulbar pain, persistent otorrhea) signals suppurative petrous apicitis, making petrous apicitis most likely. Cavernous sinus thrombosis is a close call because it can also cause abducens palsy and retro-orbital pain, but it typically presents with proptosis, chemosis, or multiple/bilateral cranial neuropathies (CN III, IV, V1/V2, VI). The anterior petrous apex is pneumatized in 10% of temporal bones (compared with 30% for the posterior petrous apex). Caveat: Cavernous sinus thrombosis differential and classic orbital/cranial nerve distinguishing features (added — verify).\n\nPearl: Otorrhea + retrobulbar pain + ipsilateral CN VI palsy = Gradenigo syndrome (petrous apicitis); proptosis, chemosis, or bilateral/multiple cranial neuropathies favor cavernous sinus thrombosis.',
         concepts: ['mastoiditis-apicitis'],
+        skoto: [
+            'Otology/Gradenigo triad of otorrhea, retroorbital pain, and abducens nerve palsy indicates suppurative petrous apicitis',
+            'Sinus/Cavernous sinus thrombosis presents with chemosis, proptosis, and progressive ophthalmoplegia from CN III, IV, V1, V2, and VI involvement',
+        ],
     },
     {
         id: 'q58',
@@ -832,6 +867,7 @@ const ITEMS = [
         brief: 'A bright focus on non-EPI DWI (HASTE) MRI indicates residual cholesteatoma and warrants second-stage CWU removal.',
         detailed: 'Non-EPI DWI (HASTE) detects residual keratin as a bright hyperintense focus of restricted diffusion without the skull-base artifact of echo-planar DWI. A positive scan warrants second-stage CWU exploration to remove the residual pearl; conversion to CWD applies only if recurrent cholesteatoma or posterior canal wall absorption is found at second stage.\n\nPearl: Bright non-EPI DWI focus after CWU = residual cholesteatoma -> plan second-stage CWU removal (convert to CWD only for recurrence or canal wall absorption).',
         concepts: ['case-retraction-cholesteatoma'],
+        skoto: ['Otology/Non-echo-planar diffusion-weighted MRI detects recurrent and residual cholesteatoma as small as two millimeters'],
     },
     {
         id: 'q47',
@@ -893,6 +929,10 @@ const ITEMS = [
         brief: 'Lateral spread through the mastoid cortex (via open newborn cribriform channels in infants) produces a postauricular subperiosteal abscess that displaces the pinna laterally and inferiorly.',
         detailed: 'Coalescent mastoiditis (osteoclastic breakdown of mastoid air-cell septations on CT) spreads along predictable anatomical planes:\n• Lateral through the mastoid cortex (via open cribriform channels in infants) -> postauricular subperiosteal abscess with fossa mastoidea tenderness and lateral-inferior pinna displacement\n• Inferior through the thin medial mastoid tip cortex (adults with developed tips) -> Bezold abscess deep to the SCM\n• Medial through perilabyrinthine tracts to the petrous apex -> petrous apicitis (Gradenigo triad: otorrhea, retrobulbar pain, CN VI palsy)\n• Posterior-medial through the sinus plate -> sigmoid (lateral) sinus thrombosis\n\nMasked mastoiditis, by contrast, is partially antibiotic-treated mastoiditis that remains painful without septal erosion.\n\nPearl: Direction of coalescent mastoiditis spread predicts the complication — lateral = subperiosteal abscess, inferior = Bezold, medial = petrous apicitis, posterior-medial = sigmoid sinus thrombosis.',
         concepts: ['case-mastoiditis-complications'],
+        skoto: [
+            'Otology/Acute coalescent mastoiditis causes trabecular osteoclasis and subperiosteal abscess formation',
+            'Otology/Subperiosteal mastoid abscesses are categorized into postauricular, Bezold, Citelli, and zygomatic abscesses based on anatomical planes of pus tracking',
+        ],
     },
     {
         id: 'q51',
@@ -927,6 +967,10 @@ const ITEMS = [
         brief: 'When a non-cochlear-implant child with a subperiosteal mastoid abscess fails initial I&D, ventilation tube, and IV antibiotics, definitive care requires IV ceftriaxone, ventilation tube placement, and cortical mastoidectomy.',
         detailed: 'In a child with a cochlear implant, early I&D, myringotomy/tube, and IV antibiotics virtually always save the device without mastoidectomy. Outside the cochlear-implant setting—especially when a subperiosteal abscess fails to improve after initial I&D, ventilation tube placement, and IV antibiotics—definitive care is IV ceftriaxone, ventilation tube placement, and cortical mastoidectomy. Caveat: Non-implant pediatric subperiosteal abscess standard care from untagged brief §4.1 claim (added — verify).\n\nPearl: Cochlear implant + abscess -> early I&D, tube, IV antibiotics to save the implant; no implant failing initial I&D/tube/IV antibiotics -> IV ceftriaxone, tube, and cortical mastoidectomy.',
         concepts: ['case-mastoiditis-complications'],
+        skoto: [
+            'Pediatrics/Pediatric acute mastoiditis with subperiosteal abscess requires intravenous ceftriaxone, myringotomy tube placement, and cortical mastoidectomy',
+            'Otology/Subperiosteal mastoid abscesses are categorized into postauricular, Bezold, Citelli, and zygomatic abscesses based on anatomical planes of pus tracking',
+        ],
     },
     {
         id: 'q53',
@@ -961,6 +1005,7 @@ const ITEMS = [
         brief: 'Once congenital cholesteatoma extends into the epitympanum with ossicular involvement, staged surgery is required and recurrence rises up to two-thirds.',
         detailed: 'Early protympanic congenital cholesteatoma can be removed in a single stage via extended tympanotomy (0–13% recurrence), but congenital lesions do not involute spontaneously. Once disease spreads into the epitympanum and ossicles, staged CWU surgery is required and recurrence reaches up to two-thirds.\n\nPearl: Catch congenital cholesteatoma early in the protympanum for single-stage removal (0–13% recurrence); epitympanic/ossicular spread demands staged surgery.',
         concepts: ['case-congenital-tympanoplasty-ocr'],
+        skoto: ['Otology/Congenital cholesteatoma presents as an anterosuperior white mass behind an intact tympanic membrane'],
     },
     {
         id: 'q55',

@@ -97,6 +97,7 @@ Type III — immune complex (GPA, serum sickness).
 Type IV — T-cell delayed (contact dermatitis to neomycin drops, nickel from tracheostomy hardware, patch-test reactions).`,
     brief: 'Types II and III are antibody-mediated but not IgE — the single most-tested trick in allergy question banks. Type IV has no antibody at all and peaks at 48–72 h.',
     concepts: ['hypersensitivity-types'],
+    skoto: ['Sinus/The Gell and Coombs classification delineates four distinct immunologic hypersensitivity mechanisms underlying otolaryngic disease'],
   },
   {
     id: 'q2', type: 'recall', section: 'I. Immunology & Mediator Cascade',
@@ -139,6 +140,7 @@ Type IV — T-cell delayed (contact dermatitis to neomycin drops, nickel from tr
     answer: 'Lyn and Fyn phosphorylate ITAMs, Syk is recruited, LAT is phosphorylated, PLCγ generates IP3 and DAG, and store-operated Ca2+ influx triggers granule fusion.',
     brief: 'Calcium influx is the non-negotiable final step — the pharmacologic target of cromolyn and nedocromil (imprecisely called mast cell stabilizers), whose clinical effect is modest and whose real limitation is QID dosing.',
     concepts: ['mast-cell-signaling'],
+    skoto: ['Sinus/The Gell and Coombs classification delineates four distinct immunologic hypersensitivity mechanisms underlying otolaryngic disease'],
   },
   {
     id: 'q8', type: 'recall', section: 'I. Immunology & Mediator Cascade',
@@ -147,6 +149,7 @@ Type IV — T-cell delayed (contact dermatitis to neomycin drops, nickel from tr
 Newly synthesized (minutes, from arachidonate): PGD2, cysteinyl leukotrienes LTC4/D4/E4, PAF.`,
     brief: 'Cysteinyl leukotrienes are roughly a thousand times more potent than histamine at producing bronchoconstriction and vascular permeability. PGD2 signals through DP1 and CRTH2 (DP2) and is the dominant mast cell prostanoid in AERD.',
     concepts: ['mast-cell-mediators'],
+    skoto: ['Sinus/The Gell and Coombs classification delineates four distinct immunologic hypersensitivity mechanisms underlying otolaryngic disease'],
   },
   {
     id: 'q9', type: 'recall', section: 'I. Immunology & Mediator Cascade',
@@ -179,6 +182,10 @@ Late (4–12 h): congestion predominates, with an infiltrate of eosinophils, bas
     answer: 'MBP, ECP, EPO, and EDN cause epithelial desquamation and hyperreactivity. Recruitment is via IL-5 (maturation and survival) plus eotaxins acting on CCR3 (chemotaxis).',
     brief: 'IL-5 governs the eosinophil’s life span, which is why mepolizumab (anti-IL-5) and benralizumab (anti-IL-5Rα, which depletes eosinophils by ADCC) produce near-total blood eosinophil clearance. Serum ECP has never earned a routine clinical role.',
     concepts: ['eosinophil-biology'],
+    skoto: [
+      'Sinus/Type 2 CRS exhibits eosinophilic inflammation responsive to targeted biologics',
+      'Sinus/Complement activation cascades, MHC antigen presentation, and leukocyte adhesion molecules orchestrate mucosal innate and adaptive immunity',
+    ],
   },
   {
     id: 'q13', type: 'recall', section: 'I. Immunology & Mediator Cascade',
@@ -214,6 +221,7 @@ Late (4–12 h): congestion predominates, with an infiltrate of eosinophils, bas
     answer: 'Phenotype is the observable presentation (polyps, eosinophilia, comorbid asthma). Endotype is the molecular mechanism (type 2 versus type 1 versus type 3 inflammation), defined by tissue cytokine and cellular profiling.',
     brief: 'Endotype, not phenotype, predicts biologic response. Western CRSwNP is predominantly type 2 and eosinophilic; East Asian CRSwNP has historically shown a higher neutrophilic/type 1 and type 3 fraction, though that gap is narrowing. Endotyping is not yet a routine clinical assay.',
     concepts: ['crswnp-endotype'],
+    skoto: ['Sinus/Type 2 CRS exhibits eosinophilic inflammation responsive to targeted biologics'],
   },
   {
     id: 'q18', type: 'recall', section: 'I. Immunology & Mediator Cascade',
@@ -221,6 +229,7 @@ Late (4–12 h): congestion predominates, with an infiltrate of eosinophils, bas
     answer: 'Induction of allergen-specific Foxp3+ Tregs secreting IL-10 and TGF-β, and class switching to IgG4 blocking antibody that intercepts allergen before it reaches mast cell-bound IgE.',
     brief: 'Specific IgE paradoxically rises in the first months of immunotherapy before declining over years, so a rising sIgE early in treatment is expected and not a failure signal. The IgG4:IgE ratio tracks better with clinical response than either alone.',
     concepts: ['immunotherapy-mechanism'],
+    skoto: ['Sinus/Allergen immunotherapy induces regulatory T cells and IgG4 blocking antibodies to modulate allergic rhinitis and prevent asthma progression'],
   },
   {
     id: 'q19', type: 'recall', section: 'I. Immunology & Mediator Cascade',
@@ -235,6 +244,10 @@ Late (4–12 h): congestion predominates, with an infiltrate of eosinophils, bas
     answer: 'Factor XIIa activates plasma kallikrein, which cleaves high-molecular-weight kininogen to bradykinin, acting on the B2 receptor to produce vascular permeability. C1-inhibitor normally restrains factor XIIa and kallikrein.',
     brief: 'This pathway produces angioedema with no urticaria, no pruritus, and no response to epinephrine, antihistamines, or corticosteroids. It is the mechanism of hereditary angioedema and ACE-inhibitor angioedema, and it is the airway emergency that gets mismanaged as "allergic."',
     concepts: ['bradykinin-pathway'],
+    skoto: [
+      'Laryngology/Icatibant and ecallantide provide targeted treatment for bradykinin-mediated angioedema refractory to standard therapy',
+      'Laryngology/Bradykinin-mediated angioedema from C1-INH deficiency or ACE inhibitors fails to respond to standard allergic therapies',
+    ],
   },
 
   {
@@ -284,6 +297,7 @@ Pearl: IL-13 suppresses t-PA; the fibrin it fails to clear is the polyp.`,
     answer: 'Volar forearm or back, glycerinated extract applied and punctured with a lancet, read at 15–20 min. Positive is a wheal ≥3 mm greater than the negative control.',
     brief: 'Sites must be ≥2 cm apart to avoid axon-reflex overlap. Wheal size correlates with the probability of clinical reactivity, not with the severity of a future reaction — never counsel a patient that a big wheal means a dangerous reaction.',
     concepts: ['skin-prick-testing'],
+    skoto: ['Sinus/Intradermal dilutional testing IDT and modified quantitative testing MQT quantify allergic sensitization to guide safe immunotherapy escalation'],
   },
   {
     id: 'q23', type: 'recall', section: 'II. Testing',
@@ -291,6 +305,7 @@ Pearl: IL-13 suppresses t-PA; the fibrin it fails to clear is the polyp.`,
     answer: 'Positive control is histamine; negative control is the diluent (typically 50% glycerin or phenolated saline). A wheal at the negative control site means dermatographism, invalidating the panel.',
     brief: 'An absent histamine response means antihistamine effect, chronic topical steroid at the site, or attenuated skin reactivity (infancy, advanced age, omalizumab). Read the controls before reading anything else; every result is interpreted relative to them.',
     concepts: ['skin-prick-testing'],
+    skoto: ['Sinus/Intradermal dilutional testing IDT and modified quantitative testing MQT quantify allergic sensitization to guide safe immunotherapy escalation'],
   },
   {
     id: 'q24', type: 'recall', section: 'II. Testing',
@@ -312,6 +327,7 @@ Pearl: IL-13 suppresses t-PA; the fibrin it fails to clear is the polyp.`,
     answer: 'The most dilute concentration producing a 7 mm wheal at 10 min, confirmed by the next stronger fivefold dilution producing a wheal ≥2 mm larger (progressive whealing).',
     brief: 'The 4 mm bleb grows to about 5 mm at 10 min in a negative response, so 7 mm is the threshold. The confirmatory step exists because a single 7 mm wheal can be irritant or traumatic; a dose-responsive sequence cannot. Without progressive whealing, you do not have an endpoint.',
     concepts: ['skin-endpoint-titration'],
+    skoto: ['Sinus/Intradermal dilutional testing IDT and modified quantitative testing MQT quantify allergic sensitization to guide safe immunotherapy escalation'],
   },
   {
     id: 'q27', type: 'recall', section: 'II. Testing',
@@ -319,6 +335,7 @@ Pearl: IL-13 suppresses t-PA; the fibrin it fails to clear is the polyp.`,
     answer: 'It is the safe starting dose for immunotherapy, obtained directly rather than by protocol guess.',
     brief: 'This is the historical argument for otolaryngic titration over prick-only testing: a quantitative endpoint per antigen. With multiple antigens in one treatment vial, the additive effect requires starting one dilution weaker than the strongest single endpoint.',
     concepts: ['skin-endpoint-titration'],
+    skoto: ['Sinus/Intradermal dilutional testing IDT and modified quantitative testing MQT quantify allergic sensitization to guide safe immunotherapy escalation'],
   },
   {
     id: 'q28', type: 'recall', section: 'II. Testing',
@@ -326,6 +343,7 @@ Pearl: IL-13 suppresses t-PA; the fibrin it fails to clear is the polyp.`,
     answer: 'A prick screen followed by a single intradermal at dilution #2 for negative or equivocal pricks, with the endpoint extrapolated from prick wheal size. It compresses full titration from dozens of injections into a manageable number.',
     brief: 'MQT trades some precision for time, cost, and systemic risk. The trade is defensible clinically, but the endpoint is being estimated by regression, not measured, and the studies validating that regression are small and largely single-center.',
     concepts: ['modified-quantitative-testing'],
+    skoto: ['Sinus/Intradermal dilutional testing IDT and modified quantitative testing MQT quantify allergic sensitization to guide safe immunotherapy escalation'],
   },
   {
     id: 'q29', type: 'recall', section: 'II. Testing',
@@ -333,6 +351,7 @@ Pearl: IL-13 suppresses t-PA; the fibrin it fails to clear is the polyp.`,
     answer: 'Dermatographism, extensive eczema or skin disease at test sites, inability to stop antihistamines, prior severe systemic reaction or unstable asthma, and beta-blocker therapy. Add: uncooperative patient, pregnancy.',
     brief: 'In vitro testing carries zero patient risk, is unaffected by medications and skin condition, and is quantitative. It costs more, takes days, and is modestly less sensitive for some pollens.',
     concepts: ['in-vitro-testing'],
+    skoto: ['Sinus/Intradermal dilutional testing IDT and modified quantitative testing MQT quantify allergic sensitization to guide safe immunotherapy escalation'],
   },
   {
     id: 'q30', type: 'recall', section: 'II. Testing',
@@ -354,6 +373,10 @@ Pearl: IL-13 suppresses t-PA; the fibrin it fails to clear is the polyp.`,
     answer: 'They do not increase reaction frequency much but make anaphylaxis refractory to epinephrine by blocking the β-receptor it acts on.',
     brief: 'Rescue is glucagon 1–5 mg IV over 5 min, which raises cAMP through a receptor epinephrine does not need. ACE inhibitors are separately associated with more severe reactions (impaired bradykinin degradation and blunted compensatory angiotensin response).',
     concepts: ['medication-hold'],
+    skoto: [
+      'Sinus/Allergen immunotherapy induces regulatory T cells and IgG4 blocking antibodies to modulate allergic rhinitis and prevent asthma progression',
+      'Sinus/The Gell and Coombs classification delineates four distinct immunologic hypersensitivity mechanisms underlying otolaryngic disease',
+    ],
   },
   {
     id: 'q33', type: 'recall', section: 'II. Testing',
@@ -375,6 +398,7 @@ Pearl: IL-13 suppresses t-PA; the fibrin it fails to clear is the polyp.`,
     answer: 'Negative skin testing and negative serum sIgE with a positive nasal allergen provocation test, with or without nasal sIgE in lavage. It matters because these patients are otherwise labeled nonallergic and denied immunotherapy.',
     brief: 'Rondón’s Spanish cohorts put LAR at roughly a quarter of patients previously classified as nonallergic, with responsiveness to immunotherapy in small RCTs. Whether LAR is a distinct entity or the tail of systemic testing insensitivity is not settled, and prevalence estimates outside Spain and Italy are notably lower.',
     concepts: ['local-allergic-rhinitis'],
+    skoto: ['Sinus/Nonallergic rhinitis with eosinophilia syndrome NARES features nasal eosinophilia without IgE sensitization and represents a precursor to Samter triad'],
   },
   {
     id: 'q36', type: 'recall', section: 'II. Testing',
@@ -396,6 +420,7 @@ Pearl: IL-13 suppresses t-PA; the fibrin it fails to clear is the polyp.`,
     answer: 'For Type IV contact hypersensitivity, read at 48 h and again at 72–96 h.',
     brief: 'The delayed second read distinguishes true allergic reactions (crescendo) from irritant reactions (decrescendo). Relevant in otology for neomycin, benzalkonium, and propylene glycol in topical otic drops, and for nickel and thiuram in the perioperative setting. Never use patch testing for aeroallergens.',
     concepts: ['patch-testing'],
+    skoto: ['Sinus/The Gell and Coombs classification delineates four distinct immunologic hypersensitivity mechanisms underlying otolaryngic disease'],
   },
   {
     id: 'q39', type: 'recall', section: 'II. Testing',
@@ -441,6 +466,7 @@ Pearl: IL-13 suppresses t-PA; the fibrin it fails to clear is the polyp.`,
 Application: the histamine control at 6 mm shows the skin can react, so the panel is interpretable. A negligible saline wheal (1 mm) is simply subtracted as background; a clearly reactive negative control suggests dermatographism and invalidates the panel (item q23). A flat histamine control would make the test uninterpretable, not negative.
 Pearl: subtract the negative control first, then apply 3 mm. A raw 3 mm wheal is not a positive test.`,
     concepts: ['skin-prick-testing'],
+    skoto: ['Sinus/Intradermal dilutional testing IDT and modified quantitative testing MQT quantify allergic sensitization to guide safe immunotherapy escalation'],
   },
   {
     id: 'q87', type: 'mcq', section: 'II. Testing',
@@ -479,6 +505,7 @@ Pearl: sensitization is not allergy; the challenge is the test that closes that 
     answer: 'Three to five days. Beyond that, rhinitis medicamentosa: rebound vasodilation with tachyphylaxis and mucosal changes.',
     brief: 'Treatment is cessation with INCS cover, sometimes a short oral steroid taper. Oral phenylephrine, by contrast, has now failed multiple efficacy analyses at OTC doses (FDA advisory committee, 2023) because of near-complete first-pass metabolism.',
     concepts: ['pharmacotherapy'],
+    skoto: ['Sinus/Rhinitis subtypes are differentiated into allergic, vasomotor, gustatory, and rhinitis medicamentosa'],
   },
   {
     id: 'q46', type: 'recall', section: 'III. Treatment & Immunotherapy',
@@ -493,6 +520,7 @@ Pearl: sensitization is not allergy; the challenge is the test that closes that 
     answer: 'Symptoms inadequately controlled by avoidance and pharmacotherapy, unacceptable medication burden or side effects, patient preference for disease modification, comorbid asthma, and documented specific IgE matching the clinical history.',
     brief: 'The last clause is the one that gets skipped. Immunotherapy directed at sensitizations without a matching history exposes a patient to years of injections and systemic reaction risk for a symptom they never had.',
     concepts: ['immunotherapy-indications'],
+    skoto: ['Sinus/Allergen immunotherapy induces regulatory T cells and IgG4 blocking antibodies to modulate allergic rhinitis and prevent asthma progression'],
   },
   {
     id: 'q48', type: 'recall', section: 'III. Treatment & Immunotherapy',
@@ -514,6 +542,7 @@ Pearl: sensitization is not allergy; the challenge is the test that closes that 
     answer: '30 minutes in a facility with epinephrine and personnel trained to use it. Uncontrolled or severe asthma is the leading identifiable risk factor for fatality.',
     brief: 'Most fatal reactions begin within that window. Checking peak flow or FEV1 before injecting asthmatic patients, and holding for symptomatic obstruction, is standard. Historic fatality estimates ran about 1 per 2–2.5 million injections; recent AAAAI/ACAAI surveillance is lower.',
     concepts: ['scit-protocol'],
+    skoto: ['Sinus/Allergen immunotherapy induces regulatory T cells and IgG4 blocking antibodies to modulate allergic rhinitis and prevent asthma progression'],
   },
   {
     id: 'q51', type: 'recall', section: 'III. Treatment & Immunotherapy',
@@ -581,6 +610,7 @@ Tezepelumab — anti-TSLP (approved for CRSwNP October 2025, 210 mg SC q4 weeks,
     answer: 'IM epinephrine 0.01 mg/kg of 1 mg/mL (1:1000), max 0.5 mg adult, into the anterolateral thigh, repeated every 5–15 min as needed. Then position supine with legs elevated, oxygen, large-volume IV crystalloid. Antihistamines and corticosteroids are adjuncts and treat nothing life-threatening.',
     brief: 'There is no absolute contraindication to epinephrine in anaphylaxis. Refractory cases go to an IV epinephrine infusion; beta-blocked patients get glucagon. Biphasic reactions occur in roughly 1–20% of cases, supporting 4–6 h observation with longer observation after severe or refractory presentations.',
     concepts: ['anaphylaxis-management'],
+    skoto: ['Sinus/The Gell and Coombs classification delineates four distinct immunologic hypersensitivity mechanisms underlying otolaryngic disease'],
   },
   {
     id: 'q60', type: 'recall', section: 'III. Treatment & Immunotherapy',
@@ -653,6 +683,7 @@ Pearl: grade and policy are different questions (item q96). Here the policy is a
 Application: a stable maintenance dose has been tolerated for years, so continuing it is reasonable and stopping gives up the benefit. Rush schedules have more systemic reactions than conventional or cluster schedules. Switching to tablets is a new start of a different product, and the tablets have their own label and epinephrine requirements.
 Pearl: pregnancy blocks initiation and escalation, not an established maintenance schedule.`,
     concepts: ['immunotherapy-indications'],
+    skoto: ['Sinus/Allergen immunotherapy induces regulatory T cells and IgG4 blocking antibodies to modulate allergic rhinitis and prevent asthma progression'],
   },
   // ═══════════ IV. OHNS CROSSOVERS ═══════════
   {
@@ -675,6 +706,7 @@ Pearl: pregnancy blocks initiation and escalation, not an established maintenanc
     answer: 'COX-1 inhibition removes PGE2 braking on 5-lipoxygenase, shunting arachidonate to cysteinyl leukotrienes. Patients have baseline LTC4 synthase overexpression and CysLT1 receptor upregulation, plus mast cell PGD2 excess.',
     brief: 'It is NOT IgE-mediated, so skin testing to aspirin is meaningless and the term "aspirin allergy" is a misnomer. All COX-1 inhibitors cross-react; selective COX-2 inhibitors are generally tolerated. Prevalence is roughly 7% of asthmatics and around 10% of CRSwNP.',
     concepts: ['aerd'],
+    skoto: ['Sinus/AERD manifests with asthma, nasal polyps, and severe aspirin-induced respiratory reactions'],
   },
   {
     id: 'q64', type: 'recall', section: 'IV. OHNS Crossovers',
@@ -682,6 +714,7 @@ Pearl: pregnancy blocks initiation and escalation, not an established maintenanc
     answer: 'Graded oral aspirin challenge under monitored conditions until reaction and then through it, followed by maintenance 650 mg twice daily (some protocols 325 mg BID). It reduces polyp recurrence, revision surgery, and systemic steroid requirement.',
     brief: 'Perform after complete polyp clearance, typically 2–4 weeks post-FESS. Contraindications: pregnancy, bleeding diathesis, peptic ulcer disease, FEV1 below roughly 70%. Benefit is lost within days of stopping. Dupilumab is the non-desensitization alternative and has largely displaced desensitization in patients who can access it.',
     concepts: ['aerd'],
+    skoto: ['Sinus/AERD manifests with asthma, nasal polyps, and severe aspirin-induced respiratory reactions'],
   },
   {
     id: 'q65', type: 'recall', section: 'IV. OHNS Crossovers',
@@ -689,6 +722,10 @@ Pearl: pregnancy blocks initiation and escalation, not an established maintenanc
     answer: 'Bradykinin-mediated angioedema. First screen is C4 (low in most hereditary angioedema, during and between attacks).',
     brief: 'The absence of urticaria is the discriminating sign. Histaminergic angioedema almost always brings hives or pruritus. Failure to respond to epinephrine is confirmatory, though epinephrine should still be given once when the diagnosis is uncertain.',
     concepts: ['angioedema-mechanisms'],
+    skoto: [
+      'Laryngology/Bradykinin-mediated angioedema from C1-INH deficiency or ACE inhibitors fails to respond to standard allergic therapies',
+      'Laryngology/Hereditary angioedema types I through III exhibit distinct C1 esterase inhibitor and C4 complement patterns',
+    ],
   },
   {
     id: 'q66', type: 'recall', section: 'IV. OHNS Crossovers',
@@ -698,6 +735,10 @@ Type II (15%): normal or high level, low function.
 HAE with normal C1-INH: normal level and function, mutations in factor XII, plasminogen, angiopoietin-1, or kininogen.`,
     brief: 'C1q separates hereditary from acquired C1-INH deficiency: normal in hereditary, low in acquired, where the underlying driver is usually a lymphoproliferative disorder or anti-C1-INH autoantibody. Acquired disease presents in later adulthood without family history.',
     concepts: ['angioedema-mechanisms'],
+    skoto: [
+      'Laryngology/Hereditary angioedema types I through III exhibit distinct C1 esterase inhibitor and C4 complement patterns',
+      'Laryngology/Bradykinin-mediated angioedema from C1-INH deficiency or ACE inhibitors fails to respond to standard allergic therapies',
+    ],
   },
   {
     id: 'q67', type: 'recall', section: 'IV. OHNS Crossovers',
@@ -705,6 +746,10 @@ HAE with normal C1-INH: normal level and function, mutations in factor XII, plas
     answer: 'Icatibant (B2 receptor antagonist), ecallantide (kallikrein inhibitor), or C1-INH concentrate (plasma-derived or recombinant). Fresh frozen plasma only if none of these is available. Epinephrine, antihistamines, and corticosteroids do NOT work.',
     brief: 'Roughly half of HAE patients have a laryngeal attack in their lifetime, and untreated laryngeal attacks historically carried high mortality. Secure the airway early rather than watching. Prophylaxis options include lanadelumab, berotralstat, and C1-INH; oral on-demand kallikrein inhibition (sebetralstat) has entered the market, so verify current labeling.',
     concepts: ['angioedema-mechanisms'],
+    skoto: [
+      'Laryngology/Bradykinin-mediated angioedema from C1-INH deficiency or ACE inhibitors fails to respond to standard allergic therapies',
+      'Laryngology/Icatibant and ecallantide provide targeted treatment for bradykinin-mediated angioedema refractory to standard therapy',
+    ],
   },
   {
     id: 'q68', type: 'recall', section: 'IV. OHNS Crossovers',
@@ -712,6 +757,7 @@ HAE with normal C1-INH: normal level and function, mutations in factor XII, plas
     answer: 'Same bradykinin mechanism from impaired kinin degradation, but acquired and drug-dependent. Onset can be days to years after starting the drug. Discontinue permanently; do not rechallenge.',
     brief: 'Incidence roughly 0.1–0.7%, with a several-fold higher rate in Black patients. ARB substitution carries a small but real risk and should be a considered decision. Icatibant for ACE-I angioedema was positive in one RCT (Baş, NEJM 2015) and negative in subsequent larger trials, so its use here is not established.',
     concepts: ['angioedema-mechanisms'],
+    skoto: ['Laryngology/Bradykinin-mediated angioedema from C1-INH deficiency or ACE inhibitors fails to respond to standard allergic therapies'],
   },
   {
     id: 'q69', type: 'recall', section: 'IV. OHNS Crossovers',
@@ -754,6 +800,10 @@ HAE with normal C1-INH: normal level and function, mutations in factor XII, plas
     answer: 'NARES (nasal eosinophils >20%, negative testing), nonallergic rhinopathy/vasomotor, drug-induced (ACE-I, alpha-blockers, PDE5 inhibitors, cocaine, oral contraceptives), hormonal (pregnancy rhinitis, third trimester), gustatory, atrophic, and CSF rhinorrhea.',
     brief: 'Test unilateral clear rhinorrhea for beta-2 transferrin before anything else. Primary atrophic rhinitis (ozena, Klebsiella ozaenae) is distinct from secondary atrophic rhinitis and empty nose syndrome after aggressive turbinate reduction.',
     concepts: ['nonallergic-rhinitis'],
+    skoto: [
+      'Sinus/Nonallergic rhinitis with eosinophilia syndrome NARES features nasal eosinophilia without IgE sensitization and represents a precursor to Samter triad',
+      'Sinus/Beta-2 transferrin and high-resolution CT localize sinonasal CSF fistulas',
+    ],
   },
   {
     id: 'q75', type: 'recall', section: 'IV. OHNS Crossovers',
@@ -799,6 +849,7 @@ HAE with normal C1-INH: normal level and function, mutations in factor XII, plas
 Application: ipratropium does nothing for congestion, which is vascular, or for sneezing, which is sensory and histaminergic. Decongestants shrink the venous sinusoids without stopping secretion and cause rebound with prolonged use. Capsaicin desensitizes TRPV1 and helps nonallergic and mixed rhinitis; leukotriene receptor antagonists and antihistamines do not address a cholinergic reflex.
 Pearl: alcohol that worsens nasal symptoms should make you think of CRSwNP or AERD before gustatory rhinitis.`,
     concepts: ['nonallergic-rhinitis'],
+    skoto: ['Sinus/Rhinitis subtypes are differentiated into allergic, vasomotor, gustatory, and rhinitis medicamentosa'],
   },
   {
     id: 'q93', type: 'mcq', section: 'IV. OHNS Crossovers',
@@ -815,6 +866,10 @@ Pearl: alcohol that worsens nasal symptoms should make you think of CRSwNP or AE
 Application: a neurectomy removes the secretomotor supply to the nose and the eye together. ICAR-AR 2023 lists dry eye, palatal or lip numbness and nasal dryness as the risks, with uncertain long-term durability. Facial motor fibers stay in the facial canal, hyperacusis follows loss of the nerve to stapedius, and anterior tongue taste is carried by the chorda tympani.
 Pearl: posterior nasal nerve cryoablation or radiofrequency targets the same secretomotor supply more distally; its listed risks are epistaxis and transient facial pain.`,
     concepts: ['nonallergic-rhinitis'],
+    skoto: [
+      'Sinus/Transnasal endoscopic vidian neurectomy treats refractory non-allergic cholinergic rhinitis',
+      'Sinus/The Vidian nerve carries parasympathetic secretomotor and sympathetic vasomotor fibers',
+    ],
   },
   {
     id: 'q94', type: 'mcq', section: 'IV. OHNS Crossovers',
@@ -848,6 +903,7 @@ Application: local allergic rhinitis is confirmed by allergen provocation, nasal
 Discrepancy: the cutoff is not settled. Item q74 gives more than 20%; the ICAR-AR 2023 summary used in the interactive guide gives usual smear eosinophils of 10–20% with a diagnostic criterion of at least 25%. The keyed answer holds under every cutoff because 30% exceeds them all.
 Pearl: perennial allergic-type symptoms with negative tests narrow to NARES (eosinophilic smear) or local allergic rhinitis (provocation positive).`,
     concepts: ['nonallergic-rhinitis'],
+    skoto: ['Sinus/Nonallergic rhinitis with eosinophilia syndrome NARES features nasal eosinophilia without IgE sensitization and represents a precursor to Samter triad'],
   },
   // ═══════════ V. CONTESTED GROUND ═══════════
   {

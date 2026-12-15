@@ -60,7 +60,7 @@ window.OKSAT_MANIFEST = [
     draft: true,
     desc: 'What the newborn screen catches and misses: screening, congenital CMV, genetic and syndromic loss, inner ear malformations and EVA, microtia and atresia, implants, and synthesis cases.',
     data: 'js/oksat/modules/pediatrics.js',
-    v: '96deb71d',
+    v: '043a01d2',
   },
   {
     slug: 'ta-tubes',
@@ -71,7 +71,7 @@ window.OKSAT_MANIFEST = [
     accent: '#A0635E',
     desc: 'Myringotomy and tubes, adenotonsillectomy (extra- and intracapsular), and operative complications.',
     data: 'js/oksat/modules/ta-tubes.js',
-    v: '987ecfe6',
+    v: 'd1322302',
   },
   {
     slug: 'congenital-neck-masses',
@@ -118,7 +118,7 @@ window.OKSAT_MANIFEST = [
     accent: '#5C4F7B',
     desc: 'CPA/IAC anatomy, NF2 genetics and histopathology, natural history, diagnosis and imaging, the surgical approaches plus radiosurgery, complications, and NF2 management.',
     data: 'js/oksat/modules/vestibular-schwannoma.js',
-    v: 'f618f6a4',
+    v: 'e08df0cf',
   },
   {
     slug: 'facial-reanimation',
@@ -129,7 +129,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7B5C3A',
     desc: 'Facial nerve anatomy, aberrant regeneration and synkinesis, evaluation scales, Bell’s palsy workup, electrodiagnostics, nerve repair, transfers, free-muscle reconstruction, and conference cases.',
     data: 'js/oksat/modules/facial-reanimation.js',
-    v: '5b6e0548',
+    v: '85f6dbcb',
   },
   {
     slug: 'dtc-risk-stratification',
@@ -140,7 +140,7 @@ window.OKSAT_MANIFEST = [
     accent: '#2C5454',
     desc: 'A sequential self-test (reveal-and-grade) on the operative approach, completion thyroidectomy, histopathology, and the 2025 ATA Risk Stratification System — Recommendations 15, 16, 27, 28.',
     data: 'js/oksat/modules/dtc-risk-stratification.js',
-    v: 'd07be5b7',
+    v: '5ed891b4',
   },
   {
     slug: 'lip-reconstruction',
@@ -151,7 +151,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Lip anatomy, oncologic considerations, vermilion and small-defect repairs, cross-lip flaps (Abbe, Estlander), Karapandzic and Gillies rotation flaps, subtotal reconstruction, and clinical cases.',
     data: 'js/oksat/modules/lip-reconstruction.js',
-    v: '094c69c1',
+    v: '13a81f47',
   },
   {
     slug: 'otoplasty',
@@ -162,7 +162,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Auricular anatomy and norms, Mustardé and Furnas otoplasty, Stahl ear, cryptotia, cauliflower ear, neonatal molding, microtia frameworks, complications, and clinical cases — with StatPearls clinical photographs.',
     data: 'js/oksat/modules/otoplasty.js',
-    v: '80826376',
+    v: '884c93b5',
   },
   {
     slug: 'facial-analysis',
@@ -173,7 +173,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Photography and skin typing, soft-tissue landmarks and planes, thirds and fifths, profile angles, nasal anatomy and tip support, nasal analysis from every view, and four integrating cases — with textbook figures.',
     data: 'js/oksat/modules/facial-analysis.js',
-    v: 'fff1b76f',
+    v: 'c6690921',
   },
   {
     slug: 'allergy-testing',
@@ -184,7 +184,7 @@ window.OKSAT_MANIFEST = [
     accent: '#6E4A6B',
     desc: 'The mediator cascade, skin and in vitro testing, pharmacotherapy and immunotherapy, biologics, and the OHNS crossovers — AFRS, AERD, angioedema, and food syndromes.',
     data: 'js/oksat/modules/allergy-testing.js',
-    v: '81d9854d',
+    v: '76bb4c58',
   },
   {
     slug: 'aerd-biologics',
@@ -195,7 +195,7 @@ window.OKSAT_MANIFEST = [
     accent: '#6E4A6B',
     desc: 'The eicosanoid defect, diagnosis and the aspirin challenge, ESS, aspirin therapy after desensitization and leukotriene modifiers, the six biologics and their trials, phenotype-based selection, evidence appraisal, and cases.',
     data: 'js/oksat/modules/aerd-biologics.js',
-    v: 'c539a1b0',
+    v: '42c9495d',
   },
   {
     slug: 'mandible-fractures',
@@ -207,7 +207,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Biomechanics and favorable versus unfavorable patterns, condylar classification, closed and open treatment, load-bearing fixation, the edentulous and pediatric mandible, complications, and cases.',
     data: 'js/oksat/modules/mandible-fractures.js',
-    v: '0ac71df7',
+    v: 'b114481c',
   },
   {
     slug: 'midface-fractures',
@@ -219,7 +219,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Buttresses and occlusion, Le Fort I to III, nasal bone fractures, the zygomaticomaxillary complex, Gillies and Keen, one- to four-point fixation, and cases.',
     data: 'js/oksat/modules/midface-fractures.js',
-    v: '79c0ee10',
+    v: 'e681c870',
   },
   {
     slug: 'orbit-noe-trauma',
@@ -231,7 +231,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Orbital anatomy and exam, blowout fractures, timing and approaches, naso-orbito-ethmoid fractures and the canthal tendon, apex, fissure and cavernous sinus syndromes, and cases.',
     data: 'js/oksat/modules/orbit-noe-trauma.js',
-    v: '18487a58',
+    v: 'd31d1e90',
   },
   {
     slug: 'facial-trauma-evaluation',
@@ -243,7 +243,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'The trauma history and exam, laceration repair by structure, indications and options for securing the airway, ballistic injury, and cases.',
     data: 'js/oksat/modules/facial-trauma-evaluation.js',
-    v: '33246d59',
+    v: '1baa7450',
   },
   {
     slug: 'temporal-bone-trauma',
@@ -255,7 +255,7 @@ window.OKSAT_MANIFEST = [
     accent: '#2F6E6A',
     desc: 'Longitudinal versus transverse and otic capsule-sparing versus -disrupting fractures, sequelae, facial nerve injury and decompression, CSF otorrhea, and cases.',
     data: 'js/oksat/modules/temporal-bone-trauma.js',
-    v: '2374086f',
+    v: '3dc628e1',
   },
   {
     slug: 'crs-ars',
@@ -266,7 +266,7 @@ window.OKSAT_MANIFEST = [
     accent: '#6E4A6B',
     desc: 'EPOS definitions, acute rhinosinusitis and its orbital complications, CRS classification and work-up, medical therapy, ESS appropriateness and outcomes, fungal and secondary CRS, the EPOS biologic criteria, and three cases.',
     data: 'js/oksat/modules/crs-ars.js',
-    v: 'd9c57dcd',
+    v: '26677633',
   },
   {
     slug: 'ear-anatomy',
@@ -277,7 +277,7 @@ window.OKSAT_MANIFEST = [
     accent: '#2F6E6A',
     desc: 'Auricle to petrous apex: canal, drum, tympanic cavity, ossicles, spaces and ventilation, Eustachian tube, mastoid, normal HRCT, the systems gathered, and the evidence behind the numbers; one concept per guide section.',
     data: 'js/oksat/modules/ear-anatomy.js',
-    v: '1c258bab',
+    v: 'd35c7851',
   },
   {
     slug: 'iac-anatomy',
@@ -288,7 +288,7 @@ window.OKSAT_MANIFEST = [
     accent: '#2F6E6A',
     desc: 'The internal auditory canal from the bone out: six walls, fundus and crests, rotating nerves, arterial loops, imaging, surgical corridors, clinical correlations, cases and the evidence; one concept per guide section.',
     data: 'js/oksat/modules/iac-anatomy.js',
-    v: '83b173f5',
+    v: 'c5ededab',
   },
   {
     slug: 'cholesteatoma',
@@ -299,7 +299,7 @@ window.OKSAT_MANIFEST = [
     accent: '#2F6E6A',
     desc: 'Chronic otitis media, tympanoplasty, congenital and acquired cholesteatoma, imaging, mastoidectomy, ossiculoplasty, and complications.',
     data: 'js/oksat/modules/cholesteatoma.js',
-    v: 'dee58104',
+    v: '67c8c2a9',
   },
 ];
 

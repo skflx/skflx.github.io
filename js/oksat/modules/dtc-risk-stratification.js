@@ -84,6 +84,10 @@ Extension-defined (size-independent):
     brief: 'Stage predicts disease-specific SURVIVAL; it does NOT predict structural recurrence. Hold that distinction — it is the entire reason Rec 28 exists.',
     detailed: '20–30% of patients are downstaged moving 7th → 8th edition; roughly half from the age change and half from tumor-characteristic changes (e.g., microscopic ETE no longer counting). Critically, patients downstaged because of tumor characteristics carried a HIGHER recurrence risk than those downstaged purely by age.',
     concepts: ['age-pivot', 'downstaging'],
+    skoto: [
+      'Head_and_Neck/Differentiated thyroid carcinoma prognostic scoring systems AMES, AGES, and MACIS stratify low and high risk disease to guide the extent of thyroidectomy',
+      'Head_and_Neck/Anaplastic thyroid carcinoma is an airway and molecular emergency requiring immediate BRAF testing',
+    ],
   },
   {
     id: 'q3',
@@ -107,6 +111,7 @@ Extension-defined (size-independent):
 (Strong recommendation, Moderate-certainty evidence.)`,
     brief: 'Why: for small, unifocal, intrathyroidal, node-negative tumors there is no meaningful survival difference between lobectomy and total thyroidectomy, while lobectomy carries significantly lower complication rates. "Does removing more tissue help?" → no, at this size.',
     concepts: ['lobectomy'],
+    skoto: ['Head_and_Neck/The 2025 ATA guidelines establish active surveillance criteria and lobectomy preference for low-risk differentiated thyroid cancer'],
   },
   {
     id: 'q5',
@@ -124,6 +129,7 @@ Three reasons a team may still elect total thyroidectomy:
 3. Suspicious contralateral nodularity and/or patient preference`,
     brief: 'Forcing function: when offering lobectomy for a 2–4 cm tumor, counsel the patient about the ~20% possibility of conversion to total thyroidectomy if higher-risk features emerge. Anchor that ~20% figure now — it recurs through Rec 15/16.',
     concepts: ['lobectomy', 'conversion-rate'],
+    skoto: ['Head_and_Neck/The 2025 ATA guidelines establish active surveillance criteria and lobectomy preference for low-risk differentiated thyroid cancer'],
   },
   {
     id: 'q6',
@@ -145,6 +151,7 @@ Extent of initial surgery (Table 5):
 • cT3–4, or cN1, or cM1 → Total thyroidectomy`,
     brief: 'The logic is NOT "bigger = more surgery." Extension, multifocality, nodal, and metastatic status force total thyroidectomy. A 4.5 cm purely intrathyroidal cN0 tumor (T3a) tips to total mainly because near-total/total is necessary if the plan includes post-op RAI.',
     concepts: ['total-thyroidectomy', 't-category'],
+    skoto: ['Head_and_Neck/The 2025 ATA guidelines establish active surveillance criteria and lobectomy preference for low-risk differentiated thyroid cancer'],
   },
   {
     id: 'q7',
@@ -240,6 +247,7 @@ The corollary that makes lobectomy-first defensible: with appropriate follow-up,
 (Good Practice Statement.)`,
     brief: 'Vessel count, node number, metastatic-focus size, and extranodal extension are precisely the variables that move a patient between ATA recurrence-risk tiers. The path report is the raw data feed for Rec 28.',
     concepts: ['path-report'],
+    skoto: ['Head_and_Neck/The 2025 ATA guidelines establish active surveillance criteria and lobectomy preference for low-risk differentiated thyroid cancer'],
   },
   {
     id: 'q14',
@@ -259,6 +267,7 @@ Familial-syndrome flag (Part 3): cribriform-morular carcinoma — can be associa
 (Good Practice Statements.)`,
     brief: 'Naming a subtype is not cosmetic — "cribriform-morular" on a path report can be the first clue to undiagnosed FAP, redirecting the whole patient (and family) toward colorectal screening.',
     concepts: ['subtype', 'familial'],
+    skoto: ['Head_and_Neck/The 2025 ATA guidelines establish active surveillance criteria and lobectomy preference for low-risk differentiated thyroid cancer'],
   },
   {
     id: 'q15',
@@ -289,6 +298,7 @@ The distinction:
     brief: 'A patient can be low STAGE (excellent survival) yet carry meaningful RECURRENCE risk — which is exactly why two parallel systems exist. Higher recurrence risk is usually dependent on co-existing factors rather than any single factor.',
     detailed: 'Rec 28B: routine molecular profiling of histologic specimens post-operatively is NOT recommended routinely — but if such data already exist, they may be used to further refine recurrence risk. (Conditional, Low-certainty.)',
     concepts: ['ata-system', 'molecular'],
+    skoto: ['Head_and_Neck/Differentiated thyroid carcinoma prognostic scoring systems AMES, AGES, and MACIS stratify low and high risk disease to guide the extent of thyroidectomy'],
   },
   {
     id: 'q17',
@@ -350,6 +360,7 @@ Refinements since 2015:
 • The traditional 3 cm "high risk" cutoff is challenged — N1b nodes >2 cm already carry elevated HR (~1.15), suggesting risk is more continuous than binary.`,
     brief: 'Nodal risk is a function of how many, how big, and whether they breach the capsule — number, size, extranodal extension — exactly the trio Rec 27 mandates reporting.',
     concepts: ['nodal-risk'],
+    skoto: ['Head_and_Neck/Differentiated thyroid carcinoma prognostic scoring systems AMES, AGES, and MACIS stratify low and high risk disease to guide the extent of thyroidectomy'],
   },
   {
     id: 'q21',

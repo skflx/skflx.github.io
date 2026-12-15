@@ -119,6 +119,10 @@ const SK = {
   pneumo: 'Otology/Streptococcus pneumoniae vaccination is mandatory prior to cochlear implantation to prevent post-implantation bacterial meningitis',
   ssd: 'Otology/Single-sided deafness is rehabilitated via CROS hearing aids, osseointegrated bone conduction implants, and cochlear implantation',
   abi: 'Otology/Auditory Brainstem Implantation ABI bypasses the cochlea and cochlear nerve to stimulate the cochlear nucleus in NF2',
+  arch: 'Pediatrics/Each branchial arch packages one nerve, one artery, one cartilage bar, and one muscle group',
+  tonotopy: 'Otology/The traveling wave along the basilar membrane establishes tonotopic frequency organization',
+  congChol: 'Otology/Congenital cholesteatoma presents as an anterosuperior white mass behind an intact tympanic membrane',
+  baha: 'Otology/Bone-anchored hearing implants BAHA stimulate the cochlea directly via bone conduction pathways',
 };
 
 const ITEMS = [
@@ -196,6 +200,7 @@ const ITEMS = [
     detailed:
       'First arch (Meckel) cartilage forms the malleus except the manubrium and the incus except its long process [CR6 p. 123]. Second arch (Reichert) cartilage forms the manubrium, the long process of the incus, and the stapes except the footplate [CR6 p. 123].\nApplication: in congenital aural atresia the ossicles are malformed and almost always fixed, which is why the loss is maximal conductive [CP19 p. 260].\nPearl: Treacher Collins is a first and second arch disorder; expect ossicular anomalies behind the microtia [CR6 p. 118].',
     concepts: ['ear-development'],
+    skoto: [SK.arch],
   },
   {
     id: 'q5',
@@ -233,6 +238,7 @@ const ITEMS = [
     detailed:
       'Conductive loss in CAA is usually maximal at 60 dB, from the missing external canal and nearly universal ossicular fixation; bone conduction is usually, but not always, normal [CP19 p. 260]. Canal stenosis (CEACS) may give a lesser loss [CP19 p. 260]. Get ABR with air and bone thresholds in the first 2 to 3 months [CP19 p. 260].\nPhysiology: with both the canal and a mobile chain gone, none of the middle ear gain survives; the ceiling is the loss of the whole conductive path.\nPearl: About 5% of atretic ears have a cochlear deformity and 10% a canal malformation, so normal bone conduction is checked, not assumed [CP13 p. 192].',
     concepts: ['physiology-links', 'auricle-canal'],
+    skoto: [SK.atresiaplasty],
   },
   {
     id: 'q7',
@@ -288,6 +294,7 @@ const ITEMS = [
     detailed:
       'WFS1 (DFNA6) gives one of the few low-frequency sensorineural losses, pointing to an abnormality at the cochlear apex; it progresses but not to profound levels [K10, DFNA6 section]. The same gene in a recessive state causes Wolfram syndrome (diabetes, optic atrophy, often deafness) [K10, DFNA6 section].\nPhysiology: the cochlea is tonotopic, high frequencies at the base and low at the apex, and implant arrays exploit the same map [CP17 p. 236].\nPearl: Most genetic and acquired losses slope down (base first); an up-sloping loss narrows the differential.',
     concepts: ['physiology-links', 'nonsyndromic'],
+    skoto: [SK.tonotopy],
   },
 
   // ════════════════ SCREENING & DIAGNOSIS ════════════════
@@ -1113,6 +1120,7 @@ const ITEMS = [
     detailed:
       'Congenital cholesteatoma is an epidermoid behind an intact TM with no prior otorrhea, perforation or ear surgery, classically in the anterosuperior quadrant; prior otitis media does not exclude it [CP16]. In congenital aural atresia, by contrast, congenital cholesteatoma is extremely rare; canal stenosis is the setting for canal cholesteatoma [CP19 p. 261].\nPearl: Options a and d describe acquired cholesteatoma.',
     concepts: ['auricle-canal'],
+    skoto: [SK.congChol],
   },
   {
     id: 'q15',
@@ -1206,7 +1214,7 @@ const ITEMS = [
     detailed:
       'For bilateral CAA a bone conduction device on a soft band is fitted early in infancy once bone thresholds are normal [CP19 pp. 259, 270]. Softband devices can start at 6 to 12 months; the implantable device is FDA approved from age 5 [CR6 p. 140 · CP19 p. 270]. Air-conduction aids need a canal [CP19 p. 270].\nPearl: Unilateral atresia is different: device use is more controversial, and observation, a softband device, or a hearing aid if there is an auricle are all options [CP19 pp. 259, 270].',
     concepts: ['atresia-decisions'],
-    skoto: [SK.bci],
+    skoto: [SK.bci, SK.baha],
   },
   {
     id: 'q64',

@@ -229,6 +229,7 @@ const ITEMS = [
     brief: 'The incisura terminalis is cartilage-free, so an incision there avoids cutting cartilage and the risk of perichondritis.',
     detailed: 'Glasscock: the lateral third of the canal continues the cartilage of the pinna and is deficient superiorly at the incisura terminalis; the extracartilaginous endaural incision uses this gap.\nApplication: the same gap means a superior canal infection can reach the soft tissue in front of the helix.\nPearl: two places have no cartilage: the lobule and the incisura terminalis.',
     concepts: ['au-topo', 'au-cart'],
+    skoto: ['Otology/Endaural and postauricular surgical approaches provide tailored exposure for middle ear pathology'],
 },
 {
     id: 'q7', type: 'recall', section: 'Auricle',
@@ -256,6 +257,7 @@ const ITEMS = [
     brief: 'The blood separates perichondrium from cartilage; the cartilage loses its nutrition, then necroses and is replaced by fibrous tissue (cauliflower ear).',
     detailed: 'Mechanism: auricular cartilage is elastic and avascular. On the lateral surface the skin is bound tightly to the perichondrium with almost no subcutis, so fluid collects in the subperichondrial plane.\nApplication: drain and bolster to close that plane.\nCaveat: the lobule has no cartilage at all (option c).\nPearl: tight lateral skin explains both the hematoma plane and why lateral skin defects rarely close primarily.',
     concepts: ['au-cart'],
+    skoto: ['Otology/Auricular hematoma evacuation and bolster compression prevents permanent cauliflower ear deformity'],
 },
 {
     id: 'q9', section: 'Auricle',
@@ -294,6 +296,7 @@ const ITEMS = [
     brief: 'Arnold nerve (X) and the sensory branch of the facial nerve reach the concha and canal from deep, inside the ring.',
     detailed: 'Glasscock lists the auriculotemporal nerve, great auricular nerve, lesser occipital nerve, Arnold nerve and facial twigs as the sensory supply of the pinna and canal. The cervical nerves and the auriculotemporal nerve enter from the periphery, so a ring catches them; Arnold nerve and the facial twigs arrive through the canal and the tympanomastoid region.\nApplication: for canal surgery Glasscock adds infiltration of the cartilaginous canal in four quadrants (2, 4, 8 and 10 o\'clock).\nPearl: block the ring, then inject the canal.',
     concepts: ['au-nerve'],
+    skoto: ['Otology/The six auricular hillocks of His derive from the first and second branchial arches to form the pinna'],
 },
 {
     id: 'q12', section: 'Auricle',
@@ -308,6 +311,10 @@ const ITEMS = [
     brief: 'Arnold reflex: vagal afferents from the canal trigger a cough.',
     detailed: 'The Handbook names the cough on canal manipulation Arnold\'s reflex. Arnold nerve reaches the canal through the tympanomastoid suture.\nApplication: the same nerve explains referred otalgia from the larynx and hypopharynx.\nPearl: Jacobson (IX) is on the promontory, not the canal skin.',
     concepts: ['au-nerve', 'eac-nerve'],
+    skoto: [
+        'Otology/The six auricular hillocks of His derive from the first and second branchial arches to form the pinna',
+        'Head_and_Neck/Referred otalgia originates from shared sensory pathways of cranial nerves V, VII, IX, X, and cervical roots C2-C3',
+    ],
 },
 {
     id: 'q13', section: 'Auricle',
@@ -322,6 +329,7 @@ const ITEMS = [
     brief: 'Hillocks 1–3 (first arch): tragus, helical crus, helix. Hillocks 4–6 (second arch): antihelix, antitragus, lobule.',
     detailed: 'Board version: 1 tragus, 2 crus of helix, 3 helix (arch 1); 4 antihelix, 5 antitragus, 6 lobule (arch 2). The Handbook\'s table instead gives 4 crus of antihelix, 5 antihelix, 6 antitragus and lobule, and notes that the contributions of 4 to 6 remain controversial. Glasscock adds that some studies give the second arch most of the auricle and others a balanced share.\nApplication: first-arch defects travel with the tragus and with first-arch syndromes.\nDiscrepancy: the 4–6 assignments differ between sources; commit to 1–3.',
     concepts: ['au-dev'],
+    skoto: ['Otology/The six auricular hillocks of His derive from the first and second branchial arches to form the pinna'],
 },
 {
     id: 'q14', type: 'recall', section: 'Auricle',
@@ -378,6 +386,7 @@ const ITEMS = [
     brief: 'A furuncle is a follicular infection; hair follicles, sebaceous and cerumen glands exist only in the cartilaginous canal.',
     detailed: 'The Handbook: cartilaginous canal skin is thick with hair follicles and sebaceous and ceruminous glands; bony canal skin is thin, has no adnexa or subcutis, and lies directly on periosteum, among the thinnest skin in the body. Glasscock: the absence of hair distinguishes the bony canal.\nApplication: bony canal skin tears easily and is very pain-sensitive, which is why injection there raises a bleb and must be gentle.',
     concepts: ['eac-skin'],
+    skoto: ['Otology/The external auditory canal cartilaginous third harbors Fissures of Santorini and Foramen of Huschke as routes of disease spread'],
 },
 {
     id: 'q18', section: 'External Auditory Canal',
@@ -406,6 +415,10 @@ const ITEMS = [
     brief: 'Santorini fissures in the anterior cartilaginous canal lead to the superficial parotid; a patent foramen of Huschke in the anteroinferior bony wall leads to the deep parotid and the TMJ.',
     detailed: 'Cummings Review: Santorini fissures allow spread to the superficial parotid; the foramen of Huschke, an anteroinferior bony defect that usually obliterates during development, allows spread to the deep lobe and the TMJ. Glasscock: the foramen forms around age 1 as opposing spurs of the growing tympanic ring fuse, and closes in late childhood.\nDiscrepancy: many texts say the foramen closes by about age 5; Glasscock (after Anson) says late childhood. Either way it persists into adulthood in a minority.',
     concepts: ['eac-gaps'],
+    skoto: [
+        'Otology/The external auditory canal cartilaginous third harbors Fissures of Santorini and Foramen of Huschke as routes of disease spread',
+        'Otology/The infant mastoid lacks a developed tip placing the facial nerve in a subcutaneous vulnerable position at the stylomastoid foramen',
+    ],
 },
 {
     id: 'q20', type: 'recall', section: 'External Auditory Canal',
@@ -477,6 +490,7 @@ const ITEMS = [
     brief: 'The pars flaccida has no organized fibrous layer and no annulus, so it retracts under negative pressure.',
     detailed: 'Cummings Review: the pars flaccida has no fibrous layer between the keratinizing epithelium and the mucosa. The Handbook: above the tympanic notch the middle layer is less organized. The tensa\'s lamina propria has radial and circular fibres (Handbook).\nApplication: this is why attic retraction pockets begin in the flaccida.\nPearl: no fibrous layer, no annulus: the flaccida attaches straight to bone at the notch of Rivinus.',
     concepts: ['tm-layers'],
+    skoto: ['Otology/The tympanic membrane areal ratio of seventeen to one provides the primary impedance gain'],
 },
 {
     id: 'q25', section: 'Tympanic Membrane',
@@ -527,6 +541,7 @@ const ITEMS = [
     brief: 'Three cranial nerves on one membrane: V3 and X outside, IX inside.',
     detailed: 'Arterial supply follows the same split: the deep auricular artery (maxillary) on the lateral face; the anterior tympanic and the stylomastoid (posterior tympanic) arteries on the medial face.\nApplication: canal anesthesia does not numb the mucosal face; an awake myringotomy uses topical anesthesia on the drum.',
     concepts: ['tm-supply'],
+    skoto: ['Head_and_Neck/Referred otalgia originates from shared sensory pathways of cranial nerves V, VII, IX, X, and cervical roots C2-C3'],
 },
 {
     id: 'q29', section: 'Tympanic Membrane',
@@ -541,6 +556,7 @@ const ITEMS = [
     brief: 'First groove ectoderm laterally, mesenchyme in the middle, first pouch endoderm medially.',
     detailed: 'The Handbook: the drum forms as the ectoderm of the first pharyngeal groove medializes, thins the first-arch mesenchyme (the fibrous middle layer), and abuts the endoderm of the first pouch. Glasscock: the tympanic ring forms from four ossification centres at 9 weeks and fuses by the tenth week except superiorly, leaving the notch of Rivinus.\nApplication: the notch of Rivinus explains why the flaccida has no annulus.',
     concepts: ['tm-dev'],
+    skoto: ['Otology/The tympanic membrane areal ratio of seventeen to one provides the primary impedance gain'],
 },
 
 // ════════ TYMPANIC CAVITY ════════
@@ -584,6 +600,7 @@ const ITEMS = [
     brief: 'In through the iter chordae posterius (posterior wall, chordal eminence); out through the canal of Huguier (anterior, at the petrotympanic fissure).',
     detailed: 'Glasscock: the chordal eminence, lateral to the pyramidal eminence, houses the iter chordae posterius by which the chorda enters. It then crosses the lateral wall medial to the drum, between incus and malleus, and leaves anteriorly through the petrotympanic fissure region.\nApplication: the chorda sits just under the posterosuperior annulus, where it is first met in raising a tympanomeatal flap.',
     concepts: ['cav-lateral', 'cav-posterior'],
+    skoto: ['Otology/Posterior tympanotomy facial recess approach opens the corridor between CN VII and chorda tympani'],
 },
 {
     id: 'q33', section: 'Tympanic Cavity',
@@ -598,6 +615,7 @@ const ITEMS = [
     brief: 'The tensor tendon turns 90° at the cochleariform process; the tympanic facial nerve runs immediately superior to it, with the geniculate ganglion just anterosuperior.',
     detailed: 'Glasscock: the cochleariform process is a landmark to the anterior aspect of the tympanic segment, which runs immediately superior to it. Cummings Review: the nerve enters the middle ear just posterior and superior to the cochleariform process and runs over the superior border of the oval window.\nApplication: the nerve is dehiscent over the oval window in 25–55% of temporal bones (Cummings Review), and the geniculate ganglion in 10–20%.\nPearl: the cochleariform process is constant even when the ossicles are eroded.',
     concepts: ['cav-medial'],
+    skoto: ['Otology/The cochleariform process serves as the constant middle ear landmark triangulating the geniculate ganglion, tympanic CN VII, and tensor tympani tendon'],
 },
 {
     id: 'q34', section: 'Tympanic Cavity',
@@ -612,6 +630,7 @@ const ITEMS = [
     brief: 'Ponticulus superiorly (toward the oval window), subiculum inferiorly (toward the round window); mastoid facial nerve laterally, posterior canal medially.',
     detailed: 'Glasscock: the sinus tympani is defined by the ponticulus superiorly, the subiculum inferiorly, the mastoid facial nerve laterally and the posterior semicircular canal medially, with variable posterior extension; it evades direct surgical view and can harbour residual cholesteatoma. Cummings Review: medial to the descending facial nerve, posterior to the oval window (separated by the ponticulus) and round window niche (separated by the subiculum).\nApplication: an angled endoscope reaches it; the microscope through the canal or the facial recess does not.',
     concepts: ['cav-medial', 'cav-posterior'],
+    skoto: ['Otology/The retrotympanum is partitioned into sinus tympani, facial sinus, and subtympanic sinus by the ponticulus and subiculum'],
 },
 {
     id: 'q35', section: 'Tympanic Cavity',
@@ -640,6 +659,7 @@ const ITEMS = [
     brief: 'Jacobson nerve and the inferior tympanic artery pass the canaliculus in the crest between carotid and jugular; on the promontory the plexus gives the lesser petrosal nerve.',
     detailed: 'Glasscock: the aperture of the inferior tympanic canaliculus, traversed by the inferior tympanic artery and Jacobson nerve, lies in the jugulocarotid crest. The lesser petrosal nerve, with the superior tympanic artery, runs in the superior tympanic canaliculus lateral to and parallel with the greater petrosal nerve.\nApplication: parasympathetic fibres reach the parotid through the otic ganglion and auriculotemporal nerve.',
     concepts: ['cav-roof-floor', 'cav-medial'],
+    skoto: ['Otology/The greater and lesser petrosal nerves function as parasympathetic couriers connecting middle ear nerves to the lacrimal and parotid glands'],
 },
 {
     id: 'q37', section: 'Tympanic Cavity',
@@ -696,6 +716,7 @@ const ITEMS = [
     brief: 'The facial recess is lateral to the descending facial nerve and medial to the chorda, which is itself medial to the annulus, capped by the incus buttress.',
     detailed: 'Cummings Review: the facial recess is lateral to the vertical facial nerve but medial to the chorda, which is medial to the annulus. Option d describes the sinus tympani; option b, a mastoid cavity.\nApplication: opening the recess (posterior tympanotomy) shows the incudostapedial joint, stapes, pyramid and round window niche.',
     concepts: ['cav-posterior'],
+    skoto: ['Otology/Posterior tympanotomy facial recess approach opens the corridor between CN VII and chorda tympani'],
 },
 
 // ════════ OSSICLES ════════
@@ -736,6 +757,7 @@ const ITEMS = [
     brief: 'From the anterior malleal ligament (through the petrotympanic fissure) to the posterior incudal ligament (fossa incudis).',
     detailed: 'Glasscock: the anterior malleal ligament, extending from the anterior process through the petrotympanic fissure, with the posterior incudal ligament anchoring the short process in the fossa incudis, creates the axis of rotation. The manubrium is about 1.3 times the length of the incus long process, the ossicular lever.\nApplication: the chain rocks about this axis; fixation at either end (anterior malleal ligament, incus in the attic) stiffens it.',
     concepts: ['os-joints'],
+    skoto: ['Otology/The lever ratio of the malleus to incus provides a one point three to one mechanical advantage'],
 },
 {
     id: 'q44', section: 'Ossicular Chain',
@@ -764,6 +786,7 @@ const ITEMS = [
     brief: 'The tensor tympani pulls the malleus medially; with no drum to oppose it the manubrium medializes.',
     detailed: 'Glasscock: the tensor arises from its semicanal, the greater wing of the sphenoid and the Eustachian tube cartilage; its tendon sweeps around the cochleariform process to the medial neck and manubrium. The intact drum normally opposes its pull; with a large perforation the manubrium can medialize, and the tendon may need lateralization or section for grafting.\nApplication: first-arch muscle, V3 nerve, as the tensor veli palatini.',
     concepts: ['os-tensor'],
+    skoto: ['Pediatrics/Each branchial arch packages one nerve, one artery, one cartilage bar, and one muscle group'],
 },
 {
     id: 'q46', type: 'recall', section: 'Ossicular Chain',
@@ -790,6 +813,7 @@ const ITEMS = [
     brief: 'The afferent path (right VIII) and the bilateral brainstem relay are intact; only the right efferent (VII) fails, so the reflex is lost wherever it is recorded in the right ear.',
     detailed: 'Arc: VIII → ventral cochlear nucleus → superior olivary complex on both sides → facial motor nuclei on both sides → stapedius. A unilateral efferent lesion abolishes the reflex in that ear for stimulation of either ear and spares the other ear.\nApplication: an absent reflex in one ear for both stimulated sides points to the efferent limb (VII) or that ear\'s middle ear, not to VIII.',
     concepts: ['os-stapedius'],
+    skoto: ['Otology/Acoustic reflex thresholds and reflex decay testing identify retrocochlear lesions and facial nerve pathology'],
 },
 {
     id: 'q48', section: 'Ossicular Chain',
@@ -847,6 +871,7 @@ const ITEMS = [
     brief: 'The scutum is the lateral wall of the attic; a pocket that blunts or erodes it is eating its own wall.',
     detailed: 'The Vula atlas lists the CT findings highly suggestive of cholesteatoma: an expansile soft tissue mass, retraction of the drum, erosion of the scutum, erosion of the ossicles, sharp erosion of bone, extension medial to the otic capsule and erosion of the tegmen. CT cannot establish the diagnosis alone; cholesteatoma remains a clinical diagnosis from otoscopy.\nApplication: an atticotomy removes the scutum, which is why a blunted spur on the scan predicts how much bone you will take.',
     concepts: ['sp-attic'],
+    skoto: ['Otology/Primary acquired cholesteatoma arises from retraction pocket invagination of the pars flaccida into Prussak space'],
 },
 {
     id: 'q52', section: 'Middle Ear Spaces',
@@ -861,6 +886,7 @@ const ITEMS = [
     brief: 'The cog points at the facial nerve; behind it lie the geniculate ganglion and the start of the greater petrosal nerve.',
     detailed: 'The Vula atlas: the cog extends from the tegmen tympani and points to the facial nerve; with the cog and cochleariform process removed, the tympanic and labyrinthine segments, the geniculate ganglion and the greater superficial petrosal nerve are seen, with the tensor tendon cut. Cummings Review puts the geniculate ganglion in the medial wall of the supratubal recess.\nApplication: the tympanic segment runs immediately above the cochleariform process (Glasscock), so drilling that process away with the cog is drilling beside the nerve.',
     concepts: ['sp-attic'],
+    skoto: ['Otology/The cochleariform process serves as the constant middle ear landmark triangulating the geniculate ganglion, tympanic CN VII, and tensor tympani tendon'],
 },
 {
     id: 'q53', type: 'recall', section: 'Middle Ear Spaces',
@@ -871,6 +897,7 @@ const ITEMS = [
     brief: 'A hole in the roof of the attic opens the middle fossa: encephalocele or intracranial extension until MRI says otherwise.',
     detailed: 'The Vula atlas: a bony defect of the tegmen tympani or the anterior wall of the epitympanum should raise the suspicion of an encephalocele or of cholesteatoma extending into the middle cranial fossa, and needs MRI. Glasscock: the tegmen is also part of the floor of the middle cranial fossa.\nApplication: during surgery, Myers advises repairing bony defects larger than 1 cm, or any dural injury, to prevent CSF leak or encephalocele.',
     concepts: ['sp-attic'],
+    skoto: ['Otology/Tegmen erosion with dural exposure increases the risk of meningoencephalocele and CSF leak'],
 },
 {
     id: 'q54', section: 'Middle Ear Spaces',
@@ -885,6 +912,10 @@ const ITEMS = [
     brief: 'The pars flaccida is the lateral wall of Prussak space; the neck of the malleus is its medial wall.',
     detailed: 'The Handbook: Prussak space is at the level of the pars flaccida, bounded laterally by the drum and medially by the neck of the malleus, and is a frequent site of retraction and cholesteatoma. In this guide the lateral malleal fold is the roof and the lateral process the floor.\nDiscrepancy: Glasscock words the limits differently, naming the malleus head and neck medially and the lateral malleal ligament with the anterior and posterior malleal folds as the other limits.',
     concepts: ['sp-prussak'],
+    skoto: [
+        'Otology/The epitympanic diaphragm and tympanic isthmus govern attic ventilation and selective epitympanic dysventilation',
+        'Otology/Primary acquired cholesteatoma arises from retraction pocket invagination of the pars flaccida into Prussak space',
+    ],
 },
 {
     id: 'q55', type: 'recall', section: 'Middle Ear Spaces',
@@ -951,6 +982,7 @@ const ITEMS = [
     explanationImage: 'images/oksat/ear-anatomy/diaphragm-blocked-complete.svg',
     explanationImageAlt: 'Right tympanic diaphragm laid flat on the axial plane, seen from below, anterior up: the tensor fold complete in front of the malleus head, both isthmi blocked, and the attic retraction pocket marked. Schematic.',
     concepts: ['sp-isthmus'],
+    skoto: ['Otology/The epitympanic diaphragm and tympanic isthmus govern attic ventilation and selective epitympanic dysventilation'],
 },
 {
     id: 'q60', type: 'recall', section: 'Middle Ear Spaces',
@@ -978,6 +1010,7 @@ const ITEMS = [
     explanationImage: 'images/oksat/ear-anatomy/diaphragm-open-gap.svg',
     explanationImageAlt: 'Right tympanic diaphragm laid flat on the axial plane, seen from below, anterior up: both isthmi open and a gap in the tensor fold, giving the attic two routes to the tube. Schematic.',
     concepts: ['sp-isthmus'],
+    skoto: ['Otology/The epitympanic diaphragm and tympanic isthmus govern attic ventilation and selective epitympanic dysventilation'],
 },
 {
     id: 'q62', section: 'Middle Ear Spaces',
@@ -992,6 +1025,7 @@ const ITEMS = [
     brief: 'Class C is large and deep with posteromedial extension; plan a transmastoid retrofacial route.',
     detailed: 'Marchioni classes: A shallow; B deep but not past the posterior limit of the mastoid facial nerve; C large and deep with posteromedial extension. Eur Arch Otorhinolaryngol 2025: when type C is found, give up a purely transmeatal approach because the bottom of the sinus is hard to see; clear it by the transmastoid retrofacial route and then check the entrance transmeatally with an endoscope.\nFrequency: in 300 temporal bones from children under five, B 59.3%, C 34.3%, A 6.3%.',
     concepts: ['sp-retro'],
+    skoto: ['Otology/The retrotympanum is partitioned into sinus tympani, facial sinus, and subtympanic sinus by the ponticulus and subiculum'],
 },
 {
     id: 'q63', type: 'recall', section: 'Middle Ear Spaces',
@@ -1003,6 +1037,10 @@ const ITEMS = [
     brief: 'The sinus tympani: behind the pyramid, medial to the nerve, out of every straight line of sight.',
     detailed: 'Glasscock: the sinus tympani evades direct surgical visualization, which is worrisome in cholesteatoma surgery because it can harbor the nidus of recurrence; endoscopes appropriate for otologic surgery have improved inspection. Cummings Review: cholesteatoma may hide there, and its posterior extension varies.\nApplication: this is why the end-of-case inspection asks about the sinus tympani by name.',
     concepts: ['sp-retro'],
+    skoto: [
+        'Otology/The retrotympanum is partitioned into sinus tympani, facial sinus, and subtympanic sinus by the ponticulus and subiculum',
+        'Otology/Transcanal endoscopic ear surgery TEES provides line-of-sight visualization into the sinus tympani and epitympanum',
+    ],
 },
 {
     id: 'q64', section: 'Middle Ear Spaces',
@@ -1017,6 +1055,7 @@ const ITEMS = [
     brief: 'The mastoid facial nerve lies lateral and the posterior semicircular canal medial.',
     detailed: 'Glasscock: the sinus tympani is bounded by the ponticulus superiorly, the subiculum inferiorly, the mastoid segment of the facial nerve laterally and the posterior semicircular canal medially, and its posterior extension varies from shallow to deep. Cummings Review adds that it lies medial to the descending facial nerve.\nApplication: depth is judged against the nerve, which is why the Marchioni classes use the posterior limit of the nerve as the dividing line.',
     concepts: ['sp-retro'],
+    skoto: ['Otology/The retrotympanum is partitioned into sinus tympani, facial sinus, and subtympanic sinus by the ponticulus and subiculum'],
 },
 {
     id: 'q65', section: 'Middle Ear Spaces',
@@ -1045,6 +1084,7 @@ const ITEMS = [
     brief: 'When neither the canal nor the facial recess reaches the disease, take the canal wall down.',
     detailed: 'ENT Secrets lists cholesteatoma involving the sinus tympani area, not accessible transcanal or through the facial recess, among the indications for a canal wall down mastoidectomy, with semicircular canal fistula and a contracted sclerotic mastoid. The Vula atlas notes that a closed operation limits the view into the anterior epitympanum and the sinus tympani when pneumatisation is poor.\nApplication: if the disease sits where no line of sight reaches, the wall comes down.',
     concepts: ['sp-sight'],
+    skoto: ['Otology/Canal wall down mastoidectomy lowers the facial ridge and exteriorizes the mastoid into the ear canal'],
 },
 // (spaces items go above this line)
 //
@@ -1063,6 +1103,10 @@ const ITEMS = [
     brief: 'Macewen triangle overlies the antrum, so drilling begins there.',
     detailed: 'Glasscock: the fossa mastoidea (Macewen triangle) is bounded by the linea temporalis, the posterosuperior margin of the canal and a tangent to its posterior margin, and it lies over the antrum, so mastoid drilling ordinarily commences there. Myers: keep the deepest part of the cavity over the antrum so that it is entered before the plane of the facial nerve.\nApplication: the sigmoid sinus is posterior, the digastric ridge inferior and the bulb deep to the floor; none is under the triangle.',
     concepts: ['ma-surface'],
+    skoto: [
+        'Otology/The Macewen triangle and Henle spine indicate the surface projection of the mastoid antrum',
+        'Otology/Complete cortical mastoidectomy unroofs the mastoid antrum and establishes dependent middle ear drainage',
+    ],
 },
 {
     id: 'q68', type: 'recall', section: 'Mastoid',
@@ -1089,6 +1133,7 @@ const ITEMS = [
     brief: 'The lateral semicircular canal is the medial landmark; the tegmen is the roof.',
     detailed: 'ENT Secrets: the deep (medial) border of the cavity is the lateral semicircular canal and the incus, found in the aditus; the tegmen is the superior border, the sigmoid sinus the posterior border and the posterior canal wall the anterior border.\nApplication: the canal is the landmark that locates the second genu of the facial nerve just below and medial to it.',
     concepts: ['ma-antrum'],
+    skoto: ['Otology/Complete cortical mastoidectomy unroofs the mastoid antrum and establishes dependent middle ear drainage'],
 },
 {
     id: 'q70', type: 'recall', section: 'Mastoid',
@@ -1099,6 +1144,7 @@ const ITEMS = [
     brief: 'Petrosquamous lamina in front of the antrum; take it down to enter.',
     detailed: 'Glasscock: the mastoid has a squamous part laterally and a petrous part medially, separated by Körner septum. Myers: with the tegmen as the superior landmark and the canal as the anterior landmark, the septum is removed and the antrum entered; the burr is then downsized toward the zygomatic root until the lateral canal and incus appear.\nApplication: a cavity that stops at the septum has not reached the antrum, so the canal and incus are not found.',
     concepts: ['ma-antrum'],
+    skoto: ['Otology/Complete cortical mastoidectomy unroofs the mastoid antrum and establishes dependent middle ear drainage'],
 },
 {
     id: 'q71', section: 'Mastoid',
@@ -1137,6 +1183,7 @@ const ITEMS = [
     brief: 'Cortex, tegmen and sinus, canal wall, antrum, lateral canal, incus, digastric ridge.',
     detailed: 'Myers (Fig. 134.3): the aditus, the short process of the incus, the horizontal canal and the digastric ridge are all visible in a completed intact canal wall mastoidectomy. Vula gives the order tegmen, lateral canal, incus, then the sinodural plate and sigmoid, then the facial nerve and digastric ridge.\nDiscrepancy: Vula meets the sigmoid after the antrum; Myers shows both limits early. Skeletonizing both limits first is a common practice, and both orders reach the same landmarks.',
     concepts: ['ma-sequence'],
+    skoto: ['Otology/Complete cortical mastoidectomy unroofs the mastoid antrum and establishes dependent middle ear drainage'],
 },
 {
     id: 'q74', section: 'Mastoid',
@@ -1179,6 +1226,7 @@ const ITEMS = [
     brief: 'Below and medial to the lateral canal, medial to the short process of the incus.',
     detailed: 'Myers: the short process of the incus points to the second genu, in the same plane as the nerve, and the genu lies just inferior and medial to the horizontal canal; Myers also places it at the posterior edge of the oval window. The second genu is the segment most often damaged in mastoid surgery. Vula: the nerve runs anteroinferiorly from the lateral canal.\nApplication: the nerve emerges at the digastric ridge only at the stylomastoid foramen, well below the genu.',
     concepts: ['ma-fn'],
+    skoto: ['Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland'],
 },
 {
     id: 'q77', type: 'recall', section: 'Mastoid',
@@ -1211,6 +1259,7 @@ const ITEMS = [
     brief: 'Nerve behind, chorda in front, buttress above.',
     detailed: 'Glasscock: the recess is a triangular area inferior to the incudal fossa, lateral to the vertical nerve and medial to the chorda. ENT Secrets lists the borders as the chorda anteriorly, the nerve posteriorly and the buttress superiorly. Myers: once opened it shows the incudostapedial joint, round window niche and promontory; Vula: the stapes superstructure.\nApplication: the same corridor carries the cochlear implant electrode to the round window.',
     concepts: ['ma-recess'],
+    skoto: ['Otology/Posterior tympanotomy facial recess approach opens the corridor between CN VII and chorda tympani'],
 },
 {
     id: 'q80', section: 'Mastoid',
@@ -1263,6 +1312,7 @@ const ITEMS = [
     brief: 'Without a mastoid process the nerve leaves the foramen on the lateral skull surface.',
     detailed: 'Glasscock: in the neonate the mastoid process is essentially nonexistent and the tympanic bone a flat ring with the stylomastoid foramen exposed; the nerve, in the absence of a mastoid process, emerges on the lateral aspect of the skull and is vulnerable to a standard postauricular incision. Myers places the inferior limb of the incision farther posteriorly in children.\nApplication: the process and the tip develop after the first year.',
     concepts: ['ma-peds'],
+    skoto: ['Otology/The infant mastoid lacks a developed tip placing the facial nerve in a subcutaneous vulnerable position at the stylomastoid foramen'],
 },
 {
     id: 'q84', type: 'recall', section: 'Mastoid',
@@ -1317,6 +1367,10 @@ const ITEMS = [
     brief: 'The Ostmann fat pad is metabolically sensitive adipose against the lateral wall; it helps hold the tube closed at rest.',
     detailed: 'Cummings Review: the Ostmann fat pad is metabolically sensitive adipose in the lateral wall of the tube; rapid weight loss can atrophy it and cause patulous Eustachian tube syndrome. Glasscock: the lateral fat pad abuts the fibrocartilaginous tube and aids resting closure.\nApplication: when you see a patient with a sudden change after weight loss, ask about it before blaming the muscles.\nDiscrepancy: a 2016 anatomical review describes a medial fat pad between the suspensory ligaments.',
     concepts: ['et-cart'],
+    skoto: [
+        'Otology/Patulous Eustachian tube manifests with autophony, respiratory-synchronous tinnitus, and tympanic membrane excursions on nasal breathing',
+        'Otology/Eustachian tube dysfunction divides into dilatory and patulous forms with opposite treatment goals',
+    ],
 },
 {
     id: 'q90', type: 'recall', section: 'Eustachian Tube',
@@ -1342,6 +1396,7 @@ const ITEMS = [
     brief: 'V3 supplies both tensors, tensor tympani and tensor veli palatini; both are first-arch muscles.',
     detailed: 'Glasscock and Handbook: the tensor veli palatini, innervated by the trigeminal nerve, is the primary dilator of the tube; the Handbook notes the tensor tympani is V3 and the stapedius is CN VII. The levator veli palatini and salpingopharyngeus are supplied by the pharyngeal plexus.\nApplication: V3 loss therefore touches both the malleus muscle and the tubal dilator.',
     concepts: ['et-muscle'],
+    skoto: ['Pediatrics/Each branchial arch packages one nerve, one artery, one cartilage bar, and one muscle group'],
 },
 {
     id: 'q92', type: 'recall', section: 'Eustachian Tube',
@@ -1405,6 +1460,7 @@ const ITEMS = [
     brief: 'The tube ends at the torus tubarius in the nasopharynx; a mass there blocks it.',
     detailed: 'Handbook: in adults with persistent unilateral middle ear effusion, a nasopharyngeal mass causing auditory tube obstruction must be ruled out before attributing the cause to an upper respiratory infection, allergy or recent flight. The cartilaginous tube terminates at the torus tubarius of the nasopharynx.\nApplication: the nasopharynx is examined with an endoscope.',
     concepts: ['et-rel'],
+    skoto: ['Otology/Adult unilateral otitis media with effusion mandates nasopharyngoscopy to exclude nasopharyngeal carcinoma'],
 },
 {
     id: 'q97', type: 'recall', section: 'Eustachian Tube',
@@ -1430,6 +1486,7 @@ const ITEMS = [
     brief: 'The abducens nerve runs in Dorello canal under the petroclinoid (Gruber) ligament at the apex tip.',
     detailed: 'Glasscock: the abducens nerve runs in Dorello canal beneath the posterior petroclinoid (Gruber) ligament; apicitis can manifest with abducens palsy. The trigeminal ganglion in Meckel cave lies anterolateral to the apex.\nApplication: isolated horizontal diplopia can be the first sign of an apical mass.',
     concepts: ['pa-bounds'],
+    skoto: ['Otology/Gradenigo triad of otorrhea, retroorbital pain, and abducens nerve palsy indicates suppurative petrous apicitis'],
 },
 {
     id: 'q99', type: 'recall', section: 'Petrous Apex',
@@ -1455,6 +1512,7 @@ const ITEMS = [
     brief: 'The trigeminal (gasserian) ganglion occupies Meckel cave on the middle fossa face, anterolateral to the apex.',
     detailed: 'Glasscock: the gasserian ganglion of the trigeminal nerve occupies Meckel cave on the middle cranial fossa face of the temporal bone, anterolateral to the petrous apex. The geniculate ganglion lies at the first genu, anterior to the cochleariform process.\nApplication: apical pathology can therefore cause trigeminal pain.',
     concepts: ['pa-bounds'],
+    skoto: ['Otology/Gradenigo triad of otorrhea, retroorbital pain, and abducens nerve palsy indicates suppurative petrous apicitis'],
 },
 {
     id: 'q101', section: 'Petrous Apex',
@@ -1493,6 +1551,7 @@ const ITEMS = [
     brief: 'The bulb sits where the infracochlear and infralabyrinthine corridors pass; the middle fossa route comes from above.',
     detailed: 'A cadaveric study of the transcanal infracochlear approach found that a tympanic cavity jugular bulb closer than 3 mm to the cochlea was the only instance that restricted it. In one case a high-riding jugular bulb ruled out the infracochlear infralabyrinthine approach and a middle fossa approach was judged to risk recurrence.\nApplication: look at the bulb on CT before choosing a corridor.',
     concepts: ['pa-corridors'],
+    skoto: ['Otology/Infracochlear and infralabyrinthine approaches establish hearing-preserving drainage pathways for petrous apex cholesterol granulomas inferior to the otic capsule'],
 },
 {
     id: 'q104', type: 'recall', section: 'Petrous Apex',
@@ -1517,6 +1576,7 @@ const ITEMS = [
     brief: 'Gradenigo triad: otorrhoea, retro-orbital pain (Meckel cave), abducens palsy (Dorello canal).',
     detailed: 'Glasscock: petrous apicitis, with dural and venous inflammation, can manifest with purulent otorrhoea, retro-orbital pain and abducens palsy. Cummings Review lists the same triad under Gradenigo syndrome.\nApplication: the apex is the site where the ear disease meets two cranial nerves that the middle ear alone does not touch.',
     concepts: ['pa-clinical', 'pa-bounds'],
+    skoto: ['Otology/Gradenigo triad of otorrhea, retroorbital pain, and abducens nerve palsy indicates suppurative petrous apicitis'],
 },
 {
     id: 'q106', type: 'recall', section: 'Petrous Apex',
@@ -1527,6 +1587,7 @@ const ITEMS = [
     brief: 'Otorrhoea, retro-orbital pain, abducens palsy; Meckel cave and Dorello canal.',
     detailed: 'Cummings Review: Gradenigo syndrome is draining ear, retro-orbital pain and ipsilateral abducens palsy. Glasscock: Meckel cave holds the trigeminal ganglion and the abducens runs in Dorello canal beneath Gruber ligament.\nApplication: a 3.5 cm apical cholesterol granuloma compressed the abducens and caused diplopia without any infection (ORL 2023).',
     concepts: ['pa-clinical'],
+    skoto: ['Otology/Gradenigo triad of otorrhea, retroorbital pain, and abducens nerve palsy indicates suppurative petrous apicitis'],
 },
 // (et and petrous-apex items go above this line)
 
@@ -1582,6 +1643,7 @@ const ITEMS = [
     brief: 'Prussak space: under the scutum tip, lateral to the malleus.',
     detailed: 'Prussak space is bounded laterally by the pars flaccida and the scutum, and medially by the malleus neck (Glasscock Ch. 2). The other three lie posteriorly or anteriorly and do not appear on this slice.\nApplication: a blunt scutum above an opacified Prussak space is the picture to look for in attic disease.',
     concepts: ['im-coronal'],
+    skoto: ['Otology/Primary acquired cholesteatoma arises from retraction pocket invagination of the pars flaccida into Prussak space'],
 },
 {
     id: 'q111', type: 'recall', section: 'Normal HRCT',
@@ -1608,6 +1670,7 @@ const ITEMS = [
     brief: 'The tympanic nerve runs just under the lateral semicircular canal.',
     detailed: 'In the horizontal portion of its course the facial nerve lies between the oval window below and the lateral semicircular canal above; on the coronal slice the canal is seen just over the nerve (University of Washington module; Glasscock Ch. 2).\nApplication: this is why the lateral canal is the safe surgical landmark for the nerve.',
     concepts: ['im-coronal'],
+    skoto: ['Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland'],
 },
 {
     id: 'q113', section: 'Normal HRCT',
@@ -1622,6 +1685,7 @@ const ITEMS = [
     brief: 'To or above the level of the inferior tympanic annulus.',
     detailed: 'Glasscock: a high-riding jugular bulb extends to or above the level of the inferior tympanic annulus, reported in 3.5 to 5% of temporal bones, with a bony covering only 0.1 to 0.3 mm thick.\nDiscrepancy: an alternate definition counts a bulb within 2 mm or less of the inferior aspect of the internal auditory canal; by that definition about two-thirds of bones from people older than 6 years qualified.',
     concepts: ['im-read'],
+    skoto: ['Otology/Posterior tympanotomy facial recess approach opens the corridor between CN VII and chorda tympani'],
 },
 {
     id: 'q114', type: 'recall', section: 'Normal HRCT',
@@ -1653,6 +1717,7 @@ const ITEMS = [
     brief: 'Tears spared puts it beyond the geniculate ganglion; reflex lost puts it before the nerve to stapedius.',
     detailed: 'The greater petrosal nerve leaves at the geniculate ganglion, so normal tearing places the lesion beyond it. The nerve to stapedius arises near the pyramidal eminence, so a lost reflex places the lesion before it. The chorda leaves about 4 mm above the stylomastoid foramen, so reduced taste fits any lesion above that point. The tympanic segment or second genu satisfies all three.\nApplication: the tear, taste, salivary and reflex tests are listed by Cummings Review as historical topodiagnostic tests; the reasoning still describes the anatomy.\nCaveat: lesion localization by branch loss is a teaching framework and partial lesions blur it.',
     concepts: ['sy-fn'],
+    skoto: ['Otology/Topodiagnostic testing localizes facial nerve injury through Schirmer testing, stapedius reflexometry, and electrogustometry'],
 },
 {
     id: 'q122', type: 'recall', section: 'Systems Synthesis',
@@ -1667,6 +1732,7 @@ const ITEMS = [
     brief: 'Meatal, labyrinthine, geniculate, tympanic, second genu, mastoid, foramen.',
     detailed: 'Cummings Review lists the segments from the cisternal portion to the stylomastoid foramen; Glasscock divides the course into five segments and names the three intratemporal branches.\nDiscrepancy: segment lengths differ (labyrinthine 3–5 mm in Cummings Review, about 4 mm in Glasscock; mastoid 12–15 mm and about 20 mm). Learn the landmarks, not the lengths.',
     concepts: ['sy-fn'],
+    skoto: ['Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland'],
 },
 {
     id: 'q123', section: 'Systems Synthesis',
@@ -1681,6 +1747,10 @@ const ITEMS = [
     brief: 'The labyrinthine segment is the shortest and sits in the narrowest part of the canal, enclosed in bone.',
     detailed: 'Glasscock calls the labyrinthine segment the shortest, about 4 mm. Cummings Review gives 3–5 mm, the narrowest portion, completely enclosed in bone and therefore most susceptible to compression from oedema. The Handbook calls the meatal foramen the bottleneck in Bell palsy.\nApplication: the same stretch is the one at risk in temporal bone fracture.',
     concepts: ['sy-fn'],
+    skoto: [
+        'Otology/The labyrinthine segment is the narrowest portion of the Fallopian canal and most vulnerable to edema',
+        'Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland',
+    ],
 },
 {
     id: 'q124', section: 'Systems Synthesis',
@@ -1695,6 +1765,7 @@ const ITEMS = [
     brief: 'The labyrinthine artery (posterior circulation) and the superficial petrosal artery (external carotid system) meet there.',
     detailed: 'Glasscock: the labyrinthine artery supplies the intracanalicular segment, the superficial petrosal artery the geniculate ganglion and the upper mastoid segment, and the intrinsic network is poorest at the labyrinthine segment. Cummings Review calls the geniculate region a watershed between external carotid branches and the posterior circulation.\nApplication: poor collateral supply adds ischaemia to compression in the narrow canal.',
     concepts: ['sy-fn'],
+    skoto: ['Otology/The labyrinthine segment is the narrowest portion of the Fallopian canal and most vulnerable to edema'],
 },
 {
     id: 'q125', type: 'recall', section: 'Systems Synthesis',
@@ -1705,6 +1776,7 @@ const ITEMS = [
     brief: 'Proximal lesions lose everything downstream; a distal lesion loses motor function only.',
     detailed: 'The greater petrosal nerve leaves at the ganglion, the nerve to stapedius near the pyramid, and the chorda about 4 mm above the foramen (Glasscock). Lesions proximal to the ganglion in the internal auditory canal may also affect hearing and balance because VIII runs alongside.\nApplication: use it to place a lesion on the bedside findings.',
     concepts: ['sy-fn'],
+    skoto: ['Otology/Topodiagnostic testing localizes facial nerve injury through Schirmer testing, stapedius reflexometry, and electrogustometry'],
 },
 {
     id: 'q126', type: 'recall', section: 'Systems Synthesis',
@@ -1715,6 +1787,10 @@ const ITEMS = [
     brief: 'Greater petrosal to the tears, Jacobson to the parotid, chorda to the submandibular and sublingual glands.',
     detailed: 'Cummings Review gives the facial nerve targets (lacrimal gland, nasal mucosa, submandibular and sublingual glands); Glasscock gives Jacobson nerve, the tympanic plexus and the lesser petrosal nerve.\nCaveat: foramen lacerum, vidian nerve, foramen ovale and the three ganglia are standard anatomy that the ranked sources do not state.',
     concepts: ['sy-para'],
+    skoto: [
+        'Otology/The greater and lesser petrosal nerves function as parasympathetic couriers connecting middle ear nerves to the lacrimal and parotid glands',
+        'Otology/Topodiagnostic testing localizes facial nerve injury through Schirmer testing, stapedius reflexometry, and electrogustometry',
+    ],
 },
 {
     id: 'q127', section: 'Systems Synthesis',
@@ -1729,6 +1805,10 @@ const ITEMS = [
     brief: 'The greater petrosal nerve relays in the pterygopalatine ganglion to the lacrimal gland and the nose.',
     detailed: 'Cummings Review: general visceral efferent fibres from the superior salivatory nucleus run in the nervus intermedius to the geniculate ganglion and on to the lacrimal gland, the nasal mucosa and the submandibular and sublingual glands. The other options are the submandibular, parotid and sympathetic-joined tympanic routes.\nApplication: a cold, dry eye with a facial palsy puts the lesion at or before the geniculate ganglion.',
     concepts: ['sy-para', 'sy-fn'],
+    skoto: [
+        'Otology/The first genu marks the location of the geniculate ganglion and origin of the greater superficial petrosal nerve',
+        'Otology/The greater and lesser petrosal nerves function as parasympathetic couriers connecting middle ear nerves to the lacrimal and parotid glands',
+    ],
 },
 {
     id: 'q128', section: 'Systems Synthesis',
@@ -1743,6 +1823,7 @@ const ITEMS = [
     brief: 'The chorda carries taste from the anterior two thirds of the tongue and secretomotor fibres to the submandibular and sublingual glands.',
     detailed: 'Glasscock: the chorda is the sensory bundle of the facial nerve; it separates about 4 mm above the stylomastoid foramen, ascends in its own canal and enters the middle ear at the iter chordae posterius. Cummings Review places taste from the anterior two thirds of the tongue in the facial nerve.\nApplication: the chorda is met first under the posterosuperior annulus and again in the facial recess.',
     concepts: ['sy-para'],
+    skoto: ['Otology/Topodiagnostic testing localizes facial nerve injury through Schirmer testing, stapedius reflexometry, and electrogustometry'],
 },
 {
     id: 'q129', type: 'recall', section: 'Systems Synthesis',
@@ -1753,6 +1834,10 @@ const ITEMS = [
     brief: 'Facial hiatus; superior tympanic canaliculus; canal of Huguier.',
     detailed: 'Glasscock: the greater petrosal nerve emerges through the facial hiatus; the lesser petrosal nerve, accompanied by the superior tympanic artery, occupies the superior tympanic canaliculus, lateral to the greater petrosal nerve; the chorda exits by the iter chordae anterius (canal of Huguier) and the petrotympanic fissure.',
     concepts: ['sy-para'],
+    skoto: [
+        'Otology/The greater and lesser petrosal nerves function as parasympathetic couriers connecting middle ear nerves to the lacrimal and parotid glands',
+        'Otology/Posterior tympanotomy facial recess approach opens the corridor between CN VII and chorda tympani',
+    ],
 },
 {
     id: 'q130', section: 'Systems Synthesis',
@@ -1767,6 +1852,7 @@ const ITEMS = [
     brief: 'The tonsil is supplied by IX, and Jacobson nerve carries the pharyngeal pain to the tympanic plexus.',
     detailed: 'Glasscock: Jacobson nerve mediates otalgia referred from the pharynx; the Handbook lists referred pain from head and neck malignancy among the differential diagnosis of ear pain.\nApplication: a normal ear with otalgia needs the pharynx examined.',
     concepts: ['sy-sensory'],
+    skoto: ['Head_and_Neck/Referred otalgia originates from shared sensory pathways of cranial nerves V, VII, IX, X, and cervical roots C2-C3'],
 },
 {
     id: 'q131', section: 'Systems Synthesis',
@@ -1781,6 +1867,7 @@ const ITEMS = [
     brief: 'V3 supplies the molar teeth, the temporomandibular joint and the front of the ear canal.',
     detailed: 'Glasscock: temporomandibular dysfunction and molar disease may present as referred otalgia, owing to the proximity of the canal and the shared innervation by the mandibular division of V. The Handbook calls temporomandibular joint disease a common cause of referred otalgia in adults.\nApplication: examine the joint and the teeth before treating the ear.',
     concepts: ['sy-sensory'],
+    skoto: ['Head_and_Neck/Referred otalgia originates from shared sensory pathways of cranial nerves V, VII, IX, X, and cervical roots C2-C3'],
 },
 {
     id: 'q132', type: 'recall', section: 'Systems Synthesis',
@@ -1793,6 +1880,7 @@ const ITEMS = [
     brief: 'V3, VII, IX, X and C2–C3.',
     detailed: 'Glasscock names the V3 sources and Jacobson nerve for the pharynx; the Handbook names zoster oticus as severe otalgia with vesicles.\nCaveat: the vagal sources and the cervical source are standard teaching, not stated in the ranked sources.',
     concepts: ['sy-sensory'],
+    skoto: ['Head_and_Neck/Referred otalgia originates from shared sensory pathways of cranial nerves V, VII, IX, X, and cervical roots C2-C3'],
 },
 {
     id: 'q133', section: 'Systems Synthesis',
@@ -1860,6 +1948,7 @@ const ITEMS = [
     brief: 'Tensor: V3, first arch. Stapedius: VII, second arch.',
     detailed: 'Glasscock and Cummings Review: the tensor tympani is a first-arch muscle supplied by V3; the stapedius is a second-arch muscle supplied by the facial nerve. Each muscle keeps the nerve of its own arch.\nApplication: the stapedius also explains why a lesion above the nerve to stapedius loses the acoustic reflex.',
     concepts: ['sy-dev'],
+    skoto: ['Pediatrics/Each branchial arch packages one nerve, one artery, one cartilage bar, and one muscle group'],
 },
 {
     id: 'q138', section: 'Systems Synthesis',
@@ -1874,6 +1963,10 @@ const ITEMS = [
     brief: 'The otic capsule develops separately from the arches and the canal, so atresia and ossicular anomalies can occur with a normal inner ear.',
     detailed: 'Glasscock and the Handbook: the canal forms from the first cleft and a meatal plug, the ossicles from arch cartilages, and the footplate and inner ear from the otic capsule. A meatal plug that fails to canalize gives atresia, often with a normal inner ear.\nApplication: image the inner ear before any middle ear surgery in a child with atresia.',
     concepts: ['sy-dev'],
+    skoto: [
+        'Otology/Congenital aural atresia candidacy is graded by the ten-point Jahrsdoerfer scale',
+        'Pediatrics/Congenital aural atresiaplasty utilizes an anterior surgical approach along the glenoid fossa with split-thickness skin grafting to reconstruct the external auditory canal',
+    ],
 },
 {
     id: 'q139', type: 'recall', section: 'Systems Synthesis',
@@ -1884,6 +1977,7 @@ const ITEMS = [
     brief: 'No mastoid process, so the nerve leaves the foramen on the lateral skull.',
     detailed: 'Glasscock: in the absence of a mastoid process the facial nerve exits the stylomastoid foramen on the lateral aspect of the skull and is vulnerable to a standard postauricular incision.\nApplication: use a modified incision in infants.',
     concepts: ['sy-dev'],
+    skoto: ['Otology/The infant mastoid lacks a developed tip placing the facial nerve in a subcutaneous vulnerable position at the stylomastoid foramen'],
 },
 {
     id: 'q140', type: 'recall', section: 'Systems Synthesis',
@@ -1893,6 +1987,10 @@ const ITEMS = [
     brief: 'Gaps in the tympanic ring: one at the top, one anteroinferiorly.',
     detailed: 'Glasscock: the ring ossifies from four centres, and fuses except superiorly, where the gap remains as the notch; the foramen of Huschke closes in late childhood.\nDiscrepancy: many texts give about age 5 for the closure; Glasscock says late childhood.',
     concepts: ['sy-dev'],
+    skoto: [
+        'Otology/The tympanic membrane areal ratio of seventeen to one provides the primary impedance gain',
+        'Otology/The infant mastoid lacks a developed tip placing the facial nerve in a subcutaneous vulnerable position at the stylomastoid foramen',
+    ],
 },
 {
     id: 'q141', section: 'Systems Synthesis',
@@ -1907,6 +2005,7 @@ const ITEMS = [
     brief: 'The lateral canal sits above the tympanic nerve; the oval window sits below it.',
     detailed: 'Cummings Review and Glasscock: the tympanic segment passes above the oval window and below the lateral semicircular canal, which bulges into the medial wall of the attic and aditus.\nApplication: the nerve is the structure between two landmarks you can see, the canal above and the window below.',
     concepts: ['sy-gauntlet'],
+    skoto: ['Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland'],
 },
 {
     id: 'q142', type: 'recall', section: 'Systems Synthesis',
@@ -1935,6 +2034,10 @@ const ITEMS = [
     brief: 'The short process points to the second genu; the facial recess lies below it.',
     detailed: 'Myers and Vula: the short process of the incus points to the second genu in the same plane as the nerve; the facial recess lies below the fossa incudis, medial to the chorda and lateral to the facial nerve.\nApplication: identify the short process before the posterior tympanotomy.',
     concepts: ['sy-gauntlet'],
+    skoto: [
+        'Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland',
+        'Otology/Posterior tympanotomy facial recess approach opens the corridor between CN VII and chorda tympani',
+    ],
 },
 {
     id: 'q144', type: 'recall', section: 'Systems Synthesis',
@@ -1975,6 +2078,7 @@ const ITEMS = [
     brief: 'Board teaching: hillocks 1–3 first arch (tragus, helical crus, helix), 4–6 second arch (antihelix, antitragus, lobule).',
     detailed: 'The Handbook and Glasscock give the six hillocks as three on each arch; the Handbook notes that 4–6 remain controversial. A study of 22 human embryos argued from nerve supply that almost the whole auricle is second arch (Laryngoscope 2020), but it is a competing view, not the examination answer.\nApplication: commit to the board version on the exam and note the dispute on 4–6.\nDiscrepancy: the Handbook table lists the 4–6 derivatives differently from the board version.',
     concepts: ['ap-arches'],
+    skoto: ['Otology/The six auricular hillocks of His derive from the first and second branchial arches to form the pinna'],
 },
 {
     id: 'q147', type: 'recall', section: 'Evidence and Controversies',
@@ -2038,6 +2142,7 @@ const ITEMS = [
     brief: 'Dehiscence is common over the oval window, more so in diseased ears, and imaging overcalls it.',
     detailed: 'Cummings Review gives 25–55% of bones dehiscent over the oval window. Surgical series in cholesteatoma and chronic ears report about 50% (Indian J Otolaryngol Head Neck Surg 2022 and 2024), and CT is poor at the thin bone (Head Face Med 2025).\nApplication: the exam answer is the range; the operating room answer is to protect the nerve whatever the report says.',
     concepts: ['ap-dehiscence'],
+    skoto: ['Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland'],
 },
 {
     id: 'q152', section: 'Evidence and Controversies',

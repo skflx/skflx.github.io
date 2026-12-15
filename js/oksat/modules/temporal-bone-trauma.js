@@ -144,6 +144,10 @@ Examination:
     brief: 'Longitudinal parallels the long axis of the petrous pyramid; transverse is perpendicular.',
     detailed: 'Oblique fractures resemble longitudinal ones with a sloping plane; mixed fractures have components of both. Pearl: orientation to the petrous axis is the older system; the otic capsule system (below) predicts outcome better.',
     concepts: ['long-vs-transverse', 'oblique-mixed'],
+    skoto: [
+        'Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis',
+        'Trauma/Temporal bone fractures classified as otic capsule violating carry high risks of sensorineural hearing loss and facial nerve transection',
+    ],
 },
 {
     id: 'q5', type: 'mcq', section: 'Fracture Classification',
@@ -158,6 +162,7 @@ Examination:
     brief: 'Longitudinal: temporoparietal force, conductive loss, canal blood and step-off, about 75% in the deck.',
     detailed: 'Caveat: the 75/25 split is the classic teaching, but more recent series using high-resolution CT find that many fractures are oblique or mixed and that most are not purely one type; the otic capsule classification is now preferred. Pearl: use the traditional split to remember the clinical associations, not as a precise frequency.',
     concepts: ['long-vs-transverse', 'force-vector'],
+    skoto: ['Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis'],
 },
 {
     id: 'q6', type: 'recall', section: 'Fracture Classification',
@@ -173,6 +178,7 @@ Examination:
     brief: 'Longitudinal: lateral blow, conductive loss; transverse: front or back blow, sensorineural loss and facial nerve injury.',
     detailed: 'Discrepancy: the table lists the longitudinal relation to the otic capsule as "anteromedial", but the capsule-sparing slide in the same deck says anterolateral; a longitudinal fracture runs lateral and anterior to the capsule, so keyed here as sparing. Pearl: the force direction predicts the type.',
     concepts: ['long-vs-transverse', 'force-vector'],
+    skoto: ['Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis'],
 },
 {
     id: 'q7', type: 'mcq', section: 'Fracture Classification',
@@ -187,6 +193,10 @@ Examination:
     brief: 'Capsule-disrupting fractures carry the worse outcomes: sensorineural loss, facial paralysis, CSF leak, meningitis.',
     detailed: 'The disrupting group comes from an occipital force and almost always has sensorineural hearing loss, with a risk of delayed meningitis. The sparing group is anterolateral to the capsule from temporoparietal force, with conductive or mixed loss and lower facial nerve risk. Pearl: this classification predicts complications better than longitudinal versus transverse.',
     concepts: ['otic-capsule'],
+    skoto: [
+        'Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis',
+        'Trauma/Temporal bone fractures classified as otic capsule violating carry high risks of sensorineural hearing loss and facial nerve transection',
+    ],
 },
 
 // ════════════════ SEQUELAE & ASSOCIATED INJURIES ════════════════
@@ -224,6 +234,10 @@ Less common:
     brief: 'Inner ear injury with vertigo: a transverse (capsule-disrupting) pattern.',
     detailed: 'A fracture through the otic capsule or the IAC injures the cochlea and labyrinth directly. The expected associated problems are CN VII paralysis, CSF leak, and delayed meningitis. Pearl: the sensorineural loss in a disrupting fracture is usually permanent.',
     concepts: ['otic-capsule', 'vestibular'],
+    skoto: [
+        'Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis',
+        'Trauma/Temporal bone fractures classified as otic capsule violating carry high risks of sensorineural hearing loss and facial nerve transection',
+    ],
 },
 {
     id: 'q10', type: 'mcq', section: 'Sequelae & Associated Injuries',
@@ -255,6 +269,9 @@ Less common:
     brief: 'Disrupting 38 to 50%; sparing 7 to 18%; children about 3%.',
     detailed: 'The sparing group has a lower proportion but, because these fractures are more numerous, accounts for the large majority of facial nerve injuries. The nerve is tethered by the greater superficial petrosal nerve in the perigeniculate region, so it is vulnerable to shearing. Pearl: do not assume that a lower rate means that few patients are affected.',
     concepts: ['fn-incidence'],
+    skoto: [
+        'Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis',
+    ],
 },
 {
     id: 'q12', type: 'mcq', section: 'Facial Nerve Injury',
@@ -283,6 +300,10 @@ Less common:
     brief: 'Incomplete paralysis, or delayed onset, usually recovers; do not intervene.',
     detailed: 'Delayed onset paralysis recovers to House-Brackmann grade I or II in 82 to 100%. When to intervene is controversial; the deck suggests considering decompression for immediate, complete paralysis in which ENoG after 72 hours shows more than 90 to 95% degeneration. Caveat: standard timing guidance for ENoG is between about 3 and 14 days after onset; the deck’s "after 72 hours" is the lower bound. Pearl: immediate onset suggests transection or compression; delayed onset suggests edema.',
     concepts: ['fn-management', 'fn-electrodiagnostics'],
+    skoto: [
+        'Trauma/Immediate complete facial nerve paralysis following temporal bone trauma warrants electroneuronography and surgical decompression',
+        'Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis',
+    ],
 },
 {
     id: 'q14', type: 'recall', section: 'Facial Nerve Injury',
@@ -293,6 +314,10 @@ Less common:
     brief: 'Hearing preserved: transmastoid plus middle cranial fossa; no hearing: translabyrinthine.',
     detailed: 'The choice is between sacrificing the labyrinth for the best exposure (translabyrinthine) and keeping hearing with a combined route that reaches the perigeniculate region from above. Pearl: the incus disarticulation of the supralabyrinthine approach causes a conductive loss that must be reconstructed.',
     concepts: ['fn-approaches'],
+    skoto: [
+        'Otology/Transmastoid and middle cranial fossa facial nerve decompression relieves canalicular compression',
+        'Trauma/Immediate complete facial nerve paralysis following temporal bone trauma warrants electroneuronography and surgical decompression',
+    ],
 },
 {
     id: 'q15', type: 'mcq', section: 'Facial Nerve Injury',
@@ -307,6 +332,11 @@ Less common:
     brief: 'With no serviceable hearing, translabyrinthine gives the best nerve exposure.',
     detailed: 'Immediate, complete paralysis with greater than 90 to 95% degeneration is the situation in which decompression is considered. Because nothing remains to protect, translabyrinthine exposure of the whole intratemporal nerve is acceptable. Pearl: confirm that the contralateral ear hears before sacrificing the labyrinth.',
     concepts: ['fn-approaches', 'fn-management'],
+    skoto: [
+        'Trauma/Immediate complete facial nerve paralysis following temporal bone trauma warrants electroneuronography and surgical decompression',
+        'Otology/Transmastoid and middle cranial fossa facial nerve decompression relieves canalicular compression',
+        'Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis',
+    ],
 },
 
 // ════════════════ CSF LEAK ════════════════
@@ -351,6 +381,7 @@ Less common:
     brief: 'Sparing fracture with hearing: mastoidectomy plus mini middle cranial fossa craniotomy.',
     detailed: 'This protects hearing and repairs the tegmen from both sides. Pearl: do not obliterate a hearing ear.',
     concepts: ['csf-surgery'],
+    skoto: ['Trauma/Traumatic cerebrospinal fluid otorrhea and rhinorrhea are managed conservatively before considering surgical skull base repair'],
 },
 
 // ════════════════ CASES ════════════════
@@ -368,6 +399,10 @@ Less common:
     brief: 'Temporoparietal force with canal step-off and conductive loss: longitudinal, capsule-sparing.',
     detailed: 'The lateral force, canal findings, and conductive loss fit longitudinal. Facial nerve injury is less likely in this type, and incomplete weakness usually recovers. Pearl: wait for the hemotympanum to clear before judging whether ossicular repair is needed.',
     concepts: ['case-longitudinal', 'long-vs-transverse', 'hearing-loss'],
+    skoto: [
+        'Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis',
+        'Otology/Tuning fork tests utilize the 512-Hertz fork to differentiate conductive from sensorineural hearing loss via Weber and Rinne tests',
+    ],
 },
 {
     id: 'q20', type: 'mcq', section: 'Cases',
@@ -382,6 +417,10 @@ Less common:
     brief: 'Incomplete paralysis: observe.',
     detailed: 'Most patients with incomplete paralysis recover full function. Eye protection and follow-up are needed; escalate only if it progresses to complete paralysis. Pearl: document House-Brackmann grade at each visit.',
     concepts: ['case-longitudinal', 'fn-management'],
+    skoto: [
+        'Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis',
+        'Trauma/Immediate complete facial nerve paralysis following temporal bone trauma warrants electroneuronography and surgical decompression',
+    ],
 },
 {
     id: 'q21', type: 'mcq', section: 'Cases',
@@ -396,6 +435,10 @@ Less common:
     brief: 'Occipital force across the capsule: transverse, with the geniculate region the usual injury site.',
     detailed: 'Geniculate ganglion injury accounts for 66% of nerve injuries; capsule-disrupting fractures have the highest facial nerve rate (38 to 50%). Pearl: immediate complete paralysis, unlike delayed, suggests a structural injury.',
     concepts: ['case-transverse', 'otic-capsule', 'fn-site'],
+    skoto: [
+        'Trauma/Temporal bone fractures classified as otic capsule violating carry high risks of sensorineural hearing loss and facial nerve transection',
+        'Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis',
+    ],
 },
 {
     id: 'q22', type: 'mcq', section: 'Cases',
@@ -410,6 +453,11 @@ Less common:
     brief: 'Immediate, complete paralysis with more than 90 to 95% degeneration and no hearing: consider translabyrinthine decompression.',
     detailed: 'These are the deck’s criteria for considering decompression, which remains controversial. Pearl: the clear otorrhea also needs a plan (positioning, then drain, then closure of the ear if it persists), since an otic capsule-disrupting fracture carries a risk of delayed meningitis.',
     concepts: ['case-transverse', 'fn-approaches', 'fn-electrodiagnostics'],
+    skoto: [
+        'Trauma/Immediate complete facial nerve paralysis following temporal bone trauma warrants electroneuronography and surgical decompression',
+        'Otology/Electroneuronography showing greater than ninety percent degeneration within fourteen days indicates severe facial nerve axonal injury',
+        'Otology/Transmastoid and middle cranial fossa facial nerve decompression relieves canalicular compression',
+    ],
 },
 {
     id: 'q23', type: 'mcq', section: 'Cases',
@@ -438,6 +486,11 @@ Less common:
     brief: 'Delayed onset implies edema, not transection: expect recovery.',
     detailed: 'Delayed-onset paralysis recovers to House-Brackmann I or II in 82 to 100% in the deck, and the ENoG below the 90 to 95% threshold gives no indication to decompress. Pearl: serial ENoG shows whether degeneration crosses the threshold.',
     concepts: ['case-delayed-palsy', 'fn-management', 'fn-electrodiagnostics'],
+    skoto: [
+        'Otology/Temporal bone longitudinal and transverse fractures cause delayed or immediate facial paralysis',
+        'Trauma/Immediate complete facial nerve paralysis following temporal bone trauma warrants electroneuronography and surgical decompression',
+        'Otology/Electroneuronography showing greater than ninety percent degeneration within fourteen days indicates severe facial nerve axonal injury',
+    ],
 },
 ];
 

@@ -463,6 +463,9 @@ const ITEMS = [
         brief: 'Bill’s bar lies in the upper zone between the facial nerve in front and the superior vestibular nerve behind.',
         detailed: 'Within the upper compartment above the transverse crest, the vertical crest (Bill’s bar) separates the anterosuperior facial nerve from the posterosuperior superior vestibular nerve. The transverse crest separates upper nerves from lower nerves, and no bony bar separates the cochlear and inferior vestibular nerves below.',
         concepts: ['fu-crests'],
+        skoto: [
+            'Otology/The translabyrinthine approach provides direct exposure of the internal auditory canal with complete hearing sacrifice',
+        ],
     },
     {
         id: 'q23',
@@ -479,6 +482,10 @@ const ITEMS = [
         brief: 'The facial nerve sits anterosuperiorly at the fundus and exits into the labyrinthine segment.',
         detailed: 'At the fundus, the anterosuperior quadrant above the transverse crest and anterior to Bill’s bar houses the facial nerve, which continues as the labyrinthine segment. The cochlear nerve lies directly below it in the anteroinferior quadrant ("Seven-up, Coke down"), and the two vestibular nerves sit posteriorly.',
         concepts: ['fu-quadrants'],
+        skoto: [
+            'Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland',
+            'Otology/The translabyrinthine approach provides direct exposure of the internal auditory canal with complete hearing sacrifice',
+        ],
     },
     {
         id: 'q24',
@@ -633,6 +640,9 @@ const ITEMS = [
         brief: 'The meatal foramen averages 0.68 mm in diameter and is the narrowest point of the fallopian canal.',
         detailed: 'Fisch & Esslen (1972, via Kirtane Ch. 30) measured the meatal foramen—at the lateral end of the meatal segment where the arachnoid sleeve ends and a periosteal band reinforces the opening—at an average of 0.68 mm. Discrepancy: Some sources refer to the labyrinthine segment itself as the narrowest part of the canal, whereas Kirtane Ch. 30 places the narrowest point specifically at the meatal foramen at its entrance.',
         concepts: ['fu-meatal'],
+        skoto: [
+            'Otology/The labyrinthine segment is the narrowest portion of the Fallopian canal and most vulnerable to edema',
+        ],
     },
     {
         id: 'q34',
@@ -1259,6 +1269,9 @@ const ITEMS = [
         brief: 'IP-III is X-linked recessive and caused by mutations in POU3F4.',
         detailed: 'Incomplete partition type III results from POU3F4 mutations inherited in an X-linked recessive pattern (Xu 2024).',
         concepts: ['im-ip3'],
+        skoto: [
+            'Otology/Inner ear malformations are classified by Jackler and Sennaroglu based on embryonic arrest timing and cochleovestibular architecture',
+        ],
     },
     {
         id: 'q75',
@@ -1390,6 +1403,11 @@ const ITEMS = [
         brief: 'Translabyrinthine enters laterally and exposes the whole canal with hearing loss; middle fossa enters from above and reaches the fundus with hearing kept; retrosigmoid enters from behind and sees the medial two-thirds with hearing kept.',
         detailed: 'Translabyrinthine enters laterally and exposes the whole canal with hearing sacrificed; retrosigmoid enters from behind and sees the medial two-thirds with hearing kept. Complete intratemporal facial nerve exposure in a hearing ear requires combining middle fossa with a transmastoid approach, whereas in a deaf ear the translabyrinthine approach achieves full exposure alone.',
         concepts: ['ap-frame'],
+        skoto: [
+            'Otology/The middle cranial fossa approach provides hearing preservation for intracanalicular schwannomas with lateral fundus extension',
+            'Otology/The retrosigmoid suboccipital approach allows hearing preservation for small to medium vestibular schwannomas',
+            'Otology/The translabyrinthine approach provides direct exposure of the internal auditory canal with complete hearing sacrifice',
+        ],
     },
     {
         id: 'q83',
@@ -1470,6 +1488,10 @@ const ITEMS = [
         brief: 'Middle fossa dura is elevated from posterior to anterior because the geniculate ganglion lacks bony cover (is dehiscent) in ~16% of temporal bones.',
         detailed: 'Elevate the dura posterior to anterior because the geniculate is dehiscent in ~16% (HCA3 p43).',
         concepts: ['ap-mcf'],
+        skoto: [
+            'Otology/The middle cranial fossa approach provides hearing preservation for intracanalicular schwannomas with lateral fundus extension',
+            'Otology/The first genu marks the location of the geniculate ganglion and origin of the greater superficial petrosal nerve',
+        ],
     },
     {
         id: 'q88',
@@ -1630,6 +1652,9 @@ const ITEMS = [
         brief: 'The lateral third of the IAC hides behind the posterior semicircular canal and common crus, so drilling into it risks the vestibule or common crus.',
         detailed: 'From a posterior retrosigmoid trajectory, the posterior semicircular canal and common crus sit directly in the line of sight to the lateral fundus. Exposure therefore stops at the medial two-thirds in typical hearing-preservation cases, and dissection proceeds medial to lateral with CN VII found more anteriorly along the brainstem.',
         concepts: ['ap-retrosig'],
+        skoto: [
+            'Otology/The retrosigmoid suboccipital approach allows hearing preservation for small to medium vestibular schwannomas',
+        ],
     },
     {
         id: 'q98',
@@ -1694,6 +1719,9 @@ const ITEMS = [
         brief: 'With poor hearing (and tumour size > 2 cm where hearing preservation is very unlikely), the translabyrinthine approach gives the most direct CPA and whole-canal exposure.',
         detailed: 'When hearing is poor—at any tumour size, and especially above 2 cm where hearing preservation is very unlikely—there is no benefit to working around the labyrinth. The translabyrinthine corridor sacrifices hearing to expose the entire IAC and CPA directly with minimal retraction and early facial nerve identification.',
         concepts: ['ap-choose'],
+        skoto: [
+            'Otology/The translabyrinthine approach provides direct exposure of the internal auditory canal with complete hearing sacrifice',
+        ],
     },
     {
         id: 'q102',
@@ -1710,6 +1738,9 @@ const ITEMS = [
         brief: 'For a small intracanalicular tumour extending to the fundus with serviceable hearing, the middle cranial fossa approach preserves hearing and visualizes the lateral fundus.',
         detailed: 'Under House Clinic criteria, small intracanalicular tumours ≤ 2 cm with serviceable hearing and lateral fundal extension are suited to the middle cranial fossa corridor. Retrosigmoid cannot directly visualize the lateral third behind the posterior canal and common crus, and translabyrinthine sacrifices hearing.',
         concepts: ['ap-choose'],
+        skoto: [
+            'Otology/The middle cranial fossa approach provides hearing preservation for intracanalicular schwannomas with lateral fundus extension',
+        ],
     },
     {
         id: 'q103',
@@ -1726,6 +1757,9 @@ const ITEMS = [
         brief: 'A CPA-dominant tumour with serviceable hearing and no fundal extension matches the retrosigmoid approach.',
         detailed: 'When hearing is serviceable and the tumour sits mainly in the CPA without extending into the lateral fundus, the retrosigmoid approach provides wide posterior fossa exposure while sparing the labyrinth and avoiding the lateral third blind spot.',
         concepts: ['ap-choose'],
+        skoto: [
+            'Otology/The retrosigmoid suboccipital approach allows hearing preservation for small to medium vestibular schwannomas',
+        ],
     },
     {
         id: 'q104',
@@ -1861,6 +1895,9 @@ const ITEMS = [
         brief: 'Koos I is intracanalicular, II enters the CPA without brainstem contact, III touches the brainstem, and IV compresses it.',
         detailed: 'Koos grading classifies vestibular schwannoma by anatomical extent from the canal into the cerebellopontine angle and against the brainstem. Facial nerve function is graded separately with the House-Brackmann scale, and over 90% of patients are House-Brackmann Grade I at diagnosis.',
         concepts: ['cc-grades'],
+        skoto: [
+            'Otology/Koos grading system classifies vestibular schwannomas from Stage I intracanalicular to Stage IV brainstem compression',
+        ],
     },
     {
         id: 'q113',
@@ -1925,6 +1962,10 @@ const ITEMS = [
         brief: 'Gantz criteria require > 90% ENoG degeneration and no voluntary EMG motor units within 14 days of total paralysis.',
         detailed: 'Bell’s palsy accounts for ~51% of facial nerve disorders, and 85% recover spontaneously. For total paralysis, Gantz et al. (1999) defined decompression criteria as > 90% degeneration on ENoG plus no voluntary EMG motor units within 14 days of onset. Caveat: Gantz’s controls were self-selected rather than randomized.',
         concepts: ['cc-bell'],
+        skoto: [
+            'Otology/Electroneuronography showing greater than ninety percent degeneration within fourteen days indicates severe facial nerve axonal injury',
+            'Otology/Acute Bell\'s palsy presents with unilateral lower motor neuron facial paralysis treated with early oral steroids',
+        ],
     },
     {
         id: 'q117',
@@ -1957,6 +1998,9 @@ const ITEMS = [
         brief: 'Bell’s palsy causes ischaemic necrosis of an edematous nerve with greatest entrapment at the meatal foramen; decompression that omits the meatal foramen misses the site of entrapment.',
         detailed: 'Per Kirtane ch. 30 and Gantz 1999, the meatal foramen is the site of greatest entrapment in Bell’s palsy. Middle fossa decompression exposes the meatal foramen, labyrinthine segment, geniculate ganglion, and tympanic segment; decompression that does not include the meatal foramen misses the lesion.',
         concepts: ['cc-bell'],
+        skoto: [
+            'Otology/The labyrinthine segment is the narrowest portion of the Fallopian canal and most vulnerable to edema',
+        ],
     },
     {
         id: 'q119',
@@ -1973,6 +2017,9 @@ const ITEMS = [
         brief: 'ENoG requires at least 3 days after onset for Wallerian degeneration.',
         detailed: 'Per Kirtane ch. 30, ENoG needs at least 3 days after onset. The Gantz criteria add no voluntary EMG motor units within 14 days of total paralysis.',
         concepts: ['cc-bell'],
+        skoto: [
+            'Otology/Electroneuronography showing greater than ninety percent degeneration within fourteen days indicates severe facial nerve axonal injury',
+        ],
     },
     {
         id: 'q120',
@@ -2005,6 +2052,9 @@ const ITEMS = [
         brief: 'The > 90% ENoG degeneration within 2 weeks criterion is extrapolated from Bell’s palsy to traumatic facial paralysis.',
         detailed: 'Per Kirtane ch. 30, the same > 90% degeneration on ENoG within 2 weeks criterion used in Bell’s palsy is extrapolated to traumatic facial nerve paralysis.',
         concepts: ['cc-trauma'],
+        skoto: [
+            'Trauma/Immediate complete facial nerve paralysis following temporal bone trauma warrants electroneuronography and surgical decompression',
+        ],
     },
     {
         id: 'q122',
@@ -2159,6 +2209,9 @@ const ITEMS = [
         brief: 'The middle cranial fossa approach reaches the lateral fundus while preserving hearing; from above, CN VII sits anteriorly and on top.',
         detailed: 'Hearing is AAO-HNS Class A (≤ 30 dB, ≥ 70%). Retrosigmoid cannot see the lateral third (behind the posterior canal and common crus) and leaves about 7% residual tumour at the fundus. The middle cranial fossa corridor reaches the fundus from above with hearing preserved, and CN VII lies anteriorly on top. Fundal extension lowers the odds of serviceable hearing whatever the approach.',
         concepts: ['case-mcf'],
+        skoto: [
+            'Otology/The middle cranial fossa approach provides hearing preservation for intracanalicular schwannomas with lateral fundus extension',
+        ],
     },
     {
         id: 'q132',
@@ -2207,6 +2260,11 @@ const ITEMS = [
         brief: 'Middle cranial fossa decompression—including the meatal foramen, labyrinthine segment, geniculate ganglion, and tympanic segment—is indicated within 14 days when ENoG shows > 90% degeneration and EMG is silent.',
         detailed: 'Within 14 days of total paralysis (and ≥ 3 days after onset for Wallerian degeneration), > 90% ENoG degeneration with absent voluntary EMG potentials meets the Gantz criteria for decompression (91% HB I–II vs 58% poor outcomes in controls who declined). The meatal foramen is the narrowest point of the facial canal (0.68 mm, with the nerve filling 83% of the canal) and the primary site of entrapment; because it lies medial to the geniculate ganglion, a transmastoid approach cannot reach it. Waiting to 4 weeks misses the 2-week window.',
         concepts: ['case-bell'],
+        skoto: [
+            'Otology/Electroneuronography showing greater than ninety percent degeneration within fourteen days indicates severe facial nerve axonal injury',
+            'Otology/Transmastoid and middle cranial fossa facial nerve decompression relieves canalicular compression',
+            'Otology/The labyrinthine segment is the narrowest portion of the Fallopian canal and most vulnerable to edema',
+        ],
     },
     {
         id: 'q135',
@@ -2223,6 +2281,9 @@ const ITEMS = [
         brief: 'Incomplete partition type III (POU3F4, X-linked recessive) shows a bulbous IAC fundus and an absent bony modiolus on CT, risking a CSF gusher at stapes surgery.',
         detailed: 'In IP-III (caused by POU3F4 mutations), the bony modiolus is absent while interscalar septa are preserved, and the bulbous IAC fundus opens directly into the cochlea. Because of this open communication, stapes surgery risks a CSF gusher, and cochlear implantation is surgically more complex with postoperative imaging needed to confirm electrode position.',
         concepts: ['case-ip3'],
+        skoto: [
+            'Otology/Inner ear malformations are classified by Jackler and Sennaroglu based on embryonic arrest timing and cochleovestibular architecture',
+        ],
     },
     {
         id: 'q136',

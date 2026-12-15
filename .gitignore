@@ -18,7 +18,7 @@ Desktop.ini
 *.sublime-workspace
 
 # Dependency Directories
-node_modules/
+node_modules
 bower_components/
 
 # Build Outputs

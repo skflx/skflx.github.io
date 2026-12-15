@@ -182,6 +182,7 @@ Pearl: 1a(−) means good evidence of no effect, not an absence of evidence.`,
 Application: the swelling is over the frontal bone, so it is osseous, not orbital. Intracranial extension can coexist, which is why imaging with contrast is part of the work-up.
 Pearl: forehead swelling plus frontal sinusitis is Pott's puffy tumor until imaging says otherwise.`,
     concepts: ['ars-complications'],
+    skoto: ['Sinus/Pott\'s puffy tumor represents subperiosteal abscess and frontal bone osteomyelitis from sinusitis'],
   },
   {
     id: 'q8', type: 'mcq', section: 'I. Acute Rhinosinusitis & Complications',
@@ -198,6 +199,7 @@ Pearl: forehead swelling plus frontal sinusitis is Pott's puffy tumor until imag
 Application: stage 2 is orbital cellulitis without a drainable collection; stage 1 has lid swelling without proptosis and with full eye movements. Contrast CT separates cellulitis from abscess.
 Pearl: proptosis and painful, limited eye movement are the jump from stage 1 to stage 2.`,
     concepts: ['chandler'],
+    skoto: ['Sinus/Orbital complications of acute sinusitis staged by the Chandler classification dictate medical versus surgical drainage'],
   },
   {
     id: 'q9', type: 'recall', section: 'I. Acute Rhinosinusitis & Complications',
@@ -210,6 +212,7 @@ Pearl: proptosis and painful, limited eye movement are the jump from stage 1 to 
     detailed: `Application: spread begins at the medial lid. A maxillary source gives lower-lid swelling first; a frontal source gives the upper lid. Post-septal disease can progress within 24–48 hours, so it gets IV antibiotics and contrast CT (MRI if intracranial spread is suspected).
 Pearl: the staircase is a teaching device, not a natural history. Always check vision and color vision.`,
     concepts: ['chandler'],
+    skoto: ['Sinus/Orbital complications of acute sinusitis staged by the Chandler classification dictate medical versus surgical drainage'],
   },
   {
     id: 'q10', type: 'mcq', section: 'I. Acute Rhinosinusitis & Complications',
@@ -226,6 +229,7 @@ Pearl: the staircase is a teaching device, not a natural history. Always check v
 Application: EPOS surgical indications are (1) a subperiosteal or intraorbital abscess on CT or MRI (small abscesses are a possible exception), (2) reduced acuity or color vision, an afferent pupillary defect, or inability to assess vision, and (3) progression or no improvement in orbital signs despite IV antibiotics. Waiting 48–72 hours with this finding risks permanent loss.
 Pearl: inability to assess vision (a young or sedated child) is itself an indication to operate.`,
     concepts: ['orbital-management'],
+    skoto: ['Sinus/Orbital complications of acute sinusitis staged by the Chandler classification dictate medical versus surgical drainage'],
   },
   {
     id: 'q11', type: 'recall', section: 'I. Acute Rhinosinusitis & Complications',
@@ -334,6 +338,7 @@ Application: type 2 pattern: main complaint is smell loss or blockage; asthma, N
 Caveat: the type 2 predominance is described in Western CRSwNP cohorts and may not hold elsewhere.
 Pearl: match the escalation to the endotype.`,
     concepts: ['endotype'],
+    skoto: ['Sinus/Type 2 CRS exhibits eosinophilic inflammation responsive to targeted biologics'],
   },
   {
     id: 'q18', type: 'mcq', section: 'II. CRS: Classification & Workup',
@@ -350,6 +355,7 @@ Pearl: match the escalation to the endotype.`,
 Application: the 25% figure is the nasal cytology criterion for NARES, a different test on a different specimen. The 100 per field figure is a severity stratum, not the cutoff.
 Pearl: tissue eosinophils above 10 per field also predict higher recurrence after surgery.`,
     concepts: ['histology'],
+    skoto: ['Sinus/Biologic therapeutics in chronic rhinosinusitis target IgE, IL-4, IL-5, and IL-13 inflammatory pathways'],
   },
   {
     id: 'q19', type: 'mcq', section: 'II. CRS: Classification & Workup',
@@ -382,6 +388,7 @@ Pearl: 12 per side, 24 total; 2 or less out, 5 or more in.`,
 Application: 3 forgets that an obstructed ostiomeatal complex is 2 not 1; 4 drops the ostiomeatal complex or the partial ethmoid; 6 scores the partial ethmoid as total.
 Pearl: add the sinuses, then add 0 or 2 for the ostiomeatal complex.`,
     concepts: ['lund-mackay'],
+    skoto: ['Sinus/The Lund-Mackay CT scoring system quantifies sinonasal opacification and ostiomeatal occlusion'],
   },
   {
     id: 'q21', type: 'mcq', section: 'II. CRS: Classification & Workup',
@@ -398,6 +405,7 @@ Pearl: add the sinuses, then add 0 or 2 for the ostiomeatal complex.`,
 Application: PCD is mostly autosomal recessive, with situs inversus in about half (Kartagener), infertility, and CRSwNP in 15–30%. Confirm with ciliary electron microscopy (which can be normal) and genetics. The usual organisms are H. influenzae, S. pneumoniae and P. aeruginosa; prolonged macrolides and ESS if medical therapy fails.
 Pearl: low nasal NO plus neonatal respiratory distress, situs inversus or a wet cough in a child with CRS points to PCD.`,
     concepts: ['systemic-workup', 'cf-pcd'],
+    skoto: ['Sinus/Nitric oxide produced in the paranasal sinuses provides host defense and ciliary stimulation'],
   },
   {
     id: 'q22', type: 'mcq', section: 'II. CRS: Classification & Workup',
@@ -428,6 +436,12 @@ Pearl: unilateral means imaging and tissue before medication.`,
     detailed: `Application: test for the vaccine response to both a protein antigen (T-dependent) and a polysaccharide antigen (T-independent), because specific antibody deficiency can spare protein responses.
 Pearl: red flags for secondary diffuse CRS are bleeding, crusting, severe pain, tissue loss and other organ involvement; these warrant serology, biopsy, CT and specialist referral.`,
     concepts: ['systemic-workup'],
+    skoto: [
+      'Sinus/Granulomatosis with polyangiitis presents with necrotizing sinonasal granulomas and saddle nose',
+      'Sinus/Eosinophilic granulomatosis with polyangiitis causes asthma, peripheral eosinophilia, and necrotizing vasculitis',
+      'Sinus/Sarcoidosis of the upper respiratory tract causes non-caseating granulomas and mucosal cobblestoning',
+      'Sinus/Nitric oxide produced in the paranasal sinuses provides host defense and ciliary stimulation',
+    ],
   },
   {
     id: 'q24', type: 'mcq', section: 'II. CRS: Classification & Workup',
@@ -508,6 +522,7 @@ Pearl: a smell response to oral steroids predicts the smell result of surgery.`,
 Application: EPOS also recommends against probiotics, proton pump inhibitors, traditional Chinese medicine or acupuncture, and verapamil (1b(−)). Montelukast is not recommended unless an intranasal steroid is not tolerated, and should not be added to one; antihistamines have insufficient evidence for CRS (treat comorbid allergic rhinitis); decongestants only as a temporary add-on when the nose is fully blocked.
 Pearl: the "(−)" means good evidence of no benefit.`,
     concepts: ['crs-against'],
+    skoto: ['Sinus/Type 2 CRS exhibits eosinophilic inflammation responsive to targeted biologics'],
   },
   {
     id: 'q29', type: 'mcq', section: 'III. Medical Therapy',
@@ -647,6 +662,7 @@ Pearl: symptom burden predicts benefit; endotype predicts relapse.`,
 Application: add antral irrigation in asthmatic children with high CT scores. FESS is for older children or after failed adenoidectomy, with major complications about 0.6% and minor about 2%. There is no good evidence for oral or intravenous antibiotics or prolonged macrolides. First-line care is saline irrigation and an intranasal steroid (supported by safety and adult data). CRS in a child can signal cystic fibrosis, PCD or primary immunodeficiency, so consider those before surgery.
 Pearl: in a child, look for the cause behind the CRS.`,
     concepts: ['peds-crs'],
+    skoto: ['Sinus/Pediatric endoscopic sinus surgery employs a stepwise escalation algorithm following adenoidectomy and preserves midfacial growth centers through conservative mucosal sparing dissection'],
   },
   {
     id: 'q38', type: 'recall', section: 'V. Fungal & Secondary CRS',
@@ -690,6 +706,7 @@ Pearl: minors support the diagnosis; majors define it.`,
 Application: systemic antifungal therapy and radical debridement belong to invasive disease. Antifungals in CRS in general are recommended against (item q28); in AFRS oral antifungals may reduce recurrence but not symptoms.
 Pearl: the host decides: hypersensitivity gives AFRS, an immunocompetent host a fungal ball, and immunosuppression invasive disease.`,
     concepts: ['afrs'],
+    skoto: ['Sinus/Allergic fungal rhinosinusitis presents with eosinophilic mucin and Charcot-Leyden crystals'],
   },
   {
     id: 'q41', type: 'mcq', section: 'V. Fungal & Secondary CRS',
@@ -706,6 +723,11 @@ Pearl: the host decides: hypersensitivity gives AFRS, an immunocompetent host a 
 Application: fungal ball is treated by removal through an adequate antrostomy (persistent mucostasis in up to 18%). Invasive disease occurs almost always with immunocompromise.
 Pearl: allergic, colonizing, invasive: three states, three treatments.`,
     concepts: ['fungal-spectrum'],
+    skoto: [
+      'Sinus/Allergic fungal rhinosinusitis presents with eosinophilic mucin and Charcot-Leyden crystals',
+      'Sinus/Chronic non-invasive fungal ball presents with dense maxillary mycetoma without tissue invasion',
+      'Sinus/Acute invasive fungal rhinosinusitis requires emergent surgical debridement and systemic amphotericin B',
+    ],
   },
   {
     id: 'q42', type: 'mcq', section: 'V. Fungal & Secondary CRS',
@@ -735,6 +757,7 @@ Pearl: in the immunocompromised, a non-enhancing mucosa is dead tissue until pro
     detailed: `Application: the three principles run together and fast; delay costs tissue.
 Pearl: tissue invasion by hyphae is the defining feature.`,
     concepts: ['invasive-fungal'],
+    skoto: ['Sinus/Acute invasive fungal rhinosinusitis requires emergent surgical debridement and systemic amphotericin B'],
   },
   {
     id: 'q44', type: 'mcq', section: 'V. Fungal & Secondary CRS',
@@ -762,6 +785,10 @@ Pearl: a child with polyps has cystic fibrosis until the sweat test says no.`,
     detailed: `Application: the usual PCD organisms are H. influenzae, S. pneumoniae and P. aeruginosa. Nasal NO is the one sharp use of nasal NO (item q21).
 Pearl: sweat chloride for CF, nasal NO for PCD.`,
     concepts: ['cf-pcd'],
+    skoto: [
+      'Sinus/Non-Type 2 CRS features neutrophilic inflammation associated with cystic fibrosis and ciliopathies',
+      'Sinus/Nitric oxide produced in the paranasal sinuses provides host defense and ciliary stimulation',
+    ],
   },
   {
     id: 'q46', type: 'mcq', section: 'V. Fungal & Secondary CRS',
@@ -810,6 +837,7 @@ Pearl: ask about cocaine before inducing immunosuppression.`,
 Application: patients feel systemically ill. Treatment is systemic: prednisolone with cyclophosphamide, azathioprine, mycophenolate or methotrexate. Suspect it in severe polyps not responding to usual care.
 Pearl: very high eosinophils plus a new organ symptom is EGPA until proven otherwise.`,
     concepts: ['vasculitis'],
+    skoto: ['Sinus/Eosinophilic granulomatosis with polyangiitis causes asthma, peripheral eosinophilia, and necrotizing vasculitis'],
   },
   {
     id: 'q49', type: 'mcq', section: 'V. Fungal & Secondary CRS',
@@ -826,6 +854,7 @@ Pearl: very high eosinophils plus a new organ symptom is EGPA until proven other
 Application: the NEJM algorithm sends unilateral polyps, visual change and blood-stained discharge to urgent referral. A boggy, cobblestoned inferior turbinate of allergic rhinitis can be mistaken for a polyp; decongest and scope.
 Pearl: unilateral plus blood means image first, then tissue.`,
     concepts: ['unilateral-disease'],
+    skoto: ['Pediatrics/Congenital midline nasal masses must be imaged before any biopsy to exclude intracranial connection'],
   },
   {
     id: 'q50', type: 'recall', section: 'VI. Biologics in CRSwNP',
@@ -841,6 +870,7 @@ Pearl: unilateral plus blood means image first, then tissue.`,
     detailed: `Caveat: EPOS 2020 predates the approvals of omalizumab and mepolizumab for CRSwNP (anti-IgE was rated insufficient), and EPOS could not say whether to re-operate on a patient on a biologic before calling it a failure. An EPOS/EUFOREA update was published in 2023, so check it before applying these thresholds to a payer request.
 Pearl: three of five, after surgery.`,
     concepts: ['biologic-criteria'],
+    skoto: ['Sinus/Biologic therapeutics in chronic rhinosinusitis target IgE, IL-4, IL-5, and IL-13 inflammatory pathways'],
   },
   {
     id: 'q51', type: 'mcq', section: 'VI. Biologics in CRSwNP',
@@ -857,6 +887,7 @@ Pearl: three of five, after surgery.`,
 Application: one prednisone course does not meet the steroid criterion (at least 2 courses a year, more than 3 months of low dose, or contraindicated). Repeat surgery is not a prerequisite; the prerequisite is prior ESS (or being unfit for surgery).
 Pearl: count them, do not weigh them.`,
     concepts: ['biologic-criteria'],
+    skoto: ['Sinus/Biologic therapeutics in chronic rhinosinusitis target IgE, IL-4, IL-5, and IL-13 inflammatory pathways'],
   },
   {
     id: 'q52', type: 'mcq', section: 'VI. Biologics in CRSwNP',
@@ -905,6 +936,7 @@ Pearl: a poor responder is not a non-responder.`,
 Application: proptosis and painful movement exclude preseptal disease; the drainable collection excludes cellulitis alone; absence of intraconal extension excludes stage 4.
 Pearl: contrast CT is what separates stage 2 from stage 3.`,
     concepts: ['case-orbital', 'chandler'],
+    skoto: ['Sinus/Orbital complications of acute sinusitis staged by the Chandler classification dictate medical versus surgical drainage'],
   },
   {
     id: 'q55', type: 'mcq', section: 'Synthesis Cases',
@@ -921,6 +953,7 @@ Pearl: contrast CT is what separates stage 2 from stage 3.`,
 Application: a 12-mm collection is not small, so the exception does not apply, and waiting for vision to fall waits for the harm. MRI is for suspected intracranial spread, which is not suggested here. Oral antibiotics at home are for resolving, afebrile disease.
 Pearl: drain the abscess; do not wait for the optic nerve to tell you.`,
     concepts: ['case-orbital', 'orbital-management'],
+    skoto: ['Sinus/Orbital complications of acute sinusitis staged by the Chandler classification dictate medical versus surgical drainage'],
   },
   {
     id: 'q56', type: 'mcq', section: 'Synthesis Cases',
@@ -953,6 +986,7 @@ Pearl: step down on clinical response, not on repeat CT.`,
 Application: EPOS requires prior surgery, not repeat surgery, and a further steroid trial is not a criterion. Check the EPOS/EUFOREA 2023 update before a payer request.
 Pearl: three of five suffice; he has five.`,
     concepts: ['case-biologic', 'biologic-criteria'],
+    skoto: ['Sinus/Biologic therapeutics in chronic rhinosinusitis target IgE, IL-4, IL-5, and IL-13 inflammatory pathways'],
   },
   {
     id: 'q58', type: 'mcq', section: 'Synthesis Cases',
@@ -985,6 +1019,7 @@ Pearl: grade at 16 weeks and again at 1 year.`,
 Application: evaluate with ANCA (positive in a subset), an organ screen and specialist input. Cystic fibrosis is a childhood diagnosis, and AFRS does not cause a neuropathy.
 Pearl: a systemic symptom in a "polyp patient" reopens the diagnosis.`,
     concepts: ['case-biologic', 'vasculitis'],
+    skoto: ['Sinus/Eosinophilic granulomatosis with polyangiitis causes asthma, peripheral eosinophilia, and necrotizing vasculitis'],
   },
   {
     id: 'q60', type: 'mcq', section: 'Synthesis Cases',

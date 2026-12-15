@@ -131,6 +131,7 @@ const ITEMS = [
     brief: 'AEA 24 mm, PEA 36 mm, optic nerve 42 mm: 24, then +12, then +6.',
     detailed: 'The mnemonic is 24, +12, +6. These distances set how far you can safely dissect along the medial wall; the posterior ethmoidal artery and optic nerve are only 6 mm apart. Pearl: stay anterior to the PEA when working on the medial wall without a navigation system, and respect the 6 mm that remains.',
     concepts: ['foramina-distances'],
+    skoto: ['Sinus/The 24-12-6 rule governs anterior and posterior ethmoidal artery surgical localization'],
 },
 {
     id: 'q3', type: 'mcq', section: 'Orbital Anatomy & Examination',
@@ -215,6 +216,7 @@ Lower: skin, orbicularis oculi, septum, retractors, conjunctiva`,
     brief: 'Increased orbital volume produces enophthalmos.',
     detailed: 'Discrepancy: the Overview says enophthalmos "(not hypoglobus)", but the Baker and Pandrangi decks list hypoglobus among the early findings and indications for urgent and non-urgent repair, and clinically a large floor defect can cause both. Treat the Overview’s parenthesis as a simplification. Pearl: look at the soft-tissue windows of the CT for muscle position as well as bone.',
     concepts: ['enophthalmos'],
+    skoto: ['FPRS/Orbital floor blowout fractures with muscle entrapment or significant enophthalmos mandate reconstruction'],
 },
 {
     id: 'q8', type: 'recall', section: 'Orbital Fractures',
@@ -242,6 +244,10 @@ Lower: skin, orbicularis oculi, septum, retractors, conjunctiva`,
     brief: 'Oculocardiac reflex with entrapment: bradycardia, heart block, nausea or vomiting, syncope; nonresolving means emergent repair.',
     detailed: 'Traction on the extraocular muscle causes a trigeminal-to-vagal reflex. It is most characteristic of children with trapdoor fractures. Pearl: unexplained nausea and vomiting after periorbital trauma in a child should prompt an orbital CT, even if the globe looks normal.',
     concepts: ['entrapment', 'orbital-emergencies'],
+    skoto: [
+        'FPRS/Pediatric white-eyed blowout fractures cause muscle entrapment requiring emergent surgical release',
+        'FPRS/Orbital floor blowout fractures with muscle entrapment or significant enophthalmos mandate reconstruction',
+    ],
 },
 {
     id: 'q10', type: 'mcq', section: 'Orbital Fractures',
@@ -271,6 +277,7 @@ Lower: skin, orbicularis oculi, septum, retractors, conjunctiva`,
     brief: 'Each 1 mL of added orbital volume gives roughly 0.8 to 1.0 mm of enophthalmos.',
     detailed: 'Three milliliters at 0.8 to 1.0 mm per mL predicts about 2.4 to 3 mm, so it crosses the early enophthalmos > 2 mm indication. Caveat: the per-mL value is an empiric average; Kolk et al. (J Oral Maxillofac Surg 2007, doi 10.1016/j.joms.2006.06.269) measured 0.93 mm per cm³ in 36 postoperative enophthalmic orbits, a selected group with failed or incomplete reconstruction, so the slope may not transfer to the acute injury, and it varies with where the volume is added (the posteromedial bulge counts more). Edema masks enophthalmos early. Pearl: volume increase is what you correct with the implant, not the bone defect size alone.',
     concepts: ['enophthalmos', 'surgical-indications'],
+    skoto: ['FPRS/Orbital floor blowout fractures with muscle entrapment or significant enophthalmos mandate reconstruction'],
 },
 
 // ════════════════ TIMING, APPROACHES & REPAIR ════════════════
@@ -310,6 +317,10 @@ Non-urgent:
     brief: 'An acute compartment syndrome of the orbit is a clinical diagnosis and an emergency.',
     detailed: 'Added: the decks list acute space-occupying lesions (retrobulbar hematoma, emphysema) and increased IOP as emergent indications but do not describe the procedure. The treatment for an acute orbital compartment syndrome is decompression: lateral canthotomy and inferior cantholysis. Pearl: do not delay for imaging when vision is declining.',
     concepts: ['orbital-emergencies'],
+    skoto: [
+        'FPRS/Acute retrobulbar hematoma in facial trauma requires immediate bedside lateral canthotomy',
+        'Sinus/Retrobulbar hematoma requires emergent bedside lateral canthotomy and cantholysis',
+    ],
 },
 {
     id: 'q13', type: 'mcq', section: 'Timing, Approaches & Repair',
@@ -353,6 +364,10 @@ Treatment:
     brief: 'A tense, painful proptotic orbit with falling vision is an orbital compartment syndrome: decompress at the bedside first.',
     detailed: 'Bleeding into the closed orbit raises pressure above the perfusion pressure of the optic nerve and retina, and vision can be lost irreversibly if it is not relieved promptly. Pearl: cantholysis is complete only when the lower lid falls free from the orbital rim; recheck vision and pressure afterwards. Caveat: the 40 mmHg threshold is from the AO text alone; the diagnosis is clinical, so do not wait for a measurement when vision is falling.',
     concepts: ['retrobulbar-hematoma', 'orbital-emergencies'],
+    skoto: [
+        'FPRS/Acute retrobulbar hematoma in facial trauma requires immediate bedside lateral canthotomy',
+        'Sinus/Retrobulbar hematoma requires emergent bedside lateral canthotomy and cantholysis',
+    ],
 },
 {
     id: 'q34', type: 'mcq', section: 'Timing, Approaches & Repair',
@@ -367,6 +382,7 @@ Treatment:
     brief: 'A trapped muscle is ischemic: release within 24 hours to limit permanent restrictive diplopia.',
     detailed: 'Elastic pediatric bone springs open and snaps shut on the herniated muscle and periorbita, so the eye is white and quiet but the upgaze is lost, with nausea, vomiting, and possible bradycardia from the oculocardiac reflex. Gerbino et al. (J Oral Maxillofac Surg 2010, doi 10.1016/j.joms.2009.12.037) found residual diplopia in 1 of 12 repaired within 24 hours, 3 of 8 at 24 to 96 hours, and 4 of 4 after 96 hours. Caveat: this is a 24-patient retrospective series without a comparison group, and later presentation may also mark more severe entrapment, so the dose-response is suggestive, not causal. Discrepancy: q11 follows the Pandrangi deck and classes white-eyed entrapment as urgent; the AO text and this series call it an emergency within 24 hours. Treat any nonresolving oculocardiac reflex as emergent in either scheme.',
     concepts: ['trapdoor', 'timing', 'entrapment'],
+    skoto: ['FPRS/Pediatric white-eyed blowout fractures cause muscle entrapment requiring emergent surgical release'],
 },
 
 // ════════════════ NASO-ORBITO-ETHMOID FRACTURES ════════════════
@@ -412,6 +428,10 @@ Treatment:
     brief: 'Pinch (bimanual) test: intranasal instrument at the tendon insertion while palpating the canthus; free motion means a free bone fragment or avulsed tendon.',
     detailed: 'The deck names the "pinch test" and "hemostat at MCT intranasally." Added: with the tendon attached to a bone fragment, the canthus moves with the fragment; in avulsion, traction moves the lid without bone. Pearl: examination under anesthesia is more reliable than in the awake, swollen patient.',
     concepts: ['telecanthus'],
+    skoto: [
+        'FPRS/Naso-orbito-ethmoid NOE fractures staged by Markowitz and Manson require medial canthal tendon fixation',
+        'Trauma/Type III nasoorbitoethmoidal fractures require transnasal canthopexy directed posterior and superior to the lacrimal crest',
+    ],
 },
 {
     id: 'q18', type: 'recall', section: 'Naso-Orbito-Ethmoid Fractures',
@@ -424,6 +444,10 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'The type depends on the medial canthal tendon: attached to one large piece (I), to a fragment (II), or avulsed (III).',
     detailed: 'Type I often involves the nasal bone and frontal sinus and carries a CSF leak risk. Pearl: because the plan depends on what the tendon is attached to, the exam and intraoperative findings can change the type you assigned from CT.',
     concepts: ['noe-types'],
+    skoto: [
+        'FPRS/Naso-orbito-ethmoid NOE fractures staged by Markowitz and Manson require medial canthal tendon fixation',
+        'Trauma/Type III nasoorbitoethmoidal fractures require transnasal canthopexy directed posterior and superior to the lacrimal crest',
+    ],
 },
 {
     id: 'q19', type: 'mcq', section: 'Naso-Orbito-Ethmoid Fractures',
@@ -438,6 +462,7 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'Type I: miniplates; type II: transnasal wiring of the fragment with plating; type III: identify the tendon and suspend it transnasally.',
     detailed: 'The 2017 deck gives the supporting adjuncts: plating for poor support of the nasal dorsum, bone graft if comminuted, and wiring for telecanthus. The hole is drilled posterior and superior to the lacrimal fossa so the vector pulls the canthus back and up. Pearl: overcorrect slightly, because the canthus drifts laterally.',
     concepts: ['noe-repair'],
+    skoto: ['Trauma/Type III nasoorbitoethmoidal fractures require transnasal canthopexy directed posterior and superior to the lacrimal crest'],
 },
 {
     id: 'q20', type: 'mcq', section: 'Naso-Orbito-Ethmoid Fractures',
@@ -467,6 +492,7 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'Pull the tendon posteriorly and superiorly, behind the posterior lacrimal crest, to restore the natural canthal angle.',
     detailed: 'The medial canthal tendon normally wraps around the lacrimal sac fossa and keeps the lid against the globe, so the restoring vector is back and up. A wire passed through the contralateral nasal bone or an equivalent anchor, set under tension, pulls the tendons toward each other, which is why overcorrection is deliberate (see q19). Caveat: the AO text lists lateral eyelid laxity and epiphora from lacrimal pump failure as consequences of an anterior vector; the rounded canthus and telecanthus are well supported, the laxity and pump failure are single-source. It also gives a target intercanthal distance of 30 to 32 mm and equates the normal with the palpebral fissure width; the module’s 30 to 35 mm (q16) is keyed.',
     concepts: ['canthopexy', 'noe-repair', 'telecanthus'],
+    skoto: ['Trauma/Type III nasoorbitoethmoidal fractures require transnasal canthopexy directed posterior and superior to the lacrimal crest'],
 },
 
 // ════════════════ APEX & FISSURE SYNDROMES ════════════════
@@ -482,6 +508,10 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'Orbital apex syndrome is the superior orbital fissure syndrome plus the optic nerve.',
     detailed: 'Visual loss distinguishes it from the fissure syndrome. Causes include trauma, neoplasm, infection (mucormycosis, aspergillosis), and inflammation. Pearl: visual loss plus ophthalmoplegia after trauma is an apex or traumatic optic neuropathy until proven otherwise.',
     concepts: ['apex-syndrome'],
+    skoto: [
+        'FPRS/Orbital apex syndrome and superior orbital fissure syndrome manifest with ophthalmoplegia and vision loss',
+        'Otology/Cranial nerve polyneuropathies of the skull base are localized by specific anatomical foramen involvement',
+    ],
 },
 {
     id: 'q22', type: 'mcq', section: 'Apex & Fissure Syndromes',
@@ -496,6 +526,7 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'Rochon-Duvigneaud = superior orbital fissure syndrome; vision is spared.',
     detailed: 'The deck equates the two names. The structures passing through the fissure are III, IV, V1, and VI (plus the ophthalmic veins), so the optic canal, which carries CN II, is the discriminator. Pearl: this is why a fracture at the lateral wall near the greater wing can produce ophthalmoplegia and forehead numbness with normal vision.',
     concepts: ['sof-syndrome'],
+    skoto: ['Otology/Cranial nerve polyneuropathies of the skull base are localized by specific anatomical foramen involvement'],
 },
 {
     id: 'q23', type: 'mcq', section: 'Apex & Fissure Syndromes',
@@ -510,6 +541,7 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'Cavernous sinus syndrome: the apex pattern without CN II but with V2 and sympathetic involvement.',
     detailed: 'The Baker deck frames it as orbital apex syndrome without CN II but with sympathetic fibers and the maxillary division of V. V2 runs in the lateral wall of the cavernous sinus but not through the superior orbital fissure. Pearl: V2 numbness is the clinical clue that the lesion has left the orbit.',
     concepts: ['cavernous-sinus'],
+    skoto: ['Otology/Cranial nerve polyneuropathies of the skull base are localized by specific anatomical foramen involvement'],
 },
 {
     id: 'q24', type: 'recall', section: 'Apex & Fissure Syndromes',
@@ -540,6 +572,10 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'White-eyed blowout with entrapment and oculocardiac reflex: emergent.',
     detailed: 'Minimal soft-tissue trauma with muscle entrapment in a child is classically deceptive. Bradycardia, vomiting, and syncope are the oculocardiac reflex; a nonresolving reflex is an emergent indication. Pearl: do not attribute the vomiting to a concussion until the orbit is excluded.',
     concepts: ['case-blowout', 'entrapment', 'timing'],
+    skoto: [
+        'FPRS/Pediatric white-eyed blowout fractures cause muscle entrapment requiring emergent surgical release',
+        'FPRS/Orbital floor blowout fractures with muscle entrapment or significant enophthalmos mandate reconstruction',
+    ],
 },
 {
     id: 'q26', type: 'mcq', section: 'Cases',
@@ -582,6 +618,10 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'Detached tendon on comminuted bone: type III, canthopexy by transnasal suspension.',
     detailed: 'The coronal approach gives wide exposure. Type II and III are hard to tell apart on CT, which is why the intraoperative finding decides. Plate or graft the dorsum if support is poor; manage the CSF leak with the neurosurgical team. Pearl: the wire must pass posterior and superior to the lacrimal fossa to restore the vector.',
     concepts: ['case-noe', 'noe-types', 'noe-repair'],
+    skoto: [
+        'Trauma/Type III nasoorbitoethmoidal fractures require transnasal canthopexy directed posterior and superior to the lacrimal crest',
+        'FPRS/Naso-orbito-ethmoid NOE fractures staged by Markowitz and Manson require medial canthal tendon fixation',
+    ],
 },
 {
     id: 'q29', type: 'mcq', section: 'Cases',
@@ -596,6 +636,7 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'Visual loss plus ophthalmoplegia and V1 numbness is apex syndrome; vision loss makes it emergent.',
     detailed: 'CN II, III, IV, VI, and V1 are involved. The Baker deck lists visual loss from direct or indirect optic nerve trauma among the emergent indications. Pearl: a normal CT does not exclude traumatic optic neuropathy; document the afferent defect before any treatment.',
     concepts: ['case-apex', 'apex-syndrome', 'orbital-emergencies'],
+    skoto: ['FPRS/Orbital apex syndrome and superior orbital fissure syndrome manifest with ophthalmoplegia and vision loss'],
 },
 {
     id: 'q30', type: 'mcq', section: 'Cases',
@@ -610,6 +651,10 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'Same nerves minus the optic nerve: superior orbital fissure syndrome.',
     detailed: 'Cavernous sinus involvement would add V2 numbness or sympathetic signs. Tolosa-Hunt needs a painful granulomatous process and exclusion of trauma. Pearl: the optic nerve status separates apex from fissure syndromes at the bedside.',
     concepts: ['case-apex', 'sof-syndrome'],
+    skoto: [
+        'Otology/Cranial nerve polyneuropathies of the skull base are localized by specific anatomical foramen involvement',
+        'FPRS/Orbital apex syndrome and superior orbital fissure syndrome manifest with ophthalmoplegia and vision loss',
+    ],
 },
 {
     id: 'q36', type: 'mcq', section: 'Cases',
@@ -624,6 +669,7 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'A large posteromedial defect with early enophthalmos above 2 mm predicts more, and the volume must be restored.',
     detailed: 'Three millimeters at 0.8 to 1.0 mm per mL implies roughly 3 to 3.75 mL of added volume (q32). A defect over 50% of the floor or 2 cm², persistent diplopia in down-gaze, and enophthalmos above 2 mm each independently support repair (q8). Forced duction that moves freely argues against entrapment, so this is non-urgent repair rather than a release. Pearl: the timing is days to two weeks, after edema resolves enough to measure enophthalmos honestly.',
     concepts: ['case-floor', 'enophthalmos', 'surgical-indications'],
+    skoto: ['FPRS/Orbital floor blowout fractures with muscle entrapment or significant enophthalmos mandate reconstruction'],
 },
 {
     id: 'q37', type: 'mcq', section: 'Cases',
