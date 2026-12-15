@@ -9,7 +9,7 @@ says **ASK THE OWNER** (§7). Companion docs: `docs/verification.md` (how to pro
 | You are building… | CSS | JS | Precedent |
 |---|---|---|---|
 | A new tool or utility page | `css/site.css` + a page `<style>` on its tokens | `js/theme-boot.js` in `<head>`, `js/site.js` at the end, logic in `js/<page>.js` | `cpt-search.html` |
-| A page that must work fully offline | as above; **zero remote requests**, CSP with no remote origin | as above | `airway-jeopardy.html` |
+| A page that must work fully offline | as above; **zero remote requests** but the GoatCounter count, CSP with no other remote origin | as above | `airway-jeopardy.html` |
 | An OKSAT page | `css/oksat.css` (+ `css/oksat-learn.css` for the learning viewer) | `js/theme-boot.js` + the `js/oksat/*.js` stack (vanilla JS, zero framework) | `oksat.html`, `oksat-study.html`, `oksat-learn.html` |
 
 Every new page also gets: the CSP `<meta>` from its closest precedent,

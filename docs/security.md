@@ -26,11 +26,11 @@ to protect: visitors (script injection on this origin), the owner's reputation
    `cpt-search.html`, `airway-jeopardy.html`, `hypocalcemia.html`, `search.html`,
    `pdf-chapter-splitter.html`. Their CSPs name no remote origin except the
    GoatCounter count endpoint below.
-7. **Visit counting is GoatCounter, owner's choice.** Every page except
-   `airway-jeopardy.html` loads the vendored `js/vendor/goatcounter-count.v5.js`
-   and allows its endpoint in `connect-src`, nowhere else. It sets no cookie and
-   skips localhost. `check-data` fails a page that lacks it or names another origin.
-   Airway Rounds stays offline-capable and loads no counter.
+7. **Visit counting is GoatCounter, owner's choice.** Every page loads the
+   vendored `js/vendor/goatcounter-count.v5.js` and allows its endpoint in
+   `connect-src`, nowhere else. It sets no cookie and skips localhost; offline,
+   the count fails silently and the page still works. `check-data` fails a page
+   that lacks it or names another origin.
 
 Changing any of these (a new CDN, loosening a CSP) is an owner decision (`docs/decisions.md` §7).
 

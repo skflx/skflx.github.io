@@ -699,10 +699,9 @@ const VENDOR_SHA384 = {
 const SELF_CONTAINED = new Set(['airway-jeopardy.html', 'index.html', 'cpt-search.html', 'hypocalcemia.html', 'search.html', 'pdf-chapter-splitter.html']);
 
 /* The one remote origin a self-contained page may name: GoatCounter's count
-   endpoint, in connect-src. Every page loads the counter except Airway Rounds,
-   which stays offline-capable and names no remote origin. */
+   endpoint, in connect-src. Every page loads the counter; offline, the count
+   fails silently and the page still works. */
 const ANALYTICS = 'https://skflx.goatcounter.com';
-const NO_ANALYTICS = new Set(['airway-jeopardy.html']);
 
 function checkSecurity() {
   console.log('\nsecurity: vendored scripts + page policies');
@@ -727,7 +726,7 @@ function checkSecurity() {
       if (/'unsafe-inline'|'unsafe-eval'|\*|https?:|data:/.test(scriptSrc)) problems.push(`script-src too broad: "${scriptSrc}"`);
       if (!/object-src 'none'/.test(csp)) problems.push("CSP lacks object-src 'none'");
       if (!/base-uri 'none'|base-uri 'self'/.test(csp)) problems.push('CSP lacks base-uri');
-      const remote = NO_ANALYTICS.has(page) ? csp : csp.split(ANALYTICS).join('');
+      const remote = csp.split(ANALYTICS).join('');
       if (SELF_CONTAINED.has(page) && /https?:/.test(remote)) problems.push('self-contained page allows a remote origin in CSP');
     }
 
@@ -742,7 +741,7 @@ function checkSecurity() {
         problems.push('inline <script> (move it to a file; CSP forbids it)');
       }
     }
-    if (!NO_ANALYTICS.has(page) && !html.includes(`data-goatcounter="${ANALYTICS}/count"`)) problems.push('no GoatCounter script');
+    if (!html.includes(`data-goatcounter="${ANALYTICS}/count"`)) problems.push('no GoatCounter script');
     if (/\son[a-z]+\s*=\s*["']/i.test(html.replace(/<script\b[\s\S]*?<\/script>/gi, ''))) problems.push('inline on*= event handler');
     if (/href\s*=\s*["']\s*javascript:/i.test(html)) problems.push('javascript: URL');
 
