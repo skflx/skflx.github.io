@@ -214,12 +214,19 @@ Linked notes that disagree with a keyed claim (fix in the vault, not here; wiki#
 | Carcinoma ex pleomorphic adenoma… | widely invasive: SND I–IV mandatory; PORT ± cisplatin | A21: II–IV for cN0 parotid; 4.1 no routine concurrent chemo | q56, q67, §5.2 |
 | Salivary duct carcinoma… | adjuvant IMRT ± cisplatin; "postoperative concurrent chemoradiation" | A21 4.1, 4.3: no routine concurrent chemo or adjuvant AR/HER2 outside a trial | q56, §5.2 |
 | High-risk cutaneous squamous cell carcinoma… | parotidectomy + neck dissection levels I–IV | outside this table (cSCC); levels not keyed here | q34 (levels not tested) |
-| Warthin tumor… | bilateral in 10–15% | RR s22: ~5% bilateral, up to 20% multifocal | q19, q61, §2.2 |
+| Warthin tumor… | bilateral in 10–15% | Owner-keyed ~10% (RRP; RR said ~5%); near agreement, note may narrow to ~10% | q19, q61, §2.2 |
 | Pleomorphic adenoma requires superficial parotidectomy… | title keys superficial parotidectomy; transformation 5–10% over 15–20 y; enucleation recurrence 30–40% | ALB12/ECD: SP, partial SP or ECD accepted (conflict 3); RR s19: ~1.5% at 5 y, ~10% at 15 y; 30–40% has no row | q16, q18, §2.1 |
+| Frey syndrome results from… ; Intradermal botulinum toxin… | thicker flaps, SMAS advancement, fascia or acellular dermis (AlloDerm) interposition prevent clinically significant Frey | RR/RRP (citing Cummings): thick flap and partial superficial parotidectomy matter most; SCM flap or implanted material did not change incidence | §5.3 (not tested as an item) |
 | The parapharyngeal space is an inverted pyramid… | prestyloid pushes ICA "posterolaterally" | AND27: posteriorly (direction agrees; wording differs) | q11, §1.5 |
 
 Notes that agree: trunk landmarks (~1 cm, 6–8 mm), MEC fusion, ACC (>30% solid, MYB-NFIB, late lung), CexPA
 transformation (1.5% at 5 y, 9.5–10% at 15 y), SDC (AR >90%), Frey mechanism and starch-iodine test.
-Notes not yet compared line by line: petrosal nerves, acinic, clear cell, Frey treatment, superficial
-parotidectomy, SMG excision, PPS displacement vectors, cSCC, Sjogren, HIV, immediate grafting, infantile
-hemangioma.
+All linked notes now compared (second pass 2026-12-15). Also agreeing: lesser petrosal path, Jacobson nerve and
+tympanic neurectomy (petrosal note); acinic cell (low grade, second most common pediatric malignancy, late
+recurrence, NR4A3 via clear cell note); Frey botulinum toxin as first-line treatment; superficial parotidectomy
+landmarks (tragal pointer ~1 cm); SMG excision (lingual nerve, ganglion, duct and XII stack; facial artery
+ligation, which the note does twice and AND25 above the digastric); PPS displacement vectors (deep lobe pushes
+the ICA posteromedially, carotid space pushes it anteriorly); Sjogren (MALT risk, pilocarpine/cevimeline);
+HIV benign lymphoepithelial cysts; immediate cable grafting (great auricular, sural); infantile hemangioma
+(GLUT-1). Note-only facts the unit does not teach (stylomandibular tunnel >10.5 mm, Botox 2–2.5 U/cm², HCCC
+EWSR1-ATF1) raise no conflict.

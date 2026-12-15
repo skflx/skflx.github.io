@@ -8,7 +8,7 @@ changelog. Detail lives in the owning doc named under each heading. Last reviewe
 - **Owner vetting:** parent issue #412, one sub-issue per guide/module (and the Atlas). Live = listed with a
   Draft notice; vetted = claims verified page by page.
 - **CV page (#422).** **Quiz prep** queue: #386.
-- **In-page feedback Worker (`OKSAT_FEEDBACK`):** Worker code and tests ready in `tools/feedback-worker/`; deploy via Wrangler and flip `OKSAT_FEEDBACK.live = true` (plus approve `connect-src` in CSP) to enable live submissions.
+- **In-page feedback Worker (`OKSAT_FEEDBACK`):** live. A change to `tools/feedback-worker/worker.js` reaches readers only after `npx wrangler deploy` from that folder (owner).
 
 ---
 
@@ -69,9 +69,10 @@ first press) over site pages, OKSAT guides and modules, CPT codes and wiki notes
 ## OKSAT (`oksat.html`, `oksat-study.html`, `oksat-learn.html`)
 
 **State:** a hub, a question viewer and an Interactive learning viewer. The hub
-has one section per subspecialty (guides first, then question modules), with
-jump links at the top, plus a hub-only **Trauma** section for entries marked
-`group: 'trauma'`.
+has one fold per subspecialty, plus a hub-only **Trauma** fold for entries marked
+`group: 'trauma'`, all closed at load (a `#g-<key>` hash opens one), with Open all
+and a filter over every topic. Each row is a topic: a guide and its question
+modules (paired by slug or the guide's `modules`), one link per way in.
 Modules are hand-authored data files in `js/oksat/modules/`, one manifest entry
 each; the engine renders all of them. Progress stays in the browser. Each module
 and guide links to its sk.oto map (`OKSAT_SKOTO`, `live: true`). All three pages share

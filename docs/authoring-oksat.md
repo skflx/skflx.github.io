@@ -144,7 +144,7 @@ path). No gamification, exclamation marks or congratulation. Source:
 | Field | Notes |
 |---|---|
 | `slug` | equals the filename |
-| `title`, `kicker`, `desc` | hub card: title, label, one line |
+| `title`, `kicker`, `desc` | hub topic row title (when no guide claims the module) and filter text |
 | `subspecialty` | key into `OKSAT_SUBSPECIALTIES` (grouping and hue) |
 | `group` | optional; `'trauma'` lists the module in the hub's Trauma section instead of its subspecialty's (layout only: hue, sk.oto link and feedback still follow `subspecialty`) |
 | `count` | equals `ITEMS.length`; the hub meter depends on it |

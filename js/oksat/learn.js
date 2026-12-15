@@ -542,6 +542,8 @@
             slug: m.entry.slug,
             subspecialty: m.entry.subspecialty,
             itemId: item.id,
+            item: item,
+            notes: skotoUrls(item.skoto),
             title: m.entry.title + ' · ' + item.id,
         });
         if (fb) wrap.appendChild(fb);
@@ -1236,6 +1238,8 @@
                 subspecialty: guide.subspecialty,
                 chapterId: entry.id,
                 sectionId: sec.id,
+                section: sec.title,
+                notes: skotoUrls(sec.ref),
                 title: guide.title + ' · §' + (sec.n || '') + ' ' + sec.title,
             });
             if (fb) foot.appendChild(fb);
@@ -1404,6 +1408,12 @@
         if (slug === 'index') return '';
         if (slug.endsWith('/index')) slug = slug.slice(0, -'/index'.length);
         return slug;
+    }
+
+    function skotoUrls(paths) {
+        const sk = window.OKSAT_SKOTO;
+        if (!sk || !sk.live || !sk.base || !Array.isArray(paths)) return [];
+        return paths.map((p) => sk.base + skotoSlug(p));
     }
 
     function relatedSkoto(ch) {

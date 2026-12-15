@@ -14,7 +14,7 @@
 
   <!-- Optional typefaces for the "Aa" picker; only fetched when chosen -->
   <link rel="stylesheet" href="css/site.css?v=d5644344">
-  <link rel="stylesheet" href="css/oksat.css?v=b0b35602">
+  <link rel="stylesheet" href="css/oksat.css?v=3bb62e4f">
 
 </head>
 <body>
@@ -53,8 +53,13 @@
         </div>
       </div>
 
-      <nav class="hub-jump" id="hub-jump" aria-label="Subspecialties" hidden></nav>
-      <div id="groups"></div>
+      <!-- One fold per subspecialty, one row per topic: js/oksat/hub.js -->
+      <div class="hub-tools" id="hub-tools" hidden>
+        <input type="search" class="hub-filter" id="hub-filter" placeholder="Filter topics" aria-label="Filter topics" autocomplete="off">
+        <button type="button" class="hub-linkbtn" id="hub-all">Open all</button>
+      </div>
+      <ul class="ok-domains hub-folds" id="groups" aria-label="Subspecialties"></ul>
+      <p class="hub-empty" id="hub-empty" hidden>No topic matches. <a href="search.html">Search</a> looks inside the questions.</p>
 
       <p class="hub-dots">Progress lives in this browser only. Nothing is uploaded.</p>
     </div>
@@ -89,9 +94,9 @@
     </div>
   </div>
 
-  <script src="js/oksat/manifest.js?v=d3f6d390"></script>
+  <script src="js/oksat/manifest.js?v=9e1a1e92"></script>
   <script src="js/oksat/store.js?v=8b4fdfff"></script>
   <script src="js/oksat/prefs.js?v=660f2ea8"></script>
-  <script src="js/oksat/hub.js?v=11d3833f"></script>
+  <script src="js/oksat/hub.js?v=c07ba4c2"></script>
 </body>
 </html>

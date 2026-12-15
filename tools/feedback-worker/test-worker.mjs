@@ -80,7 +80,7 @@ try {
     assert.equal(r3.status, 400);
   });
 
-  await test('oksat-learn error without source routes to skflx.github.io with needs-source and area labels', async () => {
+  await test('oksat-learn error without source or note routes to the wiki with needs-source and needs-note', async () => {
     let captured = null;
     globalThis.fetch = async (url, init) => {
       captured = { url, init, body: JSON.parse(init.body) };
@@ -105,9 +105,10 @@ try {
       number: 512,
       html_url: 'https://github.com/skflx/skflx.github.io/issues/512',
     });
-    assert.equal(captured.url, 'https://api.github.com/repos/skflx/skflx.github.io/issues');
-    assert.deepEqual(captured.body.labels, ['feedback', 'status:triage', 'kind:error', 'area:otology', 'needs-source']);
-    assert.match(captured.body.body, /### Target\n\ncholesteatoma#com-et-anatomy/);
+    assert.equal(captured.url, 'https://api.github.com/repos/skflx/ohns-wiki-skflx/issues');
+    assert.deepEqual(captured.body.labels, ['feedback', 'status:triage', 'kind:error', 'area:otology', 'needs-source', 'needs-note']);
+    assert.match(captured.body.body, /### Note\n\n_No response_/);
+    assert.match(captured.body.body, /### Also fix on site \(skflx\/skflx\.github\.io\)\n\n- Item: `cholesteatoma#com-et-anatomy`/);
     assert.match(captured.body.body, /### Source\n\n_No response_/);
     assert.match(captured.body.body, /### You are\n\nPGY-2/);
   });
@@ -133,6 +134,43 @@ try {
     assert.equal(res.status, 201);
     assert.equal(captured.url, 'https://api.github.com/repos/skflx/ohns-wiki-skflx/issues');
     assert.deepEqual(captured.body.labels, ['feedback', 'status:triage', 'kind:wording', 'area:hn-onc']);
+  });
+
+  await test('oksat-study error with notes: first note in Note, item located for the site fix', async () => {
+    let captured = null;
+    globalThis.fetch = async (url, init) => {
+      captured = { url, init, body: JSON.parse(init.body) };
+      return new Response(JSON.stringify({ number: 7, html_url: 'x' }), { status: 201 });
+    };
+    const N1 = 'https://skflx.github.io/ohns-wiki-skflx/pediatrics/a';
+    const N2 = 'https://skflx.github.io/ohns-wiki-skflx/pediatrics/b';
+    await worker.fetch(makeReq({
+      surface: 'oksat-study', slug: 'pediatrics', target: 'q4', title: 'Congenital HL', subspecialty: 'pediatrics',
+      url: 'https://skflx.github.io/oksat-study.html?m=pediatrics&q=q4',
+      section: 'Screening', concepts: 'oae, aabr', stem: '  A newborn\nfails   OAE  ', file: 'js/oksat/modules/pediatrics.js',
+      notes: [N1, N2, 'https://evil.example/x'], kind: 'error', message: 'Wrong cutoff.', source: 'JCIH 2019',
+    }), ENV);
+    assert.equal(captured.url, 'https://api.github.com/repos/skflx/ohns-wiki-skflx/issues');
+    assert.deepEqual(captured.body.labels, ['feedback', 'status:triage', 'kind:error', 'area:pediatrics']);
+    assert.equal(captured.body.title, '[feedback] Congenital HL: A newborn fails OAE');
+    const b = captured.body.body;
+    assert.match(b, new RegExp('### Note\\n\\n' + N1 + '\\n'));
+    for (const line of ['- Item: `pediatrics#q4` (Congenital HL)', '- Section: Screening', '- Concepts: oae, aabr',
+      '- Stem: "A newborn fails OAE"', '- File: `js/oksat/modules/pediatrics.js`', '- Open: https://skflx.github.io/oksat-study.html?m=pediatrics&q=q4', '  - ' + N2]) {
+      assert.ok(b.includes(line), 'missing ' + line);
+    }
+    assert.ok(!b.includes('evil.example'));
+  });
+
+  await test('oksat-study suggestion stays on the site repo', async () => {
+    let captured = null;
+    globalThis.fetch = async (url, init) => {
+      captured = { url, body: JSON.parse(init.body) };
+      return new Response(JSON.stringify({ number: 8, html_url: 'x' }), { status: 201 });
+    };
+    await worker.fetch(makeReq({ surface: 'oksat-study', slug: 'ear-anatomy', target: 'q61', kind: 'suggestion', message: 'Add a figure.' }), ENV);
+    assert.equal(captured.url, 'https://api.github.com/repos/skflx/skflx.github.io/issues');
+    assert.match(captured.body.body, /### Site item\n\n- Item: `ear-anatomy#q61`/);
   });
 
   await test('rate limit returns 429 on 9th request from same IP within 10 minutes', async () => {
