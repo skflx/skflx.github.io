@@ -119,7 +119,6 @@ const ITEMS = [
         brief: 'Posterior marginal perforations cause greater low-frequency CHL via round-window phase cancellation and carry higher cholesteatoma risk because they lack the fibrous annulus.',
         detailed: 'Conductive hearing loss from TM perforation affects low frequencies more, and posterior perforations cause greater loss than equal-sized anterior perforations because sound strikes the round window directly, producing phase cancellation against the oval window. Marginal perforations lack the fibrous annulus and allow EAC skin to advance into the middle ear.\n\nPearl: Posterior marginal defects cost more hearing (phase cancellation at the round window) and remove the annular barrier to skin ingrowth.',
         concepts: ['perforations-retractions'],
-        skoto: ['Otology/Secondary acquired cholesteatoma develops from squamous epithelial migration through a tympanic membrane perforation'],
     },
     {
         id: 'q5',
@@ -213,7 +212,6 @@ const ITEMS = [
         brief: 'Clean edges, plaque removal, lateral-to-medial anterior skin elevation, and ET Gelfoam prevent failure, blunting, and trapped skin.',
         detailed: 'Microsurgical repair of chronic TM perforation achieves well over 90% success when perforation edges are freshened, dense plaques are removed, anterior canal skin is elevated lateral-to-medial, and the ET orifice is supported. For a round butterfly cartilage graft, punch cartilage 1 mm wider than the measured perforation.\n\nPearl: Graft take exceeds 90% when edges are clean, plaques are cleared, the anterior sulcus is respected, and middle ear packing supports the anterior lip.',
         concepts: ['tympanoplasty-technique'],
-        skoto: ['Otology/Medial underlay fascia grafting avoids anterior blunting and lateral graft displacement'],
     },
     {
         id: 'q11',
@@ -248,7 +246,6 @@ const ITEMS = [
         brief: 'Prior AOM does not exclude congenital cholesteatoma (2–7% of cases), which is hypothesized to arise from persistence of Michaels structure.',
         detailed: 'Congenital cholesteatoma is an epidermoid cyst behind an intact TM with no history of otorrhea, perforation, or ear surgery; prior AOM does not exclude it. It is hypothesized to arise from persistence of Michaels structure (present at 10–33 weeks gestation). Even in congenital cases, pediatric patients have smaller mastoid volume than normal controls.\n\nPearl: Intact drum, no perforation/otorrhea/surgery—prior AOM is allowed; catch it early in the protympanum for single-stage extended tympanotomy. Caveat: Sanna series found more posterior mesotympanic cases, but anterosuperior quadrant remains the keyed board site.',
         concepts: ['congenital-cholesteatoma'],
-        skoto: ['Otology/Congenital cholesteatoma presents as an anterosuperior white mass behind an intact tympanic membrane'],
     },
     {
         id: 'q13',
@@ -516,6 +513,7 @@ const ITEMS = [
         brief: 'A failed wet CWD cavity results from a narrow meatus, high facial ridge, overhanging edges, and a prominent mastoid tip (sink trap).',
         detailed: 'In CWD tympanoplasty, the cochleariform process and digastric ridge are the two consistent landmarks for the facial nerve; lowering the facial ridge leaves 2 to 3 mm of bone over CN VII to preserve middle ear space. Widening the meatus, beveling overhangs, and amputating a prominent mastoid tip prevent dependent debris pooling.\n\nPearl: A dry CWD cavity is saucerized, tipless (no sink trap), widely opened laterally, and lowered cleanly to within 2–3 mm of CN VII using the cochleariform process and digastric ridge.',
         concepts: ['cwd-mechanics-variants'],
+        skoto: ['Otology/Canal wall down mastoidectomy lowers the facial ridge and exteriorizes the mastoid into the ear canal'],
     },
     {
         id: 'q29',
@@ -595,7 +593,6 @@ const ITEMS = [
         brief: 'Rinne reverses at ~15 dB ABG (256 Hz), ~25 dB (512 Hz), and ~35 dB (1024 Hz); shorten a crimped stapes prosthesis by 0.25 mm over an intact footplate.',
         detailed: 'Rinne reversal thresholds are ~15 dB ABG at 256 Hz, ~25 dB at 512 Hz, and ~35 dB at 1024 Hz (pointing to ossicular involvement). When the stapes superstructure is absent with a mobile footplate, incus, and malleus, shorten an incus-crimped stapes prosthesis by 0.25 mm. If cholesteatoma involves the stapes arch, laser removal leaving a high anterior crus allows safe footplate dissection and future OCR. Caveat: Standard US board Rinne reversal thresholds (added — verify).\n\nPearl: Reversed 1024-Hz Rinne = suspect ossicular discontinuity; shorten a crimped prosthesis by 0.25 mm over an intact footplate. Discrepancy: Kirtane Ch. 17 gives 512 Hz >15 dB and 1024 Hz >25 dB.',
         concepts: ['ossiculoplasty-rehab'],
-        skoto: ['Otology/Tuning fork tests utilize the 512-Hertz fork to differentiate conductive from sensorineural hearing loss via Weber and Rinne tests'],
     },
 
     /* ---- 4 · Complications ---- */
@@ -681,7 +678,6 @@ const ITEMS = [
         brief: 'Labyrinthine fistula occurs in 7–10% of cholesteatomas (90% lateral semicircular canal), is detected by CT in only 57–60% of cases, and frequently coexists with tympanic CN VII erosion.',
         detailed: 'Labyrinthine fistula occurs in ~7–10% of cholesteatomas (90% lateral semicircular canal) and is more common in poorly pneumatized bones where dense lateral bone directs erosive force medially. Because CT is accurate in only 57–60% of suspected cases, surgeons must presume a fistula in every cholesteatoma case and expect adjacent tympanic facial nerve erosion.\n\nPearl: Presume a lateral canal fistula—and a bare tympanic facial nerve right next to it—in every cholesteatoma case regardless of the CT report.',
         concepts: ['labyrinthine-fistula'],
-        skoto: ['Otology/Management of a labyrinthine fistula requires preservation of the matrix until complete bony exposure'],
     },
     {
         id: 'q39',
@@ -727,10 +723,6 @@ const ITEMS = [
         brief: 'Use gelatin sponge–adrenalin pledgets (never electrocautery) on bare tegmen dura, repair extensive defects to prevent encephalocele, and obtain CT/MRI before LP in suspected meningitis.',
         detailed: 'Electrocautery on exposed tegmen dura can disrupt dura and cause a CSF leak; control bleeding with gelatin sponge–adrenalin pledgets and repair extensive defects with cartilage, bone paste, or fascia to prevent encephalocele. Meningitis is the most common intracranial complication of AOM/COM and requires CT/MRI prior to lumbar puncture.\n\nPearl: Pledget over cautery on bare dura, rebuild big tegmen holes, and always image before tapping the spine.',
         concepts: ['tegmen-meningitis-lst'],
-        skoto: [
-            'Otology/Tegmen erosion with dural exposure increases the risk of meningoencephalocele and CSF leak',
-            'Otology/Otogenic intracranial complications escalate from meningitis to sigmoid sinus thrombosis and brain abscess',
-        ],
     },
     {
         id: 'q42',
@@ -766,7 +758,6 @@ const ITEMS = [
         brief: 'Subdural empyema is a neurosurgical emergency (5–30% mortality): MRI is preferred and lumbar puncture is contraindicated.',
         detailed: 'Subdural empyema is a neurosurgical emergency with 5–30% mortality even in the antibiotic era; MRI is preferred and lumbar puncture is contraindicated. Otogenic parenchymal brain abscess (temporal lobe or cerebellum) carries 10% mortality, jumping to 80% with intraventricular rupture, and suspected intracranial complications require contrast-enhanced imaging plus MRI.\n\nPearl: Never perform LP in suspected subdural empyema (MRI first), and treat temporal/cerebellar abscesses urgently before intraventricular rupture multiplies mortality eightfold (10% to 80%).',
         concepts: ['intracranial-abscess-hydrocephalus'],
-        skoto: ['Otology/Otogenic intracranial complications escalate from meningitis to sigmoid sinus thrombosis and brain abscess'],
     },
     {
         id: 'q56',
@@ -823,10 +814,6 @@ const ITEMS = [
         brief: 'Posterior epitympanic cholesteatoma tracks lateral to the ossicles, whereas posterior mesotympanic cholesteatoma tracks medial to them toward the mastoid.',
         detailed: 'Embryologic mucosal folds direct cholesteatoma growth: posterior epitympanic (1st most common) enters lateral to the ossicles, whereas posterior mesotympanic (2nd) tracks toward the mastoid medial to the ossicles (including the sinus tympani medial to the descending facial nerve).\n\nPearl: Remember "epitympanic = lateral, mesotympanic = medial" relative to the ossicular chain.',
         concepts: ['growth-pathways'],
-        skoto: [
-            'Otology/Primary acquired cholesteatoma arises from retraction pocket invagination of the pars flaccida into Prussak space',
-            'Otology/Secondary acquired cholesteatoma develops from squamous epithelial migration through a tympanic membrane perforation',
-        ],
     },
 
     /* ---- 5 · Synthesis Cases ---- */
@@ -863,7 +850,6 @@ const ITEMS = [
         brief: 'High-resolution temporal bone CT is indicated now because red-flag symptoms (vertigo, headache) are present.',
         detailed: 'Uncomplicated cholesteatoma is diagnosed clinically on otomicroscopy without mandatory CT, but red-flag symptoms (headache, vertigo, facial nerve paralysis, severe SNHL, or sudden deafness) make high-resolution temporal bone CT mandatory. Whenever intracranial spread is suspected, contrast-enhanced imaging and MRI are added to noncontrast CT. Non-EPI DWI MRI is the postoperative surveillance tool for residual disease.\n\nPearl: Clinical exam diagnoses uncomplicated cholesteatoma; vertigo or headache triggers immediate HRCT (plus contrast CT/MRI if intracranial spread is suspected).',
         concepts: ['case-retraction-cholesteatoma'],
-        skoto: ['Otology/Otogenic intracranial complications escalate from meningitis to sigmoid sinus thrombosis and brain abscess'],
     },
     {
         id: 'q46',
@@ -1030,7 +1016,6 @@ const ITEMS = [
         brief: 'Autologous incus interposition yields 75% normal hearing in children (vs ~1/3 at 5 years for TORP); cartilage halves hydroxyapatite extrusion (7.9% to 3.7%); teens often accept unilateral moderate CHL and decline aids or OCR.',
         detailed: 'In children, sculpted autologous incus interposition achieves normal hearing in 75% of ears (outperforming TORP at ~1/3 at 5 years). Whenever an alloplastic prosthesis is used, interposing cartilage beneath the TM halves hydroxyapatite extrusion from 7.9% to 3.7%. Counsel families that teenagers often cope well with unilateral moderate CHL and decline hearing aids or OCR.\n\nPearl: Sculpted autologous incus first in children (75% normal hearing), cap any alloplastic prosthesis with cartilage, and respect a teen who declines OCR for unilateral moderate CHL.',
         concepts: ['case-congenital-tympanoplasty-ocr'],
-        skoto: ['Otology/Cartilage interposition over ossicular prostheses prevents extrusion through the tympanic membrane'],
     },
 ];
 

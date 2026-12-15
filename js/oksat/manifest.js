@@ -296,7 +296,7 @@ window.OKSAT_MANIFEST = [
     accent: '#2F6E6A',
     desc: 'Chronic otitis media, tympanoplasty, congenital and acquired cholesteatoma, imaging, mastoidectomy, ossiculoplasty, and complications.',
     data: 'js/oksat/modules/cholesteatoma.js',
-    v: 'e0a476fc',
+    v: '67c8c2a9',
   },
 ];
 
