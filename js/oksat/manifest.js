@@ -137,7 +137,7 @@ window.OKSAT_MANIFEST = [
     accent: '#2C5454',
     desc: 'A sequential self-test (reveal-and-grade) on the operative approach, completion thyroidectomy, histopathology, and the 2025 ATA Risk Stratification System — Recommendations 15, 16, 27, 28.',
     data: 'js/oksat/modules/dtc-risk-stratification.js',
-    v: 'd07be5b7',
+    v: '5ed891b4',
   },
   {
     slug: 'lip-reconstruction',
