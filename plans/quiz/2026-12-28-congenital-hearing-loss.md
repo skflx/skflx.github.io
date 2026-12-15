@@ -66,7 +66,7 @@ Figures available: Cummings Peds Ch 12 (workup flowsheet), Ch 13 (Jackler schema
 |---|---|
 | q1–q4 (hillocks, meatal plug, first-arch ossicles) | keep; tag CP18/CP19; guide §5 |
 | q5 | fix (conflict 6) |
-| q6, q7, q9 (transformer ratio, 4 kHz notch, tonotopy) | not congenital; owner decides keep (unlinked) or delete (§7 Q3) |
+| q6, q7, q9 (transformer ratio, 4 kHz notch, tonotopy) | keep, reframed to tie into congenital loss (§7 Q3) |
 | q8 (OAE = OHC) | keep, §1.2 |
 | q10 ("90–95% of pediatric HL is conductive") | unsourced and ambiguous (prevalence of transient OME vs permanent loss); rewrite or delete |
 | q11–q13 (Jahrsdoerfer, BCD vs atresiaplasty meta-analysis, associations) | keep; verify numbers in q12 against CP19 |
@@ -115,7 +115,7 @@ Synthesis cases (module, one naive-wrong each): failed screen with petechiae (cC
 fluctuating loss after a fall (EVA); bilateral profound GJB2 at 9 months (CI); unilateral grade III microtia
 with atresia, normal other ear (naive-wrong: early atresiaplasty).
 
-## 6. Figures (proposed; owner OK needed, §7 Q2)
+## 6. Figures (owner: original SVGs, 2026-12-15)
 
 Bespoke schematic SVGs, each cited on its caption:
 - `cmv-clock`: one timeline from birth to age 6: 14-day Oregon test, 21-day congenital window, treat before
@@ -124,14 +124,14 @@ Bespoke schematic SVGs, each cited on its caption:
   common cavity → IP-I → hypoplasia → IP-II/EVA), with CI implication per rung (CP13).
 - `screen-to-workup`: pass/refer branches, NICU AABR, CMV first, bilateral → genetics, unilateral → imaging
   (CP12 Fig 12-1 logic, redrawn).
-Alternative: textbook figures credited and unmodified (CP12 Fig 12-1, CP13 Fig 13-1).
 
 ## 7. Open questions for the owner
 
 1. ~~Consolidation~~ decided 2026-12-15: rebuild `pediatrics` in place.
-2. Figures: the three SVGs above, or textbook figures?
-3. Old physiology items q6, q7, q9: keep unlinked, or delete?
-4. Does Dr. Kim have slides or a reading list for this session? (If not: build from MK + Cummings Peds.)
+2. ~~Figures~~ decided 2026-12-15: original SVGs, always (no textbook figures).
+3. ~~q6, q7, q9~~ decided 2026-12-15: keep, reframed to tie physiology to congenital loss (e.g. tonotopy to
+   the high-frequency pattern of cCMV/EVA, transformer loss to the 60 dB atresia ceiling).
+4. ~~Kim slides~~ decided 2026-12-15: none; build from MK + Cummings Peds + the sources above.
 
 ## 8. Touch list (after §7)
 
