@@ -228,7 +228,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Orbital anatomy and exam, blowout fractures, timing and approaches, naso-orbito-ethmoid fractures and the canthal tendon, apex, fissure and cavernous sinus syndromes, and cases.',
     data: 'js/oksat/modules/orbit-noe-trauma.js',
-    v: '18487a58',
+    v: 'd31d1e90',
   },
   {
     slug: 'facial-trauma-evaluation',
