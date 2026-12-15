@@ -72,6 +72,7 @@
 
     /* ---------- terms: abbreviation → full name ---------- */
     const TERMS = window.OKSATTerms || null;
+    const CITE = window.OKSATCite || null;
     function terms(text) {
         const frag = document.createDocumentFragment();
         const s = String(text == null ? '' : text);
@@ -108,12 +109,16 @@
         tip.style.top = top + 'px';
     }
     function showTip(el, pin) {
-        const x = TERMS && TERMS.get(el.dataset.term);
-        if (!x) return;
+        if (el.dataset.cite !== undefined) {
+            if (!CITE || !CITE.fill(tip, el)) return;
+        } else {
+            const x = TERMS && TERMS.get(el.dataset.term);
+            if (!x) return;
+            tip.replaceChildren(txt('b', '', el.dataset.term), document.createTextNode(' ' + x));
+        }
         if (tipFor && tipFor !== el) tipFor.removeAttribute('aria-describedby');
         tipFor = el;
         pinned = !!pin;
-        tip.replaceChildren(txt('b', '', el.dataset.term), document.createTextNode(' ' + x));
         tip.hidden = false;
         el.setAttribute('aria-describedby', 'lr-tip');
         placeTip();
@@ -125,7 +130,7 @@
         pinned = false;
         tip.hidden = true;
     }
-    const termAt = (e) => (e.target && e.target.closest ? e.target.closest('.lr-term') : null);
+    const termAt = (e) => (e.target && e.target.closest ? e.target.closest('.lr-term, .lr-cite') : null);
     document.addEventListener('mouseover', (e) => { const t = termAt(e); if (t && !pinned) showTip(t, false); });
     document.addEventListener('mouseout', (e) => { const t = termAt(e); if (t && t === tipFor && !pinned && !t.contains(e.relatedTarget)) hideTip(); });
     document.addEventListener('focusin', (e) => { const t = termAt(e); if (t && t !== tipFor) showTip(t, false); });
@@ -147,7 +152,7 @@
     /* ---------- inline markup → nodes ---------- */
     function chip(body) {
         const parts = body.split('|');
-        if (parts[0] === 'src') return txt('span', 'lr-src', parts.slice(1).join('|'));
+        if (parts[0] === 'src') return CITE ? CITE.chip(parts.slice(1).join('|'), [guide.slug]) : txt('span', 'lr-src', parts.slice(1).join('|'));
         if (parts[0] === 'vet') return txt('strong', 'ok-vet', parts.slice(1).join('|'));
         const tone = parts[1] === 'pos' || parts[1] === 'neg' ? parts[1] : 'neu';
         return h('span', 'lr-ev', [txt('i', '', parts[0]), txt('s', tone, parts.slice(2).join('|'))]);
@@ -510,7 +515,14 @@
         return box;
     }
 
-    function plain(s) { return String(s == null ? '' : s).split('\n').filter(Boolean).map((l) => tx('p', 'lr-pl', l)); }
+    function plain(s, slug) {
+        return String(s == null ? '' : s).split('\n').filter(Boolean).map((l) => {
+            if (!CITE || !slug) return tx('p', 'lr-pl', l);
+            const p = h('p', 'lr-pl');
+            CITE.brackets(l, [slug]).forEach((x) => p.appendChild(x.cite ? CITE.chip(x.cite, [slug]) : terms(x.text)));
+            return p;
+        });
+    }
     function itemImage(src, alt) {
         if (!src) return null;
         const img = h('img');
@@ -541,7 +553,7 @@
         if (item.type === 'recall') {
             const card = promptCard({
                 stem: plain(item.stem),
-                answer: plain(item.answer).concat(item.brief ? plain(item.brief) : []),
+                answer: plain(item.answer, m.entry.slug).concat(item.brief ? plain(item.brief, m.entry.slug) : []),
                 grade: saved && saved.g,
                 onGrade: (g) => { rec.practice[ref] = { g: g, ok: g >= 2 }; persist(); },
                 after: () => moduleLink(m, item),
@@ -572,12 +584,12 @@
             });
             result.replaceChildren();
             result.appendChild(txt('p', 'lr-verdict ' + (ok ? 'is-ok' : 'is-miss'), ok ? 'Correct.' : 'Not quite. Answer: ' + LETTERS[item.options.findIndex((o) => o.id === item.correct)] + '.'));
-            plain(item.brief).forEach((p) => result.appendChild(p));
+            plain(item.brief, m.entry.slug).forEach((p) => result.appendChild(p));
             if (item.detailed) {
                 const d = h('details', 'lr-deep');
                 d.appendChild(txt('summary', '', 'Read more'));
                 const body = h('div', 'lr-deep-body');
-                plain(item.detailed).forEach((p) => body.appendChild(p));
+                plain(item.detailed, m.entry.slug).forEach((p) => body.appendChild(p));
                 const ei = itemImage(item.explanationImage, item.explanationImageAlt);
                 if (ei) body.appendChild(ei);
                 d.appendChild(body);
@@ -1721,6 +1733,8 @@
     mount();
     const first = routeFromLocation();
     render(first.id, first.sec);
+    // A guide that shares its slug with a module reads that module's tagged meta.sources for its chips.
+    if (CITE) getModule(guide.slug).catch(() => {});
     // Another tab saved this guide's progress: adopt it so our next write does not drop it.
     window.addEventListener('storage', (e) => { if (e.key && e.key.indexOf('oksat:learn:' + guide.slug + ':') === 0) rec = OKSATStore.getLearn(guide.slug, reviewer); });
     window.addEventListener('popstate', () => { const r = routeFromLocation(); render(r.id, r.sec); });

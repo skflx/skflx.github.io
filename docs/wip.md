@@ -99,6 +99,11 @@ Interactive learning guides (`docs/authoring-oksat-guide.md`):
 - **Pediatric Obstructive Sleep Apnea** (`pediatric-osa`, brief `plans/quiz/2026-12-14-peds-osa.md`): guide and
   companion module, both **Draft**; `practice` blocks reuse `ta-tubes` items in place; purpose-drawn schematic SVGs in
   `images/oksat/pediatric-osa/`.
+- **Salivary Gland Tumors and Malignancy** (`salivary-tumors`, brief `plans/quiz/2026-12-21-salivary-tumors.md`,
+  claims `plans/quiz/claims/salivary-tumors.md`): guide and companion module, both **Draft**; keyed to Andersen's
+  Cohen-atlas chapters plus the owner's update, and to ASCO 2021 where older sources disagree; `practice` blocks reuse
+  `facial-reanimation`, `ear-anatomy` and `congenital-neck-masses` items in place; purpose-drawn schematic SVGs in
+  `images/oksat/salivary-tumors/`.
 
 Question module without a guide: **Congenital neck masses** (`congenital-neck-masses`, brief
 `plans/quiz/2026-12-07-congenital-neck-masses.md`), listed as **Draft**.

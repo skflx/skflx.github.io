@@ -136,7 +136,11 @@ the flashcard deck.
 Plain text plus a small safe subset, parsed into DOM nodes (never `innerHTML`):
 `**bold**`, `*italic*`, `\*` for a literal star, `[[src|EPOS 5.2]]` for a source
 chip, `[[A|pos|Strong rec]]` for an evidence chip (grade, then `pos`, `neg` or
-`neu`, then the policy). Sub- and superscripts are Unicode (`IL-10⁺`, `αβγ₂`).
+`neu`, then the policy). A source chip shows its short tag; hover, focus or tap
+opens the full citation and the locator from `js/oksat/sources.js` (rules at the top of
+that file: a tag like `K31` or `HCA3 p45` expands from a `K#`/`HCA#` template, a guide that
+shares its slug with a module also reads that module's tagged `meta.sources`). `check-data`
+fails a chip that resolves to no citation. Sub- and superscripts are Unicode (`IL-10⁺`, `αβγ₂`).
 `check-data` fails any string whose stars or `[[ ]]` do not close. Bullets are
 `ul` blocks, never text.
 

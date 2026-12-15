@@ -294,6 +294,25 @@
         'MK': 'Miller and Kim, OHSU pediatric otolaryngology teaching notes',
         'LAM': 'Dr. Lam, diagnosis of sleep apnea teaching notes',
         'OHSU': 'Oregon Health & Science University',
+        /* ---- salivary tumors guide ---- */
+        'PA': 'pleomorphic adenoma; benign mixed tumor',
+        'MEC': 'mucoepidermoid carcinoma',
+        'ACC': 'adenoid cystic carcinoma',
+        'SDC': 'salivary duct carcinoma',
+        'CexPA': 'carcinoma ex pleomorphic adenoma',
+        'SCC': 'squamous cell carcinoma',
+        'NOS': 'not otherwise specified',
+        'MALT': 'mucosa-associated lymphoid tissue (lymphoma)',
+        'FNA': 'fine-needle aspiration',
+        'SUMP': 'salivary gland neoplasm of uncertain malignant potential (Milan cytology category)',
+        'HER2': 'human epidermal growth factor receptor 2',
+        'NTRK': 'neurotrophic tyrosine receptor kinase gene family (fusion target)',
+        'ENE': 'extranodal extension',
+        'cN0': 'clinically node-negative neck',
+        'cN': 'clinical nodal category',
+        'AJCC': 'American Joint Committee on Cancer (staging manual)',
+        'ASCO': 'American Society of Clinical Oncology',
+        'WHO': 'World Health Organization (tumor classification)',
     };
 
     const PLAIN = new Set([
@@ -314,6 +333,8 @@
         'EAONO', 'GA', 'ICP', 'JOS', 'Ki-67', 'LP', 'OKSAT',
         /* pediatric OSA guide: gases, units, general clinical terms */
         'EtCO₂', 'SpO₂', 'CO₂', 'H₂O', 'REM', 'PMID', 'CYP2D6', 'C1', 'dL', 'PEEP', 'OR', 'ADH',
+        /* salivary tumors guide: imaging, gene symbols, receptors, T categories */
+        'PET', 'FDG', 'CRTC1', 'MAML2', 'MECT1', 'MYB', 'NFIB', 'ETV6', 'NTRK3', 'ER', 'PR', 'T3', 'T4', 'T4a', 'T4b', 'M1', 'M3', 'PLAG1', 'HMGA2',
     ]);
     /* Roman numerals (Draf IIa, type III), interleukins and their chains by number, figure panels (1A, S4). */
     const PLAIN_RE = /^(?:(?:I{1,3}|IV|VI{0,3}|IX|XI{0,3})[ab]?|IL-\d+[A-F]?|[DE]4|S?\d[A-J]?)$/;
