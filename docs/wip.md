@@ -8,7 +8,7 @@ changelog. Detail lives in the owning doc named under each heading. Last reviewe
 - **Owner vetting:** parent issue #412, one sub-issue per guide/module (and the Atlas). Live = listed with a
   Draft notice; vetted = claims verified page by page.
 - **CV page (#422).** **Quiz prep** queue: #386.
-- **In-page feedback Worker (`OKSAT_FEEDBACK`):** Worker code and tests ready in `tools/feedback-worker/`; deploy via Wrangler and flip `OKSAT_FEEDBACK.live = true` (plus approve `connect-src` in CSP) to enable live submissions.
+- **In-page feedback Worker (`OKSAT_FEEDBACK`):** live. A change to `tools/feedback-worker/worker.js` reaches readers only after `npx wrangler deploy` from that folder (owner).
 
 ---
 

@@ -340,10 +340,15 @@
     const PROGRESS_KEY = 'oksat:progress:' + slug + ':' + reviewer;
 
     let initialConcept = null;
+    let initialItem = null;
     try {
-      const c = new URLSearchParams(window.location.search).get('c');
+      const params = new URLSearchParams(window.location.search);
+      const c = params.get('c');
       if (c && CONCEPTS[c] && ITEMS.some((q) => q.concepts.includes(c))) initialConcept = c;
+      const qid = params.get('q');
+      if (qid) initialItem = ITEMS.find((q) => q.id === qid) || null;
     } catch (e) { /* no-op */ }
+    if (initialItem) initialConcept = null;
 
     const getStaleIds = (storedRevs) => {
       const revMap = storedRevs || {};
@@ -388,9 +393,9 @@
       save(PROGRESS_KEY, { v: 1, answers, firstCorrect, modes, revs, updated: new Date().toISOString() });
     }
 
-    let view = initialConcept ? 'item' : 'home';
+    let view = initialConcept || initialItem ? 'item' : 'home';
     let keysOpen = false;
-    const firstMatch = initialConcept ? (ITEMS.find((q) => q.concepts.includes(initialConcept)) || ITEMS[0]) : ITEMS[0];
+    const firstMatch = initialItem || (initialConcept ? (ITEMS.find((q) => q.concepts.includes(initialConcept)) || ITEMS[0]) : ITEMS[0]);
     let currentId = firstMatch ? firstMatch.id : undefined;
     let conceptFilter = initialConcept;
     let showDetailed = false;
@@ -1171,6 +1176,8 @@
           slug: slug,
           subspecialty: (entry && entry.subspecialty) || '',
           itemId: currentItem.id,
+          item: currentItem,
+          notes: (currentItem.skoto || []).map(skotoHref).filter(Boolean),
           title: String(meta.title || (entry && entry.title) || slug).replace(/\s*\n\s*/g, ' '),
         });
         if (fb) container.appendChild(fb);
