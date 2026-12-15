@@ -35,6 +35,8 @@ const meta = {
     'Armstrong JG et al. Elective treatment of the neck in major salivary gland cancer. Cancer 1992;69:615-9 [ARM92]',
     'Boon E et al. 177 salivary duct carcinoma patients. Int J Cancer 2018;143:758-66 [BOON18]',
     'Update on salivary gland surgery (review), PMC13518466 [UPD]',
+    'Owner sk.oto note: Salivary gland neoplasms (benign and malignant tables; unvetted) [SGN]',
+    'Owner sk.oto note: Parotid pathology prep for Clayburgh, Q&A (unvetted) [CLAY]',
   ],
 };
 

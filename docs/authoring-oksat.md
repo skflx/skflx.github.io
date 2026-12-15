@@ -36,7 +36,7 @@ deep link adds `&c=<concept-key>`.
 | `subtitle` | yes | One or two sentences: scope and arc. |
 | `kicker` | yes | Small label above the title, e.g. `Self-Assessment · Otology`. |
 | `id` | yes | Set explicitly to the slug (storage key). |
-| `sources` | recommended | Array of citation strings, rendered under the subtitle. |
+| `sources` | recommended | Array of citation strings, rendered under the subtitle. End a line with `[TAG]` (or `[TAG, TAG]`) to declare the tags the explanations cite; a `[TAG]` in `answer`, `brief` or `detailed` then renders as a chip that opens that citation (`js/oksat/sources.js`), and `check-data` fails one that resolves to nothing. |
 
 ### `DOMAINS` (required)
 

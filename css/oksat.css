@@ -556,6 +556,12 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 }
 .lr-tip b { font-weight: 700; }
 .lr-tip[hidden] { display: none; }
+.lr-tip-cite { display: block; }
+.lr-tip-cite + .lr-tip-cite { margin-top: 0.4rem; }
+.lr-tip-cite b { font-weight: 600; }
+.lr-tip-where { display: block; margin-top: 0.15rem; opacity: 0.8; }
+.lr-cite { cursor: help; }
+.lr-cite:hover, .lr-cite:focus-visible, .lr-cite[aria-describedby] { color: var(--ok-text); border-color: var(--ok-text-faint); }
 .lr-src {
   display: inline-block; vertical-align: 1px; font-family: var(--ok-font-ui); font-size: 11px;
   letter-spacing: 0.04em; color: var(--ok-text-faint); border: 1px solid var(--ok-border);

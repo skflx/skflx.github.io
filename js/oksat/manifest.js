@@ -91,7 +91,7 @@ window.OKSAT_MANIFEST = [
     draft: true,
     desc: 'Work-up and FNA, the benign and malignant tumors that get tested, staging, Andersen\'s parotidectomy, parapharyngeal and submandibular surgery, nerve, neck and adjuvant decisions, complications, and four synthesis cases.',
     data: 'js/oksat/modules/salivary-tumors.js',
-    v: 'bc21991c',
+    v: 'cc7693d0',
   },
   {
     slug: 'pediatric-osa',

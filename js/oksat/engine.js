@@ -114,13 +114,18 @@
   }
 
   function showTip(el, pin) {
-    const TERMS = getTerms();
-    const exp = TERMS && TERMS.get(el.dataset.term);
-    if (!exp || !tipEl) return;
+    if (!tipEl) return;
+    if (el.dataset.cite !== undefined) {
+      if (!window.OKSATCite || !window.OKSATCite.fill(tipEl, el)) return;
+    } else {
+      const TERMS = getTerms();
+      const exp = TERMS && TERMS.get(el.dataset.term);
+      if (!exp) return;
+      tipEl.replaceChildren(txt('b', '', el.dataset.term), document.createTextNode(' ' + exp));
+    }
     if (tipFor && tipFor !== el) tipFor.removeAttribute('aria-describedby');
     tipFor = el;
     tipPinned = !!pin;
-    tipEl.replaceChildren(txt('b', '', el.dataset.term), document.createTextNode(' ' + exp));
     tipEl.hidden = false;
     el.setAttribute('aria-describedby', 'ok-term-tip');
     placeTip();
@@ -144,7 +149,7 @@
       tipEl.hidden = true;
       document.body.appendChild(tipEl);
     }
-    const termAt = (e) => (e.target && e.target.closest ? e.target.closest('.lr-term') : null);
+    const termAt = (e) => (e.target && e.target.closest ? e.target.closest('.lr-term, .lr-cite') : null);
     document.addEventListener('mouseover', (e) => { const t = termAt(e); if (t && !tipPinned) showTip(t, false); });
     document.addEventListener('mouseout', (e) => { const t = termAt(e); if (t && t === tipFor && !tipPinned && !t.contains(e.relatedTarget)) hideTip(); });
     document.addEventListener('focusin', (e) => { const t = termAt(e); if (t && t !== tipFor) showTip(t, false); });
@@ -191,12 +196,23 @@
     return frag;
   }
 
+  /* Source tags: [[src|TAG]] chips and [TAG] brackets open their full citation (js/oksat/sources.js),
+     resolved against the mounted module's tagged meta.sources. */
+  let citeSlugs = [];
+  function renderCited(text) {
+    const C = window.OKSATCite;
+    if (!C || !citeSlugs.length || String(text).indexOf('[') === -1) return renderTerms(text);
+    const frag = document.createDocumentFragment();
+    C.brackets(text, citeSlugs).forEach((x) => frag.appendChild(x.cite ? C.chip(x.cite, citeSlugs) : renderTerms(x.text)));
+    return frag;
+  }
+
   function renderChip(body) {
     const idx = body.indexOf('|');
     if (idx === -1) return document.createTextNode('[[' + body + ']]');
     const kind = body.slice(0, idx);
     const val = body.slice(idx + 1);
-    if (kind === 'src') return txt('span', 'lr-src', val);
+    if (kind === 'src') return window.OKSATCite ? window.OKSATCite.chip(val, citeSlugs) : txt('span', 'lr-src', val);
     if (kind === 'vet') {
       const s = h('span', 'ok-vet');
       s.appendChild(renderTerms(val));
@@ -214,7 +230,7 @@
     const re = /\[\[([^\]]+)\]\]|\\\*|\*\*|\*/g;
     const run = (t) => {
       if (!t) return;
-      let n = renderTerms(t);
+      let n = renderCited(t);
       if (ital) { const e = document.createElement('em'); e.appendChild(n); n = e; }
       if (bold) { const e = document.createElement('strong'); e.appendChild(n); n = e; }
       frag.appendChild(n);
@@ -309,6 +325,7 @@
     const DOMAINS = (module && module.DOMAINS) || {};
     const CONCEPTS = (module && module.CONCEPTS) || {};
     const slug = (entry && entry.slug) || meta.id || 'module';
+    citeSlugs = [slug];
     const reviewer = OKSATStore.norm(code);
     const hasTaxonomy = Object.keys(DOMAINS).length > 0 && Object.keys(CONCEPTS).length > 0;
 
