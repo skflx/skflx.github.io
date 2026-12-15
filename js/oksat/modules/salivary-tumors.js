@@ -353,7 +353,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Mucoepidermoid carcinoma is the most common salivary malignancy in children as in adults; acinic cell carcinoma is second in children.',
     detailed:
-      'Mucoepidermoid carcinoma is the most common salivary malignancy in adults and children, with acinic cell carcinoma second in children [CR5]. A solid salivary mass in a child is more likely to be malignant than the same mass in an adult [P24].\nCaveat: P24 locator to be confirmed by the owner.\nPearl: In a child, a solid salivary mass earns more suspicion, not less.',
+      'Mucoepidermoid carcinoma is the most common salivary malignancy in adults and children, with acinic cell carcinoma second in children [CR5]. A solid salivary mass in a child is more likely to be malignant than the same mass in an adult [P24]. Cummings Pediatric puts MEC at more than 50% of pediatric salivary malignancies, with adenoid cystic and acinic cell carcinoma making up most of the rest [P24].\nPearl: In a child, a solid salivary mass earns more suspicion, not less.',
     concepts: ['pediatric', 'mec'],
     skoto: [SK.mec],
   },
@@ -366,7 +366,7 @@ const ITEMS = [
       '• Infancy: hemangioma\n• Benign epithelial: pleomorphic adenoma',
     brief: 'Hemangioma in the infant parotid region; pleomorphic adenoma among epithelial tumors.',
     detailed:
-      'Hemangioma is the most common benign tumor of the parotid region in infants and children, and pleomorphic adenoma the most common benign epithelial tumor [P24]. WHO 2022 removed non-salivary-specific entities such as hemangioma from the salivary tumor chapter [WHO22].\nCaveat: P24 locator to be confirmed by the owner.\nPearl: In an infant, think vascular before epithelial.',
+      'Hemangioma is the most common benign tumor of the parotid region in infants and children, and pleomorphic adenoma the most common benign epithelial tumor [P24]. WHO 2022 removed non-salivary-specific entities such as hemangioma from the salivary tumor chapter [WHO22]. About 80% of salivary hemangiomas arise in the parotid [P24].\nPearl: In an infant, think vascular before epithelial.',
     concepts: ['pediatric'],
     skoto: [SK.hemangioma],
   },
