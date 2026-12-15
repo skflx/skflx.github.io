@@ -91,6 +91,10 @@ const ITEMS = [
     brief: 'The labial arteries run in a submucosal plane — between the orbicularis oris and the mucosal surface of the lip, not between muscle and skin.',
     detailed: 'The superior labial artery is submucosal in ~81% of cadaveric specimens (within the muscle in ~19%), while the inferior labial artery is submucosal in ~87%. Near the midline, the superior labial artery sits within 10 mm of the free lip margin. This is the anatomy the Abbe and Estlander flaps live or die by: the labial artery runs 1–2 mm posterior to the vermilion-cutaneous junction, so the full-thickness incision has to be started carefully to avoid transecting the pedicle. The submucosal position also explains why mucosal advancement flaps are undermined deep to the minor salivary glands — staying in the submucosal plane avoids the artery.',
     concepts: ['labial-artery', 'abbe-flap'],
+    skoto: [
+        'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
+        'FPRS/The facial artery and facial vein provide the primary vascular supply to the anterior face',
+    ],
 },
 
 {
@@ -247,6 +251,10 @@ const ITEMS = [
     brief: 'The lip reconstruction algorithm is defect-size-driven: <1/3 → primary closure (wedge), 1/3–2/3 → cross-lip or rotation flaps (Abbe, Estlander, Karapandzic), >2/3 → regional advancement or free tissue transfer.',
     detailed: 'This three-tier framework is the foundation of the lip reconstruction decision tree. Within the middle tier (1/3–2/3), the next branch point is commissure involvement: Estlander if the commissure is involved, Abbe if spared, and Karapandzic for larger defects requiring more tissue recruitment. The alternative threshold system in some references (<30%, 30–60%, 60–80%, >80%) adds a fourth tier recognizing near-total defects (>80%) as requiring microvascular free tissue transfer when local tissue is inadequate. Both frameworks converge on the same principle: reconstruct with the simplest technique that restores form and function.',
     concepts: ['reconstructive-algorithm'],
+    skoto: [
+        'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
+        'FPRS/Near-total lip reconstruction combines functional local muscle flaps with microvascular free flaps',
+    ],
 },
 
 {
@@ -262,6 +270,7 @@ const ITEMS = [
     brief: 'Commissure involvement is the single biggest branch point: Estlander if the commissure is involved, Abbe if the commissure is spared.',
     detailed: 'Both flaps are full-thickness, labial-artery-pedicled cross-lip flaps with identical design principles (width = half the defect). They differ only in their relationship to the commissure. The Abbe flap transfers tissue from one lip to a defect medial to the commissure on the other lip and requires a two-stage procedure (pedicle division at ~21 days). The Estlander flap is designed to incorporate the commissure itself, rotating tissue around it to create a neo-commissure at the pivot point — often completable in a single stage. This distinction also predicts the secondary procedure needed: commissuroplasty for the Estlander\'s blunted neo-commissure, versus none for the Abbe flap.',
     concepts: ['commissure-decision', 'abbe-flap', 'estlander-flap'],
+    skoto: ['FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects'],
 },
 
 {
@@ -324,6 +333,7 @@ const ITEMS = [
     brief: 'Mucosal advancement flaps reconstruct isolated vermilion defects where the underlying orbicularis oris and cutaneous lip are intact.',
     detailed: 'The vermilion is reconstructed by advancing oral mucosa from the gingivolabial sulcus. The incision runs commissure to commissure along the vermilion border; mucosa is undermined deep to the minor salivary glands (which ride with the flap), superficial to the orbicularis oris. This is not appropriate for full-thickness defects because it does not restore muscle or skin. The resulting lip will have a thinner red lip than the native vermilion — some surgeons augment with a supraclavicular dermal-fat graft placed under the flap to restore bulk.',
     concepts: ['mucosal-advancement'],
+    skoto: ['FPRS/Vermilion reconstruction requires mucosal advancement, tongue flaps, or vermilionectomy with mucosal lip crawl'],
 },
 
 {
@@ -341,6 +351,7 @@ const ITEMS = [
     brief: 'The mucosa is undermined deep to the minor salivary glands, superficial to orbicularis oris, all the way to the gingivolabial sulcus. The salivary glands travel with the flap.',
     detailed: 'This plane carries the minor salivary glands with the flap, which provides both bulk to the reconstructed vermilion and preserves the mucosal surface\'s moisture. The undermining extends from the commissure-to-commissure incision at the vermilion border all the way down to the gingivolabial sulcus, providing enough tissue laxity to advance the mucosa up to the white roll. The submucosal plane is consistent with the labial artery\'s position — the vessel runs in this same plane, so awareness of its location is important to avoid hemorrhage during undermining.',
     concepts: ['mucosal-advancement', 'labial-artery'],
+    skoto: ['FPRS/Vermilion reconstruction requires mucosal advancement, tongue flaps, or vermilionectomy with mucosal lip crawl'],
 },
 
 {
@@ -358,6 +369,7 @@ const ITEMS = [
     brief: 'Defects <1/3 of lip width are closed primarily with a wedge excision, refined with W-plasty or barrel excision variants to avoid crossing the mental crease.',
     detailed: 'Primary closure is the simplest reconstructive option and produces excellent results when enough lip tissue remains for tension-free layered repair. The closure is done in three layers: mucosa, orbicularis oris muscle (the critical functional layer), and skin. W-plasty modifications redirect the scar to avoid crossing the labiomental crease, where a vertical scar would be conspicuous. Barrel excision rounds the wedge tips to reduce standing cutaneous deformities. The upper limit of primary closure is roughly one-third of the lip width, though this varies with individual tissue laxity.',
     concepts: ['wedge-excision', 'reconstructive-algorithm'],
+    skoto: ['FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects'],
 },
 
 {
@@ -473,6 +485,7 @@ const ITEMS = [
     brief: 'The Abbe flap is a full-thickness cross-lip (lip-switch) flap that transfers all three layers — skin, orbicularis oris, and mucosa — from the opposing lip to reconstruct a defect medial to the commissure.',
     detailed: 'The Abbe flap was first described in the English literature by Robert Abbe in 1898 (though similar techniques were described by Sabittini in 1837). It is an axial-pattern flap pedicled on the labial artery — specifically the contralateral labial artery relative to the defect. The flap is designed as a full-thickness triangular or rectangular segment of the donor lip, rotated 180° on its vascular pedicle into the defect. The pedicle bridges the oral aperture for approximately 21 days before second-stage division and inset. This technique uniquely restores like with like: lip tissue replaces lip tissue, including the sphincteric muscle layer.',
     concepts: ['abbe-flap', 'labial-artery'],
+    skoto: ['FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects'],
 },
 
 {
@@ -503,6 +516,7 @@ const ITEMS = [
     brief: 'The donor flap width is designed at approximately one-half the defect width. This ratio ensures both lips end up equal in width after the donor site is closed and the flap is inset.',
     detailed: 'This is the key Abbe flap design principle: the donor lip loses tissue (narrowing it) and the recipient lip gains tissue (widening it). A 1:2 ratio means each lip changes by the same amount, producing symmetry. The flap height equals the defect height for full-thickness match. An important nuance: the resting tone of the orbicularis oris pulls wound edges together after excision, making the true defect appear smaller than it is before closure. The surgeon must account for this by measuring the defect before orbicularis retraction distorts the apparent width.',
     concepts: ['abbe-flap', 'flap-design'],
+    skoto: ['FPRS/Philtral subunit reconstruction requires Abbe cross-lip flaps or bilateral melolabial advancement to restore three-dimensional contour'],
 },
 
 {
@@ -520,6 +534,7 @@ const ITEMS = [
     brief: 'The flap is rotated 180° on its labial artery pedicle. The pedicle bridges the oral aperture for approximately 21 days before second-stage division and inset.',
     detailed: 'The 180° rotation brings the mucosal surface of the donor flap to face the oral cavity of the recipient lip, and the skin surface to face outward — matching the orientation of the recipient bed. During the pedicle phase, the patient is kept on a liquid or soft diet because the pedicle bridges the oral aperture and restricts mouth opening. The 21-day interval allows neovascularization from the recipient bed to establish independent perfusion of the flap before the pedicle is divided. Dividing too early risks partial flap necrosis. The second-stage procedure divides the pedicle and insets the remaining edges of the flap.',
     concepts: ['abbe-flap'],
+    skoto: ['FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects'],
 },
 
 {
@@ -567,6 +582,10 @@ const ITEMS = [
     brief: 'The Estlander flap is used when the defect involves the oral commissure. The Abbe flap is reserved for defects that spare the commissure.',
     detailed: 'Both flaps use identical principles: full-thickness composite tissue from the opposing lip, pedicled on the labial artery, with width = half the defect. The commissure involvement determines which one. The Estlander flap\'s lateral incision is designed to incorporate the oral commissure itself, with the incision lying along the melolabial sulcus. The new oral commissure ends up at the pivot point of the flap — recreating the corner of the mouth from tissue that was previously mid-lip. This commissure-reconstructing design is what allows the Estlander to be completed as a single-stage procedure in many cases.',
     concepts: ['estlander-flap', 'commissure-decision'],
+    skoto: [
+        'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
+        'FPRS/Oral commissure reconstruction balances single-stage Estlander transpositions against staged commissuroplasty to prevent microstomia and incontinence',
+    ],
 },
 
 {
@@ -584,6 +603,10 @@ const ITEMS = [
     brief: 'The Estlander flap rotates around the commissure itself. Because the pivot point becomes the neo-commissure, the pedicle does not bridge the oral aperture and often does not need a separate division stage.',
     detailed: 'In an Abbe flap, the pedicle bridges across the oral aperture (upper lip to lower lip), physically linking the two lips and requiring a second-stage procedure to divide it and separate the lips. The Estlander flap avoids this because it rotates around the commissure — the pedicle stays at the corner of the mouth, where it becomes incorporated into the reconstruction as the new commissure. However, some surgeons still elect to perform a two-stage Estlander depending on flap bulk and design. The trade-off is that the neo-commissure is typically rounded and blunted, often requiring secondary commissuroplasty.',
     concepts: ['estlander-flap', 'abbe-flap'],
+    skoto: [
+        'FPRS/Oral commissure reconstruction balances single-stage Estlander transpositions against staged commissuroplasty to prevent microstomia and incontinence',
+        'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
+    ],
 },
 
 {
@@ -599,6 +622,10 @@ const ITEMS = [
     brief: 'The Estlander flap produces a rounded, blunted neo-commissure because the pivot point lacks the sharp angle of a natural oral commissure. Secondary commissuroplasty restores the angle.',
     detailed: 'The natural oral commissure has a sharp, well-defined angle where the upper and lower lip vermilion meet. When the Estlander flap rotates tissue around this point, the resulting neo-commissure is a smooth curve rather than a defined angle — creating a rounded, blunted appearance. Commissuroplasty (Dieffenbach or Converse technique) is typically performed 3–6 months after the initial reconstruction, once healing is complete and tissue has softened. This secondary procedure reshapes the rounded corner into a more natural-appearing angle. Note that the Karapandzic flap shares this same complication of blunted commissures, though via a different mechanism (bilateral rotation rather than cross-lip transfer).',
     concepts: ['estlander-flap', 'commissure-decision'],
+    skoto: [
+        'FPRS/Oral commissure reconstruction balances single-stage Estlander transpositions against staged commissuroplasty to prevent microstomia and incontinence',
+        'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
+    ],
 },
 
 {
@@ -614,6 +641,10 @@ const ITEMS = [
     brief: 'The Karapandzic flap uses curvilinear, partial-thickness incisions that spare the neurovascular pedicle — labial arteries, buccal and marginal mandibular motor nerves, and mental sensory nerves — so the reconstructed lip keeps dynamic sphincter function and sensation.',
     detailed: 'The Gillies fan flap uses full-thickness cuts that transect motor and sensory nerves, leaving a denervated, adynamic lip segment. Karapandzic\'s refinement was to dissect around the neurovascular bundle near the commissure rather than through it — the bundle carrying the labial artery branches plus the buccal and marginal mandibular branches of the facial nerve. That means skeletonizing each structure as the partial-thickness incisions are made; it is slower and more demanding than the Gillies, but it is what lets the reconstructed lip stay competent. The Karapandzic is a bilateral rotation-advancement flap, with curvilinear incisions running from the defect edges into the melolabial and nasolabial creases.',
     concepts: ['karapandzic-flap', 'gillies-fan', 'sphincter-repair'],
+    skoto: [
+        'FPRS/Karapandzic orbicularis oris myocutaneous rotation flaps preserve oral sphincter innervation',
+        'FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects',
+    ],
 },
 
 {
@@ -629,6 +660,7 @@ const ITEMS = [
     brief: 'Only the Karapandzic flap preserves all three: dynamic sphincter function, motor innervation, and sensation. Abbe, Estlander, and Gillies flaps all produce initially denervated tissue.',
     detailed: 'This is a high-yield differentiator. The Abbe and Estlander flaps transfer denervated tissue that reinnervates slowly over ~12 months from the recipient bed. The Gillies fan flap makes full-thickness cuts that transect nerves, producing permanent denervation of the rotated segment. Only the Karapandzic flap — through its partial-thickness dissection preserving the buccal/marginal mandibular motor nerves and mental sensory nerves — maintains immediate postoperative sphincter function. The trade-off is the well-known disadvantage of microstomia: recruiting tissue circumorally narrows the oral aperture, which may require secondary commissuroplasty.',
     concepts: ['karapandzic-flap', 'sphincter-repair', 'abbe-flap'],
+    skoto: ['FPRS/Karapandzic orbicularis oris myocutaneous rotation flaps preserve oral sphincter innervation'],
 },
 
 {
@@ -644,6 +676,7 @@ const ITEMS = [
     brief: 'The Karapandzic flap\'s primary disadvantages are microstomia (narrowing of the oral aperture from bilateral tissue recruitment) and blunted commissures.',
     detailed: 'Microstomia is the inherent trade-off of circumoral tissue recruitment — the more tissue rotated inward from the cheeks, the smaller the resulting oral aperture. Severe microstomia may interfere with eating, dental care, and intubation. Secondary commissuroplasty (Dieffenbach or Converse procedure) at 3–6 months can partially widen the aperture. Blunted commissures result from the same rotation mechanism. Despite these drawbacks, the Karapandzic flap remains the preferred technique for defects of 50–80% of the lip width because preserving sphincter function is generally prioritized over aperture size.',
     concepts: ['karapandzic-flap'],
+    skoto: ['FPRS/Karapandzic orbicularis oris myocutaneous rotation flaps preserve oral sphincter innervation'],
 },
 
 {
@@ -659,6 +692,7 @@ const ITEMS = [
     brief: 'The Gillies fan flap is based on the superior labial artery and uses full-thickness incisions — unlike the Karapandzic flap\'s partial-thickness dissection, the Gillies flap transects the neurovascular pedicle.',
     detailed: 'The Gillies fan flap incisions start at the inferior defect edge, extend laterally around the commissure and superiorly into the melolabial fold, then curve toward the superior vermilion — all while preserving the superior labial artery pedicle. Despite the artery being preserved, the full-thickness incisions cut through the buccal and marginal mandibular motor nerves and the mental sensory nerve. This produces a denervated, adynamic reconstructed lip that cannot generate voluntary sphincteric contraction. Oral competence is therefore reduced compared to the Karapandzic. The Gillies flap maintains orbicularis oris continuity (the muscle is rotated as a unit), but without its innervation, this continuity is structural rather than functional.',
     concepts: ['gillies-fan', 'karapandzic-flap', 'labial-artery'],
+    skoto: ['FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects'],
 },
 
 {
@@ -691,6 +725,7 @@ const ITEMS = [
     brief: 'Bernard-Burow-Webster flaps are bilateral cheek advancement flaps used for near-total or total lower lip defects that spare the commissure.',
     detailed: 'When defects exceed what circumoral rotation (Karapandzic) or cross-lip transfer (Abbe/Estlander) can reconstruct — generally >2/3 of the lip — tissue must be recruited from the cheeks. The Bernard-Burow-Webster technique advances medial cheek soft tissue plus mucosa bilaterally into the central defect. Triangular (Burow\'s) excisions are removed at the perialar and labiomental creases to allow advancement without cheek distortion. Because this advanced cheek tissue lacks orbicularis oris muscle, the reconstructed lip has significant neuromuscular dysfunction and the missing vermilion must be recreated with a buccal mucosal or tongue flap.',
     concepts: ['bernard-burow', 'reconstructive-algorithm'],
+    skoto: ['FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects'],
 },
 
 {
@@ -751,6 +786,11 @@ const ITEMS = [
     brief: 'Free tissue transfer is reserved for defects where local/regional tissue is inadequate (prior radiation, extensive resection). The classic choice is the radial forearm free flap (RFFF), often combined with a palmaris longus tendon sling for static oral sphincter support.',
     detailed: 'The RFFF provides thin, pliable fasciocutaneous tissue that closely matches lip thickness. The palmaris longus tendon — harvested in continuity with the radial forearm flap — is anchored to the bilateral oral modioli or zygomatic arches as a static suspension sling, holding the lip against gravity to prevent ptosis and the drooling of oral incontinence. It buys competence at rest only; voluntary pucker and dynamic function are not restored. An alternative donor is the anterolateral thigh (ALT) flap, which offers more tissue bulk and can incorporate tensor fascia lata for sling support, but its thickness can be problematic for lip reconstruction.',
     concepts: ['free-flap-lip', 'reconstructive-algorithm'],
+    skoto: [
+        'FPRS/Near-total lip reconstruction combines functional local muscle flaps with microvascular free flaps',
+        'FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects',
+        'Head_and_Neck/The radial forearm free flap provides thin, pliable fasciocutaneous tissue for oral and pharyngeal defects',
+    ],
 },
 
 {
@@ -766,6 +806,7 @@ const ITEMS = [
     brief: 'The palmaris longus tendon sling is anchored under tension to the bilateral oral modioli or zygomatic arches, establishing a static suspension that prevents lip ptosis and restores oral continence at rest.',
     detailed: 'The modiolus is the fibromuscular convergence point at each oral commissure where multiple facial expression muscles insert — it acts as a natural anchor point for the tendon sling. Anchoring the palmaris longus between both modioli (or to the zygomatic arches for higher suspension) creates a hammock-like support under the reconstructed lip. This prevents the flap from sagging under gravity and controls drooling at rest. It provides static, not dynamic, support — the patient cannot generate voluntary lip contraction. Dynamic function can be partially augmented by transferring local innervated muscle slips (depressor anguli oris or masseter) at a separate stage. The palmaris longus is absent in ~14% of individuals; the plantaris tendon is an alternative.',
     concepts: ['free-flap-lip', 'labial-artery'],
+    skoto: ['FPRS/Near-total lip reconstruction combines functional local muscle flaps with microvascular free flaps'],
 },
 
 // ════════════════ CASES ════════════════
@@ -798,6 +839,7 @@ const ITEMS = [
     brief: 'A 40% defect falls in the middle tier (1/3–2/3). With the commissure intact, the Abbe flap is the appropriate choice — the commissure-sparing branch of the algorithm.',
     detailed: 'Walking the algorithm: (1) Defect size = 40% → too large for primary closure (<1/3), appropriate for cross-lip or rotation flaps (1/3–2/3). (2) Commissure involved? → No → Abbe flap, not Estlander. (3) Could the Karapandzic work? → Yes, but for a 40% defect the Abbe provides adequate tissue transfer with less microstomia risk. The Abbe flap will be pedicled on the contralateral superior labial artery, with width = half the defect (~20% of total lip width), rotated 180°, and maintained for ~21 days before pedicle division. Bernard-Burow-Webster flaps are reserved for >2/3 defects.',
     concepts: ['case-lower-lip-scc', 'commissure-decision', 'reconstructive-algorithm'],
+    skoto: ['FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects'],
 },
 
 {
@@ -828,6 +870,10 @@ const ITEMS = [
     brief: 'With the commissure involved, the Estlander flap is indicated. Despite the 45% defect being within Abbe territory by size, the commissure involvement overrides — the Abbe is reserved for commissure-sparing defects.',
     detailed: 'The algorithm: (1) Defect size = 45% → middle tier (1/3–2/3). (2) Commissure involved? → Yes → Estlander, not Abbe. The Karapandzic flap could also be considered for this defect size, but the Karapandzic does not specifically reconstruct the commissure — it preserves the neurovascular pedicle near the commissure, which requires the commissure to be present. When the commissure itself is part of the defect, the Estlander flap creates a neo-commissure at its pivot point. Note the epidemiologic nuance: BCC on the lower lip is the minority pattern (SCC predominates), though BCC remains the second most common lower lip malignancy.',
     concepts: ['case-commissure-defect', 'estlander-flap', 'commissure-decision'],
+    skoto: [
+        'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
+        'FPRS/Oral commissure reconstruction balances single-stage Estlander transpositions against staged commissuroplasty to prevent microstomia and incontinence',
+    ],
 },
 
 {
@@ -843,6 +889,7 @@ const ITEMS = [
     brief: 'A rounded commissure after an Estlander flap is the expected aesthetic complication, not a surgical error. Secondary commissuroplasty at 3–6 months restores the natural commissure angle.',
     detailed: 'The blunted neo-commissure is inherent to the Estlander flap design: the pivot point creates a smooth curve rather than the sharp angle of a natural commissure. Commissuroplasty (Dieffenbach excises the rounded corner and re-creates the angle; Converse uses a mucosal advancement) is the standard secondary procedure. Timing at 3–6 months allows complete wound healing and tissue softening before revision. This complication is shared by the Karapandzic and Gillies flaps, which also blunt the commissures through different mechanisms. It is not an indication for a revision flap — the tissue transfer was successful.',
     concepts: ['case-commissure-defect', 'estlander-flap'],
+    skoto: ['FPRS/Oral commissure reconstruction balances single-stage Estlander transpositions against staged commissuroplasty to prevent microstomia and incontinence'],
 },
 
 {
@@ -858,6 +905,7 @@ const ITEMS = [
     brief: 'With adequate cheek tissue and an 80% defect, Bernard-Burow-Webster bilateral cheek advancement is the primary regional option. A buccal mucosal flap is needed to recreate the absent vermilion.',
     detailed: 'The algorithm for >2/3 defects branches on tissue availability: if adequate adjacent cheek tissue exists, Bernard-Burow-Webster flaps provide regional reconstruction. If tissue is inadequate (prior radiation, extensive scarring), free tissue transfer is required. In this case, available cheek tissue allows regional reconstruction without microsurgery. Burow\'s triangles at the perialar and labiomental creases facilitate medial cheek advancement. The vermilion must be separately reconstructed because cheek tissue has no vermilion component — a buccal mucosal advancement flap or tongue flap provides the wet mucosal surface. Bilateral Karapandzic flaps for an 80% defect would produce severe microstomia.',
     concepts: ['case-near-total', 'bernard-burow', 'reconstructive-algorithm'],
+    skoto: ['FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects'],
 },
 
 {
@@ -888,6 +936,11 @@ const ITEMS = [
     brief: 'The radial forearm free flap provides thin, pliable fasciocutaneous tissue matching lip thickness. The palmaris longus tendon, harvested in continuity, creates a static sling anchored to the bilateral modioli for oral continence.',
     detailed: 'The RFFF is the classic choice for lip free tissue transfer because its thin, pliable tissue closely matches native lip thickness — unlike the ALT or latissimus, which tend to be thicker and may produce a bulky reconstructed lip. The palmaris longus tendon (absent in ~14% of individuals; plantaris tendon is an alternative) is sutured under tension between the oral modioli, suspending the flap against gravity and preventing drooling at rest. The ALT with tensor fascia lata is a viable alternative offering more tissue volume, useful when the defect extends to the chin and mandible. In the irradiated field, microsurgical recipient vessels may be scarred — the facial artery and superior thyroid artery are the usual recipients, ideally accessed outside the radiation zone.',
     concepts: ['case-near-total', 'free-flap-lip', 'reconstructive-algorithm'],
+    skoto: [
+        'FPRS/Near-total lip reconstruction combines functional local muscle flaps with microvascular free flaps',
+        'FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects',
+        'Head_and_Neck/The radial forearm free flap provides thin, pliable fasciocutaneous tissue for oral and pharyngeal defects',
+    ],
 },
 
 ];

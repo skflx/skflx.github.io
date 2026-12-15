@@ -148,7 +148,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Lip anatomy, oncologic considerations, vermilion and small-defect repairs, cross-lip flaps (Abbe, Estlander), Karapandzic and Gillies rotation flaps, subtotal reconstruction, and clinical cases.',
     data: 'js/oksat/modules/lip-reconstruction.js',
-    v: '094c69c1',
+    v: '13a81f47',
   },
   {
     slug: 'otoplasty',
