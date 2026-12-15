@@ -115,7 +115,7 @@ window.OKSAT_MANIFEST = [
     accent: '#5C4F7B',
     desc: 'CPA/IAC anatomy, NF2 genetics and histopathology, natural history, diagnosis and imaging, the surgical approaches plus radiosurgery, complications, and NF2 management.',
     data: 'js/oksat/modules/vestibular-schwannoma.js',
-    v: 'f618f6a4',
+    v: 'e08df0cf',
   },
   {
     slug: 'facial-reanimation',

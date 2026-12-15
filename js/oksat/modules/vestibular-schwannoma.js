@@ -99,6 +99,7 @@ const ITEMS = [
     brief: 'Schwann-cell density peaks at Scarpa’s (vestibular) ganglion, and the tumor originates lateral to the glial–Schwann transition where Schwann cells begin myelinating.',
     detailed: 'Despite the eponym “acoustic neuroma,” VS arise predominantly from the vestibular division — superior or inferior vestibular nerve — not the cochlear nerve, and not from neurons but from Schwann cells (a misnomer twice over). They form lateral to the Obersteiner–Redlich transition zone, medial to which oligodendrocytes myelinate and lateral to which Schwann cells take over; Schwann-cell population is highest at Scarpa’s ganglion, whose variable position helps explain variable tumor origin along the IAC.',
     concepts: ['tumor-origin', 'nerve-quadrants'],
+    skoto: ['Otology/Vestibular schwannomas arise from the Schwann cell sheath of the inferior or superior vestibular nerve'],
   },
   {
     id: 'q2',
@@ -131,6 +132,7 @@ const ITEMS = [
     brief: 'The two bony partitions divide the fundus into four quadrants; remembering their orientation fixes the nerve map used intraoperatively.',
     detailed: 'The IAC runs ~1.2–1.4 cm from the medial porus acusticus to the lateral fundus. The horizontal falciform (transverse) crest splits the fundus into superior and inferior compartments; the vertical Bill’s bar then divides the superior compartment into anterior and posterior halves. These landmarks let the surgeon localize the facial and superior vestibular nerves at the fundus during a translabyrinthine or middle fossa exposure before they are visualized.',
     concepts: ['IAC', 'nerve-quadrants'],
+    skoto: ['Otology/The translabyrinthine approach provides direct exposure of the internal auditory canal with complete hearing sacrifice'],
   },
   {
     id: 'q4',
@@ -147,6 +149,10 @@ const ITEMS = [
     brief: 'The fundal quadrant map is fixed and predictable, which is precisely why it anchors safe nerve identification.',
     detailed: 'Fundal arrangement: facial nerve anterosuperior, superior vestibular nerve posterosuperior, cochlear nerve anteroinferior, inferior vestibular nerve posteroinferior — the classic “7-up, Coke-down” front quadrants (CN VII superior, cochlear inferior, both anterior). Bill’s bar separates the anterosuperior facial nerve from the posterosuperior SVN, making it the key landmark for protecting CN VII at the lateral end of the canal.',
     concepts: ['nerve-quadrants', 'facial-nerve'],
+    skoto: [
+      'Otology/The translabyrinthine approach provides direct exposure of the internal auditory canal with complete hearing sacrifice',
+      'Otology/The facial nerve traverses six distinct anatomical segments from the pons to the parotid gland',
+    ],
   },
   {
     id: 'q5',
@@ -213,6 +219,7 @@ const ITEMS = [
     brief: 'VS arises lateral to this glial–Schwann boundary because that is where Schwann cells — the tumor’s cell of origin — begin myelinating the nerve.',
     detailed: 'Medial to the Obersteiner–Redlich zone, oligodendrocytes produce central myelin; lateral to it, Schwann cells produce peripheral myelin. VS form on the peripheral (lateral) side, with the highest Schwann-cell density at Scarpa’s ganglion. The variable location of Scarpa’s ganglion contributes to variability in where along the canal a given tumor originates.',
     concepts: ['tumor-origin', 'molecular-genetics'],
+    skoto: ['Otology/Vestibular schwannomas arise from the Schwann cell sheath of the inferior or superior vestibular nerve'],
   },
   {
     id: 'q9',
@@ -229,6 +236,7 @@ const ITEMS = [
     brief: 'Loss of the merlin scaffold protein removes a brake on cell motility, adhesion, and proliferation — the molecular engine of schwannoma formation.',
     detailed: 'Merlin is a membrane–cytoskeleton scaffold protein governing contact-dependent growth inhibition, cell motility, and adhesion. Biallelic NF2 inactivation underlies most sporadic and all NF2-associated VS. Distinguish from neurofibromin (the NF1 gene product, chromosome 17) — a frequent distractor. Reported mutations include single-base substitutions, insertions, deletions, and missense changes.',
     concepts: ['molecular-genetics', 'NF2'],
+    skoto: ['Otology/Vestibular schwannomas arise from the Schwann cell sheath of the inferior or superior vestibular nerve'],
   },
   {
     id: 'q10',
@@ -245,6 +253,7 @@ const ITEMS = [
     brief: 'In sporadic disease the NF2 mutation is confined to tumor cells, whereas in NF2 the defect is germline (present in all cells) — the distinction that separates a solitary tumor from a syndrome.',
     detailed: 'About 95% of VS are sporadic and unilateral, with the inactivating mutation present only in affected cells. The remaining ~5% occur in Neurofibromatosis Type 2, where one defective NF2 allele is inherited autosomal-dominantly (mutation in all cells) with near-complete penetrance and variable expressivity. The germline-versus-somatic distinction drives whether you screen for contralateral/spinal disease.',
     concepts: ['molecular-genetics', 'incidence'],
+    skoto: ['Otology/Vestibular schwannomas arise from the Schwann cell sheath of the inferior or superior vestibular nerve'],
   },
   {
     id: 'q11',
@@ -425,6 +434,7 @@ const ITEMS = [
     brief: 'Tumor effects on CN VIII appear long before mass effect on neighboring nerves, so audiovestibular symptoms dominate the presentation.',
     detailed: 'Asymmetric SNHL and tinnitus are the typical first complaints — which is why otolaryngologists are usually the first to evaluate a VS. Facial paralysis is rare at presentation (even with large tumors), CN V numbness reflects superior compression by medium-to-large tumors, dysphagia/dysphonia reflect lower-cranial-nerve compression by large tumors, and ataxia or obtundation signals very large tumors causing brainstem compression or hydrocephalus.',
     concepts: ['presentation', 'hearing-natural-history'],
+    skoto: ['Otology/Vestibular schwannomas arise from the Schwann cell sheath of the inferior or superior vestibular nerve'],
   },
   {
     id: 'q22',
@@ -441,6 +451,9 @@ const ITEMS = [
     brief: 'A dural-based, eccentric, homogeneous mass behaves like a meningioma; a heterogeneous mass centered on the IAC behaves like a schwannoma.',
     detailed: 'MRI of the IACs with and without contrast is the gold standard. VS enhances and is centered on the IAC or just posterior, often with heterogeneous signal. A dural tail or homogeneous signal that is eccentric to the IAC should raise suspicion for meningioma — the second most common CPA/IAC lesion. Cochlear and facial schwannomas, which may appear to arise from those respective nerves (the latter sometimes with preoperative facial weakness), round out the differential.',
     concepts: ['MRI', 'differential', 'Koos'],
+    skoto: [
+      'Head_and_Neck/Jugular foramen masses differentiate into paraganglioma, schwannoma, and meningioma based on bone erosion patterns and MRI signal characteristics',
+    ],
   },
   {
     id: 'q23',
@@ -457,6 +470,7 @@ const ITEMS = [
     brief: 'Koos staging escalates by anatomical reach — canal, then CPA, then brainstem contact, then compression — so contact without compression sits one step below brainstem distortion.',
     detailed: 'Koos grades: 1 = small intracanalicular; 2 = small with a CPA component but no brainstem contact; 3 = filling the CPA with brainstem contact but no compression; 4 = large with brainstem compression. It is the most commonly used radiologic stage and complements (does not replace) the absolute small/medium/large size convention; the two answer different questions — anatomical reach versus diameter.',
     concepts: ['Koos', 'MRI'],
+    skoto: ['Otology/Koos grading system classifies vestibular schwannomas from Stage I intracanalicular to Stage IV brainstem compression'],
   },
   {
     id: 'q24',
@@ -555,6 +569,7 @@ const ITEMS = [
     brief: 'Drilling through the labyrinth destroys hearing but delivers the IAC fundus, where CN VII is found reliably and early — the approach’s core logic.',
     detailed: 'Translabyrinthine is favored when hearing is non-serviceable. It gives a direct CPA corridor and exposes the entire IAC with early facial-nerve identification at the fundus, needs minimal cerebellar retraction, and removes bone extradurally (fewer headaches). The corridor is variable, so imaging is used to assess the jugular bulb/sigmoid sinus. Hearing is sacrificed by definition; facial outcomes are favorable in most small/medium tumors but less so above ~3–4 cm in the CPA. CSF-leak rate is ~10% despite meticulous closure.',
     concepts: ['translabyrinthine', 'CSF-leak'],
+    skoto: ['Otology/The translabyrinthine approach provides direct exposure of the internal auditory canal with complete hearing sacrifice'],
   },
   {
     id: 'q30',
@@ -571,6 +586,10 @@ const ITEMS = [
     brief: 'Broad posterior-fossa access comes at the cost of cerebellar retraction and intradural drilling, which together drive its signature headache risk.',
     detailed: 'Retrosigmoid suits small tumors with hearing-preservation intent or tumors of any size, giving wide CPA exposure from tentorium to jugular foramen (CN V, VII, VIII, IX–XI). It requires cerebellar retraction for larger tumors (risk of swelling/retraction injury) and IAC drill-out is intradural. Its lateral-most IAC may be difficult to reach. Long-term headache (~10% overall) is more common with this approach — attributed historically to intradural bone dust/dural adhesions and now also to craniotomy size and occipital soft-tissue dissection.',
     concepts: ['retrosigmoid', 'headache'],
+    skoto: [
+      'Otology/The retrosigmoid suboccipital approach allows hearing preservation for small to medium vestibular schwannomas',
+      'Otology/The translabyrinthine approach provides direct exposure of the internal auditory canal with complete hearing sacrifice',
+    ],
   },
   {
     id: 'q31',
@@ -587,6 +606,7 @@ const ITEMS = [
     brief: 'A hearing-preservation approach for predominantly intracanalicular tumors; temporal-lobe retraction makes it unfavorable in older patients.',
     detailed: 'Middle fossa is selected for younger patients (<60) with serviceable hearing and limited CPA extension. It requires temporal-lobe retraction — higher risk of encephalomalacia/seizures in older adults and aphasia for left-sided tumors. Hearing preservation depends on surgeon experience, tumor size, nerve of origin (superior vestibular > inferior vestibular), and presence of a fundal cap. Facial-nerve risk is theoretically higher, but in experienced hands preservation rates approximate other approaches.',
     concepts: ['middle-fossa', 'audiology'],
+    skoto: ['Otology/The middle cranial fossa approach provides hearing preservation for intracanalicular schwannomas with lateral fundus extension'],
   },
   {
     id: 'q32',
@@ -635,6 +655,10 @@ const ITEMS = [
     brief: 'With a dead ear, rehabilitation reroutes sound to the better-hearing side rather than amplifying an ear that cannot use it.',
     detailed: 'When serviceable hearing remains, a monaural hearing aid suffices. For non-serviceable hearing, CROS or a bone-anchored hearing implant transfers signal to the better ear. Cochlear implantation is increasingly used when the cochlear nerve is intact — at simultaneous resection, after radiosurgery, or in observed tumors. For dizziness, address reversible factors and use vestibular therapy; facial rehabilitation spans eye protection (lubrication, weights, tarsorrhaphy) and reanimation procedures.',
     concepts: ['rehabilitation', 'hearing-natural-history', 'observation'],
+    skoto: [
+      'Otology/Single-sided deafness is rehabilitated via CROS hearing aids, osseointegrated bone conduction implants, and cochlear implantation',
+      'Otology/Bone-anchored hearing implants BAHA stimulate the cochlea directly via bone conduction pathways',
+    ],
   },
 
   // ════════════════ COMPLICATIONS ════════════════
@@ -653,6 +677,7 @@ const ITEMS = [
     brief: 'Opening the labyrinth/air-cell tracts creates a route for CSF to escape; leak is therefore the dominant complication and the gateway to meningitis.',
     detailed: 'CSF leak occurs in ~10% and presents as an incisional leak and/or CSF rhinorrhea (CSF tracking through peri-labyrinthine air cells and the attic into the middle ear and out the eustachian tube). Incisional leaks usually respond to over-closure, lumbar drainage, and pressure-lowering measures (e.g., acetazolamide). Rhinorrhea that fails conservative measures often needs re-operation with targeted closure of air-cell tracts and eustachian-tube obliteration.',
     concepts: ['CSF-leak', 'meningitis'],
+    skoto: ['Otology/Cerebrospinal fluid CSF leak and pseudomeningocele require lumbar drainage, fat obliteration, and re-exploration'],
   },
   {
     id: 'q36',
@@ -701,6 +726,7 @@ const ITEMS = [
     brief: 'Intradural drilling and occipital soft-tissue dissection in this corridor drive dural irritation and chronic headache.',
     detailed: 'Long-term headache (~10% overall) is much more common after retrosigmoid surgery. Historically attributed to dural adhesions and intradural bone dust causing aseptic meningitis/dural irritation; current thinking also implicates craniotomy size and occipital soft-tissue dissection. Mitigation: careful incision planning, gentle dural handling, bone-flap replacement, and preventing bone-dust accumulation in the posterior fossa.',
     concepts: ['headache', 'retrosigmoid'],
+    skoto: ['Otology/The translabyrinthine approach provides direct exposure of the internal auditory canal with complete hearing sacrifice'],
   },
   {
     id: 'q39',
@@ -751,6 +777,7 @@ const ITEMS = [
     brief: 'Bilateral VS is pathognomonic; the other Manchester pathways all require a family history or a combination of NF2-associated lesions.',
     detailed: 'Manchester criteria are met by: (1) bilateral VS; (2) a first-degree relative with NF2 plus either unilateral VS or two NF2-associated lesions (meningioma, schwannoma, glioma, neurofibroma, cataract); (3) unilateral VS plus two NF2-associated lesions; or (4) multiple meningiomas plus unilateral VS or two NF2-associated lesions. A young patient with bilateral tumors meets the diagnosis outright — the basis of Case 1.',
     concepts: ['manchester-criteria', 'NF2'],
+    skoto: ['Otology/Vestibular schwannomas arise from the Schwann cell sheath of the inferior or superior vestibular nerve'],
   },
   {
     id: 'q42',
@@ -767,6 +794,7 @@ const ITEMS = [
     brief: 'A germline tumor-suppressor defect predisposes to multiple CNS tumors, so the whole neuraxis — not just the IAC — must be surveyed.',
     detailed: 'NF2 (incidence ~1/60,000; autosomal dominant) presents in the teenage years with VS or spinal tumors — hearing loss, tinnitus, imbalance, cranial neuropathy, or focal weakness. Because of multifocal disease, initial imaging is whole-brain and whole-spine MRI, with surveillance every 6–12 months, plus audiometry, vestibular testing, and genetic testing. Mosaicism is common and tends to cause milder disease; NF2 mutations are identifiable in ~93% of non-mosaic cases.',
     concepts: ['NF2', 'MRI'],
+    skoto: ['Otology/Vestibular schwannomas arise from the Schwann cell sheath of the inferior or superior vestibular nerve'],
   },
   {
     id: 'q43',
@@ -783,6 +811,10 @@ const ITEMS = [
     brief: 'A cochlear implant requires a functioning cochlear nerve; when that nerve is sacrificed or non-functional, stimulation must bypass it at the brainstem.',
     detailed: 'NF2 management individualizes around preserving hearing and facial function and confronts genuine dilemmas — e.g., resecting large tumors at the cost of bilateral profound deafness versus observing growing tumors in good-hearing ears. When the cochlear nerve is intact, a cochlear implant can rehabilitate hearing; when it is not, an auditory brainstem implant (electrode array on the cochlear nucleus) is the option. Bilateral tumor growth at similar rates, with hearing loss expected by the third decade, makes proactive rehabilitation planning essential.',
     concepts: ['bilateral-VS', 'rehabilitation'],
+    skoto: [
+      'Otology/Auditory Brainstem Implantation ABI bypasses the cochlea and cochlear nerve to stimulate the cochlear nucleus in NF2',
+      'Otology/Cochlear implant candidacy criteria include severe to profound bilateral sensorineural hearing loss',
+    ],
   },
 
   // ════════════════ CONFERENCE-PREP CASES ════════════════
@@ -801,6 +833,7 @@ const ITEMS = [
     brief: 'Bilateral VS in an adolescent is NF2 until proven otherwise — sporadic disease is unilateral and presents decades later.',
     detailed: 'Bilateral VS satisfies the Manchester criteria for NF2 outright, and young age fits the teenage-onset pattern; a negative family history would not exclude it given the ~50% de novo rate (with frequent mosaicism). Confirm with whole-brain and whole-spine MRI plus genetic testing, and counsel on the central dilemma — protecting hearing and facial function bilaterally, with cochlear or auditory brainstem implantation planned according to cochlear-nerve status. NF1 (neurofibromin, chromosome 17) does not cause bilateral VS.',
     concepts: ['cases', 'manchester-criteria', 'bilateral-VS'],
+    skoto: ['Otology/Vestibular schwannomas arise from the Schwann cell sheath of the inferior or superior vestibular nerve'],
   },
   {
     id: 'q45',
@@ -817,6 +850,9 @@ const ITEMS = [
     brief: 'Sudden SNHL with a positive head impulse test points to a peripheral (retrocochlear-capable) lesion; contrast MRI is the test that confirms or excludes VS.',
     detailed: 'Asymmetric/sudden SNHL plus chronic imbalance and a positive (catch-up saccade) head impulse test — indicating ipsilateral vestibular hypofunction — raises VS, which can present as sudden SNHL and may even respond to steroids. The work-up step is contrast MRI of the IACs. Immediate hearing management mirrors idiopathic sudden SNHL (corticosteroids), and persistent dizziness is addressed with vestibular rehabilitation once central compensation is supported. If a medium tumor were found, options would span observation, microsurgery, and radiosurgery.',
     concepts: ['cases', 'vestibulopathy', 'presentation'],
+    skoto: [
+      'Otology/Idiopathic sudden sensorineural hearing loss requires prompt systemic corticosteroids and intratympanic salvage injection',
+    ],
   },
   {
     id: 'q46',
@@ -833,6 +869,7 @@ const ITEMS = [
     brief: 'Clear rhinorrhea after a lateral skull-base approach is CSF until proven otherwise, and a CSF fistula is the conduit that raises bacterial-meningitis risk roughly sevenfold.',
     detailed: 'Clear rhinorrhea signals a CSF leak — CSF tracking through peri-labyrinthine/attic air cells and the eustachian tube — confirmable by beta-2 transferrin. Fever, headache, and nuchal rigidity indicate meningitis; CSF leak raises bacterial-meningitis risk to ~14% versus a ~1–2% baseline. Confirm with CSF studies/culture and treat with culture-directed antibiotics. Persistent rhinorrhea failing conservative measures (lumbar drain, pressure-lowering) warrants re-operation with targeted air-cell closure and eustachian-tube obliteration.',
     concepts: ['cases', 'meningitis', 'translabyrinthine'],
+    skoto: ['Otology/Cerebrospinal fluid CSF leak and pseudomeningocele require lumbar drainage, fat obliteration, and re-exploration'],
   },
 
 ];
