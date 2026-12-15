@@ -158,6 +158,10 @@ Patient groups:
     brief: 'Occlusal load puts the superior border of the body and angle in tension and the inferior border in compression.',
     detailed: 'The tooth-bearing superior border distracts under occlusal load; the inferior border is compressed. This is why a plate placed at the superior border (a tension band, Champy) neutralizes the distracting force while the lower border is compressed. The symphysis behaves differently: compression at the upper border, and tension plus torsion along the lower border, which is why a single superior plate is not enough there. Pearl: the 2022 deck states this for body and angle only; do not extrapolate it to the symphysis.',
     concepts: ['biomechanics'],
+    skoto: [
+        'FPRS/Champy lines of ideal osteosynthesis dictate monocortical miniplate fixation along mandibular tension zones',
+        'FPRS/Mandible fractures require anatomical reduction and load-sharing miniplate fixation along Champy lines of ideal osteosynthesis',
+    ],
 },
 {
     id: 'q5', type: 'mcq', section: 'Anatomy & Biomechanics',
@@ -200,6 +204,7 @@ Patient groups:
     brief: 'Primary dentition = 20 teeth (adult 32 minus 8 premolars and 4 third molars).',
     detailed: 'The deck arithmetic: 32 permanent teeth, minus the premolars (8) and third molars (4) = 20 primary teeth. Central incisors erupt first (about 6 months); permanent teeth begin at about 6 to 7 years; third molars are the last to erupt; deciduous teeth are lost by about 11. Pearl: short, conical deciduous crowns and unerupted tooth buds make arch bars and wiring unreliable in children, which is part of why closed techniques and screws are more problematic there.',
     concepts: ['dentition', 'pediatric'],
+    skoto: ['Head_and_Neck/The Universal Numbering System and Palmer Notation designate primary and permanent dentition across four oral quadrants'],
 },
 {
     id: 'q8', type: 'recall', section: 'Anatomy & Biomechanics',
@@ -211,6 +216,7 @@ Patient groups:
     brief: 'Premorbid occlusion defines the target: restore the patient’s own bite, not a textbook one.',
     detailed: 'Added from standard teaching; the decks show these as images and pose the questions without printed answers. The maxillary dentoalveolar arch is the larger of the two, so the maxillary teeth normally overlap the mandibular ones. Class II is a retruded mandible relative to the maxilla (distal), class III a protruded one (mesial). Pearl: ask about premorbid occlusion first; a patient with an old class III bite is not mal-occluded for being class III.',
     concepts: ['occlusion'],
+    skoto: ['Head_and_Neck/The Universal Numbering System and Palmer Notation designate primary and permanent dentition across four oral quadrants'],
 },
 {
     id: 'q9', type: 'mcq', section: 'Anatomy & Biomechanics',
@@ -390,6 +396,10 @@ Closed reduction with IMF:
     brief: 'Comminuted, atrophic, and segmental-defect fractures need load-bearing fixation.',
     detailed: 'Load-bearing hardware is rigid enough to resist all functional forces until union, because the fragments cannot share the load. Load-sharing fixation lets the plate and apposed cortices share the load once the fracture is reduced; the majority of mandible fractures are adequately treated this way. Pearl: load-bearing means a reconstruction plate spanning the defect on stable bone, not a miniplate.',
     concepts: ['load-bearing'],
+    skoto: [
+        'Trauma/Load-bearing fixation supports one hundred percent of functional loads in comminuted or atrophic bone',
+        'Trauma/Load-sharing fixation relies on anatomically interlocked bone fragments to share compressive masticatory forces',
+    ],
 },
 {
     id: 'q21', type: 'mcq', section: 'Treatment Principles',
@@ -404,6 +414,10 @@ Closed reduction with IMF:
     brief: 'At least 3 to 4 screws each side in stable bone; locking tolerates imprecise bending.',
     detailed: 'Locking plates keep their yield load, yield displacement, and stiffness despite imprecise contouring; nonlocking plates change significantly with as little as 1 mm of gap between plate and bone. The benefit is less apparent in load-sharing constructs, where nonlocking plates are often sufficient. Pearl: with a nonlocking plate, adapt it exactly or you will pull the fragments out of reduction as the screws seat.',
     concepts: ['load-bearing', 'fixation-types'],
+    skoto: [
+        'Trauma/Load-bearing fixation supports one hundred percent of functional loads in comminuted or atrophic bone',
+        'Trauma/Locking internal fixator plates preserve periosteal microvascular perfusion without frictional bone compression',
+    ],
 },
 {
     id: 'q22', type: 'mcq', section: 'Treatment Principles',
@@ -418,6 +432,10 @@ Closed reduction with IMF:
     brief: 'Champy: transoral monocortical miniplates along the superior border (above or just below the oblique ridge for angle fractures).',
     detailed: 'Michelet (1973) described small bendable noncompression miniplates placed transorally with monocortical screws, in contrast to the AO and Luhr emphasis on compression and absolute rigidity. Champy then defined ideal lines of osteosynthesis; for the angle the plate sits on the superior border. Monocortical screws avoid tooth roots and the nerve, and the construct allows immediate function. Caveat: Schierle et al. reported that two-plate fixation may not offer advantages over a single plate in general. Pearl: Champy works because the superior border is the tension side (see biomechanics).',
     concepts: ['champy', 'biomechanics'],
+    skoto: [
+        'FPRS/Champy lines of ideal osteosynthesis dictate monocortical miniplate fixation along mandibular tension zones',
+        'FPRS/Mandible fractures require anatomical reduction and load-sharing miniplate fixation along Champy lines of ideal osteosynthesis',
+    ],
 },
 {
     id: 'q23', type: 'recall', section: 'Treatment Principles',
@@ -430,6 +448,7 @@ Closed reduction with IMF:
     brief: 'Lag screws compress across the fracture; they need at least two screws, spaced, perpendicular to the fracture plane.',
     detailed: 'From the 2016 deck, which is deck-only for the 7 mm spacing and the divergent-angle wording. Added teaching: lag technique drills a glide hole in the near fragment and a thread hole in the far, so the threads grip only the far fragment and the head pulls the near fragment onto it. It works best on oblique fractures long enough to take screws. Pearl: a screw not perpendicular to the plane of fracture shears the fragments instead of compressing them.',
     concepts: ['lag-screw'],
+    skoto: ['Trauma/The lag screw principle generates interfragmentary compression by engaging solely the distal cortex'],
 },
 {
     id: 'q24', type: 'mcq', section: 'Treatment Principles',
@@ -476,6 +495,10 @@ Order:
     brief: 'Occlusion first, reduce dentate segments, fix, and recheck the bite.',
     detailed: 'Internal fixation is the application of enough hardware to prevent movement across the fracture during function. Pearl: if the occlusion is wrong after fixation, take it back down before you leave; malocclusion is the most common reason for revision (the technical complications of the timing item).',
     concepts: ['general-management', 'fixation-types'],
+    skoto: [
+        'Trauma/Mandibulomaxillary fixation with arch bars or cortical screws establishes the central occlusal relationship',
+        'FPRS/Mandible fractures require anatomical reduction and load-sharing miniplate fixation along Champy lines of ideal osteosynthesis',
+    ],
 },
 {
     id: 'q27', type: 'mcq', section: 'Treatment Principles',
@@ -504,6 +527,10 @@ Order:
     brief: 'Non-rigid = secondary (callus); rigid = primary (no callus, Haversian remodeling).',
     detailed: 'Secondary healing: subperiosteal hematoma, granulation tissue, a thin layer of bone by membranous ossification, hyaline cartilage replaced by woven bone, and remodeling into mature lamellar bone. Primary healing: no callus; Haversian remodeling across the fracture, with lamellar bone deposited into any gap. Pearl: a visible callus on follow-up imaging implies motion at the fracture.',
     concepts: ['bone-healing'],
+    skoto: [
+        'Trauma/Primary contact bone healing requires absolute stability with interfragmentary strain under two percent',
+        'Trauma/Secondary indirect bone healing proceeds through an enchondral cartilaginous callus under relative stability',
+    ],
 },
 
 // ════════════════ SITE-SPECIFIC MANAGEMENT ════════════════
@@ -535,6 +562,7 @@ Order:
     brief: 'Closed treatment is the standard for non-dislocated or minimally displaced fractures in compliant patients with good dentition.',
     detailed: '"Closed reduction is a misnomer": the fracture is often not anatomically reduced; the patient adapts functionally to a repeatable occlusion. Advantages: minimally invasive and can be performed under local anesthesia in the office. Observation requires minimal displacement, a stable occlusion over time, acceptable pain, compliance, and counseling that more treatment may be needed. Pearl: the other three options are open indications.',
     concepts: ['condylar-management'],
+    skoto: ['FPRS/Mandibular condyle fractures managed via open versus closed reduction depend on displacement and occlusion'],
 },
 {
     id: 'q31', type: 'recall', section: 'Site-Specific Management',
@@ -556,6 +584,7 @@ Relative:
     brief: 'Absolute indications are mechanical (intracranial, blocked opening, foreign body, failed occlusion); relative ones reflect the patient or the other injuries.',
     detailed: 'The 2022 deck gives a ten-factor framework in place of a list: location, ramus height loss, angulation, degree of luxation out of the glenoid fossa, fragmentation, associated mandibular injury, occlusion and dentition, associated facial fractures, comorbidities, and a foreign body in the TMJ. Intracapsular comminuted fractures cannot be repaired and are mobilized (the 2016 slide hedges this with a question mark). Pearl: the 45 or 90 degree wording is garbled in the slide (45 and over for severe displacement matches the class scheme).',
     concepts: ['condylar-management'],
+    skoto: ['FPRS/Mandibular condyle fractures managed via open versus closed reduction depend on displacement and occlusion'],
 },
 {
     id: 'q32', type: 'mcq', section: 'Site-Specific Management',
@@ -570,6 +599,10 @@ Relative:
     brief: 'Intraoral for low condylar process fractures; extraoral for displaced fractures with ramus shortening or interference with function.',
     detailed: 'Extraoral access is chosen when the fracture is displaced with ramus height loss or the fragment interferes with function; its advantage is direct access and better visualization. Intraoral access trades visualization for no scar and no facial nerve risk, and higher fractures are harder. A buccal trocar can bridge the gap. Pearl: the higher the fracture, the more you need an extraoral view.',
     concepts: ['condylar-management', 'approaches'],
+    skoto: [
+        'Trauma/Endoscopic-assisted transoral reduction of condylar neck fractures avoids external facial nerve dissection',
+        'Trauma/The preauricular and retromandibular approaches provide surgical access to condylar fractures while protecting the facial nerve',
+    ],
 },
 {
     id: 'q33', type: 'mcq', section: 'Site-Specific Management',
@@ -615,6 +648,10 @@ Relative:
     brief: 'Less bone, less blood supply, no teeth to wire: nonunion up to about 20%.',
     detailed: 'Decreased bone height means decreased buttressing; resorption is greatest in the thin body; inferior alveolar artery flow decreases so the bone relies on periosteal (subperiosteal plexus) supply; and age and comorbidity slow healing. The paradox from the deck: occlusion matters little (new dentures can accommodate), but without teeth MMF and closed reduction are unusable. Pearl: avoid subperiosteal degloving.',
     concepts: ['edentulous'],
+    skoto: [
+        'Trauma/Severely atrophic edentulous mandible fractures classified by Luhr mandate load-bearing reconstruction plate fixation',
+        'Trauma/Centripetal periosteal and centrifugal endosteal blood supplies preserve cortical bone viability',
+    ],
 },
 {
     id: 'q36', type: 'mcq', section: 'Special Populations & Complications',
@@ -629,6 +666,10 @@ Relative:
     brief: 'Extraoral approach, rigid fixation, avoid subperiosteal stripping.',
     detailed: 'The 2016 deck: lowest complication rates with extraoral approaches and rigid fixation, avoiding subperiosteal dissection, using a compression plate; for the most atrophic (class III) mandibles, avoid periosteal degloving and place the plate supraperiosteally. Nonunion in edentulous or atrophic mandibles reaches about 20%. Pearl: here the load-bearing plate and the preserved blood supply matter more than the approach scar.',
     concepts: ['edentulous', 'load-bearing'],
+    skoto: [
+        'Trauma/Severely atrophic edentulous mandible fractures classified by Luhr mandate load-bearing reconstruction plate fixation',
+        'Trauma/Load-bearing fixation supports one hundred percent of functional loads in comminuted or atrophic bone',
+    ],
 },
 {
     id: 'q37', type: 'recall', section: 'Special Populations & Complications',
@@ -647,6 +688,11 @@ Treatment:
     brief: 'Children heal fast and remodel, so close observation or short IMF suffices; ankylosis is the main risk.',
     detailed: 'Condylar fractures in children under 12 are treated conservatively unless bilateral and dislocated. Greenstick patterns are common. Pearl: the pediatric mandible tolerates inexact reduction but does not tolerate prolonged immobilization.',
     concepts: ['pediatric'],
+    skoto: [
+        'Trauma/Pediatric craniofacial fractures demonstrate high elasticity and greenstick patterns governed by thick osteogenic periosteum',
+        'Trauma/Pediatric mandibular condyle fractures are managed with short-term functional mobilization to exploit biological remodeling and prevent ankylosis',
+        'Trauma/Fixation of pediatric mandibular fractures requires monocortical plates along the inferior basilar border to preserve developing tooth buds',
+    ],
 },
 {
     id: 'q38', type: 'recall', section: 'Special Populations & Complications',
@@ -710,6 +756,10 @@ Long term:
     brief: 'Atrophic body: load-bearing plate, extraoral, minimal periosteal stripping.',
     detailed: 'Nonunion reaches about 20%. Bone height and periosteal blood supply are the limits; the plate must carry the load. Closed options exist (Gunning splints, external fixation) but are inferior or reserved for patients who cannot undergo surgery. Pearl: age and diabetes slow healing, so favor fixation that does not depend on bone quality at the fracture.',
     concepts: ['case-edentulous', 'edentulous'],
+    skoto: [
+        'Trauma/Severely atrophic edentulous mandible fractures classified by Luhr mandate load-bearing reconstruction plate fixation',
+        'Trauma/Load-bearing fixation supports one hundred percent of functional loads in comminuted or atrophic bone',
+    ],
 },
 {
     id: 'q42', type: 'mcq', section: 'Cases',
@@ -738,6 +788,7 @@ Long term:
     brief: 'Pediatric condylar fracture, not bilateral and dislocated: closed, early motion.',
     detailed: 'Children heal rapidly and remodel; the risk of prolonged IMF is ankylosis. Under 12, closed treatment unless bilateral and dislocated. Immediate function is used if under 3 years; otherwise IMF for 7 to 14 days and exercises. Pearl: the chin laceration over a symphyseal-region impact is the clue to look for a condylar fracture.',
     concepts: ['case-child', 'pediatric'],
+    skoto: ['Trauma/Pediatric mandibular condyle fractures are managed with short-term functional mobilization to exploit biological remodeling and prevent ankylosis'],
 },
 ];
 

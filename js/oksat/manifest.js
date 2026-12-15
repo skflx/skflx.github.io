@@ -204,7 +204,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Biomechanics and favorable versus unfavorable patterns, condylar classification, closed and open treatment, load-bearing fixation, the edentulous and pediatric mandible, complications, and cases.',
     data: 'js/oksat/modules/mandible-fractures.js',
-    v: '0ac71df7',
+    v: 'b114481c',
   },
   {
     slug: 'midface-fractures',
