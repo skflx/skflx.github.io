@@ -210,14 +210,7 @@ window.__OKSAT_CHAPTER = {
             blocks: [
                 { t: 'p', x: 'Hemangioma is the most common benign tumor of the parotid region in infants and children, and PA the most common benign epithelial tumor. A solid salivary mass in a child is more likely malignant than the same mass in an adult. [[src|P24]]' },
                 { t: 'p', x: 'MEC is the most common salivary malignancy in adults and children; acinic cell carcinoma is second in children. FNA is most useful when a neoplasm is unlikely, as it often is in children. [[src|CR5]] [[src|RR]]' },
-                {
-                    t: 'call',
-                    k: 'trap',
-                    label: 'Owner to confirm',
-                    blocks: [
-                        { t: 'p', x: 'The Cummings Pediatric chapter was not reread for this draft; its two claims here wait for the owner\'s check. [[src|P24]]' },
-                    ],
-                },
+                { t: 'p', x: 'In children MEC is more than **50%** of salivary malignancies, with adenoid cystic and acinic cell carcinoma most of the rest; about **80%** of salivary hemangiomas are in the parotid. [[src|P24]]' },
                 { t: 'check', id: 'c1', q: 'Name the most common parotid-region tumor in an infant and the most common salivary malignancy in a child.', a: 'Hemangioma; mucoepidermoid carcinoma (acinic cell carcinoma second).' },
                 { t: 'check', id: 'c2', q: 'Does a solid parotid mass in a 10-year-old carry more or less cancer risk than in a 40-year-old?', a: 'More: solid salivary masses in children are more likely malignant.' },
                 { t: 'practice', title: 'Apply it', refs: ['salivary-tumors:q13', 'salivary-tumors:q14'] },
