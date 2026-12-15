@@ -1,0 +1,146 @@
+> Public copy: no verbatim textbook quotes. Each row keeps its source tag and locator (book page numbers).
+> Rows were read against the source text on 2026-12-15. Nothing here is vetted by the owner yet.
+
+# Congenital Hearing Loss — Claim Table
+
+Tags: MK = Miller and Kim, OHSU teaching notes (Dr. Yuna Kim, cCMV and Oregon HB 2685); CP12, CP13, CP14, CP17,
+CP19 = Cummings Pediatric Otolaryngology 2021, Ch 12 (Graham, Dedhia, Park: early detection and diagnosis),
+Ch 13 (inner ear malformations), Ch 14 (enlarged vestibular aqueduct), Ch 17 (Francis et al.: pediatric
+cochlear implantation), Ch 19 (Kesser, Chang: congenital aural atresia); KIR10 = Kirtane, de Souza, Sanna,
+Otology and Neurotology 2013, Ch 10 (molecular genetics); guideline tags as declared in their section.
+Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a row.
+
+## 1. Screening and diagnosis (guide ch 1)
+
+- Neonatal hearing loss 1–3 per 1000; NICU about double (2–4 per 1000). | CP12 | p. 164
+- Risk-factor (targeted) screening alone finds at most 50% of hearing loss. | CP12 | p. 164
+- Colorado: 1 in 500 newborns; 47% of cases had no risk factor. | CP12 | p. 164
+- 1-3-6: screen by 1 month, diagnostic evaluation by 3 months after a refer, intervention by 6 months. | CP12 | pp. 164–165 (JCIH 2000)
+- Commonest causes of congenital loss without risk factors: recessive genetic loss and cCMV. | CP12 | p. 164 key points
+- OAE-only screening misses auditory neuropathy; NICU stay >5 days needs AABR. | CP12 | pp. 164, 166
+- OAEs test outer hair cells and need a normal middle ear; present TEOAEs imply about 20–40 dB HL or better, 500–4000 Hz. | CP12 | p. 165
+- AABR click at 30–45 dB HL; lower referral and false-positive rates, less affected by middle ear, may miss mild loss, costlier. | CP12 | p. 165, Table 12.1
+- Referral rates: TEOAE 5.8%, two-step TEOAE then AABR 1.6%, AABR 0.8% (Lin). | CP12 | p. 165
+- Up to 22–30% of children who passed the NHS are later diagnosed with hearing loss (equipment, technique, mild loss, delayed onset). | CP12 | p. 166
+- Fail OAE then pass AABR: 24% had hearing loss on testing at 10–30 days (Levit). | CP12 | p. 166
+- High-risk children (Box 12.1) get repeat evaluation at 24–30 months regardless of the NHS (AAP). | CP12 | p. 166
+- Box 12.1 risk indicators: caregiver concern, family history, NICU >5 days, ECMO/ventilation/ototoxics/loop diuretics/exchange transfusion, TORCH infections, craniofacial anomalies (pinna, canal, tags, pits, temporal bone), syndromic findings, neurodegenerative disorders, culture-positive postnatal infection, head trauma with temporal bone fracture, chemotherapy. | CP12 | p. 166
+- First screen at least 12 hours after birth, ideally near discharge; rescreen before diagnostic testing. | CP12 | p. 166
+- Diagnostic standard: frequency-specific tone-burst ABR with air and bone conduction; most infants under 6 months can be tested in natural sleep. | CP12 | p. 167
+- ASSR is complementary, not a replacement for ABR. | CP12 | p. 167
+- VRA: developmentally 6 months to 2 years; CPA: 2 to 5 years; conventional audiometry after about 5 years; under 5 months not ready for behavioral testing. | CP12 | pp. 167–168
+- Table 12.2 birth–6 months: history, tone-burst ABR air and bone, click ABR if no response, OAE, tympanometry with 1000-Hz probe. | CP12 | p. 167
+- OME in 55–65% of infants who fail the NHS; underlying SNHL still found in 11% (Boone), so effusion does not explain a failed screen. | CP12 | p. 169
+- Authors' practice: allow 3 months for OME, then tubes; tubes earlier for high-risk infants (Down syndrome, NICU). | CP12 | p. 169
+
+## 2. Etiologic workup and imaging (guide ch 1, 3, 4)
+
+- Test CMV first for idiopathic SNHL, any laterality; if negative, bilateral → genetic testing, unilateral or asymmetric → imaging (Fig 12.1, IPOG). | CP12 | p. 168
+- CMV-first paradigm: 30% of 83 children had confirmed or probable CMV-related SNHL; lowest cost per diagnosis except ANSD (imaging cheapest there). | CP12 | p. 169
+- Exam: pigment changes and heterochromia, pinna, canal calibre, branchial anomalies, thyroid size, facial nerve. | CP12 | p. 168
+- About 50% of congenital hearing loss is genetic; of that, 70% nonsyndromic; >500 syndromes. | CP12 | p. 172
+- Imaging finds an inner ear abnormality in 27.4–39% of congenital loss; EVA is the commonest; for unilateral SNHL the commonest is a hypoplastic cochlear nerve; yield higher in unilateral/asymmetric loss. | CP12 | p. 172
+- CT misses about 57% of inner ear soft tissue abnormalities; 26% of unilateral SNHL has a hypoplastic cochlear nerve (smaller than the facial nerve on sagittal MRI). | CP12 | p. 172
+- MRI is now the imaging modality of choice (measures the cochlear nerve, no radiation); absent cochlear nerve is a relative CI contraindication. | CP12 | pp. 172–173
+- ANSD: OAEs present, ABR absent or abnormal; causes include OTOF, ototoxics, cochlear nerve hypoplasia; needs AABR or diagnostic ABR to detect. | CP12 | p. 173
+- ANSD: hearing aids only if behavioral responses are poor, at conservative gain; some become CI candidates; about 1 in 5 recover thresholds (Toronto). | CP12 | p. 173
+
+## 3. Congenital CMV (guide ch 2)
+
+- Commonest congenital infection; leading non-genetic cause of pediatric hearing loss. | MK; CP12 | MK cCMV table; CP12 p. 169
+- Incidence: MK 1 in 200 US births; CP12 0.5–1.7% of newborns. | MK; CP12 | p. 169 (consistent: 0.5% = 1 in 200)
+- Only 10–15% symptomatic at birth. | MK | cCMV table
+- At least 1 in 5 infected babies has long-term problems (MK, CDC); up to 20% permanent disability, hearing loss commonest (CP12). | MK; CP12 | p. 169
+- Hearing loss in up to 75% of symptomatic vs 10–15% of asymptomatic infants. | CP12 | p. 169
+- More than half of infants with hearing loss at birth progress; up to 50% of hearing-impaired cCMV infants progress. | CP12 | p. 169
+- Over 40% of children with cCMV pass the NHS (CDC); delayed SNHL after a passed screen. | MK | cCMV table
+- Targeted (failed-screen) testing found 57% of CMV-related SNHL at birth and missed 43% plus all late-onset cases (Fowler 2017). | CP12 | pp. 171–172
+- Virus targets the stria vascularis → inflammation → hearing loss. | MK | cCMV table
+- Symptoms: petechiae/blueberry muffin rash, hepatosplenomegaly, microcephaly; periventricular calcifications on imaging. | MK | cCMV table
+- Collect saliva or urine within the first 21 days (3 weeks) to call infection congenital. | MK; CP12 | p. 169
+- Saliva PCR first (wait ≥90 min after breastfeeding: breast milk false positives); confirm a positive with urine. | MK; CP12 | p. 169
+- Dried blood spot after 3 weeks: sensitivity only 34%, specificity 99.9%; a positive DBS is diagnostic, a negative does not exclude. | CP12 | p. 169
+- Oregon keeps DBS 1 year; retrieval needs parental release. | MK | screening section
+- Valganciclovir is the oral prodrug of ganciclovir; 6-month course started within the first month improved hearing and neurodevelopment vs 6 weeks in symptomatic infants (Kimberlin 2015). | CP12; MK | p. 171
+- IV ganciclovir 6 weeks (CASG, CNS disease, <30 days old): no deterioration at 6 months vs 41% untreated. | CP12 | p. 171
+- Main toxicity: neutropenia. | CP12 | p. 171
+- Isolated SNHL or mild disease: consensus statements do not recommend treatment (evidence lacking; trial underway). | CP12 | p. 171
+- Workup after a positive test: CBC with differential, CMP, ophthalmology within 2 weeks, head ultrasound (MRI if abnormal or CNS signs), diagnostic ABR regardless of NHS result, early intervention (Fig 12.5). | CP12 | pp. 172–173
+- Hearing monitoring (AAA): diagnostics by 3 months even if NHS passed; every 3–6 months in year 1; every 6 months ages 1–3; yearly ages 3–6. | MK | monitoring table
+- Hearing-targeted CMV testing (fail NHS, <3 weeks old): Utah first state, 2013; universal screening found more but cost about 5× per cCMV case and 28× per hearing-loss case (Gantt). | CP12 | pp. 170–172
+- Universal screening only in Minnesota and Connecticut (as of MK notes); targeted screening is the default. | MK | screening approaches
+- Oregon HB 2685: OHA builds a cCMV screening protocol; test within 14 days of birth (ideally before discharge); results to parents and PCP; insurers cover; operative once CMV is on the newborn blood spot panel. | MK | HB 2685
+- Maternal hyperimmune globulin failed in a phase III RCT; gB/MF59 vaccine 50% efficacy against maternal primary infection. | CP12 | p. 172
+
+## 4. Inner ear malformations (guide ch 4)
+
+- Membranous labyrinth has its adult shape by the end of week 8; otic capsule ossification is complete by birth; hair cells and auditory neurons largely mature by weeks 26–28. | CP13 | p. 177
+- Most malformations arise from arrest during weeks 4–8 (genetic or teratogenic/infectious). | CP13 | pp. 177, 179
+- About 20% of congenital SNHL shows a radiographic inner ear abnormality (CP13 rule of thumb; CP12 gives 27.4–39%, different series). | CP13; CP12 | p. 177; p. 172
+- Membranous-only malformations (bony labyrinth normal) account for >90% of congenital deafness; Scheibe (cochleosaccular) dysplasia is the commonest, invisible on imaging. | CP13 | p. 178
+- Arrest ladder (Jackler): before the otic vesicle → complete labyrinthine aplasia (Michel); week 4 (otic cyst) → common cavity; week 5 → cochlear aplasia; week 6 → cochlear hypoplasia (≤1 turn); week 7 → incomplete partition (1.5 turns, classic Mondini); week 8 → normal. | CP13 | pp. 180–182
+- Relative incidence of cochlear malformations: incomplete partition 55%, common cavity 26%, hypoplasia 15%, cochlear aplasia 3%, Michel 1%. | CP13 | p. 180, Table 13.1
+- Sennaroglu subtypes: IP-I lacks the whole modiolus and interscalar septa (cystic); IP-II normal basal turn with cystic apex (Mondini); IP-III deficient modiolus with partial septation (X-linked, gusher). | CP13 | p. 182
+- Mean three-tone threshold in incomplete partition: 75 dB (41 ears). | CP13 | p. 181
+- About 40% of malformed cochleae have lateral SCC dysplasia. | CP13 | p. 183
+- Michel aplasia vs labyrinthitis ossificans: look at otic capsule bone anterior to the IAC (absent in aplasia, dense in ossification). | CP13 | p. 180
+- Labyrinthine ossification is typical of early acquired deafness after meningitis, not of congenital malformation. | CP13 | p. 177
+- EVA: commonest radiographic anomaly; ≥40% eventually profound; 50% of unilateral EVA have contralateral loss; course 51% stable, 28% fluctuating, 21% progressive; sudden drops after minor head trauma. | CP13 | pp. 186, 182
+- Avoid contact sports and scuba diving with inner ear malformations. | CP13 | p. 193
+- Endolymphatic sac surgery for EVA: hearing deteriorated in about 50% (multicenter); nearly 30% in other series. | CP13 | p. 193
+- Gusher at stapes surgery or CI comes mostly from IAC–vestibule connections (modiolar/fundus defects), and can be X-linked; get a CT before stapedectomy for congenital conductive loss. | CP13 | pp. 187, 191
+- Recurrent meningitis without an obvious cause → CT of the inner ear; most such meningitis is pneumococcal (71%), so give pneumococcal vaccine. | CP13 | pp. 191, 193
+- Narrow IAC is a relative CI contraindication; MRI of the nerve before CI when the IAC is narrow, the malformation severe, or the syndrome predicts nerve hypoplasia. | CP13 | p. 188
+- Syndromes (Table 13.2): CHARGE (CHD7) SCC agenesis/hypoplasia most specific; BOR (EYA1) hypoplastic cochlea ± EVA; Waardenburg SCC absence 17%, cochlear hypoplasia 8%; DFN3 deletions with familial Mondini. | CP13 | pp. 188–189
+- Aural atresia: about 5% have cochlear deformities and 10% SCC malformations. | CP13 | p. 192
+
+## 5. Enlarged vestibular aqueduct and Pendred (guide ch 4)
+
+- EVA: commonest osseous inner ear malformation in children with SNHL. | CP14 | p. 201
+- Definitions: classic (Valvassori) midpoint >1.5 mm or grossly malformed; newer (Cincinnati) ≥1.0 mm at the midpoint or ≥2.0 mm at the operculum, or both. MRI shows the enlarged endolymphatic duct and sac. | CP14 | p. 201, Fig 14.1
+- Mondini dysplasia = 1.5 turns (normal base, cystic apex = IP-II) + enlarged vestibule + EVA. | CP14 | p. 201
+- Hearing: sensorineural or mixed, variable, often asymmetric, prelingual or perilingual onset; fluctuates or drops stepwise, triggered by minor head trauma or barotrauma. | CP14 | p. 201
+- Low-frequency air-bone gap with a normal middle ear ("third window"); suspect EVA before placing tubes in a normal middle ear. | CP14 | p. 201, key points
+- EVA found in 7% (CT) and 12% (MRI) of children with unilateral SNHL; about 10% of unilateral SNHL has EVA. | CP14 | pp. 201, 204
+- Unilateral EVA and contralateral loss: data conflict (54% bilateral loss in one series vs 4.9% in another). CP13 states 50%. Teach as unsettled. | CP14; CP13 | p. 201; p. 186
+- Vestibular symptoms 4–47%; prelingual children may walk late (>18 months), seem clumsy, or have paroxysmal head tilt with vomiting. | CP14 | p. 202
+- Endolymphatic sac obliteration or shunt: poor results; hearing often worsened. | CP14 | p. 202
+- Pendred syndrome: commonest syndrome with EVA; autosomal recessive; goiter incompletely penetrant, usually not before the second decade, so it presents as nonsyndromic loss in children; iodine organification defect (perchlorate discharge test, now replaced by genetics and imaging); euthyroid goiter classically. | CP14 | p. 202
+- SLC26A4 (pendrin, Cl−/HCO3− exchanger) causes Pendred and DFNB4; up to or more than 10% of childhood deafness; commonest known cause of EVA. | CP14 | pp. 202–203
+- North American Caucasian EVA: about 25% two mutant alleles (M2), 25% one (M1), 50% none (M0); M2 is bilateral EVA, worse loss, abnormal thyroid organification. | CP14 | p. 203, Table 14.1
+- Sibling risk: 1 in 4 for M1 or M2 probands, about 0 for M0. | CP14 | p. 204, Table 14.1
+- Thyroid ultrasound for M2 (possibly M1); serology for symptoms only. | CP14 | p. 204
+- Counsel avoidance of head trauma and barotrauma (helmets, no scuba or hyperbaric oxygen); a meta-analysis found sudden drops after head trauma have little effect on overall progression; no avoidance prevents progression. | CP14 | p. 204
+- No rigorous evidence for steroids or any intervention to stop EVA progression. | CP14 | p. 204
+- CI outcomes in EVA match those of normal anatomy; complications (perilymph ooze or gusher, vertigo) not higher overall. | CP14 | pp. 204–205
+- EVA is not a simple developmental arrest: the aqueduct grows after birth, and loss of fluid absorption in the developing endolymphatic sac (mitochondria-rich cells) is the likely mechanism. | CP14 | p. 205
+
+## 6. Microtia and congenital aural atresia (guide ch 5)
+
+- Microtia/CAA 0.83–17.4 per 10,000; Brent's 1200: right 58%, left 32%, bilateral 9%; male 63%. | CP19 | p. 260
+- Associations: facial asymmetry 36.5%, CN VII weakness 15.2%, cleft 4.3%, urogenital 4%, cardiac 2.5%; 40% of "isolated" microtia/CAA were hemifacial microsomia (Keogh); look for Treacher Collins and Goldenhar. | CP19 | p. 260
+- Most CAA: maximal (60 dB) conductive loss with normal cochlear function (no canal plus near-universal ossicular fixation). | CP19 | p. 259 key points, p. 260
+- ABR with air and bone thresholds in the first 2–3 months (normal ear if unilateral; cochlear function if bilateral). | CP19 | p. 260
+- Bilateral CAA: bone conduction device on a soft band early in infancy once bone thresholds are normal. Unilateral: device use more controversial; options include no treatment, softband device, or a hearing aid if an auricle exists. | CP19 | pp. 259, 270
+- Osseointegrated devices: FDA approved from age 5; skull ≥3 mm single stage, <3 mm (under ~10 years) two stages; switch from headband usually at 5–7 years. | CP19 | pp. 259, 270
+- Atresiaplasty localizes sound better after surgery; osseointegrated devices give little localization benefit. | CP19 | p. 270
+- Atresiaplasty generally not before 6–10 years; CT not needed until surgery is considered (about 4–5 years, later if after rib reconstruction) unless canal cholesteatoma is suspected. | CP19 | pp. 259, 261
+- Jahrsdoerfer 10-point scale: stapes 2 points (only 2-point item, absent stapes 0); oval window, middle ear space, facial nerve, malleus-incus complex, incus-stapes connection, mastoid pneumatization, round window, external ear appearance 1 each. | CP19 | p. 261, Table 19.1
+- Grade ≥7: 89% chance of SRT ≤30 dB; ≤6: 45% (Shonka); anterior approach: ≤25 dB in 70% (Jahrsdoerfer). | CP19 | p. 267
+- Any inner ear anomaly excludes atresiaplasty (SNHL risk). | CP19 | p. 263
+- Transient facial palsy after atresiaplasty 6% (mean recovery 16 weeks); complications include canal stenosis, TM lateralization, persistent or recurrent CHL, rarely CN VII injury or SNHL. | CP19 | pp. 259, 266
+- Canal cholesteatoma: about 1 in 5 with canal stenosis vs very low in complete atresia; 50% by age 20 if canal <4 mm (Cole, Jahrsdoerfer); CT at 4–5 years for stenosis. | CP19 | pp. 259, 261, 269
+- Sequence with the auricle: atresiaplasty after autologous rib reconstruction (virgin skin), but before Medpor (implant exposure risk). | CP19 | p. 259
+
+## 7. Cochlear implantation in children (guide ch 5)
+
+- FDA labelling supports CI from 9 or 12 months; one manufacturer now 9 months for bilateral profound SNHL; earlier (off label) when meningitic ossification threatens insertion. | CP17 | p. 236
+- Candidacy: limited benefit from a hearing aid trial, missed auditory milestones, and (if verbal) MLNT/LNT <20–30%. | CP17 | p. 237
+- CI before 12 months: language comprehension and expression comparable to hearing peers. | CP17 | p. 237
+- Only absolute contraindications: absent cochlea, ossification that precludes insertion. Cochlear nerve deficiency is not absolute (imaging cannot always separate aplasia from hypoplasia; results variable). | CP17 | p. 238
+- Bilateral CND: try CI in one ear before considering ABI. | CP17 | p. 238
+- Post-meningitis (especially pneumococcal): serial audiograms and imaging; early ossification → implant promptly even outside FDA criteria; fibrosis precedes ossification and shows first as loss of perilymph signal on T2 MRI, not on CT. | CP17 | p. 238
+- Deficient modiolus (malformations) risks array insertion into the IAC, CSF leak and meningitis. | CP17 | p. 238
+- CI raises meningitis risk (more with malformations); CDC: PCV13 series started before CI, then PPSV23 8 weeks later or at age 2. | CP17 | p. 240
+- CI for single-sided deafness: FDA approved for one manufacturer from age 5. | CP17 | p. 238
+- Bilateral access (bilateral CI or bimodal) gives better speech and language than unilateral; shorten the interval in sequential CI. | CP17 | pp. 237–238
