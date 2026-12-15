@@ -216,7 +216,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Buttresses and occlusion, Le Fort I to III, nasal bone fractures, the zygomaticomaxillary complex, Gillies and Keen, one- to four-point fixation, and cases.',
     data: 'js/oksat/modules/midface-fractures.js',
-    v: '79c0ee10',
+    v: 'e681c870',
   },
   {
     slug: 'orbit-noe-trauma',

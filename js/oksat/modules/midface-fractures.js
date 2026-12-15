@@ -113,6 +113,7 @@ const ITEMS = [
     brief: 'Three vertical buttresses transmit chewing forces to the skull base; the mandibular ramus is a fourth in the deck.',
     detailed: 'These are the pillars that give vertical height to the midface and carry occlusal load upward. Restoring them restores facial height and projection. Pearl: Le Fort I sits below the buttress insertions, Le Fort II and III cross them, so higher Le Fort levels need more buttress repair.',
     concepts: ['vertical-buttresses'],
+    skoto: ['Trauma/The facial skeleton absorbs impact forces through vertical and horizontal structural buttresses'],
 },
 {
     id: 'q2', type: 'recall', section: 'Buttresses & Occlusion',
@@ -123,6 +124,10 @@ const ITEMS = [
     brief: 'Horizontal buttresses set width and AP projection; the zygomatic arch to inferior orbital rim set malar position.',
     detailed: 'Vertical buttresses restore height; horizontal buttresses restore width and projection. A fixated vertical buttress with a collapsed horizontal one gives a face that is tall but flat or wide. Pearl: this is why the arch matters in ZMC fractures (see below).',
     concepts: ['horizontal-buttresses', 'zygomatic-arch'],
+    skoto: [
+        'Trauma/The facial skeleton absorbs impact forces through vertical and horizontal structural buttresses',
+        'Trauma/Anatomical reduction of the zygomatic arch restores lateral facial width and anteroposterior malar projection in panfacial trauma',
+    ],
 },
 {
     id: 'q3', type: 'mcq', section: 'Buttresses & Occlusion',
@@ -183,6 +188,7 @@ const ITEMS = [
     brief: 'Le Fort I separates the teeth-bearing maxilla from the face: the floating palate.',
     detailed: 'The fracture runs horizontally above the tooth roots, through the pyriform aperture, lateral maxillary walls, septum, and the pterygoid plates. The segment is mobile, producing malocclusion. Pearl: a mobile tooth-bearing maxilla with an intact nasal bridge and orbit is Le Fort I until proven otherwise.',
     concepts: ['lefort-1'],
+    skoto: ['FPRS/Le Fort I fractures separate the hard palate and require bilateral buttress plate fixation'],
 },
 {
     id: 'q6', type: 'recall', section: 'Le Fort Fractures',
@@ -225,6 +231,7 @@ Notes: involves the orbit; must check occlusion; significant bleeding; CSF leak 
     brief: 'Infraorbital rim and foramen with nasal bridge movement: Le Fort II.',
     detailed: 'Le Fort I does not reach the orbit; Le Fort III crosses the zygomaticofrontal suture and arch; Le Fort II crosses the infraorbital rim and foramen and the nasofrontal junction. Added: the exam maneuver is to grasp the anterior maxilla and rock it while palpating the nasofrontal junction and infraorbital rim. Pearl: real injuries are often mixed or asymmetric, with a different Le Fort level on each side.',
     concepts: ['lefort-exam', 'lefort-2'],
+    skoto: ['FPRS/Le Fort II pyramidal and Le Fort III craniofacial disjunction fractures disrupt facial buttresses'],
 },
 {
     id: 'q9', type: 'mcq', section: 'Le Fort Fractures',
@@ -239,6 +246,10 @@ Notes: involves the orbit; must check occlusion; significant bleeding; CSF leak 
     brief: 'Two goals: preinjury occlusion; facial projection and width.',
     detailed: 'Closed treatment is considered for minimal displacement, intact occlusion, and a compliant patient. Otherwise open treatment restores the buttresses. Pearl: the maxillomandibular occlusion is the reference you build the face around.',
     concepts: ['lefort-goals'],
+    skoto: [
+        'FPRS/Le Fort I fractures separate the hard palate and require bilateral buttress plate fixation',
+        'FPRS/Le Fort II pyramidal and Le Fort III craniofacial disjunction fractures disrupt facial buttresses',
+    ],
 },
 {
     id: 'q10', type: 'recall', section: 'Le Fort Fractures',
@@ -250,6 +261,10 @@ Notes: involves the orbit; must check occlusion; significant bleeding; CSF leak 
     brief: 'Sublabial for buttresses, coronal for upper face and arch, transconjunctival for floor and rim, blepharoplasty incision for the frontozygomatic suture.',
     detailed: 'The sublabial approach is the workhorse for Le Fort I and the lower buttresses; the coronal approach is needed for Le Fort III and for frontal and nasofrontal exposure. Pearl: pick the incision for the fracture lines you must see to verify reduction.',
     concepts: ['lefort-goals'],
+    skoto: [
+        'FPRS/Le Fort I fractures separate the hard palate and require bilateral buttress plate fixation',
+        'FPRS/Zygomaticomaxillary complex fractures disrupt four buttress articulations requiring multi-point reduction',
+    ],
 },
 {
     id: 'q11', type: 'mcq', section: 'Le Fort Fractures',
@@ -264,6 +279,7 @@ Notes: involves the orbit; must check occlusion; significant bleeding; CSF leak 
     brief: 'IMF devices, expose everything, MMF, plate, soft tissue.',
     detailed: 'Exposing every fracture before fixation lets you see which pieces move and avoid fixing a segment in the wrong position. MMF sets the occlusion that all the plating references. Pearl: a missed fracture that stays mobile will pull the construct out of position.',
     concepts: ['order-of-operation'],
+    skoto: ['FPRS/Le Fort I fractures separate the hard palate and require bilateral buttress plate fixation'],
 },
 
 {
@@ -277,6 +293,7 @@ Pitfall: placing MMF on an unrecognized sagittal split telescopes or rotates the
     brief: 'Palatal splits are sagittal, parasagittal, or transverse; an unrecognized sagittal split makes MMF register the wrong arch form.',
     detailed: 'MMF aligns each maxillary segment to the mandible, so if the maxilla is in two pieces, each half is pulled to a different place and the arch collapses or splays. Look for a midline palatal mucosal tear, a step or gap between the central incisors, and a split in the axial bone window. Pearl: the same lesion can be asymmetric, with a parasagittal split on one side only. Caveat: the AO text gives an incidence of 8 to 15% of Le Fort fractures and describes the unrecognized-split outcome as a widened intercanine distance; both are single-source, and a PubMed search found no indexed series to confirm them. The direction of the arch distortion varies with the displacement of the halves.',
     concepts: ['palatal-fracture'],
+    skoto: ['Trauma/Sagittal palatal split fractures require transpalatal reduction prior to mandibulomaxillary fixation to prevent arch widening'],
 },
 {
     id: 'q35', type: 'mcq', section: 'Le Fort Fractures',
@@ -291,6 +308,7 @@ Pitfall: placing MMF on an unrecognized sagittal split telescopes or rotates the
     brief: 'MMF cannot reduce a palate that is in two pieces; the halves are fixed malpositioned.',
     detailed: 'The occlusion is the reference for every plate in the construct, so a malpositioned half becomes a permanent crossbite once the buttresses are plated to it. The remedy is to reduce and stabilize the palate first and then use MMF to register the maxilla to the mandible. Reconciling with q11: the AO text puts palatal fixation before MMF, the 2022 deck puts exposure of all fractures before MMF; the two agree if the palate is among the fractures you expose and fix before locking. Pearl: check the width of the reduced maxillary arch against the intact mandibular arch before locking.',
     concepts: ['palatal-fracture', 'order-of-operation'],
+    skoto: ['Trauma/Sagittal palatal split fractures require transpalatal reduction prior to mandibulomaxillary fixation to prevent arch widening'],
 },
 {
     id: 'q36', type: 'mcq', section: 'Le Fort Fractures',
@@ -305,6 +323,7 @@ Pitfall: placing MMF on an unrecognized sagittal split telescopes or rotates the
     brief: 'Le Fort I is plated at the medial and lateral buttresses on both sides, typically with 1.5 to 2.0 mm L or curved plates.',
     detailed: 'These are the four buttress points that carry occlusal load upward. Le Fort II adds the infraorbital rims (transconjunctival or subciliary) and the nasofrontal junction (Lynch or subbrow); Le Fort III adds both zygomaticofrontal sutures, the zygomatic arches, and the nasofrontal junction through a coronal approach. Pearl: each higher Le Fort level reuses the lower plates and adds exposure at the new fracture lines. Source: AO text for the plate count and sizes; the decks name the approaches (q10) but not the plate count.',
     concepts: ['lefort-fixation', 'lefort-goals'],
+    skoto: ['FPRS/Le Fort I fractures separate the hard palate and require bilateral buttress plate fixation'],
 },
 
 // ════════════════ NASAL BONE FRACTURES ════════════════
@@ -322,6 +341,7 @@ Pitfall: placing MMF on an unrecognized sagittal split telescopes or rotates the
     brief: 'Most common facial fracture; indications for repair are cosmesis and obstruction (function).',
     detailed: 'Added for the exam: the KLS crash course also lists septal hematoma under the nose exam. A septal hematoma needs drainage because it can lead to septal necrosis and saddle deformity. Pearl: examine the septum on every nasal injury.',
     concepts: ['nasal-epi'],
+    skoto: ['FPRS/Nasal bone fractures are reduced within seven to fourteen days using closed reduction under local or general anesthesia'],
 },
 {
     id: 'q13', type: 'mcq', section: 'Nasal Bone Fractures',
@@ -367,6 +387,7 @@ Lateral view:
     brief: 'Maxilla, frontal, sphenoid (greater wing), and temporal (arch).',
     detailed: 'The zygoma maintains facial width and cheek prominence and forms much of the lateral orbit. Zygomaticus major and minor and part of orbicularis oculi attach anteriorly; the masseter attaches below to the arch and produces the inferior displacing force on the zygoma. Pearl: that masseter pull is why a ZMC fracture often resettles after a closed reduction.',
     concepts: ['zygoma-anatomy'],
+    skoto: ['FPRS/Zygomaticomaxillary complex fractures disrupt four buttress articulations requiring multi-point reduction'],
 },
 {
     id: 'q16', type: 'mcq', section: 'Zygomaticomaxillary Complex',
@@ -381,6 +402,10 @@ Lateral view:
     brief: 'The sphenozygomatic alignment is the key reduction check, and all ZMC fractures involve the orbit.',
     detailed: 'Reduction must reproduce the original structure of the complex and the alignment of the orbital walls. Proper lateral wall reduction requires the greater wing of the sphenoid and the zygoma to be aligned. The arch, which is not a true arch and is relatively straight centrally, sets facial width and AP projection. Pearl: if the SZ suture lines up and the arch is out, you have width wrong; if the arch is right and the SZ is off, you have orbital volume wrong.',
     concepts: ['zmc-orbit'],
+    skoto: [
+        'Trauma/The sphenozygomatic suture along the lateral orbital wall serves as the primary key for three-dimensional ZMC reduction',
+        'FPRS/Zygomaticomaxillary complex fractures disrupt four buttress articulations requiring multi-point reduction',
+    ],
 },
 {
     id: 'q17', type: 'recall', section: 'Zygomaticomaxillary Complex',
@@ -394,6 +419,7 @@ Sutures: ZF, ZS, ZM`,
     brief: 'ZMC fractures involve ZF, ZS, and ZM separations plus the arch (the fourth point).',
     detailed: 'The older "tripod" label describes ZF, ZM (infraorbital rim and buttress), and ZS separations; "tetrapod" adds the arch. All ZMC fractures involve the orbit. Pearl: whether the arch is broken determines whether you need a fourth exposure.',
     concepts: ['zmc-lines'],
+    skoto: ['FPRS/Zygomaticomaxillary complex fractures disrupt four buttress articulations requiring multi-point reduction'],
 },
 {
     id: 'q18', type: 'mcq', section: 'Zygomaticomaxillary Complex',
@@ -408,6 +434,10 @@ Sutures: ZF, ZS, ZM`,
     brief: 'Isolated arch: pain, contour change, trismus, and no rim or ZF findings.',
     detailed: 'The Facial Trauma Overview lists pain or swelling, a palpable step-off, and trismus. Surgical indications are malar asymmetry and trismus. Added: trismus is classically from medial displacement of the arch onto the coronoid or temporalis. Pearl: an arch fracture alone does not alter orbital volume, so look for enophthalmos only if other fractures coexist.',
     concepts: ['zygomatic-arch'],
+    skoto: [
+        'FPRS/Coronoidectomy relieves severe trismus caused by temporalis impingement under displaced zygomatic arch',
+        'FPRS/Zygomaticomaxillary complex fractures disrupt four buttress articulations requiring multi-point reduction',
+    ],
 },
 {
     id: 'q19', type: 'recall', section: 'Zygomaticomaxillary Complex',
@@ -420,6 +450,10 @@ Sutures: ZF, ZS, ZM`,
     brief: 'Temporal incision, elevator deep to temporalis fascia, lever the arch outward while palpating.',
     detailed: 'The plane deep to the temporalis fascia and superficial to the muscle keeps the elevator under the arch and away from the temporal branch of the facial nerve, which runs in the superficial temporal fascia. Pearl: you feel and often hear the arch snap into position; if it does not hold, it needs fixation.',
     concepts: ['gillies', 'zygomatic-arch'],
+    skoto: [
+        'FPRS/Zygomaticomaxillary complex fractures disrupt four buttress articulations requiring multi-point reduction',
+        'FPRS/Coronoidectomy relieves severe trismus caused by temporalis impingement under displaced zygomatic arch',
+    ],
 },
 {
     id: 'q20', type: 'mcq', section: 'Zygomaticomaxillary Complex',
@@ -434,6 +468,7 @@ Sutures: ZF, ZS, ZM`,
     brief: 'Keen: intraoral elevation of the zygoma through the buccal sulcus; Gillies: temporal.',
     detailed: 'Added: the deck names the Keen and Gillies approaches without describing them. The Keen route passes through a buccal sulcus incision and under the zygoma; the Gillies route goes under the arch from the temporal region. Pearl: the Keen approach is preferred by some for the body of the zygoma, Gillies for the arch.',
     concepts: ['keen'],
+    skoto: ['FPRS/Zygomaticomaxillary complex fractures disrupt four buttress articulations requiring multi-point reduction'],
 },
 
 {
@@ -505,6 +540,7 @@ Sutures: ZF, ZS, ZM`,
     brief: 'Two-point: ZM buttress plus the frontozygomatic region; a second point may be the infraorbital rim.',
     detailed: 'Disadvantage: difficult assessment of the orbital floor, medial orbital wall, and arch. Pearl: the slide is internally loose (the sphenozygomatic suture is not seen from a frontozygomatic incision); take it as listing the sites you can verify.',
     concepts: ['point-fixation'],
+    skoto: ['Trauma/The sphenozygomatic suture along the lateral orbital wall serves as the primary key for three-dimensional ZMC reduction'],
 },
 {
     id: 'q24', type: 'recall', section: 'ZMC Reduction & Fixation',
@@ -558,6 +594,10 @@ Sutures: ZF, ZS, ZM`,
     brief: 'One suture does not constrain rotation; confirm at the sphenozygomatic suture (greater wing of the sphenoid) and the zygomaticomaxillary buttress before final tightening.',
     detailed: 'The greater wing of the sphenoid on the lateral orbital wall is the most accurate landmark of rotational reduction (see q16). A single point is a pivot, so the bone can swing around it; a second point at the buttress or rim removes one rotational axis. Caveat: the AO text labels one-point as rarely stable and four-point as "mandatory" in comminuted or panfacial injuries, counting ZM, zygomaticofrontal, infraorbital rim, and arch; the decks count by exposure sites (q22 to q24), so a "two-point" in one source may be a "three-point" in another. "Mandatory" is an overstatement of what the evidence supports and is only a teaching rule. Pearl: the orbital floor gap is the cue to explore and reconstruct the floor.',
     concepts: ['zmc-rotation', 'point-fixation', 'zmc-orbit'],
+    skoto: [
+        'Trauma/The sphenozygomatic suture along the lateral orbital wall serves as the primary key for three-dimensional ZMC reduction',
+        'FPRS/Zygomaticomaxillary complex fractures disrupt four buttress articulations requiring multi-point reduction',
+    ],
 },
 
 // ════════════════ CASES ════════════════
@@ -589,6 +629,7 @@ Sutures: ZF, ZS, ZM`,
     brief: 'IMF, expose all, MMF, plate buttresses and rims, soft tissue.',
     detailed: 'Goals are preinjury occlusion and restored facial projection and width. Sublabial exposure reaches the medial and lateral buttresses; transconjunctival or lower lid exposure reaches the orbital floor and rim; the coronal approach is added if the nasofrontal junction needs exposure. Pearl: if a CSF leak is present, a neurosurgical and ophthalmology evaluation joins the plan.',
     concepts: ['case-lefort', 'order-of-operation', 'lefort-goals'],
+    skoto: ['FPRS/Le Fort II pyramidal and Le Fort III craniofacial disjunction fractures disrupt facial buttresses'],
 },
 {
     id: 'q29', type: 'mcq', section: 'Cases',
@@ -603,6 +644,7 @@ Sutures: ZF, ZS, ZM`,
     brief: 'ZMC with an intact arch and floor involvement: three-point with orbital reconstruction.',
     detailed: 'Three-point exposure reaches the infraorbital rim, SZ and FZ sutures, and ZM buttress; the floor is explored from the infraorbital approach. Four-point is for complex fractures needing the arch (which is intact) or a coronal approach for associated frontal sinus or NOE fractures. Pearl: all ZMC fractures involve the orbit, so a forced duction test belongs at the end of the case.',
     concepts: ['case-zmc', 'point-fixation'],
+    skoto: ['FPRS/Zygomaticomaxillary complex fractures disrupt four buttress articulations requiring multi-point reduction'],
 },
 {
     id: 'q30', type: 'mcq', section: 'Cases',
@@ -617,6 +659,7 @@ Sutures: ZF, ZS, ZM`,
     brief: 'A positive forced duction after reduction is entrapment until proven otherwise.',
     detailed: 'Reduction can displace periorbital soft tissue into the floor defect. The deck specifies a forced duction test after reduction to make sure the patient does not have entrapment. Pearl: if you cannot free it, the floor reconstruction needs revision.',
     concepts: ['case-zmc', 'forced-duction'],
+    skoto: ['FPRS/Orbital floor blowout fractures with muscle entrapment or significant enophthalmos mandate reconstruction'],
 },
 {
     id: 'q31', type: 'mcq', section: 'Cases',
@@ -631,6 +674,10 @@ Sutures: ZF, ZS, ZM`,
     brief: 'Isolated arch fracture with trismus or asymmetry: Gillies elevation.',
     detailed: 'The surgical indications for an arch fracture are malar asymmetry and trismus. The Gillies approach lifts the arch through a small temporal incision with the elevator deep to the temporalis fascia. Pearl: confirm that the reduction is stable; an unstable comminuted arch needs open exposure.',
     concepts: ['case-arch', 'gillies', 'zygomatic-arch'],
+    skoto: [
+        'FPRS/Coronoidectomy relieves severe trismus caused by temporalis impingement under displaced zygomatic arch',
+        'FPRS/Zygomaticomaxillary complex fractures disrupt four buttress articulations requiring multi-point reduction',
+    ],
 },
 {
     id: 'q32', type: 'mcq', section: 'Cases',
@@ -659,6 +706,10 @@ Sutures: ZF, ZS, ZM`,
     brief: 'A mobile tooth-bearing maxilla with a stable nasal bridge and orbit is Le Fort I; the palatal tear and step signal a sagittal split.',
     detailed: 'Le Fort II would move the nasofrontal junction and infraorbital rims; Le Fort III would move the medial canthi and zygomas. The palatal step and the crossbite are the clues that the maxilla is in two segments. Pearl: ask for the axial bone window when the exam finds an arch step.',
     concepts: ['case-palate', 'lefort-1', 'palatal-fracture'],
+    skoto: [
+        'FPRS/Le Fort I fractures separate the hard palate and require bilateral buttress plate fixation',
+        'Trauma/Sagittal palatal split fractures require transpalatal reduction prior to mandibulomaxillary fixation to prevent arch widening',
+    ],
 },
 {
     id: 'q41', type: 'mcq', section: 'Cases',
@@ -673,6 +724,10 @@ Sutures: ZF, ZS, ZM`,
     brief: 'Restore arch form first, set the occlusion, then plate the four buttress points.',
     detailed: 'MMF before palatal fixation locks the halves in the wrong position (q35), and closed treatment cannot control a two-piece maxilla. The coronal approach is for Le Fort III. After fixation, confirm the occlusion in the premorbid bite, check the intercanine and intermolar widths against the mandibular arch, and recheck the anterior buttress reduction to infer the posterior one (q33). Pearl: expose all fractures before locking, as in q11.',
     concepts: ['case-palate', 'lefort-fixation', 'order-of-operation'],
+    skoto: [
+        'Trauma/Sagittal palatal split fractures require transpalatal reduction prior to mandibulomaxillary fixation to prevent arch widening',
+        'FPRS/Le Fort I fractures separate the hard palate and require bilateral buttress plate fixation',
+    ],
 },
 ];
 
