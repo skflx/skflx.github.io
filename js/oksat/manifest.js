@@ -263,7 +263,7 @@ window.OKSAT_MANIFEST = [
     accent: '#6E4A6B',
     desc: 'EPOS definitions, acute rhinosinusitis and its orbital complications, CRS classification and work-up, medical therapy, ESS appropriateness and outcomes, fungal and secondary CRS, the EPOS biologic criteria, and three cases.',
     data: 'js/oksat/modules/crs-ars.js',
-    v: 'd9c57dcd',
+    v: '26677633',
   },
   {
     slug: 'ear-anatomy',
