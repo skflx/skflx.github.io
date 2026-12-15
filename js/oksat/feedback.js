@@ -183,8 +183,13 @@
         slug: meta.slug || '',
         target: meta.target || '',
         title: meta.title || '',
-        url: location.href,
+        url: meta.url || location.href,
         subspecialty: meta.subspecialty || '',
+        section: meta.section || '',
+        concepts: meta.concepts || '',
+        stem: meta.stem || '',
+        file: meta.file || '',
+        notes: meta.notes || [],
         kind: selectedKind,
         message: message,
         source: src.value.trim(),
@@ -224,14 +229,38 @@
     return wrap;
   }
 
+  /* Inline markup to plain text: [[tag|…|text]] keeps its last part; *, ** and [TAG] cites drop. */
+  function plainText(s) {
+    return String(s == null ? '' : s)
+      .replace(/\[\[([^\]]*)\]\]/g, (m, inner) => inner.slice(inner.lastIndexOf('|') + 1))
+      .replace(/\*\*?/g, '')
+      .replace(/\s*\[[A-Z][^\]]*\]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function pageUrl(path) {
+    try { return new URL(path, location.href).href; } catch (e) { return ''; }
+  }
+
   function itemBar(opts) {
     if (!opts) return null;
+    const item = opts.item || {};
+    const slug = opts.slug || '';
+    const id = opts.itemId || '';
+    const stem = plainText(item.stem);
     return buildBar({
       surface: opts.surface || 'oksat-study',
-      slug: opts.slug || '',
+      slug: slug,
       subspecialty: opts.subspecialty || '',
-      target: opts.itemId || '',
+      target: id,
       title: opts.title || '',
+      section: item.section || '',
+      concepts: Array.isArray(item.concepts) ? item.concepts.join(', ') : '',
+      stem: stem.length > 160 ? stem.slice(0, 159) + '\u2026' : stem,
+      file: slug ? 'js/oksat/modules/' + slug + '.js' : '',
+      notes: Array.isArray(opts.notes) ? opts.notes : [],
+      url: slug && id ? pageUrl('oksat-study.html?m=' + encodeURIComponent(slug) + '&q=' + encodeURIComponent(id)) : '',
     });
   }
 
@@ -240,12 +269,20 @@
     const target = opts.chapterId && opts.sectionId
       ? opts.chapterId + '/' + opts.sectionId
       : (opts.sectionId || opts.chapterId || '');
+    const slug = opts.slug || '';
     return buildBar({
       surface: 'oksat-learn',
-      slug: opts.slug || '',
+      slug: slug,
       subspecialty: opts.subspecialty || '',
       target: target,
       title: opts.title || '',
+      section: opts.section || '',
+      file: slug && opts.chapterId ? 'js/oksat/guides/' + slug + '/' + opts.chapterId + '.js' : '',
+      notes: Array.isArray(opts.notes) ? opts.notes : [],
+      url: slug && opts.chapterId
+        ? pageUrl('oksat-learn.html?g=' + encodeURIComponent(slug) + '&c=' + encodeURIComponent(opts.chapterId)
+          + (opts.sectionId ? '#' + encodeURIComponent(opts.sectionId) : ''))
+        : '',
     });
   }
 

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" width="1100" height="840" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>Who needs polysomnography before tonsillectomy, and who stays overnight (schematic pathway)</title>
+<desc>Pathway for a child with obstructive sleep-disordered breathing under the 2019 AAO-HNS tonsillectomy guideline. Step 1: refer for polysomnography if age under 2, or obesity, Down syndrome, craniofacial abnormality, neuromuscular disorder, sickle cell disease or mucopolysaccharidosis. Step 2: otherwise advocate polysomnography when the need for surgery is uncertain or exam and reported severity disagree. Otherwise surgery may proceed on clinical grounds; contrast: AAP 2012 and ATS 1996 recommend polysomnography for snoring children before surgery, and AAP recommends polysomnography by age 4 for all children with Down syndrome. Step 3: tonsillectomy is recommended for OSA documented by polysomnography. Step 4: admit overnight if under 3 years or severe OSA, AHI 10 or more or nadir under 80 percent; AAP thresholds AHI 24 or more, nadir under 80 percent or peak end-tidal CO2 60 or more; other risk factors. Step 5: counsel that OSA may persist; repeat polysomnography if symptoms persist.</desc>
+<rect width="1100" height="840" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" font-weight="bold">Snoring child to tonsillectomy: three forks that get tested</text>
+<text x="28" y="60" font-size="13.5" fill="#5f5a52">Schematic pathway. Keyed to the AAO-HNS 2019 tonsillectomy guideline (KAS numbers in the abstract); AAP and ATS contrasts from Cummings Pediatric Ch. 3.</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f5a52"/></marker></defs>
+<rect x="28" y="84" width="330" height="56" rx="8" fill="#F7F5F0" stroke="#cfc6b5" stroke-width="1.6"/>
+<text x="44" y="110" font-size="13.5" fill="#1d1d1b" font-weight="bold">Child with snoring, witnessed pauses,</text>
+<text x="44" y="130" font-size="13.5" fill="#1d1d1b" font-weight="bold">and tonsillar hypertrophy</text>
+<rect x="28" y="176" width="330" height="148" rx="8" fill="#FBEDEA" stroke="#8C2F22" stroke-width="1.6"/>
+<text x="44" y="202" font-size="14" fill="#8C2F22" font-weight="bold">Fork 1: PSG before surgery is required</text>
+<text x="44" y="222" font-size="13" fill="#1d1d1b">age &lt; 2 years</text>
+<text x="44" y="242" font-size="13" fill="#1d1d1b">obesity · Down syndrome</text>
+<text x="44" y="262" font-size="13" fill="#1d1d1b">craniofacial abnormality · neuromuscular</text>
+<text x="44" y="282" font-size="13" fill="#1d1d1b">sickle cell disease · mucopolysaccharidosis</text>
+<text x="44" y="302" font-size="13" fill="#1d1d1b"></text>
+<text x="44" y="314" font-size="12" fill="#5f5a52">2019 update added age &lt; 2 to the 2011 list</text>
+<line x1="193" y1="140" x2="193" y2="174" stroke="#5f5a52" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="28" y="372" width="330" height="118" rx="8" fill="#EEF3F8" stroke="#2F5D8A" stroke-width="1.6"/>
+<text x="44" y="398" font-size="14" fill="#2F5D8A" font-weight="bold">Fork 2: none of these, but</text>
+<text x="44" y="418" font-size="13" fill="#1d1d1b">need for surgery uncertain, or</text>
+<text x="44" y="438" font-size="13" fill="#1d1d1b">exam and reported severity disagree</text>
+<text x="44" y="458" font-size="13" fill="#1d1d1b">(small tonsils, severe history) → advocate PSG</text>
+<line x1="193" y1="324" x2="193" y2="370" stroke="#5f5a52" stroke-width="2" marker-end="url(#ah)"/>
+<text x="204" y="352" font-size="12.5" font-weight="bold" fill="#5f5a52">none</text>
+<rect x="28" y="540" width="330" height="92" rx="8" fill="#F7F5F0" stroke="#cfc6b5" stroke-width="1.6"/>
+<text x="44" y="566" font-size="13.5" fill="#1d1d1b" font-weight="bold">Neither fork: surgery on clinical grounds</text>
+<text x="44" y="586" font-size="13" fill="#1d1d1b">Most US children (about 90%) have</text>
+<text x="44" y="606" font-size="13" fill="#1d1d1b">T&amp;A without a preoperative PSG</text>
+<line x1="193" y1="490" x2="193" y2="538" stroke="#5f5a52" stroke-width="2" marker-end="url(#ah)"/>
+<text x="204" y="518" font-size="12.5" font-weight="bold" fill="#5f5a52">neither</text>
+<rect x="28" y="664" width="330" height="150" rx="8" fill="#ffffff" stroke="#cfc6b5" stroke-width="1.6"/>
+<text x="44" y="690" font-size="14" fill="#1d1d1b" font-weight="bold">Contrast: who tests everyone</text>
+<text x="44" y="710" font-size="13" fill="#1d1d1b">AAP 2012 and ATS 1996: PSG before</text>
+<text x="44" y="730" font-size="13" fill="#1d1d1b">T&amp;A in snoring children (only 20 to 30%</text>
+<text x="44" y="750" font-size="13" fill="#1d1d1b">of snorers have a positive PSG)</text>
+<text x="44" y="770" font-size="13" fill="#1d1d1b">AAP: every child with Down syndrome</text>
+<text x="44" y="790" font-size="13" fill="#1d1d1b">gets a PSG by age 4, symptoms or not</text>
+<rect x="420" y="176" width="330" height="76" rx="8" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.6"/>
+<text x="436" y="202" font-size="15" fill="#1d1d1b" font-weight="bold">Polysomnography</text>
+<text x="436" y="222" font-size="13" fill="#1d1d1b">OSA documented → recommend tonsillectomy</text>
+<line x1="358" y1="250" x2="418" y2="224" stroke="#5f5a52" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="358" y1="430" x2="418" y2="240" stroke="#5f5a52" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="420" y="300" width="652" height="162" rx="8" fill="#FBEDEA" stroke="#8C2F22" stroke-width="1.6"/>
+<text x="436" y="326" font-size="14.5" fill="#8C2F22" font-weight="bold">Fork 3 (after PSG): overnight inpatient monitoring</text>
+<text x="436" y="346" font-size="13" fill="#1d1d1b">AAO-HNS 2019: age &lt; 3 years, or severe OSA = AHI ≥ 10, nadir &lt; 80%, or both</text>
+<text x="436" y="366" font-size="13" fill="#1d1d1b">AAP: AHI ≥ 24, nadir &lt; 80%, or peak EtCO2 ≥ 60 mm Hg</text>
+<text x="436" y="386" font-size="13" fill="#1d1d1b">Other risk factors: pulmonary hypertension or cardiac disease, craniofacial</text>
+<text x="436" y="406" font-size="13" fill="#1d1d1b">syndrome, failure to thrive, hypotonia, morbid obesity, acute obstruction</text>
+<text x="436" y="426" font-size="13" fill="#5f5a52">Why: respiratory complications 0 to 1.3% in all children vs 16 to 27% with OSA</text>
+<text x="436" y="446" font-size="13" fill="#5f5a52">Avoid narcotics in this group; codeine never under 12 years</text>
+<line x1="570" y1="252" x2="570" y2="298" stroke="#5f5a52" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="420" y="510" width="300" height="76" rx="8" fill="#F7F5F0" stroke="#cfc6b5" stroke-width="1.6"/>
+<text x="436" y="536" font-size="14" fill="#1d1d1b" font-weight="bold">None of these</text>
+<text x="436" y="556" font-size="13" fill="#1d1d1b">same-day discharge is acceptable</text>
+<line x1="570" y1="462" x2="570" y2="508" stroke="#5f5a52" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="760" y="494" width="312" height="150" rx="8" fill="#EEF3F8" stroke="#2F5D8A" stroke-width="1.6"/>
+<text x="776" y="520" font-size="14" fill="#2F5D8A" font-weight="bold">After surgery</text>
+<text x="776" y="540" font-size="13" fill="#1d1d1b">counsel: OSA may persist or recur</text>
+<text x="776" y="560" font-size="13" fill="#1d1d1b">persistent symptoms → repeat PSG</text>
+<text x="776" y="580" font-size="13" fill="#1d1d1b">then CPAP, DISE-directed surgery</text>
+<text x="776" y="600" font-size="13" fill="#5f5a52">predictors: age &gt; 7, obesity,</text>
+<text x="776" y="620" font-size="13" fill="#5f5a52">severe OSA, asthma</text>
+<line x1="720" y1="548" x2="758" y2="560" stroke="#5f5a52" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="420" y="664" width="652" height="124" rx="8" fill="#ffffff" stroke="#cfc6b5" stroke-width="1.6"/>
+<text x="436" y="690" font-size="14" fill="#1d1d1b" font-weight="bold">Worked examples</text>
+<text x="436" y="710" font-size="13" fill="#1d1d1b">Healthy 6-year-old, 3+ tonsils, classic history → no PSG required; T&amp;A, outpatient</text>
+<text x="436" y="730" font-size="13" fill="#1d1d1b">Healthy 22-month-old, classic history → PSG (age &lt; 2); then admit (age &lt; 3) whatever the AHI</text>
+<text x="436" y="750" font-size="13" fill="#1d1d1b">Healthy 5-year-old, AHI 12 → admit under AAO-HNS (≥ 10), not under AAP (&lt; 24)</text>
+<text x="436" y="770" font-size="13" fill="#1d1d1b">3-year-old with Down syndrome, no snoring reported → PSG anyway (AAP: by age 4)</text>
+</svg>
