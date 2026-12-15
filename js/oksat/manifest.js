@@ -274,7 +274,7 @@ window.OKSAT_MANIFEST = [
     accent: '#2F6E6A',
     desc: 'Auricle to petrous apex: canal, drum, tympanic cavity, ossicles, spaces and ventilation, Eustachian tube, mastoid, normal HRCT, the systems gathered, and the evidence behind the numbers; one concept per guide section.',
     data: 'js/oksat/modules/ear-anatomy.js',
-    v: '5ae4954a',
+    v: '861f516d',
   },
   {
     slug: 'iac-anatomy',
