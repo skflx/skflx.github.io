@@ -470,6 +470,10 @@ function checkGuides() {
     const tag = g.slug;
     ok(!!subs[g.subspecialty] && g.accent === subs[g.subspecialty].hue, `${tag}: subspecialty '${g.subspecialty}' and accent match OKSAT_SUBSPECIALTIES`,
       `${tag}: subspecialty '${g.subspecialty}' unknown or accent ${g.accent} is not its hue`);
+    if (g.modules !== undefined) {
+      const bad = Array.isArray(g.modules) && g.modules.length ? g.modules.filter((x) => !mods[x] && !man.OKSAT_MANIFEST.some((m) => m.slug === x)) : ['(not a non-empty array)'];
+      ok(bad.length === 0, `${tag}: hub pairs it with modules ${g.modules.join(', ')}`, `${tag}: modules names no manifest entry: ${bad.join(', ')}`);
+    }
     const secIds = new Set(), problems = [];
     for (const c of g.chapters) {
       files.push(path.basename(c.data));

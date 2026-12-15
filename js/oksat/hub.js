@@ -1,8 +1,9 @@
 /* =============================================================
-   js/oksat/hub.js — oksat.html: one section per subspecialty (plus the
-   hub-only Trauma group), its guides then its question modules, per-card
-   completion meter, and the settings modal (local reset). Reads progress only through window.OKSATStore. External (not inline) so the page's CSP can
-   forbid inline script.
+   js/oksat/hub.js — oksat.html: one fold per subspecialty (plus the hub-only
+   Trauma group), one row per topic (a guide and its question modules), a
+   filter over every topic, Resume, weak concepts, and the settings modal.
+   Reads progress only through window.OKSATStore. No markup from data:
+   every string reaches the DOM as textContent.
    ============================================================= */
 (function () {
   OKSATPrefs.mountThemeToggle(document.getElementById('theme-toggle'));
@@ -11,15 +12,6 @@
     { id: 'settings-btn', label: 'Progress and backup…', hint: 'reset · export', onClick: function () { openSettings(); } },
   ]);
 
-  /* `draft: true` lists the entry with a visible Draft badge (docs/decisions.md section 9). */
-  function draftTag(x) { return x.draft === true ? ' <span class="module-draft">Draft: in progress</span>' : ''; }
-  /* The row's meta line: its facts, each kept whole on one line. The kicker
-     drops a leading group name, which the group heading above already shows. */
-  function metaLine(x, groupLabel, facts) {
-    var k = String(x.kicker || ''), lab = String(groupLabel || '');
-    if (lab && k.toLowerCase().indexOf(lab.toLowerCase()) === 0) k = k.slice(lab.length).replace(/^\s*·\s*/, '');
-    return (k ? [k] : []).concat(facts).map(function (f) { return '<span>' + esc(f) + '</span>'; }).join(' · ');
-  }
   var today = OKSATStore.today();
   var reviewer = OKSATStore.reviewer();
   /* `unlisted: true` keeps a module or guide reachable by its own URL but out of
@@ -33,70 +25,40 @@
     var progress = OKSATStore.load('oksat:progress:' + slug + ':' + reviewer, {}) || {};
     return { answered: Object.keys(progress.answers || {}).length, updated: String(progress.updated || '') };
   }
-
-  /* Manifest strings are committed data, but escape anyway: innerHTML
-     should never be the thing that decides whether markup runs. */
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function hue(h) { return /^#[0-9a-fA-F]{3,8}$/.test(h || '') ? h : 'transparent'; }
-
-  /* ---- module card ---- */
-  function moduleCard(m, st, groupLabel) {
-    var subInfo = subs[m.subspecialty];
-    var pct = m.count ? Math.round((st.answered / m.count) * 100) : 0;
-    var a = document.createElement('a');
-    a.className = 'module-card';
-    a.dataset.kind = 'module';
-    a.href = 'oksat-study.html?m=' + encodeURIComponent(m.slug);
-    a.innerHTML =
-      '<div class="module-accent" style="background:' + hue(subInfo ? subInfo.hue : m.accent) + '"></div>' +
-      '<div class="module-body">' +
-        '<div class="module-label">' + metaLine(m, groupLabel, [m.count + ' questions']) + '</div>' +
-        '<div class="module-title">' + esc(m.title) + draftTag(m) + '</div>' +
-        '<p class="module-desc">' + esc(m.desc) + '</p>' +
-        (st.answered > 0
-          ? '<div class="module-meter"><span class="bar"><span class="fill" style="width:' + pct + '%"></span></span>' +
-            '<span>' + st.answered + ' / ' + m.count + '</span></div>'
-          : '') +
-      '</div>' +
-      '<div class="module-arrow">' + (st.answered > 0 && st.answered < m.count ? 'Resume' : 'Launch') + ' &rarr;</div>';
-    return a;
-  }
-
-  /* ---- Interactive learning: one card per guide, progress = sections marked done ---- */
   var guides = (window.OKSAT_GUIDES || []).filter(listed);
-  function guideCard(g, groupLabel) {
-    var subInfo = subs[g.subspecialty];
+  function guideTotals(g) {
     var total = 0, mins = 0;
     g.chapters.forEach(function (c) { total += c.sections || 0; mins += c.min || 0; });
-    var done = Object.keys(OKSATStore.getLearn(g.slug, reviewer).done).length;
-    var pct = total ? Math.round((done / total) * 100) : 0;
-    var chapters = g.chapters.filter(function (c) { return c.sections; }).length;
-    var a = document.createElement('a');
-    a.className = 'module-card';
-    a.dataset.kind = 'guide';
-    a.href = 'oksat-learn.html?g=' + encodeURIComponent(g.slug);
-    a.innerHTML =
-      '<div class="module-accent" style="background:' + hue(subInfo ? subInfo.hue : g.accent) + '"></div>' +
-      '<div class="module-body">' +
-        '<div class="module-label">' + metaLine(g, groupLabel, ['Interactive guide', chapters + ' chapters', '~' + Math.round(mins / 60 * 10) / 10 + ' h']) + '</div>' +
-        '<div class="module-title">' + esc(g.title) + draftTag(g) + '</div>' +
-        '<p class="module-desc">' + esc(g.desc) + '</p>' +
-        (done > 0
-          ? '<div class="module-meter"><span class="bar"><span class="fill" style="width:' + pct + '%"></span></span>' +
-            '<span>' + done + ' / ' + total + ' sections</span></div>'
-          : '') +
-      '</div>' +
-      '<div class="module-arrow">' + (done > 0 && done < total ? 'Resume' : 'Open') + ' &rarr;</div>';
-    return a;
+    return { total: total, mins: mins, chapters: g.chapters.filter(function (c) { return c.sections; }).length };
   }
-  /* ---- render: one section per group, its guides first, then its modules.
-     A group is the subspecialty, except entries marked `group: 'trauma'`, which
-     the hub gathers under Trauma (after Facial Plastics) while each card keeps
-     its subspecialty's hue and sk.oto link. ---- */
+  function hue(h) { return /^#[0-9a-fA-F]{3,8}$/.test(h || '') ? h : ''; }
+
+  /* ---- topics: a guide and its question modules are one row. A guide pairs with
+     the modules named in its `modules`, else with the module of its own slug; a
+     module no guide claims is a topic of its own. ---- */
+  var bySlug = {};
+  manifest.forEach(function (m) { bySlug[m.slug] = m; });
+  var claimed = {}, topics = [];
+  guides.forEach(function (g) {
+    var ms = (Array.isArray(g.modules) ? g.modules : [g.slug]).map(function (s) { return bySlug[s]; }).filter(Boolean);
+    ms.forEach(function (m) { claimed[m.slug] = 1; });
+    topics.push({ guide: g, mods: ms, base: g, title: ms.length === 1 && ms[0].slug === g.slug ? ms[0].title : g.title });
+  });
+  manifest.forEach(function (m) { if (!claimed[m.slug]) topics.push({ guide: null, mods: [m], base: m, title: m.title }); });
+  topics.forEach(function (t) {
+    t.draft = (t.guide && t.guide.draft === true) || t.mods.some(function (m) { return m.draft === true; });
+    t.find = [t.title, t.base.desc, t.base.kicker].concat(t.mods.map(function (m) { return m.title + ' ' + m.desc; })).join(' ').toLowerCase();
+    var d = 0, n = 0;
+    if (t.guide) { t.gt = guideTotals(t.guide); t.gd = Object.keys(OKSATStore.getLearn(t.guide.slug, reviewer).done).length; d += t.gd; n += t.gt.total; }
+    t.ms = t.mods.map(function (m) { var st = stateFor(m.slug); d += st.answered; n += m.count; return st; });
+    t.done = d; t.of = n;
+    t.q = t.mods.reduce(function (a, m) { return a + m.count; }, 0);
+  });
+  topics.sort(function (a, b) { return a.title.localeCompare(b.title); });
+
+  /* ---- groups: one fold per subspecialty, except entries marked `group: 'trauma'`,
+     which gather under Trauma (after Facial Plastics) while each keeps its
+     subspecialty's hue and sk.oto link. ---- */
   var EXTRA = { trauma: { label: 'Trauma', after: 'fprs' }, other: { label: 'Other' } };
   function groupOf(x) { return x.group === 'trauma' ? 'trauma' : (subs[x.subspecialty] ? x.subspecialty : 'other'); }
   var order = [];
@@ -107,39 +69,154 @@
   if (order.indexOf('trauma') === -1) order.push('trauma');
   order.push('other');
 
-  var root = document.getElementById('groups');
-  var jump = document.getElementById('hub-jump');
-  order.forEach(function (key) {
-    var gs = guides.filter(function (g) { return groupOf(g) === key; });
-    var mods = manifest.filter(function (m) { return groupOf(m) === key; });
-    if (!gs.length && !mods.length) return;
-    var info = subs[key] || EXTRA[key];
-    var counts = (gs.length ? gs.length + (gs.length === 1 ? ' guide' : ' guides') : '') +
-      (gs.length && mods.length ? ' · ' : '') +
-      (mods.length ? mods.length + (mods.length === 1 ? ' module' : ' modules') : '');
-
-    var sec = document.createElement('section');
-    sec.className = 'hub-group';
-    sec.id = 'g-' + key;
-    sec.setAttribute('aria-labelledby', 'gh-' + key);
-    var head = document.createElement('h2');
-    head.className = 'hub-subhead';
-    head.id = 'gh-' + key;
-    head.innerHTML = '<span class="tick" style="background:' + (subs[key] ? hue(subs[key].hue) : 'currentColor') + '"></span>' +
-      '<span class="hub-subhead-t">' + esc(info.label) + '</span><span class="hub-subhead-n">' + esc(counts) + '</span>';
-    sec.appendChild(head);
-    gs.forEach(function (g) { sec.appendChild(guideCard(g, info.label)); });
-    mods.forEach(function (m) { sec.appendChild(moduleCard(m, stateFor(m.slug), info.label)); });
-    root.appendChild(sec);
-
-    if (jump) {
-      var a = document.createElement('a');
-      a.href = '#g-' + key;
-      a.textContent = info.label;
-      jump.appendChild(a);
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function meter(done, of) {
+    var b = el('span', 'hub-bar'), f = el('span');
+    f.style.width = Math.round(done / of * 100) + '%';
+    b.appendChild(f);
+    return b;
+  }
+  function chevron() {
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', '16'); svg.setAttribute('height', '16'); svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', 'ok-domain-chev');
+    path.setAttribute('d', 'm6 9 6 6 6-6'); path.setAttribute('fill', 'none'); path.setAttribute('stroke', 'currentColor'); path.setAttribute('stroke-width', '2');
+    svg.appendChild(path);
+    return svg;
+  }
+  /* The ways into a topic: its guide, then each question module. */
+  function act(kind, href, label, facts, done, of, title) {
+    var a = el('a', 'hub-act');
+    a.dataset.kind = kind;
+    a.href = href;
+    if (title) a.title = title;
+    a.appendChild(el('span', 'hub-act-k', label));
+    a.appendChild(el('span', 'hub-act-n', done > 0 ? done + ' / ' + of : facts));
+    if (done > 0) a.appendChild(meter(done, of));
+    return a;
+  }
+  /* Short labels for a guide's modules when it has more than one. */
+  function modLabel(m) { return String(m.title).replace(/^Rhinosinusitis:\s*/, '').replace(/ and Allergy Testing$/, ' testing'); }
+  function topicRow(t) {
+    var row = el('div', 'hub-topic');
+    var info = subs[t.base.subspecialty];
+    var tick = el('span', 'hub-topic-tick');
+    tick.style.background = hue(info && info.hue) || 'currentColor';
+    row.appendChild(tick);
+    var head = el('div', 'hub-topic-title');
+    var link = el('a', '', t.title);
+    link.href = t.guide ? 'oksat-learn.html?g=' + encodeURIComponent(t.guide.slug) : 'oksat-study.html?m=' + encodeURIComponent(t.mods[0].slug);
+    head.appendChild(link);
+    /* `draft: true` on the guide or any of its modules: a visible Draft badge (docs/decisions.md section 9). */
+    if (t.draft) head.appendChild(el('span', 'module-draft', 'Draft: in progress'));
+    if (t.guide && /journal club/i.test(t.guide.kicker || '')) head.appendChild(el('span', 'hub-topic-tag', 'Journal club'));
+    row.appendChild(head);
+    var acts = el('div', 'hub-acts');
+    if (t.guide) {
+      acts.appendChild(act('guide', 'oksat-learn.html?g=' + encodeURIComponent(t.guide.slug), 'Guide',
+        t.gt.chapters + ' ch', t.gd, t.gt.total, t.gt.chapters + ' chapters · ~' + Math.round(t.gt.mins / 6) / 10 + ' h' + (t.gd ? ' · ' + t.gd + ' / ' + t.gt.total + ' sections' : '')));
     }
+    t.mods.forEach(function (m, i) {
+      acts.appendChild(act('module', 'oksat-study.html?m=' + encodeURIComponent(m.slug), t.mods.length > 1 ? modLabel(m) : 'Questions',
+        m.count + ' Q', t.ms[i].answered, m.count, m.title + ' · ' + m.count + ' questions'));
+    });
+    row.appendChild(acts);
+    row.title = t.base.desc || '';
+    return row;
+  }
+
+  var root = document.getElementById('groups');
+  var folds = [];
+  order.forEach(function (key) {
+    var ts = topics.filter(function (t) { return groupOf(t.base) === key; });
+    if (!ts.length) return;
+    var info = subs[key] || EXTRA[key];
+    var nG = ts.filter(function (t) { return t.guide; }).length, nQ = 0, d = 0, n = 0;
+    ts.forEach(function (t) { nQ += t.q; d += t.done; n += t.of; });
+
+    var li = el('li', 'ok-domain hub-fold');
+    li.id = 'g-' + key;
+    var row = el('button', 'ok-domain-row');
+    row.type = 'button';
+    row.setAttribute('aria-expanded', 'false');
+    row.setAttribute('aria-controls', 'gb-' + key);
+    var tick = el('span', 'ok-domain-tick');
+    tick.style.background = hue(subs[key] && subs[key].hue) || 'currentColor';
+    row.appendChild(tick);
+    row.appendChild(el('span', 'ok-domain-name', info.label));
+    var meta = el('span', 'ok-domain-meta hub-fold-meta');
+    meta.appendChild(el('span', '', [ts.length + (ts.length === 1 ? ' topic' : ' topics')]
+      .concat(nG ? [nG + (nG === 1 ? ' guide' : ' guides')] : []).concat([nQ + ' Q']).join(' · ')));
+    if (d > 0) meta.appendChild(meter(d, n));
+    row.appendChild(meta);
+    row.appendChild(chevron());
+    var body = el('div', 'hub-fold-body');
+    body.id = 'gb-' + key;
+    body.hidden = true;
+    var rows = ts.map(function (t) { var r = topicRow(t); body.appendChild(r); return { t: t, el: r }; });
+    li.appendChild(row);
+    li.appendChild(body);
+    root.appendChild(li);
+    var f = { key: key, li: li, row: row, body: body, rows: rows, open: false };
+    row.addEventListener('click', function () { setOpen(f, !f.open); });
+    folds.push(f);
   });
-  if (jump && jump.children.length > 1) jump.hidden = false;
+  function setOpen(f, open) {
+    f.open = open;
+    f.row.setAttribute('aria-expanded', String(open));
+    f.body.hidden = !open;
+  }
+
+  /* Open all / close all, and a filter over every topic's titles and descriptions:
+     while it has text, every fold with a match opens and shows only its matches. */
+  var tools = document.getElementById('hub-tools');
+  var filter = document.getElementById('hub-filter');
+  var allBtn = document.getElementById('hub-all');
+  var empty = document.getElementById('hub-empty');
+  function syncAll() { allBtn.textContent = folds.every(function (f) { return f.open; }) ? 'Close all' : 'Open all'; }
+  allBtn.addEventListener('click', function () {
+    var open = allBtn.textContent === 'Open all';
+    folds.forEach(function (f) { setOpen(f, open); });
+    syncAll();
+  });
+  folds.forEach(function (f) { f.row.addEventListener('click', syncAll); });
+  var saved = null;
+  filter.addEventListener('input', function () {
+    var q = filter.value.trim().toLowerCase();
+    if (q && !saved) saved = folds.map(function (f) { return f.open; });
+    var hits = 0;
+    folds.forEach(function (f, i) {
+      var n = 0;
+      f.rows.forEach(function (r) { var on = !q || r.t.find.indexOf(q) !== -1; r.el.hidden = !on; if (on) n++; });
+      f.li.hidden = !!q && n === 0;
+      hits += n;
+      setOpen(f, q ? n > 0 : (saved ? saved[i] : f.open));
+    });
+    if (!q) saved = null;
+    empty.hidden = hits > 0;
+    allBtn.hidden = !!q;
+    syncAll();
+  });
+  if (folds.length) tools.hidden = false;
+
+  /* A hash naming a group (the one-pager links #g-otology and so on) opens it. */
+  function openHash() {
+    var id = (location.hash || '').slice(1);
+    folds.forEach(function (f) {
+      if ('g-' + f.key === id) {
+        setOpen(f, true);
+        syncAll();
+        try { f.li.scrollIntoView(); } catch (e) {}
+      }
+    });
+  }
+  openHash();
+  window.addEventListener('hashchange', openHash);
 
   /* ---- resume: the module or guide touched last, while it is unfinished ---- */
   var last = null;
