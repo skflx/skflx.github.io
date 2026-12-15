@@ -285,7 +285,7 @@ window.OKSAT_MANIFEST = [
     accent: '#2F6E6A',
     desc: 'The internal auditory canal from the bone out: six walls, fundus and crests, rotating nerves, arterial loops, imaging, surgical corridors, clinical correlations, cases and the evidence; one concept per guide section.',
     data: 'js/oksat/modules/iac-anatomy.js',
-    v: '83b173f5',
+    v: 'c5ededab',
   },
   {
     slug: 'cholesteatoma',
