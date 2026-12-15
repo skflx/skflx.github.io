@@ -99,9 +99,9 @@ here, so `em` in titles is set upright (no faux italic).
 The hub answers one question, *what should I do next?*, with these signals and
 nothing else:
 
-- **Completion meter** per module card (answered / total), drawn only once the
-  module is started. An untouched module shows no meter.
-- **Launch or Resume** on the card's action.
+- **Completion meter** on each Guide or Questions link of a topic row (sections
+  or answers done / total), and one per subspecialty fold, drawn only once
+  started. Untouched work shows no meter.
 - **One review banner** above the list: total cards due, with a link to each
   module that has due items, most due first. Absent when nothing is due.
 - **Resume** (only when there is one): the module or guide touched last, while

@@ -152,21 +152,6 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .hub-title { font-family: var(--ok-font-display); font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 620; font-stretch: 100%; letter-spacing: -0.035em; line-height: 0.95; margin-bottom: 1rem; }
 .hub-title em { font-style: normal; font-weight: 300; font-stretch: 100%; }
 .hub-subtitle { font-size: 1rem; line-height: 1.6; color: var(--ok-text-muted); margin-bottom: 1rem; }
-.hub-modules { display: flex; flex-direction: column; }
-.module-card {
-  display: flex; align-items: center; gap: 1rem; padding: 1.15rem 0;
-  border-top: 1px solid var(--ok-border);
-  text-decoration: none; color: var(--ok-text);
-}
-.module-card:hover .module-title { color: var(--ok-accent); }
-.module-accent { width: 4px; border-radius: 4px; flex-shrink: 0; align-self: stretch; }
-.module-body { flex: 1; }
-.module-label { font-family: var(--ok-font-ui); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: var(--ok-text-faint); margin-bottom: 0.3rem; }
-.module-title { font-family: var(--ok-font-display); font-size: 1.2rem; font-weight: 640; letter-spacing: -0.01em; transition: color 0.15s; line-height: 1.25; margin-bottom: 0.35rem; }
-.module-desc { font-size: 0.88rem; line-height: 1.5; color: var(--ok-text-muted); max-width: 68ch; }
-.module-arrow { font-family: var(--ok-font-ui); font-size: 12px; color: var(--ok-text-faint); flex-shrink: 0; transition: color 0.15s, transform 0.15s; }
-.module-card:hover .module-arrow { color: var(--ok-accent); transform: translateX(3px); }
-/* The two hub segments: Interactive learning (guides), then Question modules. */
 .hub-dots { margin-top: 0; border-top: 1px solid var(--ok-border); padding-top: 1rem; font-family: var(--ok-font-ui); font-size: 11px; letter-spacing: 0.06em; color: var(--ok-text-faint); }
 
 /* ===== SHARED PRIMITIVES (viewer) ===== */
@@ -214,25 +199,6 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .ok-notice p { color: var(--ok-text-muted); margin-bottom: 1.5rem; }
 .ok-notice a { color: var(--ok-accent); }
 
-.hub-subhead {
-  font-family: var(--ok-font-ui); font-size: 11px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--ok-text); font-weight: 500;
-  display: flex; align-items: center; gap: 0.55rem; margin: 2.25rem 0 0; padding-bottom: 0.6rem;
-  border-bottom: 1px solid var(--ok-text);
-}
-.hub-subhead + .module-card { border-top: 0; }
-.hub-subhead .tick { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.hub-subhead-n { margin-left: auto; color: var(--ok-text-faint); letter-spacing: 0.06em; white-space: nowrap; }
-.hub-group { scroll-margin-top: 4.5rem; }
-.hub-group:last-of-type { margin-bottom: 2.5rem; }
-/* Jump links to each subspecialty section. */
-.hub-jump {
-  display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 1.75rem 0 0.5rem;
-  font-family: var(--ok-font-ui); font-size: 12px; letter-spacing: 0.04em;
-}
-.hub-jump[hidden] { display: none; }
-.hub-jump a { color: var(--ok-text-muted); text-decoration: underline; text-decoration-color: var(--ok-border); text-underline-offset: 3px; }
-.hub-jump a:hover, .hub-jump a:focus-visible { color: var(--ok-accent); text-decoration-color: currentColor; }
 
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
@@ -326,20 +292,55 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 
 .ok-topbar-actions { display: flex; align-items: center; gap: 0.25rem; margin-left: auto; flex-shrink: 0; }
 
-/* ===== HUB SIGNALS (oksat.html) ===== */
-/* Per-module completion meter on each card. */
-.module-meter {
-  display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem;
-  font-family: var(--ok-font-ui); font-size: 11px; color: var(--ok-text-faint); font-variant-numeric: tabular-nums;
+/* ===== HUB: subspecialty folds and topic rows (js/oksat/hub.js) =====
+   The folds reuse the module landing's .ok-domain rows. A topic row is its
+   title, then one bordered link per way in: Guide, then its question modules. */
+.hub-tools { display: flex; align-items: center; gap: 1rem; margin: 1.75rem 0 0; padding-bottom: 0.6rem; border-bottom: 1px solid var(--ok-text); }
+.hub-tools[hidden] { display: none; }
+.hub-filter { flex: 1; min-width: 0; padding: 0.6rem 0.8rem; border: 1px solid var(--ok-border); border-radius: var(--ok-radius); background: var(--ok-surface); color: var(--ok-text); font: inherit; font-size: 1rem; }
+.hub-filter:focus-visible { outline: 2px solid var(--ok-accent); outline-offset: 1px; }
+.hub-linkbtn { flex-shrink: 0; border: 0; background: none; padding: 0; color: var(--ok-text-muted); font-family: var(--ok-font-ui); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; }
+.hub-linkbtn:hover { color: var(--ok-accent); }
+.hub-linkbtn[hidden] { display: none; }
+.hub-folds { margin-bottom: 2.5rem; }
+.hub-fold { scroll-margin-top: 4.5rem; }
+.hub-fold[hidden] { display: none; }
+.hub-fold-meta { display: inline-flex; align-items: center; gap: 0.6rem; }
+.hub-fold-body { padding: 0 0 0.75rem calc(4px + 0.85rem); }
+.hub-fold-body[hidden] { display: none; }
+.hub-topic { display: grid; grid-template-columns: 4px minmax(0, 1fr) auto; column-gap: 1rem; align-items: center; padding: 0.6rem 0; border-top: 1px solid var(--ok-border); }
+.hub-topic[hidden] { display: none; }
+.hub-topic-tick { align-self: stretch; border-radius: 4px; }
+.hub-topic-title { font-family: var(--ok-font-display); font-size: 0.98rem; font-weight: 600; line-height: 1.3; }
+.hub-topic-title a { color: var(--ok-text); text-decoration: none; }
+.hub-topic-title a:hover { color: var(--ok-accent); }
+.hub-topic-tag { margin-left: 0.5rem; font-family: var(--ok-font-ui); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ok-text-faint); vertical-align: 0.2em; white-space: nowrap; }
+.hub-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.3rem; max-width: 22rem; }
+.hub-act { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; width: 10.5rem; padding: 0.3rem 0.55rem; border: 1px solid var(--ok-border); border-radius: var(--ok-radius); color: var(--ok-text); text-decoration: none; font-family: var(--ok-font-ui); font-size: 11px; }
+.hub-act[data-kind="guide"] { border-color: var(--ok-text); }
+.hub-act:hover, .hub-act:focus-visible { border-color: var(--ok-accent); color: var(--ok-accent); }
+.hub-act-k { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+.hub-act-n { color: var(--ok-text-faint); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.hub-act .hub-bar { grid-column: 1 / -1; width: 100%; margin-top: 0.25rem; }
+.hub-bar { display: inline-block; width: 3rem; height: 2px; background: var(--ok-border); overflow: hidden; }
+.hub-bar > span { display: block; height: 100%; background: var(--ok-accent); }
+.hub-empty { margin: 1.25rem 0 2.5rem; color: var(--ok-text-muted); }
+.hub-empty[hidden] { display: none; }
+.hub-empty a { color: var(--ok-accent); }
+@media (max-width: 560px) {
+  .hub-fold-body { padding-left: 0; }
+  .hub-topic { grid-template-columns: 4px minmax(0, 1fr); row-gap: 0.5rem; }
+  .hub-acts { grid-column: 2; justify-content: flex-start; max-width: none; }
+  .hub-act { flex: 1 1 8rem; width: auto; }
+  .hub-act-k { text-transform: none; letter-spacing: 0; }
 }
-.module-meter .bar { flex: 1; max-width: 12rem; height: 2px; background: var(--ok-border); overflow: hidden; }
-.module-meter .fill { display: block; height: 100%; background: var(--ok-accent); }
+
+/* ===== HUB SIGNALS (oksat.html) ===== */
 /* Archivo ships no italic cut here; don't let the browser fake one. */
 .ok-root h1 em, #root h1 em { font-style: normal; }
 
 /* Draft notice: any guide or module with `draft: true` (docs/decisions.md section 9). */
 .module-draft { display: inline-block; white-space: nowrap; margin-left: 0.5rem; padding: 0 6px; border: 1px solid var(--ok-ochre); color: var(--ok-ochre); font-family: var(--ok-font-ui); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; vertical-align: 0.2em; line-height: 1.6; }
-.module-label span { white-space: nowrap; }
 .ok-draft-note { max-width: 46rem; margin: 1rem auto; padding: 0.6rem 0.9rem; border: 1px solid var(--ok-ochre); border-left-width: 4px; font-family: var(--ok-font-ui); font-size: 13px; line-height: 1.5; color: var(--ok-text); }
 .ok-vet { color: var(--ok-ochre); font-weight: 700; }
 
