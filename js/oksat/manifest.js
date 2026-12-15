@@ -192,7 +192,7 @@ window.OKSAT_MANIFEST = [
     accent: '#6E4A6B',
     desc: 'The eicosanoid defect, diagnosis and the aspirin challenge, ESS, aspirin therapy after desensitization and leukotriene modifiers, the six biologics and their trials, phenotype-based selection, evidence appraisal, and cases.',
     data: 'js/oksat/modules/aerd-biologics.js',
-    v: 'c539a1b0',
+    v: '42c9495d',
   },
   {
     slug: 'mandible-fractures',

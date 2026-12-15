@@ -129,6 +129,7 @@ const ITEMS = [
         brief: 'AERD is a disease of arachidonic acid metabolism, not a drug allergy. "Aspirin allergy" is a misnomer, and there is no skin test for it.',
         detailed: `Mechanism: excess cysteinyl leukotrienes and too little protective PGE2, with mast-cell and eosinophil overactivity and type 2 inflammation (Priessnitz 2026 §1.1; Dominas 2020 §2). The reaction to a COX-1 inhibitor follows from that baseline defect, which the next items build.\n\nApplication: because the drug reaction is pharmacologic, it is class-wide across COX-1 inhibitors and dose-dependent, which is what allows desensitization.\n\nPearl: patients with AERD may have eosinophilic or non-eosinophilic asthma on induced sputum, but severe AERD usually shows systemic type 2 features (blood eosinophilia, high IL-4, IL-5, IL-13), the rationale for type 2 biologics (Priessnitz §1).\n\nCaveat: Dominas dates Samter’s report to 1967 in the text; its own reference list gives Ann Intern Med 1968.`,
         concepts: ['aerd-definition'],
+        skoto: ['Sinus/AERD manifests with asthma, nasal polyps, and severe aspirin-induced respiratory reactions'],
     },
     {
         id: 'q2', type: 'mcq', section: 'Eicosanoid Biology',
@@ -145,6 +146,7 @@ const ITEMS = [
         explanationImage: IMG + 'eicosanoid-pathway.svg',
         explanationImageAlt: 'Schematic of arachidonic acid metabolism: a 5-lipoxygenase column leading to LTA4, LTC4 synthase and LTC4, LTD4, LTE4 (marked increased); a cyclooxygenase column from COX-1/COX-2 to PGH2, then PGE2 (marked decreased) acting on EP2 and PGD2 (marked increased) acting on DP1 and CRTH2 with metabolite 9α,11β-PGF2; a 15-LOX-1 column to 15-HETE and 15-oxo-ETE. A dashed blue line shows EP2 inhibiting 5-LO. Zileuton inhibits 5-LO, aspirin/NSAIDs inhibit COX-1, montelukast blocks CysLT1R.',
         concepts: ['pge2-brake'],
+        skoto: ['Sinus/AERD manifests with asthma, nasal polyps, and severe aspirin-induced respiratory reactions'],
     },
     {
         id: 'q3', type: 'mcq', section: 'Eicosanoid Biology',
@@ -159,6 +161,7 @@ const ITEMS = [
         brief: 'The trigger is COX-1 inhibition. Selective COX-2 inhibitors leave COX-1, and with it the PGE2 brake, intact.',
         detailed: `Dominas notes that selective COX-2 inhibitors do not induce respiratory reactions and are an option for pain, citing a challenge-proven meloxicam study (Bavbek 2007), and that because they need a prescription many patients do not know they are available (Dominas §2).\n\nApplication: when a desensitized patient stops aspirin for more than 48 hours, nonselective NSAIDs are again dangerous but a COX-2 inhibitor remains an option (Case 2).\n\nCaveat: meloxicam is COX-2-preferential, not selective, and loses selectivity at higher doses. A percentage tolerance figure (">98%") that circulated in the draft is not in either source and is not keyed here. Many allergists give the first dose under observation (knowledge, not in the sources).\n\nPearl: "structurally unrelated" is the reasoning for drug allergy; it is the wrong frame for a pharmacologic reaction.`,
         concepts: ['cox-selectivity'],
+        skoto: ['Sinus/AERD manifests with asthma, nasal polyps, and severe aspirin-induced respiratory reactions'],
     },
     {
         id: 'q4', type: 'mcq', section: 'Eicosanoid Biology',
@@ -411,6 +414,7 @@ const ITEMS = [
         explanationImage: IMG + 'atad-timeline.svg',
         explanationImageAlt: 'Timeline: ESS at day 0 lowers urinary LTE4 and raises PGE2; desensitization in a 2 to 4 week window; then a bar of daily aspirin indefinitely; a dashed gap labelled more than 48 hours off leads to a red X, tolerance lost, restart only by supervised redesensitization. Caption lists harms and about 40% discontinuation.',
         concepts: ['atad-maintenance', 'ess'],
+        skoto: ['Sinus/AERD manifests with asthma, nasal polyps, and severe aspirin-induced respiratory reactions'],
     },
     {
         id: 'q22', type: 'mcq', section: 'Surgery, ATAD & Leukotriene Drugs',
@@ -425,6 +429,10 @@ const ITEMS = [
         brief: 'Draf III is a bilateral frontal drill-out with a common neo-ostium. AERD patients fail standard ESS more often, so it is considered for recurrent frontal disease.',
         detailed: `Dominas §5.1: AERD patients are at higher risk of failure of traditional ESS without Draf III (Naidoo 2013). Draf III removes the bilateral medial frontal sinus floor from lamina papyracea to contralateral lamina papyracea and resects the superior nasal septum, the frontal intersinus septum and other partitions, which improves the distribution of topical rinses (Zhao 2016). In CRS with or without AERD, Draf III improved symptoms in 82%, and in 76% when used as salvage after failed ESS (Abuzeid 2018 meta-analysis); AERD was associated with an even greater likelihood of improvement than non-AERD in that cohort.\n\nCaveat: whether Draf III should be done at primary ESS in AERD is debated and has no randomized data; the surgical outcome literature predates biologics (Dominas §5.1).`,
         concepts: ['draf-iii'],
+        skoto: [
+            'Sinus/Draf III modified Lothrop unites both frontal sinuses into a common cavity',
+            'Sinus/Draf IIb versus Draf III modified Lothrop procedures differentiate unilateral middle turbinate resection from bilateral interfrontal septectomy and sinus floor drill-out',
+        ],
     },
     {
         id: 'q23', type: 'mcq', section: 'Surgery, ATAD & Leukotriene Drugs',
@@ -560,6 +568,10 @@ const ITEMS = [
         explanationImage: IMG + 'il4-receptors.svg',
         explanationImageAlt: 'Schematic of two receptors in a cell membrane: type I, IL-4Rα with the common gamma chain, binding IL-4 only; type II, IL-4Rα with IL-13Rα1, binding IL-4 or IL-13. Both signal to STAT6. A dupilumab antibody is drawn on the IL-4Rα chain of each.',
         concepts: ['dupilumab'],
+        skoto: [
+            'Sinus/Biologic therapeutics in chronic rhinosinusitis target IgE, IL-4, IL-5, and IL-13 inflammatory pathways',
+            'Sinus/Type 2 CRS exhibits eosinophilic inflammation responsive to targeted biologics',
+        ],
     },
     {
         id: 'q33', type: 'mcq', section: 'Biologics: Mechanism & Trials',
@@ -666,6 +678,10 @@ const ITEMS = [
         explanationImage: IMG + 'il5-vs-il5ra.svg',
         explanationImageAlt: 'Two panels: left, mepolizumab or reslizumab antibody binds IL-5 so it cannot reach the empty IL-5Rα on an eosinophil; right, benralizumab binds IL-5Rα on the eosinophil and its afucosylated Fc engages FcγRIIIa on an NK cell, causing ADCC and near-complete depletion. A box notes that IL-4/IL-13, mast cells and leukotrienes continue.',
         concepts: ['anti-il5', 'biologic-safety'],
+        skoto: [
+            'Sinus/Biologic therapeutics in chronic rhinosinusitis target IgE, IL-4, IL-5, and IL-13 inflammatory pathways',
+            'Sinus/Type 2 CRS exhibits eosinophilic inflammation responsive to targeted biologics',
+        ],
     },
     {
         id: 'q40', type: 'mcq', section: 'Biologics: Mechanism & Trials',
@@ -926,6 +942,7 @@ const ITEMS = [
         explanationImage: IMG + 'atad-timeline.svg',
         explanationImageAlt: 'Timeline: ESS at day 0 lowers urinary LTE4 and raises PGE2; desensitization in a 2 to 4 week window; then a bar of daily aspirin indefinitely; a dashed gap labelled more than 48 hours off leads to a red X, tolerance lost, restart only by supervised redesensitization. Caption lists harms and about 40% discontinuation.',
         concepts: ['case-atad', 'atad-maintenance', 'ess'],
+        skoto: ['Sinus/AERD manifests with asthma, nasal polyps, and severe aspirin-induced respiratory reactions'],
     },
     {
         id: 'q58', type: 'mcq', section: 'Synthesis Cases',
