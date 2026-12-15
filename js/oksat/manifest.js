@@ -240,7 +240,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'The trauma history and exam, laceration repair by structure, indications and options for securing the airway, ballistic injury, and cases.',
     data: 'js/oksat/modules/facial-trauma-evaluation.js',
-    v: '33246d59',
+    v: '1baa7450',
   },
   {
     slug: 'temporal-bone-trauma',

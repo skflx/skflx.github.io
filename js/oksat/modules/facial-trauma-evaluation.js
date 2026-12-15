@@ -207,6 +207,7 @@ Targeted: visual change, malocclusion, facial numbness, facial weakness, hearing
     brief: 'A parotid duct injury is repaired in the OR over a stent.',
     detailed: 'Added: the duct runs along a line from the tragus to the midpoint of the upper lip, and the clue is clear saliva from the wound or in the oral cavity; the duct is cannulated from the mouth to find the proximal end. Pearl: failure to repair produces a sialocele or salivary fistula.',
     concepts: ['parotid-duct'],
+    skoto: ['FPRS/Parotid duct laceration requires primary microsurgical repair over a silastic stent to prevent sialocele and salivary fistula'],
 },
 {
     id: 'q9', type: 'mcq', section: 'Laceration Repair',
@@ -261,6 +262,10 @@ Targeted: visual change, malocclusion, facial numbness, facial weakness, hearing
     brief: 'Cover the cartilage, bolster the ear, and give a fluoroquinolone.',
     detailed: 'Added: the fluoroquinolone covers Pseudomonas, which is the dominant pathogen in auricular perichondritis. A bolster prevents reaccumulation of hematoma, which would otherwise strangle the cartilage’s blood supply and form a cauliflower ear. Pearl: the ear is resilient, but exposed cartilage is not.',
     concepts: ['ear-lac'],
+    skoto: [
+        'Otology/Auricular hematoma evacuation and bolster compression prevents permanent cauliflower ear deformity',
+        'Otology/Acute perichondritis of the auricle requires antipseudomonal therapy to prevent cartilage necrosis',
+    ],
 },
 {
     id: 'q13', type: 'mcq', section: 'Laceration Repair',
@@ -448,6 +453,7 @@ Targeted: visual change, malocclusion, facial numbness, facial weakness, hearing
     brief: 'Clear saliva plus weakness: duct and nerve injury; repair in the OR and treat for the bite.',
     detailed: 'Facial nerve branches lateral to the lateral canthal line should be repaired, and a transected parotid duct needs stenting. Augmentin is the crash-course antibiotic for dog bites. Irrigate thoroughly. Pearl: document the exam before any local anesthetic.',
     concepts: ['case-lacerations', 'facial-nerve-lac', 'parotid-duct'],
+    skoto: ['FPRS/Parotid duct laceration requires primary microsurgical repair over a silastic stent to prevent sialocele and salivary fistula'],
 },
 {
     id: 'q26', type: 'mcq', section: 'Cases',
