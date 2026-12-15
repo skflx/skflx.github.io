@@ -159,7 +159,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Auricular anatomy and norms, Mustardé and Furnas otoplasty, Stahl ear, cryptotia, cauliflower ear, neonatal molding, microtia frameworks, complications, and clinical cases — with StatPearls clinical photographs.',
     data: 'js/oksat/modules/otoplasty.js',
-    v: '80826376',
+    v: '884c93b5',
   },
   {
     slug: 'facial-analysis',
