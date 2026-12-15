@@ -22,6 +22,8 @@
 | `BOON18` | Boon E et al. 177 salivary duct carcinoma patients. *Int J Cancer* 2018;143:758–66. doi:10.1002/ijc.31353 (abstract) |
 | `UPD` | *Update on salivary gland surgery* (review, PMC13518466), cites ASCO as ref 49 |
 | `ECD` | Salzano G et al. Extracapsular dissection vs superficial parotidectomy for PA: meta-analysis. *Med Sci* 2025;13:104. doi:10.3390/medsci13030104 |
+| `SGN` | Owner vault note `Salivary gland neoplasms.md` (benign/malignant tables; unvetted) |
+| `CLAY` | Owner vault note `Parotid pathology prep for Clayburgh - QA.md` (unvetted) |
 
 ## 1 Approach to a salivary mass
 
@@ -165,3 +167,29 @@
 - Sialocele/fistula: usually self-limited; aspiration, pressure dressing, anticholinergics; Botox if persistent. | RR | s56; CR5 | p. 101
 - Recurrent PA: from capsular tear/spillage, pseudopods, multifocality; multinodular scar-bed recurrence; MRI; options observation → local resection → nerve sacrifice → wide-field resection → RT. | RR | s46–47
 - Recurrence risk with tumor spillage: irrigate extensively if the capsule ruptures (Burkey). | AND27 | step 11 comment
+
+## Audit 2026-12-15: claims vs module, guide and linked sk.oto notes
+
+Tags: every `[TAG]` in `js/oksat/modules/salivary-tumors.js` and every `[[src|TAG]]` chip in
+`js/oksat/guides/salivary-tumors/` is declared above (`SGN` and `CLAY` were missing; added). Each item and
+section `ref`/`skoto` path resolves in `tools/skoto-notes.json` (check-data). Notes were read from the
+published wiki (`ohns-wiki-skflx` `content/`, clone of 2026-12-15) and compared with the keyed rows.
+
+Linked notes that disagree with a keyed claim (fix in the vault, not here; wiki#27):
+
+| Note (Head_and_Neck/…) | Note says | Keyed claim | Module/guide |
+|---|---|---|---|
+| Total parotidectomy with facial nerve sacrifice… | sacrifice ONLY for preop palsy HB IV–VI or macroscopic encasement | A21 2.6: resect involved branches when preop movement is impaired; no HB threshold | q65, §5.1 |
+| Mucoepidermoid carcinoma… | high grade: neck dissection levels I–III / I–IV | A21 2.7–2.9: cN0 parotid II–IV | q54, q66, §5.2 |
+| Carcinoma ex pleomorphic adenoma… | widely invasive: SND I–IV mandatory; PORT ± cisplatin | A21: II–IV for cN0 parotid; 4.1 no routine concurrent chemo | q56, q67, §5.2 |
+| Salivary duct carcinoma… | adjuvant IMRT ± cisplatin; "postoperative concurrent chemoradiation" | A21 4.1, 4.3: no routine concurrent chemo or adjuvant AR/HER2 outside a trial | q56, §5.2 |
+| High-risk cutaneous squamous cell carcinoma… | parotidectomy + neck dissection levels I–IV | outside this table (cSCC); levels not keyed here | q34 (levels not tested) |
+| Warthin tumor… | bilateral in 10–15% | RR s22: ~5% bilateral, up to 20% multifocal | q19, q61, §2.2 |
+| Pleomorphic adenoma requires superficial parotidectomy… | title keys superficial parotidectomy; transformation 5–10% over 15–20 y; enucleation recurrence 30–40% | ALB12/ECD: SP, partial SP or ECD accepted (conflict 3); RR s19: ~1.5% at 5 y, ~10% at 15 y; 30–40% has no row | q16, q18, §2.1 |
+| The parapharyngeal space is an inverted pyramid… | prestyloid pushes ICA "posterolaterally" | AND27: posteriorly (direction agrees; wording differs) | q11, §1.5 |
+
+Notes that agree: trunk landmarks (~1 cm, 6–8 mm), MEC fusion, ACC (>30% solid, MYB-NFIB, late lung), CexPA
+transformation (1.5% at 5 y, 9.5–10% at 15 y), SDC (AR >90%), Frey mechanism and starch-iodine test.
+Notes not yet compared line by line: petrosal nerves, acinic, clear cell, Frey treatment, superficial
+parotidectomy, SMG excision, PPS displacement vectors, cSCC, Sjogren, HIV, immediate grafting, infantile
+hemangioma.
