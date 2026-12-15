@@ -1252,7 +1252,6 @@
             persist();
             refreshSection(ctx);
             refreshChrome();
-            if (rec.done[k] && rec.ui.mode === 'step') stepBy(1);
         });
         bar.appendChild(mark);
         foot.appendChild(bar);
@@ -1296,7 +1295,7 @@
         const meter = document.querySelector('.lr-rail-meter');
         if (meter) {
             meter.querySelector('.fill').style.width = (total ? Math.round(100 * done / total) : 0) + '%';
-            meter.querySelector('.lr-rail-count').textContent = done + ' / ' + total + ' sections';
+            meter.querySelector('.lr-rail-count').textContent = done + ' of ' + total + ' sections done';
         }
     }
 
@@ -1345,6 +1344,7 @@
                 const d = btn('lr-dot', String(i + 1), () => gotoSection(s.id));
                 d.dataset.sec = s.id;
                 d.title = s.title;
+                d.setAttribute('aria-label', (s.n ? s.n + ' ' : '') + s.title);
                 dots.appendChild(d);
             });
             head.appendChild(dots);
@@ -1363,7 +1363,11 @@
             t.appendChild(list('ul', { items: ch.tldr }));
             art.appendChild(t);
         }
+        /* step mode shows the lead-in (intro, 30-second version) on the first step only, the tail on the last */
+        Array.prototype.forEach.call(art.children, (c) => { if (c !== head) c.classList.add('lr-lead'); });
+        const nLead = art.children.length;
         (ch.sections || []).forEach((s) => art.appendChild(sectionEl(ch, entry, s)));
+        const nBody = art.children.length;
         if (split.sources) {
             const n = (split.sources.items || []).length;
             const d = h('details', 'lr-sources');
@@ -1373,6 +1377,7 @@
         }
         const rel = relatedSkoto(ch);
         if (rel) art.appendChild(rel);
+        Array.prototype.slice.call(art.children, nBody).forEach((c) => c.classList.add('lr-tail'));
         art.appendChild(chapterFoot(entry));
         quietRepeats(art);
         return art;
@@ -1468,19 +1473,29 @@
         const secs = sections();
         const bar = document.querySelector('.lr-stepbar');
         if (bar) bar.hidden = !stepping;
-        if (!stepping) { secs.forEach((s) => s.classList.remove('is-off')); return; }
+        if (!stepping) { secs.forEach((s) => s.classList.remove('is-off')); main.classList.remove('is-first', 'is-last'); return; }
         let i = stepIdx[view];
         if (i == null) { i = secs.findIndex((s) => !rec.done[secKey(s._ctx.ch, s._ctx.sec)]); if (i < 0) i = 0; }
         i = Math.max(0, Math.min(secs.length - 1, i));
         stepIdx[view] = i;
         secs.forEach((s, j) => s.classList.toggle('is-off', j !== i));
-        document.querySelectorAll('.lr-dot').forEach((d, j) => d.classList.toggle('is-cur', j === i));
+        main.classList.toggle('is-first', i === 0);
+        main.classList.toggle('is-last', i === secs.length - 1);
+        markDot(secs[i].id);
         if (bar) {
-            bar.querySelector('.lr-where').textContent = 'Section ' + (i + 1) + ' of ' + secs.length + ' · ' + secs[i]._ctx.sec.title;
+            const sec = secs[i]._ctx.sec;
+            bar.querySelector('.lr-where').textContent = (sec.n ? sec.n + ' · ' : '') + sec.title;
             bar.querySelector('[data-step="-1"]').disabled = i === 0;
             const nx = bar.querySelector('[data-step="1"]');
             nx.textContent = i === secs.length - 1 ? 'Next chapter' : 'Next';
         }
+    }
+    function markDot(id) {
+        document.querySelectorAll('.lr-dot').forEach((d) => {
+            const cur = d.dataset.sec === id;
+            d.classList.toggle('is-cur', cur);
+            if (cur) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+        });
     }
     function stepBy(d) {
         const secs = sections();
@@ -1648,7 +1663,9 @@
         const next = btn('ok-btn ok-btn--sm ok-btn--primary', 'Next', () => stepBy(1));
         next.dataset.step = '1';
         bar.appendChild(prev);
-        bar.appendChild(txt('span', 'lr-where', ''));
+        const where = txt('span', 'lr-where', '');
+        where.setAttribute('aria-live', 'polite');
+        bar.appendChild(where);
         bar.appendChild(next);
         return bar;
     }
@@ -1674,7 +1691,7 @@
             if (a.dataset.view === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
         });
         const act = document.querySelector('.lr-nav[aria-current]');
-        if (act && act.scrollIntoView && window.matchMedia('(max-width: 900px)').matches) act.scrollIntoView({ block: 'nearest', inline: 'center' });
+        if (act && act.scrollIntoView && window.matchMedia('(max-width: 900px)').matches) act.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         const col = h('div', 'lr-col');
         main.appendChild(col);
         if (id === 'deck') { deckView(col); main.classList.remove('is-stepping'); refreshChrome(); window.scrollTo(0, 0); return; }
@@ -1685,8 +1702,10 @@
         getChapter(entry).then((ch) => {
             if (view !== id) return;
             col.querySelector('.lr-loading').remove();
-            col.appendChild(chapterEl(entry, ch));
-            col.appendChild(stepbar());
+            const art = chapterEl(entry, ch);
+            const secs = art.querySelectorAll('.lr-sec');
+            if (secs.length) secs[secs.length - 1].after(stepbar());
+            col.appendChild(art);
             sections().forEach((s) => refreshSection(s._ctx, s));
             applyMode();
             applyCore();
@@ -1716,7 +1735,7 @@
             if (rec.ui.mode === 'step') return;
             ents.forEach((en) => {
                 if (!en.isIntersecting) return;
-                document.querySelectorAll('.lr-dot').forEach((d) => d.classList.toggle('is-cur', d.dataset.sec === en.target.id));
+                markDot(en.target.id);
             });
         }, { rootMargin: '-30% 0px -60% 0px' });
         sections().forEach((s) => io.observe(s));

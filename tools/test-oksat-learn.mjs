@@ -223,6 +223,14 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
         check('2c: Step shows exactly one section', (await shown()).join() === 'sci-1', (await shown()).join());
         await page.click('.lr-stepbar [data-step="1"]');
         check('2d: Next advances one section', (await shown()).join() === 'sci-2', (await shown()).join());
+        check('2d2: later steps drop the 30-second version and name the section by its number', await page.evaluate(() =>
+            getComputedStyle(document.querySelector('.lr-tldr')).display === 'none'
+            && /^1\.2 · /.test(document.querySelector('.lr-where').textContent)
+            && document.querySelector('.lr-dot[aria-current="step"]').dataset.sec === 'sci-2'));
+        check('2d3: the step bar is not sticky over the text', await page.$eval('.lr-stepbar', (e) => getComputedStyle(e).position === 'static'));
+        await page.click('#sci-2 .lr-mark');
+        check('2d4: marking a section done stays on it', (await shown()).join() === 'sci-2', (await shown()).join());
+        await page.click('#sci-2 .lr-mark');
         await page.keyboard.press('ArrowRight');
         check('2e: the arrow key advances too', (await shown()).join() === 'sci-3', (await shown()).join());
         await page.keyboard.press('ArrowLeft');
