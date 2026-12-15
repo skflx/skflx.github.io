@@ -132,6 +132,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-frankfort-plane.webp',
         explanationImageAlt: 'Schematic profile of a head with a dashed red horizontal line running from the tragus level through the lower edge of the orbit; the orbit of the eye and the tragus are labeled',
         concepts: ['frankfort-plane'],
+        skoto: ['FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions'],
     },
     {
         id: 'q2', type: 'mcq', section: 'Photography & Skin',
@@ -295,6 +296,7 @@ const ITEMS = [
         brief: 'The facial plane (glabella to pogonion) is the vertical reference for the nasofacial angle.',
         detailed: `Both endpoints are soft-tissue points, and one of them is the chin. That has a consequence worth knowing: if the pogonion is retrusive, the facial plane tilts and the nasofacial angle you measure against it drifts upward, so a nose can look overprojected by the number when the chin is the problem. Case 1 uses this.\n\nThe 80–95° figure is from the deck only (Cummings Review does not print it). Use it as a quick check that the plane was drawn on a Frankfort-oriented photograph.\n\nPearl: any angle that borrows the pogonion inherits the error of a deficient chin.`,
         concepts: ['facial-plane', 'nasofacial'],
+        skoto: ['FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions'],
     },
 
     // ════════════════ PROPORTIONS & UNITS ════════════════
@@ -308,6 +310,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-facial-thirds.webp',
         explanationImageAlt: 'Frontal line drawing of a face with four horizontal lines labeled trichion, glabella, subnasale, and menton, dividing the face into three bands each labeled 1/3',
         concepts: ['facial-thirds', 'perioral'],
+        skoto: ['FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions'],
     },
     {
         id: 'q15', type: 'mcq', section: 'Proportions & Units',
@@ -324,6 +327,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-facial-fifths.webp',
         explanationImageAlt: 'Frontal line drawing of a face overlaid with five vertical bands separated by lines, each labeled 1/5 along the bottom, with the central band over the nose between the eyes',
         concepts: ['facial-fifths'],
+        skoto: ['FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions'],
     },
     {
         id: 'q16', type: 'mcq', section: 'Proportions & Units',
@@ -338,6 +342,10 @@ const ITEMS = [
         brief: 'Alar base width should equal the intercanthal distance; vertical lines from the medial canthi fall near the alar–facial grooves.',
         detailed: `This is the central fifth applied to the nose. A vertical line dropped from each medial canthus should meet the alar–facial groove. When the alar base extends lateral to that line the base is wide, and alar base reduction (the Weir excision, next question) is the usual surgical answer.\n\nCaveat: the deck footnotes this rule on its fifths slide, and the vault expresses it as the same alignment; Cummings Review lists "base width" as a base-view item but does not print the equality. Treat it as the standard teaching rather than a measured norm.\n\nPearl: check alar base width on the base view as well, since flare can be exaggerated in a frontal photo.`,
         concepts: ['alar-base-width', 'facial-fifths'],
+        skoto: [
+            'FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions',
+            'FPRS/Goode\'s ratio and nasolabial angles define standard aesthetic nasal tip proportions',
+        ],
     },
     {
         id: 'q17', type: 'mcq', section: 'Proportions & Units',
@@ -366,6 +374,7 @@ const ITEMS = [
         brief: 'An intercanthal distance over 40 mm is telecanthus; in an NOE fracture it signals detachment of the medial canthal tendon.',
         detailed: `Cummings Review lists telecanthus (intercanthal distance >40 mm) as a presenting sign of NOE fracture, alongside saddle nose deformity and epiphora, and distinguishes it from hypertelorism, which is an increased intraorbital (bony) distance.\n\nApplication: in the Markowitz–Manson classification, the status of the central fragment that carries the medial canthal tendon drives treatment. A widened central fifth in a trauma patient is therefore a structural sign, not a cosmetic one.\n\nPearl: facial analysis is also trauma analysis: a proportion that no longer holds tells you which attachment has failed.`,
         concepts: ['telecanthus', 'facial-fifths'],
+        skoto: ['FPRS/Naso-orbito-ethmoid NOE fractures staged by Markowitz and Manson require medial canthal tendon fixation'],
     },
     {
         id: 'q19', type: 'recall', section: 'Proportions & Units',
@@ -390,6 +399,7 @@ const ITEMS = [
         brief: 'When a defect exceeds ~50% of a subunit, replacing the whole subunit puts the scars on the subunit borders.',
         detailed: `Mechanism (Gonzalez-Ulloa; Burget and Menick for the nose): boundaries between subunits are ridges and valleys that cast shadows. Scars placed along them are camouflaged, whereas a patch inside a subunit shows as a different texture and can contract into a trapdoor or pincushion.\n\nApplication: the vault notes (citing Baker) apply the rule most strongly to the nose, lips, and forehead. Defects under about 50% are usually repaired within the defect margins.\n\nCaveat: this is a heuristic, not a law; flat subunits, patient tolerance for extra tissue sacrifice, and flap options all modify it.\n\nPearl: the 50% number only works if you know where the subunit borders are (section 5).`,
         concepts: ['subunit-principle', 'aesthetic-units'],
+        skoto: ['FPRS/Gonzalez-Ulloa facial aesthetic subunits guide complete subunit reconstruction'],
     },
     {
         id: 'q21', type: 'recall', section: 'Proportions & Units',
@@ -400,6 +410,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-brow-position.webp',
         explanationImageAlt: 'Frontal photograph of a woman’s eye and brow with four green lines numbered 1 to 4: a vertical line from the nasal ala, two oblique lines from the ala toward the brow and lateral canthus, and a horizontal line across the brow',
         concepts: ['brow'],
+        skoto: ['FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions'],
     },
     {
         id: 'q22', type: 'mcq', section: 'Proportions & Units',
@@ -414,6 +425,7 @@ const ITEMS = [
         brief: 'Female brows are thinner, more arched, and sit above the supraorbital rim; male brows are thicker, flatter, and sit at the rim.',
         detailed: `The sex difference matters when raising or lowering the brow: lifting a male brow into a female position produces a feminized, surprised look, and the converse flattens a female brow.\n\nPearl: apply sex-specific targets here and for the nasolabial angle (Section 4); the male and female norms differ in more than the brow.`,
         concepts: ['brow'],
+        skoto: ['FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions'],
     },
     {
         id: 'q23', type: 'recall', section: 'Proportions & Units',
@@ -463,6 +475,7 @@ const ITEMS = [
         brief: 'A small nasofrontal angle means an acute, deep radix; a large one means a shallow radix.',
         detailed: `The nasofrontal angle is the angle between the forehead line and the dorsum at the nasion/sellion. Below 115° the transition is abrupt: a deep radix. Above 135° the forehead flows into the nose with little indentation.\n\nApplication: radix depth changes how big and how long the nose looks, so correct it (graft or reduce) in the context of the nasal dorsum rather than the tip.\n\nPearl: the nasofrontal angle is measured at the top of the nose, but it still changes how you judge dorsal height below it.`,
         concepts: ['nasofrontal', 'radix'],
+        skoto: ['FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions'],
     },
     {
         id: 'q27', type: 'mcq', section: 'Profile Angles',
@@ -493,6 +506,7 @@ const ITEMS = [
         brief: 'An angle above 40° means the dorsum leans away from the facial plane, so the nose looks overprojected.',
         detailed: `The nasofacial angle is the dorsal line against the facial plane. Larger means the nose projects more from the face; smaller means it sits closer, an underprojected nose.\n\nThe facial plane ends at the pogonion, so a recessed chin tilts the plane and raises the angle even when the nose is normal. If the number looks high, confirm that the chin is not the cause before planning reduction.\n\nPearl: pair every nasofacial measurement with a chin check (zero meridian). A retrognathic chin produces a larger nasofacial angle and emphasizes the apparent size of the nose.`,
         concepts: ['nasofacial', 'chin-nose-balance'],
+        skoto: ['FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions'],
     },
     {
         id: 'q29', type: 'mcq', section: 'Profile Angles',
@@ -558,6 +572,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-nasal-subunits.webp',
         explanationImageAlt: 'Three-quarter illustration of a nose with dashed outlines labeling dorsum, side wall, tip, columella, ala, and soft triangle',
         concepts: ['nasal-subunits', 'subunit-principle'],
+        skoto: ['FPRS/Gonzalez-Ulloa facial aesthetic subunits guide complete subunit reconstruction'],
     },
     {
         id: 'q33', type: 'mcq', section: 'Nasal Anatomy & Support',
@@ -574,6 +589,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-keystone-scroll.webp',
         explanationImageAlt: 'Line drawing of the nasal skeleton in profile labeling keystone area, upper lateral cartilage, frontal process of maxilla, sesamoid cartilages, accessory cartilages, lower lateral cartilage, lateral crus, intermediate crus, and medial crus',
         concepts: ['keystone-scroll', 'tip-support'],
+        skoto: ['FPRS/The Anderson tripod theory governs nasal tip projection, rotation, and support dynamics'],
     },
     {
         id: 'q34', type: 'recall', section: 'Nasal Anatomy & Support',
@@ -584,6 +600,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-tip-support-table.webp',
         explanationImageAlt: 'Table titled Nasal Tip Support Mechanisms with a Major Group column (lower lateral cartilage size and resilience, medial crural footplate attachment to the caudal septum, scrolled attachment to the upper lateral cartilage) and a Minor Group column (dorsal septum, interdomal ligaments, membranous septum, anterior nasal spine, skin-soft tissue attachment, lateral crural attachment to the pyriform aperture)',
         concepts: ['tip-support'],
+        skoto: ['FPRS/The Anderson tripod theory governs nasal tip projection, rotation, and support dynamics'],
     },
     {
         id: 'q35', type: 'mcq', section: 'Nasal Anatomy & Support',
@@ -598,6 +615,7 @@ const ITEMS = [
         brief: 'The conjoined medial crura are the central leg and each lateral crus is a leg; the three are coupled, so changing one changes the others.',
         detailed: `Mechanism: the tip rests on three struts that meet at the domes. Shortening or lengthening a leg moves the apex, so it changes projection and rotation together.\n\nApplication: this is why a cephalic trim, which shortens the lateral legs, increases rotation, and why Cummings Review leaves a 6–8 mm residual strip of lateral crus so support is not lost.\n\nCaveat: Cummings Review states only that manipulating one leg affects the other two, so no directional rule is keyed here. The vault note assigns specific projection effects to each manipulation. I checked them against published descriptions of the tripod (moving the columella anteriorly increases projection and rotation, and shortening the lateral crura adds rotation), and they agree, but they are not Cummings Review’s wording.\n\nPearl: never evaluate a single maneuver in isolation; ask what it does to the other two legs.`,
         concepts: ['tripod', 'tip-support'],
+        skoto: ['FPRS/The Anderson tripod theory governs nasal tip projection, rotation, and support dynamics'],
     },
     {
         id: 'q36', type: 'mcq', section: 'Nasal Anatomy & Support',
@@ -628,6 +646,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-nasal-vasculature.webp',
         explanationImageAlt: 'Lateral view of the nose and eye with arteries traced in red and labeled lateral nasal artery, angular artery, facial artery, arcades, columellar branches, and superior labial artery',
         concepts: ['nasal-vasculature'],
+        skoto: ['FPRS/The facial artery and facial vein provide the primary vascular supply to the anterior face'],
     },
     {
         id: 'q38', type: 'mcq', section: 'Nasal Anatomy & Support',
@@ -644,6 +663,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-nasal-innervation.webp',
         explanationImageAlt: 'Illustration of the face with yellow nerve branches labeled infratrochlear nerve, supratrochlear nerve, external branch of anterior ethmoidal nerve, and infraorbital nerve',
         concepts: ['nasal-innervation', 'keystone-scroll'],
+        skoto: ['Sinus/Regional sensory nerve blocks of the nose and paranasal sinuses target branches of V1 and V2'],
     },
     {
         id: 'q39', type: 'mcq', section: 'Nasal Anatomy & Support',
@@ -679,6 +699,7 @@ const ITEMS = [
         brief: 'The brow–tip (dorsal) aesthetic lines run from the supraorbital rim to the tip-defining points and should be smooth and curvilinear.',
         detailed: `Mechanism: the lines are shadow-defined edges of the dorsum. Their symmetry and smoothness show deviation, a wide dorsum, or an irregular vault.\n\nApplication: Cummings Review also lists the brow–tip line under the ¾ view, which is where straightness and smoothness of the dorsum are best judged; in the frontal view you are checking symmetry and width.\n\nPearl: if the lines are not smooth, the cause is usually in the middle vault (upper lateral cartilage and nasal bone junction).`,
         concepts: ['brow-tip-line'],
+        skoto: ['FPRS/Goode\'s ratio and nasolabial angles define standard aesthetic nasal tip proportions'],
     },
     {
         id: 'q41', type: 'mcq', section: 'Nasal Analysis',
@@ -695,6 +716,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-base-view.webp',
         explanationImageAlt: 'Base (worm’s-eye) view of a nose with a red triangle drawn over the nostrils and blue horizontal lines marking one-third and two-thirds of its height',
         concepts: ['base-view'],
+        skoto: ['FPRS/Goode\'s ratio and nasolabial angles define standard aesthetic nasal tip proportions'],
     },
     {
         id: 'q42', type: 'mcq', section: 'Nasal Analysis',
@@ -725,6 +747,10 @@ const ITEMS = [
         brief: 'The supratip break is the transition from dorsum to tip just above the domes; when absent, the nose has a polly-beak appearance.',
         detailed: `The supratip break lies just superior to the domal region, where the upper and lower lateral cartilages overlap. The tip should lead the dorsum by 1–2 mm, and the break is more important in women than in men (deck).\n\nApplication: a polly beak comes from a high cartilaginous dorsum, tip underprojection, or supratip soft-tissue fullness. It is a lateral-view diagnosis.\n\nPearl: the tip and dorsum are judged as a pair; a perfect tip next to an unreduced dorsum still looks wrong.`,
         concepts: ['supratip-break'],
+        skoto: [
+            'FPRS/Pollybeak deformities arise from cartilaginous over-projection or supratip soft tissue fibrosis',
+            'FPRS/Goode\'s ratio and nasolabial angles define standard aesthetic nasal tip proportions',
+        ],
     },
     {
         id: 'q44', type: 'mcq', section: 'Nasal Analysis',
@@ -787,6 +813,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-goode-crumley.webp',
         explanationImageAlt: 'Two lateral photographs with overlays: left, Goode’s method with a vertical axis from nasion to the alar groove and a horizontal line from the ala to the tip; right, a 3-4-5 triangle on the nose; the captions say nasal projection should be 60% of nasal length',
         concepts: ['tip-projection'],
+        skoto: ['FPRS/Goode\'s ratio and nasolabial angles define standard aesthetic nasal tip proportions'],
     },
     {
         id: 'q48', type: 'mcq', section: 'Nasal Analysis',
@@ -801,6 +828,7 @@ const ITEMS = [
         brief: '26 / 40 = 0.65, above the 0.55–0.60 range: an overprojected tip.',
         detailed: `Goode ratio = projection ÷ nasal length = 26 ÷ 40 = 0.65. The normal range is 0.55–0.60, so 0.65 is overprojected. Reversing the fraction (1.54) is the common error.\n\nCheck against Crumley: for a 40 mm nasal length, the 3-4-5 triangle predicts projection of 24 mm (3/5 × 40). A projection of 26 mm exceeds it by 2 mm, which is the same conclusion.\n\nPearl: always calculate in the order projection ÷ length and test the answer against 0.60.`,
         concepts: ['tip-projection'],
+        skoto: ['FPRS/Goode\'s ratio and nasolabial angles define standard aesthetic nasal tip proportions'],
     },
     {
         id: 'q49', type: 'mcq', section: 'Nasal Analysis',
@@ -817,6 +845,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-simon-projection.webp',
         explanationImageAlt: 'Line drawing of the nose and upper lip in profile with dots at the nasal tip and subnasale and a caption that Simon’s nasal projection is approximately equal to the length of the upper lip with a ratio of 1:1',
         concepts: ['tip-rotation', 'tip-projection', 'nasolabial'],
+        skoto: ['FPRS/Cephalic trim of lower lateral cartilages must preserve at least six millimeters of lateral crus'],
     },
     {
         id: 'q50', type: 'recall', section: 'Nasal Analysis',
@@ -852,6 +881,7 @@ const ITEMS = [
         brief: 'Nasofrontal (115–135°) and nasolabial (women 95–110°) are normal; nasofacial 41° is above 40° and nasomental 114° is below 120°.',
         detailed: `Apply the norms: nasofrontal 128° is within 115–135°; nasolabial 102° is within 95–110° for a woman; nasofacial 41° is just over 40°; nasomental 114° is under 120°.\n\nThe two abnormal angles are exactly the two that depend on the pogonion. With the chin 9 mm behind the zero meridian, the nasofacial and nasomental angles are altered by the chin as well as the nose.\n\nPearl: when the abnormal angles share a landmark, suspect that landmark.`,
         concepts: ['case-profile', 'nasofacial', 'nasomental'],
+        skoto: ['FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions'],
     },
     {
         id: 'q53', type: 'mcq', section: 'Synthesis Cases',
@@ -908,6 +938,10 @@ const ITEMS = [
         brief: 'A male nasolabial angle of 82° is acute (under-rotated), and 21/40 = 0.53 is below 0.55 (underprojected).',
         detailed: `Nasolabial angle: men 90–95°; 82° is below range, so the tip is under-rotated. Goode ratio: 21 ÷ 40 = 0.525, below 0.55, so the tip is underprojected. Columellar show of 1 mm is below the 2–4 mm window, which fits the picture of a retracted/short columella.\n\nPearl: rotation and projection are measured on different axes; this patient fails both.`,
         concepts: ['case-tip', 'nasolabial', 'tip-projection'],
+        skoto: [
+            'FPRS/Goode\'s ratio and nasolabial angles define standard aesthetic nasal tip proportions',
+            'FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions',
+        ],
     },
     {
         id: 'q57', type: 'mcq', section: 'Synthesis Cases',
@@ -936,6 +970,10 @@ const ITEMS = [
         brief: 'Columellar strut supports and projects; cephalic trim and tongue-in-groove increase rotation. The other options reduce projection or add no support.',
         detailed: `Use the lists from Section 6. The strut gives the most tip support of any technique; a cephalic trim (6–8 mm preserved) and tongue-in-groove increase rotation; transfixion, medial crural shortening, dome division, and a low septocolumellar suture all decrease projection, and transdomal sutures add projection modestly without support.\n\nPearl: match each maneuver to a measurement: Goode low → add support and projection; nasolabial low → add rotation.`,
         concepts: ['case-tip', 'tip-support', 'tip-rotation'],
+        skoto: [
+            'FPRS/Columellar strut grafts support the medial crural footplates to maintain tip projection',
+            'FPRS/Cephalic trim of lower lateral cartilages must preserve at least six millimeters of lateral crus',
+        ],
     },
     {
         id: 'q59', type: 'mcq', section: 'Synthesis Cases',
@@ -950,6 +988,10 @@ const ITEMS = [
         brief: 'The residual strip keeps the lateral crura functioning as supports; over-resection weakens the tripod and the external valve.',
         detailed: `The lateral crura are two legs of the tripod and also support the alar rim and external nasal valve. Cummings Review specifies a 6–8 mm residual strip “for tip and alar support,” and notes that incomplete strips further increase rotation.\n\nPearl: the cephalic trim is a rotation maneuver and a support-risk maneuver at the same time; the strip is the compromise.`,
         concepts: ['case-tip', 'tripod', 'tip-support'],
+        skoto: [
+            'FPRS/Cephalic trim of lower lateral cartilages must preserve at least six millimeters of lateral crus',
+            'FPRS/The Anderson tripod theory governs nasal tip projection, rotation, and support dynamics',
+        ],
     },
     {
         id: 'q60', type: 'mcq', section: 'Synthesis Cases',
@@ -964,6 +1006,10 @@ const ITEMS = [
         brief: 'Alar base width should approximate the intercanthal distance; 41 mm against 32 mm is a wide base.',
         detailed: `The central fifth is the intercanthal distance and the alar base should match it. Vertical lines from the medial canthi should fall near the alar–facial grooves; here the alae extend well lateral to them.\n\nApplication: alar base reduction (Weir excision, see the Proportions & Units section) is considered when the interalar distance exceeds the intercanthal distance.\n\nPearl: confirm on the base view; a trapezoid base with flared alae points to the same problem.`,
         concepts: ['case-wide-base', 'alar-base-width', 'facial-fifths'],
+        skoto: [
+            'FPRS/Facial horizontal fifths and vertical thirds define baseline aesthetic analysis and proportions',
+            'FPRS/Goode\'s ratio and nasolabial angles define standard aesthetic nasal tip proportions',
+        ],
     },
     {
         id: 'q61', type: 'mcq', section: 'Synthesis Cases',
@@ -1006,6 +1052,7 @@ const ITEMS = [
         brief: 'A defect over ~50% of a convex subunit such as the tip is best reconstructed as the whole subunit.',
         detailed: `Mechanism: scars at subunit borders sit in natural shadows and are camouflaged; a patch inside the tip subunit shows as a contour or color mismatch and can contract into a trapdoor or pincushion.\n\nApplication: the vault notes (citing Baker) apply the rule especially to the nasal tip and alae. It remains a heuristic: patient factors, tissue availability, and flap choice still decide.\n\nPearl: the subunit borders are the incision lines of choice.`,
         concepts: ['case-subunit', 'subunit-principle', 'nasal-subunits'],
+        skoto: ['FPRS/Gonzalez-Ulloa facial aesthetic subunits guide complete subunit reconstruction'],
     },
     {
         id: 'q64', type: 'mcq', section: 'Synthesis Cases',
@@ -1022,6 +1069,7 @@ const ITEMS = [
         explanationImage: IMG + 'fa-nasal-subunits.webp',
         explanationImageAlt: 'Three-quarter illustration of a nose with dashed outlines labeling dorsum, side wall, tip, columella, ala, and soft triangle',
         concepts: ['case-subunit', 'nasal-subunits', 'aesthetic-units'],
+        skoto: ['FPRS/Gonzalez-Ulloa facial aesthetic subunits guide complete subunit reconstruction'],
     },
 ];
 

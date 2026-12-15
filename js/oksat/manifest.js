@@ -170,7 +170,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Photography and skin typing, soft-tissue landmarks and planes, thirds and fifths, profile angles, nasal anatomy and tip support, nasal analysis from every view, and four integrating cases — with textbook figures.',
     data: 'js/oksat/modules/facial-analysis.js',
-    v: 'fff1b76f',
+    v: 'c6690921',
   },
   {
     slug: 'allergy-testing',
