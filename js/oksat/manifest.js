@@ -57,7 +57,7 @@ window.OKSAT_MANIFEST = [
     draft: true,
     desc: 'What the newborn screen catches and misses: screening, congenital CMV, genetic and syndromic loss, inner ear malformations and EVA, microtia and atresia, implants, and synthesis cases.',
     data: 'js/oksat/modules/pediatrics.js',
-    v: '96deb71d',
+    v: '043a01d2',
   },
   {
     slug: 'ta-tubes',
