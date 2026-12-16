@@ -99,7 +99,7 @@
 .modal-title { font-size: var(--step-0); font-weight: 700; }
 .progress-bar-bg { height: 8px; overflow: hidden; background: var(--wash); border: 1px solid var(--rule); border-radius: 999px; }
 .progress-bar-fill { width: 0%; height: 100%; background: var(--signal); transition: width 0.15s ease; }
-.progress-status { font: 0.72rem var(--font-mono); color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.progress-status { font: 0.8rem var(--font-mono); color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Toasts */
 .toast-container { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 100; display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none; }
