@@ -1365,7 +1365,6 @@
         }
         /* step mode shows the lead-in (intro, 30-second version) on the first step only, the tail on the last */
         Array.prototype.forEach.call(art.children, (c) => { if (c !== head) c.classList.add('lr-lead'); });
-        const nLead = art.children.length;
         (ch.sections || []).forEach((s) => art.appendChild(sectionEl(ch, entry, s)));
         const nBody = art.children.length;
         if (split.sources) {
@@ -1494,7 +1493,7 @@
         document.querySelectorAll('.lr-dot').forEach((d) => {
             const cur = d.dataset.sec === id;
             d.classList.toggle('is-cur', cur);
-            if (cur) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+            if (cur) d.setAttribute('aria-current', rec.ui.mode === 'step' ? 'step' : 'location'); else d.removeAttribute('aria-current');
         });
     }
     function stepBy(d) {
