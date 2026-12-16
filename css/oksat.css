@@ -151,7 +151,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .hub-kicker span { font-family: var(--ok-font-ui); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
 .hub-title { font-family: var(--ok-font-display); font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 620; font-stretch: 100%; letter-spacing: -0.035em; line-height: 0.95; margin-bottom: 1rem; }
 .hub-title em { font-style: normal; font-weight: 300; font-stretch: 100%; }
-.hub-subtitle { font-size: 1rem; line-height: 1.6; color: var(--ok-text-muted); margin-bottom: 1rem; }
+.hub-subtitle { max-width: 34rem; font-size: 1rem; line-height: 1.6; color: var(--ok-text-muted); margin-bottom: 1rem; }
 .hub-dots { margin-top: 0; border-top: 1px solid var(--ok-border); padding-top: 1rem; font-family: var(--ok-font-ui); font-size: 12.5px; letter-spacing: 0.02em; color: var(--ok-text-faint); }
 
 /* ===== SHARED PRIMITIVES (viewer) ===== */
