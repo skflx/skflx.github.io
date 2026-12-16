@@ -10,7 +10,7 @@
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <script src="js/theme-boot.js?v=61b69b81"></script>
     <script data-goatcounter="https://skflx.goatcounter.com/count" async src="js/vendor/goatcounter-count.v5.js?v=9e4391f5"></script>
-    <link rel="stylesheet" href="css/site.css?v=d5644344">
+    <link rel="stylesheet" href="css/site.css?v=ce7fa7fb">
 
     <style>
         /* ── Postop hypocalcemia — page layout on css/site.css tokens ── */
@@ -69,16 +69,16 @@
 
         /* ── Plan ── */
         .hc-plan { min-width: 0; }
-        .hc-dispo { padding: 1rem 1.1rem; border: 1px solid var(--rule-strong); border-left-width: 4px; border-radius: var(--radius); background: var(--surface); }
+        .hc-dispo { padding: 1rem 1.1rem; border: 2px solid var(--rule-strong); border-radius: var(--radius); background: var(--surface); }
         .hc-dispo-k { margin: 0 0 0.3rem; }
         .hc-dispo-t { margin: 0; font-size: var(--step-2); font-weight: 620; font-stretch: 100%; letter-spacing: -0.02em; line-height: 1.15; }
-        .hc-dispo.is-wait { border-left-color: var(--rule-strong); }
+        .hc-dispo.is-wait { border-color: var(--rule-strong); }
         .hc-dispo.is-wait .hc-dispo-t { color: var(--ink-muted); }
-        .hc-dispo.is-dc { border-left-color: var(--ok); }
+        .hc-dispo.is-dc { border-color: var(--ok); }
         .hc-dispo.is-dc .hc-dispo-k { color: var(--ok); }
-        .hc-dispo.is-stay { border-left-color: var(--signal); }
+        .hc-dispo.is-stay { border-color: var(--signal); }
         .hc-dispo.is-stay .hc-dispo-k { color: var(--signal); }
-        .hc-dispo.is-stop { border-left-color: var(--bad); }
+        .hc-dispo.is-stop { border-color: var(--bad); }
         .hc-dispo.is-stop .hc-dispo-k { color: var(--bad); }
 
         .hc-plan-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.9rem 0 0.25rem; }
@@ -94,7 +94,7 @@
         .hc-step.is-dc::before { background: var(--ok); }
         .hc-step.is-stop::before { background: var(--bad); }
         .hc-step.is-note .hc-step-t { color: var(--ink-muted); }
-        .hc-step-k { display: block; margin-bottom: 0.2rem; font: 500 0.68rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+        .hc-step-k { display: block; margin-bottom: 0.2rem; font: 500 0.7rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
         .hc-step.is-iv .hc-step-k, .hc-step.is-stay .hc-step-k { color: var(--signal); }
         .hc-step.is-dc .hc-step-k { color: var(--ok); }
         .hc-step.is-stop .hc-step-k { color: var(--bad); }
@@ -110,10 +110,10 @@
         .hc-note { margin: 1.5rem 0 0; font: 400 0.75rem/1.5 var(--font-mono); color: var(--ink-faint); }
 
         /* ── Protocol text ── */
-        .hc-source { margin-top: 4rem; padding-top: 1.25rem; border-top: 2px solid var(--ink); max-width: 52rem; }
+        .hc-source { margin-top: 4rem; padding-top: 1.25rem; border-top: 2px solid var(--ink); max-width: 36rem; }
         .hc-source > h2 { margin: 0 0 0.4rem; font-size: var(--step-2); font-weight: 620; font-stretch: 100%; letter-spacing: -0.02em; }
         .hc-source > .hc-cite { margin-bottom: 1.5rem; }
-        .hc-src-h { margin: 1.75rem 0 0.25rem; font: 500 0.8rem/1.3 var(--font-mono); letter-spacing: 0.08em; color: var(--ink); }
+        .hc-src-h { margin: 1.75rem 0 0.25rem; font: 500 0.8rem/1.3 var(--font-mono); letter-spacing: 0.02em; color: var(--ink); }
         .hc-src-list { list-style: none; margin: 0; padding: 0; }
         .hc-src-sub { padding-left: 1.4rem; }
         .hc-src-item { scroll-margin-top: 80px; outline: none; }
@@ -122,7 +122,7 @@
         .hc-src-item.is-cited > .hc-src-text { border-left-color: var(--signal-2); }
         .hc-src-added {
             display: inline-block; margin-right: 0.5rem; padding: 0.1rem 0.35rem;
-            font: 500 0.66rem/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
+            font: 500 0.7rem/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
             color: var(--ink); border: 1px dashed var(--ink-faint); border-radius: var(--radius);
         }
         .hc-src-item.is-added > .hc-src-text { color: var(--ink-muted); }
@@ -137,11 +137,11 @@
             .hc-dock {
                 position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
                 display: flex; align-items: center; gap: 0.75rem; min-height: 52px; padding: 0.5rem var(--gutter);
-                background: var(--surface); border-top: 1px solid var(--rule-strong); border-left: 4px solid var(--rule-strong);
+                background: var(--surface); border-top: 3px solid var(--rule-strong);
             }
-            .hc-dock.is-dc { border-left-color: var(--ok); }
-            .hc-dock.is-stay { border-left-color: var(--signal); }
-            .hc-dock.is-stop { border-left-color: var(--bad); }
+            .hc-dock.is-dc { border-top-color: var(--ok); }
+            .hc-dock.is-stay { border-top-color: var(--signal); }
+            .hc-dock.is-stop { border-top-color: var(--bad); }
             .hc-dock.is-away { display: none; }
             #hc-dock-text { flex: 1; min-width: 0; font-weight: 600; line-height: 1.25; }
             .hc-dock a { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }

@@ -55,7 +55,7 @@ html[data-theme="light"], :root:not([data-theme]) {
   --surface: #FAFAF7;
   --ink: #121418;
   --ink-muted: #4A4F57;
-  --ink-faint: #646973;
+  --ink-faint: #5F646E;
   --rule: #D6D7D0;
   --rule-strong: #B4B6AE;
   --wash: #E7E8E1;
@@ -63,7 +63,7 @@ html[data-theme="light"], :root:not([data-theme]) {
   --signal: #941B1B;
   --signal-2: #2445B0;
   --on-signal: #FAFAF7;
-  --ok: #1F7A52;
+  --ok: #1B7049;
   --bad: #B0243A;
   color-scheme: light;
 }
@@ -110,6 +110,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+::placeholder { color: var(--ink-faint); opacity: 1; }
+p, li, dd { text-wrap: pretty; }
 ::selection { background: var(--signal); color: var(--on-signal); }
 
 a { color: inherit; text-decoration-color: var(--rule-strong); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }

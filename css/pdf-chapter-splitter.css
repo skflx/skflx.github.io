@@ -1,15 +1,15 @@
 /* pdf-chapter-splitter.html — page-specific rules only. Topbar, buttons,
    kicker and tokens come from css/site.css; nothing here redefines them. */
 .pcs { max-width: var(--maxw); margin: 0 auto; padding: 2rem var(--gutter) 4rem; display: flex; flex-direction: column; gap: 2rem; }
-.pcs :where(h1, h3, p) { margin: 0; }
+.pcs :where(h1, h2, p) { margin: 0; }
 .pcs :where(input, select) { font: inherit; }
 .mono { font-family: var(--font-mono); }
 :root { --pcs-signal-soft: color-mix(in srgb, var(--signal) 8%, transparent); }
 
 /* Head */
 .tool-header { display: flex; flex-direction: column; gap: 0.4rem; }
-.tool-title { font-size: var(--step-3); font-weight: 750; letter-spacing: -0.035em; line-height: 1.05; }
-.tool-sub { color: var(--ink-muted); max-width: 48rem; }
+.tool-title { font-size: var(--step-3); font-weight: 750; letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
+.tool-sub { color: var(--ink-muted); max-width: var(--measure); }
 .tool-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
 .tag-pill {
   display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.55rem;
@@ -53,8 +53,8 @@
 .mode-content { display: flex; flex-direction: column; gap: 0.2rem; flex: 1; }
 .mode-title-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .mode-title { font-size: var(--step--1); font-weight: 600; }
-.mode-tag { font: 0.65rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.1rem 0.4rem; border-radius: 2px; background: var(--wash); color: var(--ink-faint); }
-.mode-desc { font-size: 0.72rem; color: var(--ink-muted); line-height: 1.4; }
+.mode-tag { font: 0.7rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.1rem 0.4rem; border-radius: 2px; background: var(--wash); color: var(--ink-faint); }
+.mode-desc { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.4; }
 .mode-subcontrols { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed var(--rule); display: flex; align-items: center; gap: 0.6rem; font-size: 0.72rem; color: var(--ink-muted); }
 
 /* Inputs: one skin for the step controls and the queue rows */
@@ -83,7 +83,7 @@
 .queue-table { width: 100%; border-collapse: collapse; font-size: var(--step--1); text-align: left; }
 .queue-table th {
   position: sticky; top: 0; z-index: 5; padding: 0.6rem 0.85rem; background: var(--surface);
-  font: 600 0.72rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);
+  font: 600 0.75rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);
   border-bottom: 1px solid var(--rule-strong);
 }
 .queue-table td { padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: middle; }

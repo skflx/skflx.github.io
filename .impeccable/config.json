@@ -1,0 +1,49 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "numbered-section-labels",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T06:57:55.945Z",
+        "reason": "Agent: README.md and AGENTS.md document the one-pager's five numbered sections"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "Fusion.html",
+          "airway-jeopardy.html",
+          "cpt-search.html",
+          "hypocalcemia.html",
+          "oksat-learn.html",
+          "oksat.html",
+          "pdf-chapter-splitter.html",
+          "search.html"
+        ],
+        "createdAt": "2026-12-16T06:58:03.149Z",
+        "reason": "Agent: docs/design-principles.md sanctions small-caps mono kickers above titles; decisions.md bans only pill eyebrows"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "Fusion.html",
+          "airway-jeopardy.html",
+          "cpt-search.html",
+          "hypocalcemia.html",
+          "oksat-learn.html",
+          "oksat.html",
+          "pdf-chapter-splitter.html",
+          "search.html"
+        ],
+        "createdAt": "2026-12-16T06:58:03.170Z",
+        "reason": "Agent: docs/design-principles.md sanctions small-caps mono kickers above titles; decisions.md bans only pill eyebrows"
+      }
+    ]
+  }
+}
