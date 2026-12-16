@@ -5,17 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://skflx.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>PDF Chapter Slicer | skflx.MD</title>
-  <meta name="description" content="Lossless in-browser PDF chapter splitter and outline extractor. 100% private, zero compression, full vector & DPI preservation.">
+  <title>PDF Chapter Splitter | skflx.MD</title>
+  <meta name="description" content="Split a textbook or manual into one PDF per chapter, in your browser. Your PDF is not uploaded.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <script src="js/theme-boot.js?v=61b69b81"></script>
   <script data-goatcounter="https://skflx.goatcounter.com/count" async src="js/vendor/goatcounter-count.v5.js?v=9e4391f5"></script>
   <link rel="stylesheet" href="css/site.css?v=ce7fa7fb">
 
-  <link rel="stylesheet" href="css/pdf-chapter-splitter.css?v=afa488fe">
-
-  
-
+  <link rel="stylesheet" href="css/pdf-chapter-splitter.css?v=185a630c">
+</head>
+<body>
   <header class="site-topbar">
     <a class="site-wordmark" href="index.html">skflx<span class="wm-md">.MD</span></a>
     <span class="site-topbar-title">PDF Chapter Splitter</span>
@@ -28,206 +27,142 @@
     </div>
   </header>
 
-  <!-- Main View -->
   <main class="pcs">
 
-    <!-- Header / Instrument Spec -->
     <section class="tool-header">
-      <p class="site-kicker">02 · Clinical &amp; Academic Tools</p>
-      <h1 class="tool-title">Universal PDF Chapter Splitter</h1>
-      <p class="tool-sub">
-        Lossless in-memory chapter splitting with outline auto-detection, custom boundaries, and batch ZIP archiving.
-        Zero compression artifacts, zero DPI degradation, and 100% private in-browser processing.
-      </p>
-      <div class="tool-pills">
-        <span class="tag-pill live">Ready In-Memory</span>
-        <span class="tag-pill">Zero Server Telemetry</span>
-        <span class="tag-pill">Lossless Stream Copy</span>
-        <span class="tag-pill">Outline &amp; Named Dests Parser</span>
-      </div>
+      <p class="site-kicker">Tool · PDF</p>
+      <h1 class="tool-title">PDF Chapter Splitter</h1>
+      <p class="tool-sub">Split a textbook or manual into one PDF per chapter. Your PDF is not uploaded: it is read and split in this browser tab.</p>
     </section>
 
-    <!-- Step 1 & Step 2 Workspace -->
     <section class="workflow-grid">
 
-      <!-- Step 1: File Input & Drop Target -->
       <div class="card">
-        <div class="card-head">
-          <span class="site-kicker">Step 1: Select Source PDF</span>
-          <span id="detectedPagesBadge" class="tag-pill mono" style="display:none;">0 pages</span>
+        <h2 class="site-kicker card-head">Source PDF</h2>
+
+        <input type="file" id="pdfFileInput" class="visually-hidden" accept="application/pdf" tabindex="-1" aria-hidden="true">
+
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Choose a PDF file">
+          <svg class="drop-icon" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>
+          </svg>
+          <p id="dropTitle" class="drop-prompt">Choose a PDF, or drop it here</p>
+          <p id="dropSubtitle" class="drop-hint">A textbook, manual or paper.</p>
         </div>
 
-        <input type="file" id="pdfFileInput" accept="application/pdf" style="display:none;">
-        
-        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Drop PDF file here or browse">
-          <div class="drop-icon">
-            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-          </div>
-          <p id="dropTitle" class="drop-prompt">Drop a PDF file here, or click to browse</p>
-          <p id="dropSubtitle" class="drop-hint">Single textbook, surgical manual, or paper (Runs entirely offline in-browser)</p>
-        </div>
-
-        <div id="fileMetaStrip" class="file-meta-strip">
-          <div class="file-meta-row">
+        <div id="fileMetaStrip" class="file-meta-strip" hidden>
+          <div class="file-meta-text">
             <span id="fileNameLabel" class="file-meta-name">document.pdf</span>
-            <div class="file-meta-stats">
-              <span id="fileSizeLabel">0.0 MB</span>
-              <span>&middot;</span>
-              <span id="filePagesCountLabel">0 pgs</span>
-            </div>
+            <span class="file-meta-stats"><span id="fileSizeLabel">0 MB</span> · <span id="filePagesCountLabel">0 pgs</span></span>
           </div>
+          <button id="resetAppBtn" class="site-btn site-btn-sm" type="button">Remove file</button>
         </div>
       </div>
 
-      <!-- Step 2: Split Strategy Selector -->
       <div class="card">
-        <div class="card-head">
-          <span class="site-kicker">Step 2: Choose Slicing Strategy</span>
-          <button id="resetAppBtn" class="site-btn site-btn-sm" title="Clear loaded document">Reset</button>
-        </div>
+        <h2 class="site-kicker card-head">Split by</h2>
 
-        <div class="mode-list">
-          <!-- Mode A: Bookmarks -->
+        <div class="mode-list" role="radiogroup" aria-label="Split by">
           <label class="mode-item active" id="modeItemBookmarks">
             <input type="radio" name="splitMode" value="bookmarks" checked>
-            <div class="mode-content">
-              <div class="mode-title-row">
-                <span class="mode-title">Auto-Detect Outlines</span>
-                <span class="mode-tag">Bookmarks</span>
-              </div>
-              <p class="mode-desc">Reads PDF table of contents, destination trees, and named anchors to map chapters.</p>
-              <div id="bookmarkDepthControls" class="mode-subcontrols" style="display:none;">
-                <span>Hierarchy filter:</span>
-                <select id="outlineDepthSelect" class="select-field">
-                  <option value="all">All Outlines (Subsections included)</option>
-                  <option value="top">Top-Level Chapters Only</option>
+            <span class="mode-content">
+              <span class="mode-title">Bookmarks</span>
+              <span class="mode-desc">Uses the PDF's own table of contents.</span>
+              <span id="bookmarkDepthControls" class="mode-subcontrols" hidden>
+                <span>Include</span>
+                <select id="outlineDepthSelect" class="select-field" aria-label="Bookmark levels to include">
+                  <option value="all">all levels</option>
+                  <option value="top">top level only</option>
                 </select>
-              </div>
-            </div>
+              </span>
+            </span>
           </label>
 
-          <!-- Mode B: Fixed Interval -->
           <label class="mode-item" id="modeItemFixed">
             <input type="radio" name="splitMode" value="fixed">
-            <div class="mode-content">
-              <div class="mode-title-row">
-                <span class="mode-title">Fixed Page Intervals</span>
-                <span class="mode-tag">Uniform</span>
-              </div>
-              <p class="mode-desc">Splits the document into equal segments every N pages.</p>
-              <div id="intervalControls" class="mode-subcontrols" style="display:none;">
-                <span>Pages per segment:</span>
-                <input type="number" id="intervalInput" class="input-field" value="10" min="1" max="999" style="width: 4rem;">
-              </div>
-            </div>
+            <span class="mode-content">
+              <span class="mode-title">Every N pages</span>
+              <span class="mode-desc">Equal parts, for a PDF without bookmarks.</span>
+              <span id="intervalControls" class="mode-subcontrols" hidden>
+                <span>Pages per part</span>
+                <input type="number" id="intervalInput" class="input-field input-narrow" value="10" min="1" max="999" inputmode="numeric" aria-label="Pages per part">
+              </span>
+            </span>
           </label>
 
-          <!-- Mode C: Custom Manual -->
           <label class="mode-item" id="modeItemCustom">
             <input type="radio" name="splitMode" value="custom">
-            <div class="mode-content">
-              <div class="mode-title-row">
-                <span class="mode-title">Custom Manual Ranges</span>
-                <span class="mode-tag">Manual</span>
-              </div>
-              <p class="mode-desc">Add rows manually or paste custom ranges (e.g. 1-12, 13-45, 46-80).</p>
-            </div>
+            <span class="mode-content">
+              <span class="mode-title">Your own ranges</span>
+              <span class="mode-desc">Add a row per chapter and type its first and last page.</span>
+            </span>
           </label>
         </div>
       </div>
 
     </section>
 
-    <!-- Action & Execution Bar -->
-    <section class="action-bar">
-      <div class="action-group">
-        <label class="checkbox-label">
-          <input type="checkbox" id="selectAllCheckbox" checked>
-          <span>Select All (<span id="selectedCountDisplay" class="mono">0</span> selected)</span>
-        </label>
-        <button id="addRowBtn" class="site-btn site-btn-sm">+ Add Chapter Row</button>
+    <section class="queue-section" aria-labelledby="queueTitle">
+      <div class="queue-header">
+        <h2 id="queueTitle" class="queue-title">Chapters <span id="queueBadge" class="queue-count mono"></span></h2>
+        <div class="queue-tools">
+          <label class="checkbox-label">
+            <input type="checkbox" id="selectAllCheckbox">
+            <span>Select all</span>
+          </label>
+          <button id="addRowBtn" class="site-btn site-btn-sm" type="button">Add chapter</button>
+        </div>
       </div>
 
-      <div class="action-group">
-        <button id="extractZipBtn" class="site-btn site-btn-primary" disabled>
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
-          Split &amp; Download All (.ZIP)
-        </button>
+      <div class="offset-row">
+        <label class="offset-label" for="pageOffsetInput">Printed page 1 is PDF page</label>
+        <input type="number" id="pageOffsetInput" class="input-field input-narrow" value="1" min="1" inputmode="numeric">
+        <p class="offset-hint">Leave at 1 to use PDF page numbers (your viewer's page counter). Set it to type the page numbers printed in the book; front matter then counts as 0 or below.</p>
       </div>
+
+      <table class="queue-table">
+        <thead>
+          <tr>
+            <th class="col-sel"><span class="visually-hidden">Include</span></th>
+            <th class="col-no">#</th>
+            <th>Title (file name)</th>
+            <th class="col-page" id="startHead">First page</th>
+            <th class="col-page" id="endHead">Last page</th>
+            <th class="col-len">Pages</th>
+            <th class="col-act"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="chapterTableBody"></tbody>
+      </table>
     </section>
 
-    <!-- Chapter Queue Table -->
-    <section class="queue-section">
-      <div class="queue-header">
-        <div class="queue-title">
-          <span>Extraction Queue</span>
-          <span id="queueBadge" class="tag-pill mono">No PDF Loaded</span>
-        </div>
-        <span class="mono" style="font-size: 0.8rem; color: var(--ink-muted);">1-based physical page indices</span>
-      </div>
-
-      <div class="queue-table-wrap">
-        <table class="queue-table">
-          <thead>
-            <tr>
-              <th style="width: 3.5rem; text-align: center;">Sel</th>
-              <th style="width: 3.5rem; text-align: center;">#</th>
-              <th>Chapter Title &amp; Filename</th>
-              <th style="width: 7.5rem; text-align: center;">Start Page</th>
-              <th style="width: 7.5rem; text-align: center;">End Page</th>
-              <th style="width: 6.5rem; text-align: center;">Pages</th>
-              <th style="width: 8rem; text-align: center;">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="chapterTableBody">
-            <tr>
-              <td colspan="7">
-                <div class="empty-queue">
-                  <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity: 0.5;">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                  </svg>
-                  <span>Select or drop a PDF file above to generate chapters</span>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <section class="action-bar" aria-label="Download">
+      <p id="statusLine" class="status-line" role="status">Choose a PDF to start.</p>
+      <button id="extractZipBtn" class="site-btn site-btn-primary" type="button" disabled><span>Download selected (<span id="selectedCountDisplay">0</span>) as ZIP</span></button>
     </section>
 
   </main>
 
-  <!-- Progress / Extraction Modal -->
-  <div id="progressModal" class="modal-backdrop">
-    <div class="modal-box">
+  <div id="progressModal" class="modal-backdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="progressTitle">
       <div class="modal-title-row">
-        <h2 class="modal-title">Slicing Document...</h2>
-        <span id="progressPercent" class="mono" style="font-weight: 700; color: var(--signal);">0%</span>
+        <h2 id="progressTitle" class="modal-title">Splitting</h2>
+        <span id="progressPercent" class="mono progress-pct">0%</span>
       </div>
-
-      <div class="progress-bar-bg">
+      <div class="progress-bar-bg" id="progressBar" role="progressbar" aria-labelledby="progressTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div id="progressBarFill" class="progress-bar-fill"></div>
       </div>
-
-      <p id="progressStatus" class="progress-status">Initializing raw stream extraction...</p>
-
-      <div style="display: flex; justify-content: flex-end; margin-top: 0.5rem;">
-        <button id="cancelExtractionBtn" class="site-btn site-btn-sm">Cancel</button>
+      <p id="progressStatus" class="progress-status">Starting</p>
+      <div class="modal-actions">
+        <button id="cancelExtractionBtn" class="site-btn site-btn-sm" type="button">Cancel</button>
       </div>
     </div>
   </div>
-
-  <!-- Toast Notifications -->
-  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <!-- Application Script -->
   <script src="js/vendor/pdf-lib-1.17.1.min.js?v=0f9a5cad"></script>
   <script src="js/vendor/jszip-3.10.1.min.js?v=acc7e414"></script>
   <script src="js/site.js?v=21750f43"></script>
-  <script src="js/pdf-chapter-splitter.js?v=6418664b"></script>
+  <script src="js/pdf-chapter-splitter.js?v=290345cd"></script>
 </body>
 </html>

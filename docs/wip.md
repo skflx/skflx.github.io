@@ -138,6 +138,8 @@ modes. Unfinished games survive a reload, per tab (saved-game keys and limits in
 
 **State:** working. Logic in `js/pdf-chapter-splitter.js`; pdf-lib and JSZip
 vendored (`js/vendor/README.md`). Reads the PDF in memory; writes nothing to storage but the theme.
+Splits by bookmarks, every N pages or the user's own ranges; rows stack on phones; an optional
+printed-page offset changes only how page numbers are shown and typed (rows keep PDF pages).
 
 **Next:** nothing planned.
 
