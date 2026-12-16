@@ -77,12 +77,16 @@ explicit pick (`oksat:typeface`).
 
 Both are self-hosted in `fonts/`, so OKSAT makes no third-party request. Body text is at
 least 15px; stems use the display face at about 1.15–1.4rem; UI and meta text is
-10–12px in the UI face, so it reads as chrome, not content. Archivo has no italic
+11px or 12.5px in the UI face, so it reads as chrome, not content. Archivo has no italic
 here, so `em` in titles is set upright (no faux italic).
 
 ## 4. Space, shape, motion
 
-- Radii 4px, except pills (999px). Square is the house style.
+- One type scale, as tokens in `css/oksat.css`: `--ok-fs-xs` and `--ok-fs-sm`
+  for mono UI and meta, `--ok-fs-md`, `--ok-fs-body`, `--ok-fs-lg` and `--ok-fs-h`
+  for prose and controls; titles and stems keep their fluid clamp. A new size is
+  a new step there, not a literal.
+- Radii `--ok-radius` (4px), except pills (999px) and circles. Square is the house style.
 - One content column, `--ok-maxw`, with generous bottom padding.
 - Hub modules are ruled rows under a subspecialty rule, not floating cards.
 - The module landing follows the hub: a left mono kicker, the wide title, one
