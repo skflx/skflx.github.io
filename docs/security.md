@@ -24,7 +24,13 @@ to protect: visitors (script injection on this origin), the owner's reputation
 5. **`target="_blank"` carries `rel="noopener"`** (plus `noreferrer` on the one-pager).
 6. **Self-contained pages make no remote request at all:** `index.html`,
    `cpt-search.html`, `airway-jeopardy.html`, `hypocalcemia.html`, `search.html`,
-   `pdf-chapter-splitter.html`. Their CSPs name no remote origin.
+   `pdf-chapter-splitter.html`. Their CSPs name no remote origin except the
+   GoatCounter count endpoint below.
+7. **Visit counting is GoatCounter, owner's choice.** Every page loads the
+   vendored `js/vendor/goatcounter-count.v5.js` and allows its endpoint in
+   `connect-src`, nowhere else. It sets no cookie and skips localhost; offline,
+   the count fails silently and the page still works. `check-data` fails a page
+   that lacks it or names another origin.
 
 Changing any of these (a new CDN, loosening a CSP) is an owner decision (`docs/decisions.md` §7).
 

@@ -692,10 +692,16 @@ function checkCpt() {
 const VENDOR_SHA384 = {
   'js/vendor/pdf-lib-1.17.1.min.js': 'weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI',
   'js/vendor/jszip-3.10.1.min.js': '+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG',
+  'js/vendor/goatcounter-count.v5.js': 'atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ',
 };
 
 /* Pages that must make no third-party request at all. */
 const SELF_CONTAINED = new Set(['airway-jeopardy.html', 'index.html', 'cpt-search.html', 'hypocalcemia.html', 'search.html', 'pdf-chapter-splitter.html']);
+
+/* The one remote origin a self-contained page may name: GoatCounter's count
+   endpoint, in connect-src. Every page loads the counter; offline, the count
+   fails silently and the page still works. */
+const ANALYTICS = 'https://skflx.goatcounter.com';
 
 function checkSecurity() {
   console.log('\nsecurity: vendored scripts + page policies');
@@ -720,7 +726,8 @@ function checkSecurity() {
       if (/'unsafe-inline'|'unsafe-eval'|\*|https?:|data:/.test(scriptSrc)) problems.push(`script-src too broad: "${scriptSrc}"`);
       if (!/object-src 'none'/.test(csp)) problems.push("CSP lacks object-src 'none'");
       if (!/base-uri 'none'|base-uri 'self'/.test(csp)) problems.push('CSP lacks base-uri');
-      if (SELF_CONTAINED.has(page) && /https?:/.test(csp)) problems.push('self-contained page allows a remote origin in CSP');
+      const remote = csp.split(ANALYTICS).join('');
+      if (SELF_CONTAINED.has(page) && /https?:/.test(remote)) problems.push('self-contained page allows a remote origin in CSP');
     }
 
     /* Inline executable script: a <script> without src whose type is not a data block. */
@@ -734,6 +741,7 @@ function checkSecurity() {
         problems.push('inline <script> (move it to a file; CSP forbids it)');
       }
     }
+    if (!html.includes(`data-goatcounter="${ANALYTICS}/count"`)) problems.push('no GoatCounter script');
     if (/\son[a-z]+\s*=\s*["']/i.test(html.replace(/<script\b[\s\S]*?<\/script>/gi, ''))) problems.push('inline on*= event handler');
     if (/href\s*=\s*["']\s*javascript:/i.test(html)) problems.push('javascript: URL');
 
