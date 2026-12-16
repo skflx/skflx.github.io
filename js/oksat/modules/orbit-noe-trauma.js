@@ -202,6 +202,7 @@ Lower: skin, orbicularis oculi, septum, retractors, conjunctiva`,
     brief: 'Blowout = floor fracture without rim involvement.',
     detailed: 'Fractures can involve the floor, roof, or a single wall (rare), but the deck states the most common orbital fracture is the floor in association with other walls, often with zygoma or Le Fort fractures. A fracture that includes the rim is a different mechanism. Pearl: look for intraorbital air on CT.',
     concepts: ['blowout'],
+    skoto: ['FPRS/Orbital floor blowout fractures with muscle entrapment or significant enophthalmos mandate reconstruction'],
 },
 {
     id: 'q7', type: 'mcq', section: 'Orbital Fractures',
@@ -462,7 +463,10 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     brief: 'Type I: miniplates; type II: transnasal wiring of the fragment with plating; type III: identify the tendon and suspend it transnasally.',
     detailed: 'The 2017 deck gives the supporting adjuncts: plating for poor support of the nasal dorsum, bone graft if comminuted, and wiring for telecanthus. The hole is drilled posterior and superior to the lacrimal fossa so the vector pulls the canthus back and up. Pearl: overcorrect slightly, because the canthus drifts laterally.',
     concepts: ['noe-repair'],
-    skoto: ['Trauma/Type III nasoorbitoethmoidal fractures require transnasal canthopexy directed posterior and superior to the lacrimal crest'],
+    skoto: [
+        'Trauma/Type III nasoorbitoethmoidal fractures require transnasal canthopexy directed posterior and superior to the lacrimal crest',
+        'FPRS/Naso-orbito-ethmoid NOE fractures staged by Markowitz and Manson require medial canthal tendon fixation',
+    ],
 },
 {
     id: 'q20', type: 'mcq', section: 'Naso-Orbito-Ethmoid Fractures',
