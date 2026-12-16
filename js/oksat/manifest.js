@@ -219,7 +219,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Buttresses and occlusion, Le Fort I to III, nasal bone fractures, the zygomaticomaxillary complex, Gillies and Keen, one- to four-point fixation, and cases.',
     data: 'js/oksat/modules/midface-fractures.js',
-    v: 'e681c870',
+    v: 'd2149ea8',
   },
   {
     slug: 'orbit-noe-trauma',
@@ -231,7 +231,7 @@ window.OKSAT_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Orbital anatomy and exam, blowout fractures, timing and approaches, naso-orbito-ethmoid fractures and the canthal tendon, apex, fissure and cavernous sinus syndromes, and cases.',
     data: 'js/oksat/modules/orbit-noe-trauma.js',
-    v: 'd31d1e90',
+    v: '2ab51a6e',
   },
   {
     slug: 'facial-trauma-evaluation',
