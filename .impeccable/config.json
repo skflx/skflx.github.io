@@ -43,6 +43,12 @@
         ],
         "createdAt": "2026-12-16T06:58:03.170Z",
         "reason": "Agent: docs/design-principles.md sanctions small-caps mono kickers above titles; decisions.md bans only pill eyebrows"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "atkinson hyperlegible",
+        "createdAt": "2026-12-16T07:20:08.140Z",
+        "reason": "Agent: docs/design-principles.md §3 defines it as OKSAT's opt-in hyperlegible font theme; DESIGN.md Typography names it"
       }
     ]
   }
