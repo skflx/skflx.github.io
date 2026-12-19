@@ -15,7 +15,7 @@ window.__OKSAT_CHAPTER = {
         'About 1 in 200 births; only 10–15% symptomatic; hearing loss in up to 75% of symptomatic and 10–15% of asymptomatic infants.',
         'Over 40% pass the newborn screen; loss can start late and progress.',
         'Saliva PCR (at least 90 minutes after a feed), confirmed by urine, within 21 days.',
-        'Symptomatic: valganciclovir for 6 months, started within the first month; watch neutrophils. Isolated SNHL: not routinely treated.',
+        'Symptomatic: valganciclovir for 6 months, started within the first month; watch neutrophils. Isolated SNHL: 6 weeks may be offered case by case (2026); the old answer was no treatment.',
         'Hearing checks every 3–6 months in year 1, every 6 months to age 3, yearly to age 6. Oregon House Bill 2685: test within 14 days.',
     ],
     sections: [
@@ -87,13 +87,24 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'call',
                     k: 'trap',
+                    label: 'Practice changed',
+                    blocks: [
+                        { t: 'p', x: '**Isolated SNHL** in an otherwise well infant: the 2026 AAP clinical report says a **6-week** course of valganciclovir **may be offered** case by case, with pediatric infectious disease input; infection with normal hearing and no disease is not treated. The European consensus (2024) treats isolated hearing loss for 6 months. [[src|AAP26]] [[src|ECCI24]]' },
+                        { t: 'p', x: '**Why:** CMV hearing loss is often delayed and progressive, and a Dutch nonrandomized trial found less deterioration at 18 to 22 months after 6 weeks of treatment. No randomized trial has reported, and neutropenia is real, so it is offered, not standard. [[src|CHU24]] [[src|CP12 p. 171]]' },
+                        { t: 'p', x: '**Previous practice:** Cummings (2021) said consensus statements do **not** recommend treatment pending a trial. Expect it on older question banks; the current answer is the one above. [[src|CP12 p. 171]]' },
+                    ],
+                },
+                {
+                    t: 'call',
+                    k: 'trap',
                     label: 'Source conflict',
                     blocks: [
-                        { t: 'p', x: 'Isolated SNHL or mild disease: Cummings says consensus statements do **not** recommend treatment pending a trial. Practice is shifting and some centers treat; ask Dr. Kim. An owner note gives a 6-week start window; Dr. Kim\'s notes and Cummings say the first month, which is keyed. [[src|CP12 p. 171]] [[src|MK]]' },
+                        { t: 'p', x: 'Start window: an owner note gives 6 weeks; Dr. Kim\'s notes and Cummings say the first month, which is keyed. The European consensus also says before 1 month, and allows 1 to 3 months case by case. [[src|CP12 p. 171]] [[src|MK]] [[src|ECCI24]]' },
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'Dose length and start deadline for valganciclovir in symptomatic cCMV?', a: '6 months, started within the first month of life.' },
                 { t: 'check', id: 'c2', q: 'What lab do you follow on treatment, and why?', a: 'CBC with differential: neutropenia is the main toxicity.' },
+                { t: 'check', id: 'c3', q: 'A well cCMV infant has isolated unilateral SNHL. Current US answer, and the old one?', a: 'Now: 6 weeks of valganciclovir may be offered case by case (AAP 2026). Old (Cummings 2021): no treatment pending a trial.' },
                 { t: 'practice', title: 'Apply it', refs: ['pediatrics:q18', 'pediatrics:q48', 'pediatrics:q49'] },
             ],
             drill: [{ m: 'pediatrics', c: ['cmv-treatment'] }],

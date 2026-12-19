@@ -39,6 +39,9 @@
             'JCIH19': 'Joint Committee on Infant Hearing. Year 2019 position statement. J Early Hear Detect Interv 2019;4(2):1-44',
             'NAD13': 'Nadaraja GS, Gurgel RK, Kim J, Chang KW. Atresia surgery vs osseointegrated bone conduction device in congenital aural atresia: a systematic review. Otol Neurotol 2013;34:1394-9 (PMID 24005171)',
             'OTOF26': 'Selvasingh, Shinn. OTOF gene therapy. Otolaryngol Head Neck Surg 2026;175:1165-8 (PMID 42470357)',
+            'AAP26': 'Tesini BL, et al; AAP Committee on Infectious Diseases et al. Care of the infant with congenital cytomegalovirus infection: clinical report. Pediatrics 2026;158(4):e2026078595 (PMID 42764165)',
+            'ECCI24': 'Leruez-Ville M, et al. European congenital infection initiative consensus on congenital CMV. Lancet Reg Health Eur 2024;40:100892 (PMID 38590940)',
+            'CHU24': 'Chung PK, et al. Valganciclovir in infants with hearing loss and clinically inapparent congenital CMV: a nonrandomized controlled trial. J Pediatr 2024;268:113945',
         },
         'ar-crs-aerd': {
             'ICAR': 'Wise SK, et al. International Consensus Statement on Allergy and Rhinology: Allergic Rhinitis 2023. Int Forum Allergy Rhinol 2023 (PMID 36878860)',

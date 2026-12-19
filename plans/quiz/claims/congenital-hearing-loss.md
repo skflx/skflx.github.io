@@ -64,7 +64,10 @@ Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a
 - Valganciclovir is the oral prodrug of ganciclovir; 6-month course started within the first month improved hearing and neurodevelopment vs 6 weeks in symptomatic infants (Kimberlin 2015). | CP12; MK | p. 171
 - IV ganciclovir 6 weeks (CASG, CNS disease, <30 days old): no deterioration at 6 months vs 41% untreated. | CP12 | p. 171
 - Main toxicity: neutropenia. | CP12 | p. 171
-- Isolated SNHL or mild disease: consensus statements do not recommend treatment (evidence lacking; trial underway). | CP12 | p. 171
+- Previous practice (superseded): isolated SNHL or mild disease, consensus statements did not recommend treatment (evidence lacking; trial underway). | CP12 | p. 171
+- Keyed (checked 2026-12-19): isolated SNHL, a 6-week valganciclovir course may be offered case by case after pediatric ID consultation; cCMV with normal hearing and no disease is not treated. AAP26 = Tesini et al., Pediatrics 2026;158(4):e2026078595 (PMID 42764165); read via abstract and secondary summary, full text not reachable from the cloud. | AAP26 | key action statement
+- European consensus treats isolated hearing loss (6 months, grade C); start before 1 month (grade A), 1–3 months case by case (grade C). ECCI24 = Leruez-Ville et al., Lancet Reg Health Eur 2024;40:100892 (PMID 38590940). | ECCI24 | neonatal treatment recs
+- Rationale: nonrandomized trial, 6 weeks valganciclovir started <13 weeks in isolated cCMV hearing loss, less hearing deterioration at 18–22 months vs controls. CHU24 = Chung et al., J Pediatr 2024;268:113945. No randomized (ValEAR) result yet. | CHU24 | abstract
 - Workup after a positive test: CBC with differential, CMP, ophthalmology within 2 weeks, head ultrasound (MRI if abnormal or CNS signs), diagnostic ABR regardless of NHS result, early intervention (Fig 12.5). | CP12 | pp. 172–173
 - Hearing monitoring (AAA): diagnostics by 3 months even if NHS passed; every 3–6 months in year 1; every 6 months ages 1–3; yearly ages 3–6. | MK | monitoring table
 - Hearing-targeted CMV testing (fail NHS, <3 weeks old): Utah first state, 2013; universal screening found more but cost about 5× per cCMV case and 28× per hearing-loss case (Gantt). | CP12 | pp. 170–172

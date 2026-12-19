@@ -35,6 +35,9 @@ const meta = {
     'Joint Committee on Infant Hearing. Year 2019 position statement. J Early Hear Detect Interv 2019;4(2):1-44 [JCIH19]',
     'Nadaraja GS, Gurgel RK, Kim J, Chang KW. Hearing outcomes of atresia surgery versus osseointegrated bone conduction device in patients with congenital aural atresia: a systematic review. Otol Neurotol 2013;34:1394-9 [NAD13]',
     'Selvasingh, Shinn. OTOF gene therapy. Otolaryngol Head Neck Surg 2026;175:1165-8 (PMID 42470357) [OTOF26]',
+    'Tesini BL, Caserta MT, Park AH, et al; AAP Committee on Infectious Diseases, Section on Otolaryngology-Head and Neck Surgery. Care of the infant with congenital cytomegalovirus infection: clinical report. Pediatrics 2026;158(4):e2026078595 (PMID 42764165) [AAP26]',
+    'Leruez-Ville M, et al. Consensus recommendation for prenatal, neonatal and postnatal management of congenital cytomegalovirus infection from the European congenital infection initiative. Lancet Reg Health Eur 2024;40:100892 (PMID 38590940) [ECCI24]',
+    'Chung PK, Schornagel FAJ, Soede W, et al. Valganciclovir in infants with hearing loss and clinically inapparent congenital cytomegalovirus infection: a nonrandomized controlled trial. J Pediatr 2024;268:113945 [CHU24]',
   ],
 };
 
@@ -571,7 +574,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Valganciclovir for 6 months, started within the first month, for symptomatic infants (Kimberlin 2015).',
     detailed:
-      'Valganciclovir, the oral prodrug of ganciclovir, given for 6 months and started within the first month improved hearing and neurodevelopment over 6 weeks in symptomatic infants (Kimberlin 2015) [CP12 p. 171 · MK]. The earlier trial of 6 weeks of IV ganciclovir in infants under 30 days with CNS disease found no hearing deterioration at 6 months versus 41% untreated [CP12 p. 171]. The main toxicity is neutropenia, so blood counts are followed [CP12 p. 171].\nDiscrepancy: an owner note gives a 6-week start window; Dr. Kim\'s notes and Cummings say the first month, which is keyed.\nPearl: Symptomatic and under a month: treat. Isolated SNHL: see the next item.',
+      'Valganciclovir, the oral prodrug of ganciclovir, given for 6 months and started within the first month improved hearing and neurodevelopment over 6 weeks in symptomatic infants (Kimberlin 2015) [CP12 p. 171 · MK]. The earlier trial of 6 weeks of IV ganciclovir in infants under 30 days with CNS disease found no hearing deterioration at 6 months versus 41% untreated [CP12 p. 171]. The main toxicity is neutropenia, so blood counts are followed [CP12 p. 171].\nDiscrepancy: an owner note gives a 6-week start window; Dr. Kim\'s notes and Cummings say the first month, which is keyed. The European consensus (2024) still says start before 1 month, and allows a start at 1 to 3 months case by case [ECCI24].\nPearl: Symptomatic and under a month: treat. Isolated SNHL: see the next item.',
     explanationImage: IMG_CMV,
     explanationImageAlt: ALT_CMV,
     concepts: ['cmv-treatment'],
@@ -581,17 +584,17 @@ const ITEMS = [
     id: 'q48',
     section: 'Congenital CMV',
     type: 'mcq',
-    stem: 'A 2-week-old with confirmed cCMV is otherwise well, with normal labs, head ultrasound and eye exam, but has unilateral moderate SNHL. What do current consensus statements recommend?',
+    stem: 'A 2-week-old with confirmed cCMV is otherwise well, with normal labs, head ultrasound and eye exam, but has unilateral moderate SNHL. What does the 2026 American Academy of Pediatrics clinical report recommend?',
     options: [
-      { id: 'a', text: 'Valganciclovir for 6 months, exactly as for symptomatic disease' },
-      { id: 'b', text: 'No routine antiviral; close audiologic monitoring (trial underway)' },
+      { id: 'a', text: 'No antiviral; isolated hearing loss alone is not an indication for treatment' },
+      { id: 'b', text: 'Offer 6 weeks of valganciclovir case by case, after infectious disease input' },
       { id: 'c', text: 'IV ganciclovir for 6 weeks through a peripherally inserted catheter' },
       { id: 'd', text: 'Maternal hyperimmune globulin given to the infant at diagnosis' },
     ],
     correct: 'b',
-    brief: 'Isolated SNHL or mild disease: consensus does not recommend treatment; evidence is still awaited.',
+    brief: 'Isolated SNHL: 6 weeks of valganciclovir may be offered case by case (AAP 2026); Cummings (2021) said not to treat.',
     detailed:
-      'For isolated SNHL or mild disease, consensus statements do not recommend antiviral treatment because evidence is lacking; a trial is underway [CP12 p. 171]. Maternal hyperimmune globulin failed in a phase III trial [CP12 p. 172].\nDiscrepancy: practice is moving here, and some centers treat isolated SNHL; this item is keyed to Cummings and is the one most likely to date. Ask Dr. Kim\'s current practice.\nPearl: Every cCMV infant still gets a diagnostic ABR regardless of the screen result [CP12 p. 173].',
+      'Current US guidance: a 6-week course of valganciclovir may be offered case by case after consulting pediatric infectious disease; infants with cCMV, normal hearing and no disease are not treated [AAP26]. The European consensus goes further and treats isolated hearing loss for 6 months, as a weak recommendation [ECCI24]. Maternal hyperimmune globulin failed in a phase III trial [CP12 p. 172].\nRationale: CMV hearing loss is often delayed and progressive, so treatment aims to protect the hearing that remains. In a Dutch nonrandomized trial, 6 weeks of valganciclovir started in the first 13 weeks meant less hearing deterioration at 18 to 22 months than no treatment [CHU24]. No randomized trial has reported yet, and neutropenia is the main toxicity, which is why it is offered rather than standard [AAP26 · CP12 p. 171].\nPrevious practice: Cummings (2021) said consensus statements did not recommend treatment pending a trial (option a) [CP12 p. 171]. That answer is now outdated.\nPearl: Every cCMV infant still gets a diagnostic ABR regardless of the screen result [CP12 p. 173].',
     concepts: ['cmv-treatment'],
     skoto: [SK.cmv],
   },
@@ -1364,7 +1367,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Symptomatic with CNS findings: valganciclovir for 6 months, started within the first month; watch neutrophils.',
     detailed:
-      'Symptomatic infants started within the first month on 6 months of valganciclovir had better hearing and neurodevelopment than with 6 weeks (Kimberlin 2015); the main toxicity is neutropenia [CP12 p. 171]. Fit amplification and refer to early intervention in parallel; do not wait on one for the other [CP12 pp. 172–173].\nPearl: Option b is the rule for isolated SNHL with no other findings; this infant has CNS disease [CP12 p. 171].',
+      'Symptomatic infants started within the first month on 6 months of valganciclovir had better hearing and neurodevelopment than with 6 weeks (Kimberlin 2015); the main toxicity is neutropenia [CP12 p. 171]. Fit amplification and refer to early intervention in parallel; do not wait on one for the other [CP12 pp. 172–173].\nPearl: Option b was the older rule for isolated SNHL and is now outdated (6 weeks may be offered [AAP26]); this infant has CNS disease, so the answer is 6 months either way [CP12 p. 171].',
     concepts: ['case-cmv', 'cmv-treatment'],
     skoto: [SK.cmv],
   },
