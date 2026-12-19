@@ -203,6 +203,7 @@ Notes: involves the orbit; must check occlusion; significant bleeding; CSF leak 
     brief: 'Pyramidal: nasofrontal junction, medial orbit, infraorbital rim, maxillary face, pterygoid plates; the zygoma stays attached to the skull.',
     detailed: 'The apex of the pyramid is at the nasofrontal junction, the base at the tooth-bearing maxilla, so the nose and central face move as one piece with the palate. Because the fracture passes the ethmoid region, a CSF leak is possible and bleeding can be brisk. Pearl: infraorbital foramen involvement explains the cheek and upper-lip numbness.',
     concepts: ['lefort-2'],
+    skoto: ['FPRS/Le Fort II pyramidal and Le Fort III craniofacial disjunction fractures disrupt facial buttresses'],
 },
 {
     id: 'q7', type: 'recall', section: 'Le Fort Fractures',
@@ -217,6 +218,7 @@ Notes: involves the orbit; must check occlusion; significant bleeding; CSF leak 
     brief: 'Complete craniofacial dysjunction: the face separates from the skull base across the nasofrontal, orbital, and zygomatic lines.',
     detailed: 'The 2017 deck summarizes as nasofrontal, maxillofrontal, and zygomaticofrontal sutures plus the orbital walls. Pearl: Le Fort III is craniofacial dysjunction, so the zygoma moves with the face (unlike Le Fort II), and the lateral orbit through the greater wing is the key alignment to restore.',
     concepts: ['lefort-3'],
+    skoto: ['FPRS/Le Fort II pyramidal and Le Fort III craniofacial disjunction fractures disrupt facial buttresses'],
 },
 {
     id: 'q8', type: 'mcq', section: 'Le Fort Fractures',
@@ -279,7 +281,10 @@ Notes: involves the orbit; must check occlusion; significant bleeding; CSF leak 
     brief: 'IMF devices, expose everything, MMF, plate, soft tissue.',
     detailed: 'Exposing every fracture before fixation lets you see which pieces move and avoid fixing a segment in the wrong position. MMF sets the occlusion that all the plating references. Pearl: a missed fracture that stays mobile will pull the construct out of position.',
     concepts: ['order-of-operation'],
-    skoto: ['FPRS/Le Fort I fractures separate the hard palate and require bilateral buttress plate fixation'],
+    skoto: [
+        'FPRS/Le Fort I fractures separate the hard palate and require bilateral buttress plate fixation',
+        'Trauma/Mandibulomaxillary fixation with arch bars or cortical screws establishes the central occlusal relationship',
+    ],
 },
 
 {
@@ -615,6 +620,7 @@ Sutures: ZF, ZS, ZM`,
     brief: 'Pyramidal (Le Fort II): nasofrontal, infraorbital rim and foramen, pterygoid plates; bleeding and CSF leak.',
     detailed: 'Mobile tooth-bearing maxilla with nasofrontal and infraorbital rim involvement and V2 numbness is Le Fort II. The decks note involvement of the orbit, the need to check occlusion, significant bleeding, and CSF leak risk. Pearl: always test for bilateral and different-level patterns.',
     concepts: ['case-lefort', 'lefort-2'],
+    skoto: ['FPRS/Le Fort II pyramidal and Le Fort III craniofacial disjunction fractures disrupt facial buttresses'],
 },
 {
     id: 'q28', type: 'mcq', section: 'Cases',
