@@ -46,7 +46,7 @@ window.__OKSAT_CHAPTER = {
             k: 'trap',
             label: 'Currency check',
             blocks: [
-                { t: 'p', x: 'Checked 2026-12. Two areas move fast. Treating cCMV with isolated hearing loss changed after Cummings: the 2026 AAP report allows 6 weeks of valganciclovir case by case, and that is keyed. [[src|AAP26]] OTOF gene therapy is now FDA approved. Where Dr. Kim\'s notes and the textbook differ, her notes are keyed and a **Source conflict** box says so.' },
+                { t: 'p', x: 'Checked 2026-12. Where practice changed after Cummings, the newer source is keyed and the old answer is labelled previous practice: isolated-hearing-loss cCMV treatment [[src|AAP26]], follow-up timing after a risk indicator [[src|JCIH19]], pneumococcal vaccines before CI [[src|CDC26]], the youngest labelled CI age [[src|FDA25]], and Oregon\'s CMV law [[src|OHA26]]. OTOF gene therapy has accelerated FDA approval. [[src|FDA26]] Where Dr. Kim\'s notes and the textbook differ, her notes are keyed and a **Source conflict** box says so.' },
             ],
         },
         { t: 'h', x: 'How to use it' },

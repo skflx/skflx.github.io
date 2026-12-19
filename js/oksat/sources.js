@@ -41,6 +41,10 @@
             'OTOF26': 'Selvasingh, Shinn. OTOF gene therapy. Otolaryngol Head Neck Surg 2026;175:1165-8 (PMID 42470357)',
             'AAP26': 'Tesini BL, et al; AAP Committee on Infectious Diseases et al. Care of the infant with congenital cytomegalovirus infection: clinical report. Pediatrics 2026;158(4):e2026078595 (PMID 42764165)',
             'ECCI24': 'Leruez-Ville M, et al. European congenital infection initiative consensus on congenital CMV. Lancet Reg Health Eur 2024;40:100892 (PMID 38590940)',
+            'CDC26': 'CDC. Pneumococcal vaccination for people with cochlear implants. cdc.gov/pneumococcal/vaccines/cochlear-implants.html, reviewed 25 Feb 2026',
+            'OHA26': 'Oregon Health Authority. Congenital CMV screening under House Bill 2685 (2025). oregon.gov/oha hearing screening pages, accessed Dec 2026',
+            'FDA25': 'FDA PMA P000025/S134: MED-EL cochlear implant indication expanded to bilateral SNHL from 7 months, Dec 2025',
+            'FDA26': 'FDA accelerated approval of lunsotogene parvec (Otarmeni) for biallelic OTOF hearing loss, Apr 2026 (ASGCT news report)',
             'CHU24': 'Chung PK, et al. Valganciclovir in infants with hearing loss and clinically inapparent congenital CMV: a nonrandomized controlled trial. J Pediatr 2024;268:113945',
         },
         'ar-crs-aerd': {

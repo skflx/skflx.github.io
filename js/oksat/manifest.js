@@ -60,7 +60,7 @@ window.OKSAT_MANIFEST = [
     draft: true,
     desc: 'What the newborn screen catches and misses: screening, congenital CMV, genetic and syndromic loss, inner ear malformations and EVA, microtia and atresia, implants, and synthesis cases.',
     data: 'js/oksat/modules/pediatrics.js',
-    v: '39d43a76',
+    v: 'e0bf4e28',
   },
   {
     slug: 'ta-tubes',
@@ -448,12 +448,12 @@ window.OKSAT_GUIDES = [
     draft: true,
     desc: 'What the newborn screen catches and misses: 1-3-6 and the workup, congenital CMV, genetic and syndromic loss, inner ear malformations and EVA, microtia and aural atresia, and implants.',
     chapters: [
-      { id: 'start', short: 'Start here', data: 'js/oksat/guides/congenital-hearing-loss/start.js', v: '8610c49e' },
-      { id: 'detect', k: 1, short: 'Detect', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/detect.js', v: 'c12078cf' },
-      { id: 'cmv', k: 2, short: 'Congenital CMV', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/cmv.js', v: '4b64745d' },
+      { id: 'start', short: 'Start here', data: 'js/oksat/guides/congenital-hearing-loss/start.js', v: '198de659' },
+      { id: 'detect', k: 1, short: 'Detect', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/detect.js', v: 'e6a5a76c' },
+      { id: 'cmv', k: 2, short: 'Congenital CMV', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/cmv.js', v: 'f8f9d10e' },
       { id: 'genetic', k: 3, short: 'Genetic & syndromic', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/genetic.js', v: '0d1e52a4' },
       { id: 'malformations', k: 4, short: 'Malformations & EVA', min: 18, sections: 5, data: 'js/oksat/guides/congenital-hearing-loss/malformations.js', v: '6ece050c' },
-      { id: 'outer-ear-implants', k: 5, short: 'Atresia & implants', min: 20, sections: 6, data: 'js/oksat/guides/congenital-hearing-loss/outer-ear-implants.js', v: '977ededa' },
+      { id: 'outer-ear-implants', k: 5, short: 'Atresia & implants', min: 20, sections: 6, data: 'js/oksat/guides/congenital-hearing-loss/outer-ear-implants.js', v: 'dd1ec28d' },
     ],
   },
 ];

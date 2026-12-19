@@ -16,7 +16,7 @@ window.__OKSAT_CHAPTER = {
         'Over 40% pass the newborn screen; loss can start late and progress.',
         'Saliva PCR (at least 90 minutes after a feed), confirmed by urine, within 21 days.',
         'Symptomatic: valganciclovir for 6 months, started within the first month; watch neutrophils. Isolated SNHL: 6 weeks may be offered case by case (2026); the old answer was no treatment.',
-        'Hearing checks every 3–6 months in year 1, every 6 months to age 3, yearly to age 6. Oregon House Bill 2685: test within 14 days.',
+        'Hearing checks every 3–6 months in year 1, every 6 months to age 3, yearly to age 6. Oregon House Bill 2685: risk-screen every newborn, test the flagged ones within 14 days.',
     ],
     sections: [
         {
@@ -123,10 +123,11 @@ window.__OKSAT_CHAPTER = {
                         ['Universal', 'more cases, including late-onset risk', 'about 5× the cost per cCMV case, 28× per hearing-loss case (Gantt) [[src|CP12 p. 172]]'],
                     ],
                 },
-                { t: 'p', x: 'Universal screening runs only in Minnesota and Connecticut; targeted testing is the default. **Oregon House Bill 2685** directs the Oregon Health Authority to build a protocol: test **within 14 days** of birth, ideally before discharge; results to parents and the primary care provider; insurers cover it; it starts once CMV is on the newborn blood spot panel. [[src|MK]]' },
+                { t: 'p', x: 'Universal screening runs only in Minnesota and Connecticut (since July 2025); targeted testing is the default, and the 2026 AAP report recommends hearing-targeted plus expanded testing. [[src|MK]] [[src|AAP26]]' },
+                { t: 'p', x: '**Oregon House Bill 2685** passed in 2025. From April 2026 every newborn is screened for cCMV risk factors and signs, and those flagged are tested **within 14 days** or before discharge, with diagnosis by 21 days. Dr. Kim\'s notes describe the bill as introduced (to start once CMV joined the blood spot panel); the enacted law is keyed. [[src|OHA26]] [[src|MK]]' },
                 { t: 'p', x: 'Hearing monitoring (AAA): diagnostics by 3 months even after a pass; then every **3 to 6 months** in year 1, every **6 months** from 1 to 3 years, and **yearly** from 3 to 6. [[src|MK]]' },
                 { t: 'check', id: 'c1', q: 'What does hearing-targeted CMV testing miss?', a: 'About 43% of CMV-related loss and every late-onset case.' },
-                { t: 'check', id: 'c2', q: 'Oregon House Bill 2685: by what age, and when does it take effect?', a: 'Test within 14 days of birth; operative once CMV is on the newborn blood spot panel.' },
+                { t: 'check', id: 'c2', q: 'Oregon House Bill 2685: what must hospitals do, and since when?', a: 'Screen every newborn for cCMV risk factors and signs and test those flagged within 14 days; required from April 2026.' },
                 { t: 'practice', title: 'Apply it', refs: ['pediatrics:q50', 'pediatrics:q51', 'pediatrics:q52'] },
             ],
             drill: [{ m: 'pediatrics', c: ['cmv-policy', 'case-cmv'] }],
