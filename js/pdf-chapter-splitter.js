@@ -1,3 +1,7 @@
+// PDF chapter splitter: pdf-lib reads the file in this tab, JSZip packs the parts.
+// Nothing is uploaded or stored. Rows keep PDF page numbers; the printed-page
+// offset only changes how they are shown and typed.
+
 // State
 let loadedPdfDoc = null;
 let sourceFileName = "Document.pdf";
@@ -5,58 +9,65 @@ let totalPdfPages = 0;
 let rawBookmarks = [];
 let activeItems = [];
 let isExtractionCancelled = false;
+let isExtracting = false;
+let rowsEdited = false;          // true once the user edits, adds or removes a row
+let currentMode = 'bookmarks';   // the mode the current rows came from
+let pageShift = 0;               // printed page = PDF page - pageShift
+
+const LARGE_FILE_MB = 200;
 
 // Elements
-const dropZone = document.getElementById('dropZone');
-const pdfFileInput = document.getElementById('pdfFileInput');
-const dropTitle = document.getElementById('dropTitle');
-const dropSubtitle = document.getElementById('dropSubtitle');
-const fileMetaStrip = document.getElementById('fileMetaStrip');
-const fileNameLabel = document.getElementById('fileNameLabel');
-const fileSizeLabel = document.getElementById('fileSizeLabel');
-const filePagesCountLabel = document.getElementById('filePagesCountLabel');
-const detectedPagesBadge = document.getElementById('detectedPagesBadge');
-const queueBadge = document.getElementById('queueBadge');
-const chapterTableBody = document.getElementById('chapterTableBody');
-const selectAllCheckbox = document.getElementById('selectAllCheckbox');
-const selectedCountDisplay = document.getElementById('selectedCountDisplay');
-const extractZipBtn = document.getElementById('extractZipBtn');
-const addRowBtn = document.getElementById('addRowBtn');
-const resetAppBtn = document.getElementById('resetAppBtn');
-const intervalControls = document.getElementById('intervalControls');
-const intervalInput = document.getElementById('intervalInput');
-const bookmarkDepthControls = document.getElementById('bookmarkDepthControls');
-const outlineDepthSelect = document.getElementById('outlineDepthSelect');
-const progressModal = document.getElementById('progressModal');
-const progressBarFill = document.getElementById('progressBarFill');
-const progressPercent = document.getElementById('progressPercent');
-const progressStatus = document.getElementById('progressStatus');
-const cancelExtractionBtn = document.getElementById('cancelExtractionBtn');
+const $ = (id) => document.getElementById(id);
+const dropZone = $('dropZone');
+const pdfFileInput = $('pdfFileInput');
+const dropTitle = $('dropTitle');
+const dropSubtitle = $('dropSubtitle');
+const fileMetaStrip = $('fileMetaStrip');
+const fileNameLabel = $('fileNameLabel');
+const fileSizeLabel = $('fileSizeLabel');
+const filePagesCountLabel = $('filePagesCountLabel');
+const queueBadge = $('queueBadge');
+const chapterTableBody = $('chapterTableBody');
+const selectAllCheckbox = $('selectAllCheckbox');
+const selectedCountDisplay = $('selectedCountDisplay');
+const extractZipBtn = $('extractZipBtn');
+const addRowBtn = $('addRowBtn');
+const resetAppBtn = $('resetAppBtn');
+const intervalControls = $('intervalControls');
+const intervalInput = $('intervalInput');
+const bookmarkDepthControls = $('bookmarkDepthControls');
+const outlineDepthSelect = $('outlineDepthSelect');
+const pageOffsetInput = $('pageOffsetInput');
+const statusLine = $('statusLine');
+const progressModal = $('progressModal');
+const progressBar = $('progressBar');
+const progressBarFill = $('progressBarFill');
+const progressPercent = $('progressPercent');
+const progressStatus = $('progressStatus');
+const cancelExtractionBtn = $('cancelExtractionBtn');
 
-// Toast
-function showToast(message, type = 'info') {
-  const container = document.getElementById('toastContainer');
-  const toast = document.createElement('div');
-  toast.className = `toast-item ${type}`;
-  toast.textContent = message;
-  container.appendChild(toast);
-  setTimeout(() => {
-    toast.style.transition = 'opacity 0.2s, transform 0.2s';
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
-    setTimeout(() => toast.remove(), 250);
-  }, 3600);
+// One status line, kept until the next action (no auto-dismissing toasts).
+function setStatus(message, kind = '') {
+  statusLine.textContent = message;
+  statusLine.className = 'status-line' + (kind ? ' is-' + kind : '');
 }
 
-// Helper: Escape HTML in inputs
+// Keep the title readable; strip only what file systems refuse.
+function cleanFileName(str) {
+  return String(str || '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
 function escapeHtml(str) {
-  return String(str || '')
+  return String(str ?? '')
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
+
+const toShown = (pdfPage) => pdfPage - pageShift;
+const fromShown = (shown) => shown + pageShift;
 
 // --- Bookmark / Outline Parsing Engine ---
 async function extractBookmarks(pdfDoc) {
@@ -267,6 +278,7 @@ async function extractBookmarks(pdfDoc) {
 // --- Queue Generation Strategies ---
 function generateFromBookmarks(bookmarks, total, depthMode = 'all') {
   let source = [...bookmarks];
+  if (source.length === 0) return [];
   if (depthMode === 'top') {
     const minDepth = Math.min(...source.map(b => b.depth));
     source = source.filter(b => b.depth === minDepth);
@@ -293,7 +305,7 @@ function generateFromBookmarks(bookmarks, total, depthMode = 'all') {
 
     items.push({
       id: `Ch_${i + 1}`,
-      title: curr.title.replace(/[^a-zA-Z0-9 _\-\.]/g, ' ').replace(/\s+/g, ' ').trim() || `Chapter ${i + 1}`,
+      title: cleanFileName(curr.title) || `Chapter ${i + 1}`,
       start: start,
       end: end,
       selected: true
@@ -322,198 +334,203 @@ function generateFixedIntervals(total, interval) {
   return items;
 }
 
-// --- Table Rendering & Interaction ---
+// --- Chapter rows ---
 function renderTable() {
   if (!loadedPdfDoc || activeItems.length === 0) {
-    chapterTableBody.innerHTML = `
-      <tr>
-        <td colspan="7">
-          <div class="empty-queue">
-            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity: 0.5;">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-            </svg>
-            <span>${!loadedPdfDoc ? 'Select or drop a PDF file above to generate chapters' : 'No chapters queued. Click "+ Add Chapter Row".'}</span>
-          </div>
-        </td>
-      </tr>
-    `;
-    selectedCountDisplay.textContent = '0';
-    extractZipBtn.disabled = true;
-    selectAllCheckbox.checked = false;
+    const msg = !loadedPdfDoc ? 'Choose a PDF above to list its chapters.' : 'No chapters. Use Add chapter to make one.';
+    chapterTableBody.innerHTML = `<tr><td colspan="7"><p class="empty-queue">${msg}</p></td></tr>`;
+    queueBadge.textContent = '';
+    updateSelectionCounts();
     return;
   }
 
-  let selectedCount = 0;
-  chapterTableBody.innerHTML = '';
+  const lo = toShown(1), hi = toShown(totalPdfPages);
+  chapterTableBody.innerHTML = activeItems.map((item, idx) => {
+    const n = idx + 1;
+    return `<tr class="chapter-row${item.selected ? '' : ' unselected'}" data-index="${idx}">
+      <td class="cell-sel cell-c"><input type="checkbox" class="row-checkbox" ${item.selected ? 'checked' : ''} aria-label="Include chapter ${n}"></td>
+      <td class="cell-no cell-c row-no">${String(n).padStart(2, '0')}</td>
+      <td class="cell-title"><input type="text" class="row-title-input" value="${escapeHtml(item.title)}" aria-label="Chapter ${n} title and file name"></td>
+      <td class="cell-start cell-c" data-label="First"><input type="number" inputmode="numeric" class="row-num-input row-start-input" min="${lo}" max="${hi}" value="${toShown(item.start)}" aria-label="Chapter ${n} first page"></td>
+      <td class="cell-end cell-c" data-label="Last"><input type="number" inputmode="numeric" class="row-num-input row-end-input" min="${lo}" max="${hi}" value="${toShown(item.end)}" aria-label="Chapter ${n} last page"></td>
+      <td class="cell-len cell-c row-len">${lenLabel(item)}</td>
+      <td class="cell-act"><div class="row-actions">
+        <button type="button" class="site-btn site-btn-sm row-single-btn" aria-label="Download chapter ${n} as PDF">PDF</button>
+        <button type="button" class="site-btn site-btn-sm row-del-btn" aria-label="Remove chapter ${n}">&times;</button>
+      </div></td>
+    </tr>`;
+  }).join('');
 
-  activeItems.forEach((item, idx) => {
-    if (item.selected) selectedCount++;
-    const span = Math.max(0, item.end - item.start + 1);
-
-    const tr = document.createElement('tr');
-    tr.className = item.selected ? '' : 'unselected';
-    tr.dataset.index = idx;
-
-    tr.innerHTML = `
-      <td style="text-align: center;">
-        <input type="checkbox" class="row-checkbox" data-index="${idx}" ${item.selected ? 'checked' : ''}>
-      </td>
-      <td class="mono" style="text-align: center; color: var(--ink-muted);">
-        ${String(idx + 1).padStart(2, '0')}
-      </td>
-      <td>
-        <input type="text" class="row-title-input" data-index="${idx}" value="${escapeHtml(item.title)}">
-      </td>
-      <td style="text-align: center;">
-        <input type="number" class="row-num-input row-start-input" data-index="${idx}" min="1" max="${totalPdfPages}" value="${item.start}">
-      </td>
-      <td style="text-align: center;">
-        <input type="number" class="row-num-input row-end-input" data-index="${idx}" min="1" max="${totalPdfPages}" value="${item.end}">
-      </td>
-      <td style="text-align: center;">
-        <span class="tag-pill mono">${span} pg${span === 1 ? '' : 's'}</span>
-      </td>
-      <td style="text-align: center;">
-        <div style="display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
-          <button class="site-btn site-btn-sm row-single-btn" data-index="${idx}" title="Download this chapter immediately">PDF</button>
-          <button class="site-btn site-btn-sm row-del-btn" data-index="${idx}" title="Remove row">&times;</button>
-        </div>
-      </td>
-    `;
-
-    chapterTableBody.appendChild(tr);
-  });
-
-  selectedCountDisplay.textContent = selectedCount;
-  selectAllCheckbox.checked = selectedCount === activeItems.length && activeItems.length > 0;
-  extractZipBtn.disabled = selectedCount === 0;
-
-  attachTableListeners();
+  const counts = { bookmarks: 'from bookmarks', fixed: 'equal parts', custom: 'your ranges' };
+  queueBadge.textContent = `${activeItems.length} · ${counts[currentMode] || ''}`;
+  updateSelectionCounts();
 }
 
-function attachTableListeners() {
-  document.querySelectorAll('.row-checkbox').forEach(cb => {
-    cb.addEventListener('change', (e) => {
-      const idx = parseInt(e.target.dataset.index, 10);
-      activeItems[idx].selected = e.target.checked;
-      const tr = e.target.closest('tr');
-      if (tr) {
-        tr.className = e.target.checked ? '' : 'unselected';
-      }
-      updateSelectionCounts();
-    });
-  });
-
-  document.querySelectorAll('.row-title-input').forEach(inp => {
-    inp.addEventListener('input', (e) => {
-      const idx = parseInt(e.target.dataset.index, 10);
-      activeItems[idx].title = e.target.value;
-    });
-  });
-
-  document.querySelectorAll('.row-start-input').forEach(inp => {
-    inp.addEventListener('change', (e) => {
-      const idx = parseInt(e.target.dataset.index, 10);
-      const val = parseInt(e.target.value, 10) || 1;
-      activeItems[idx].start = Math.max(1, Math.min(val, totalPdfPages));
-      if (activeItems[idx].end < activeItems[idx].start) {
-        activeItems[idx].end = activeItems[idx].start;
-      }
-      renderTable();
-    });
-  });
-
-  document.querySelectorAll('.row-end-input').forEach(inp => {
-    inp.addEventListener('change', (e) => {
-      const idx = parseInt(e.target.dataset.index, 10);
-      const val = parseInt(e.target.value, 10) || activeItems[idx].start;
-      activeItems[idx].end = Math.max(activeItems[idx].start, Math.min(val, totalPdfPages));
-      renderTable();
-    });
-  });
-
-  document.querySelectorAll('.row-single-btn').forEach(btn => {
-    btn.addEventListener('click', async (e) => {
-      const idx = parseInt(e.target.dataset.index, 10);
-      await exportSingleChapter(idx);
-    });
-  });
-
-  document.querySelectorAll('.row-del-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const idx = parseInt(e.target.dataset.index, 10);
-      activeItems.splice(idx, 1);
-      renderTable();
-    });
-  });
+function lenLabel(item) {
+  const span = Math.max(0, item.end - item.start + 1);
+  return `${span} pg${span === 1 ? '' : 's'}`;
 }
+
+function rowIndex(el) {
+  const tr = el.closest('tr.chapter-row');
+  return tr ? parseInt(tr.dataset.index, 10) : -1;
+}
+
+// Clamp one row's pages and update only that row, so a tap into the next field is not lost.
+function commitPages(tr, idx, which, raw) {
+  const item = activeItems[idx];
+  let val = parseInt(raw, 10);
+  if (Number.isNaN(val)) val = toShown(which === 'start' ? item.start : item.end);
+  const pdf = Math.max(1, Math.min(fromShown(val), totalPdfPages));
+  if (which === 'start') {
+    item.start = pdf;
+    if (item.end < item.start) item.end = item.start;
+  } else {
+    item.end = Math.max(item.start, pdf);
+  }
+  tr.querySelector('.row-start-input').value = toShown(item.start);
+  tr.querySelector('.row-end-input').value = toShown(item.end);
+  tr.querySelector('.row-len').textContent = lenLabel(item);
+  rowsEdited = true;
+}
+
+// Delegated listeners: rows are rebuilt, the tbody is not.
+chapterTableBody.addEventListener('change', (e) => {
+  const idx = rowIndex(e.target);
+  if (idx < 0) return;
+  const tr = e.target.closest('tr');
+  if (e.target.classList.contains('row-checkbox')) {
+    activeItems[idx].selected = e.target.checked;
+    tr.classList.toggle('unselected', !e.target.checked);
+    updateSelectionCounts();
+  } else if (e.target.classList.contains('row-start-input')) {
+    commitPages(tr, idx, 'start', e.target.value);
+  } else if (e.target.classList.contains('row-end-input')) {
+    commitPages(tr, idx, 'end', e.target.value);
+  }
+});
+
+chapterTableBody.addEventListener('input', (e) => {
+  if (!e.target.classList.contains('row-title-input')) return;
+  const idx = rowIndex(e.target);
+  if (idx < 0) return;
+  activeItems[idx].title = e.target.value;
+  rowsEdited = true;
+});
+
+chapterTableBody.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const idx = rowIndex(btn);
+  if (idx < 0) return;
+  if (btn.classList.contains('row-single-btn')) {
+    await exportSingleChapter(idx, btn);
+  } else if (btn.classList.contains('row-del-btn')) {
+    const [gone] = activeItems.splice(idx, 1);
+    rowsEdited = true;
+    renderTable();
+    setStatus(`Removed "${gone.title}".`);
+  }
+});
 
 function updateSelectionCounts() {
   const selectedCount = activeItems.filter(i => i.selected).length;
   selectedCountDisplay.textContent = selectedCount;
   selectAllCheckbox.checked = selectedCount === activeItems.length && activeItems.length > 0;
-  extractZipBtn.disabled = selectedCount === 0;
+  selectAllCheckbox.indeterminate = selectedCount > 0 && selectedCount < activeItems.length;
+  selectAllCheckbox.disabled = activeItems.length === 0;
+  extractZipBtn.disabled = selectedCount === 0 || isExtracting;
 }
 
-// --- Mode Management ---
-function applyStrategy() {
-  if (!loadedPdfDoc) return;
-  const mode = document.querySelector('input[name="splitMode"]:checked').value;
+// --- Split mode ---
+function selectedMode() {
+  return document.querySelector('input[name="splitMode"]:checked').value;
+}
 
+function setModeUi(mode) {
+  document.querySelector(`input[name="splitMode"][value="${mode}"]`).checked = true;
   document.querySelectorAll('.mode-item').forEach(el => el.classList.remove('active'));
-  const activeItem = document.querySelector(`input[name="splitMode"][value="${mode}"]`).closest('.mode-item');
-  if (activeItem) activeItem.classList.add('active');
+  document.querySelector(`input[name="splitMode"][value="${mode}"]`).closest('.mode-item').classList.add('active');
+  bookmarkDepthControls.hidden = !(mode === 'bookmarks' && rawBookmarks.length > 0);
+  intervalControls.hidden = mode !== 'fixed';
+}
 
-  if (mode === 'bookmarks') {
-    intervalControls.style.display = 'none';
-    if (rawBookmarks.length > 0) {
-      bookmarkDepthControls.style.display = 'flex';
-      const depth = outlineDepthSelect.value;
-      activeItems = generateFromBookmarks(rawBookmarks, totalPdfPages, depth);
-      queueBadge.textContent = `${activeItems.length} Chapters (Bookmarks)`;
-      showToast(`Generated ${activeItems.length} chapters from document bookmarks.`, 'success');
-    } else {
-      bookmarkDepthControls.style.display = 'none';
-      showToast('No outline bookmarks found in this PDF. Switched to Fixed Intervals.', 'info');
-      document.querySelector('input[name="splitMode"][value="fixed"]').checked = true;
-      applyStrategy();
-      return;
-    }
-  } else if (mode === 'fixed') {
-    bookmarkDepthControls.style.display = 'none';
-    intervalControls.style.display = 'flex';
-    const interval = Math.max(1, parseInt(intervalInput.value, 10) || 10);
-    activeItems = generateFixedIntervals(totalPdfPages, interval);
-    queueBadge.textContent = `${activeItems.length} Parts (${interval} pgs/each)`;
-  } else if (mode === 'custom') {
-    bookmarkDepthControls.style.display = 'none';
-    intervalControls.style.display = 'none';
+// Ask before a user action would replace rows the user has edited.
+function okToReplaceRows() {
+  return !rowsEdited || window.confirm('Replace your edited chapters? Your titles and page ranges will be lost.');
+}
+
+// Build rows for the selected mode. `fromUser` is false on file load.
+function applyStrategy(fromUser = false) {
+  if (!loadedPdfDoc) { setModeUi(selectedMode()); return true; }
+  let mode = selectedMode();
+  if (mode === 'custom') {
+    // Custom keeps whatever rows exist; it only stops regenerating them.
+    currentMode = 'custom';
+    setModeUi('custom');
     if (activeItems.length === 0) {
       activeItems = [{ id: 'Custom_1', title: 'Part 1', start: 1, end: totalPdfPages, selected: true }];
     }
-    queueBadge.textContent = 'Custom Manual Plan';
+    renderTable();
+    setStatus('Edit the rows, or add one per chapter.');
+    return true;
   }
+  if (fromUser && !okToReplaceRows()) return false;
 
+  if (mode === 'bookmarks' && rawBookmarks.length === 0) { mode = 'fixed'; fromUser = false; }
+  setModeUi(mode);
+  if (mode === 'bookmarks') {
+    activeItems = generateFromBookmarks(rawBookmarks, totalPdfPages, outlineDepthSelect.value);
+    setStatus(`${activeItems.length} chapters from the PDF's bookmarks.`);
+  } else {
+    const interval = Math.max(1, parseInt(intervalInput.value, 10) || 10);
+    intervalInput.value = interval;
+    activeItems = generateFixedIntervals(totalPdfPages, interval);
+    const parts = `${activeItems.length} part${activeItems.length === 1 ? '' : 's'} of up to ${interval} pages`;
+    setStatus(rawBookmarks.length === 0 && !fromUser
+      ? `This PDF has no bookmarks, so it is split into ${parts}. Change the size, or use Your own ranges.`
+      : `${parts}.`);
+  }
+  currentMode = mode;
+  rowsEdited = false;
   renderTable();
+  return true;
 }
 
+let lastInterval = intervalInput.value;
+let lastDepth = outlineDepthSelect.value;
+
 document.querySelectorAll('input[name="splitMode"]').forEach(radio => {
-  radio.addEventListener('change', applyStrategy);
+  radio.addEventListener('change', () => {
+    if (!applyStrategy(true)) setModeUi(currentMode);
+  });
 });
 
 intervalInput.addEventListener('change', () => {
-  if (document.querySelector('input[name="splitMode"]:checked').value === 'fixed') {
-    applyStrategy();
-  }
+  if (selectedMode() !== 'fixed' || !loadedPdfDoc) { lastInterval = intervalInput.value; return; }
+  if (applyStrategy(true)) lastInterval = intervalInput.value;
+  else intervalInput.value = lastInterval;
 });
 
 outlineDepthSelect.addEventListener('change', () => {
-  if (document.querySelector('input[name="splitMode"]:checked').value === 'bookmarks') {
-    applyStrategy();
-  }
+  if (selectedMode() !== 'bookmarks' || !loadedPdfDoc) { lastDepth = outlineDepthSelect.value; return; }
+  if (applyStrategy(true)) lastDepth = outlineDepthSelect.value;
+  else outlineDepthSelect.value = lastDepth;
 });
 
-// --- File Ingestion ---
+// Printed-page offset: display and typing only; rows keep PDF pages.
+pageOffsetInput.addEventListener('change', () => {
+  const max = Math.max(1, totalPdfPages || 9999);
+  const v = Math.max(1, Math.min(parseInt(pageOffsetInput.value, 10) || 1, max));
+  pageOffsetInput.value = v;
+  pageShift = v - 1;
+  $('startHead').textContent = pageShift ? 'First (printed)' : 'First page';
+  $('endHead').textContent = pageShift ? 'Last (printed)' : 'Last page';
+  renderTable();
+  if (loadedPdfDoc) setStatus(pageShift ? `Page numbers are printed numbers: printed page 1 is PDF page ${v}.` : 'Page numbers are PDF page numbers.');
+});
+
+// --- File ---
 dropZone.addEventListener('click', () => pdfFileInput.click());
 dropZone.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') {
@@ -521,133 +538,115 @@ dropZone.addEventListener('keydown', (e) => {
     pdfFileInput.click();
   }
 });
-
 dropZone.addEventListener('dragover', (e) => {
   e.preventDefault();
   dropZone.classList.add('dragover');
 });
-
-dropZone.addEventListener('dragleave', () => {
-  dropZone.classList.remove('dragover');
-});
-
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
 dropZone.addEventListener('drop', (e) => {
   e.preventDefault();
   dropZone.classList.remove('dragover');
-  if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-    handleUploadedFile(e.dataTransfer.files[0]);
-  }
+  if (e.dataTransfer.files && e.dataTransfer.files.length > 0) handleUploadedFile(e.dataTransfer.files[0]);
 });
-
 pdfFileInput.addEventListener('change', (e) => {
-  if (e.target.files && e.target.files.length > 0) {
-    handleUploadedFile(e.target.files[0]);
-  }
+  if (e.target.files && e.target.files.length > 0) handleUploadedFile(e.target.files[0]);
+  pdfFileInput.value = ''; // so the same file can be chosen again
 });
 
 async function handleUploadedFile(file) {
   if (!file || (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf')) {
-    showToast('Please select a valid PDF file.', 'error');
+    setStatus('That is not a PDF. Choose a .pdf file.', 'error');
+    return;
+  }
+  if (isExtracting) return;
+  const mb = file.size / (1024 * 1024);
+  if (mb > LARGE_FILE_MB && !window.confirm(`This PDF is ${Math.round(mb)} MB. Files this large can crash a phone's browser. Open it anyway?`)) {
+    return;
+  }
+  if (loadedPdfDoc && rowsEdited && !okToReplaceRows()) return;
+
+  setStatus(`Reading ${file.name}...`);
+  dropSubtitle.textContent = 'Reading pages and bookmarks...';
+
+  // Parse into locals; commit only once the file has loaded.
+  let doc, bookmarks;
+  try {
+    const buffer = await file.arrayBuffer();
+    doc = await PDFLib.PDFDocument.load(buffer, { ignoreEncryption: true });
+    bookmarks = await extractBookmarks(doc);
+  } catch (err) {
+    console.error(err);
+    dropSubtitle.textContent = loadedPdfDoc ? 'Still using the PDF below.' : 'A textbook, manual or paper.';
+    setStatus(`${file.name} could not be read. It may be damaged or password-protected; try another copy.`, 'error');
     return;
   }
 
+  loadedPdfDoc = doc;
   sourceFileName = file.name;
-  dropTitle.textContent = file.name;
-  dropSubtitle.textContent = 'Parsing page map and outlines...';
+  totalPdfPages = doc.getPageCount();
+  rawBookmarks = bookmarks;
+  rowsEdited = false;
 
-  try {
-    const buffer = await file.arrayBuffer();
+  dropTitle.textContent = 'Choose a different PDF';
+  dropSubtitle.textContent = 'Or drop one here.';
+  fileNameLabel.textContent = file.name;
+  fileSizeLabel.textContent = mb < 1 ? `${Math.max(1, Math.round(file.size / 1024))} KB` : `${mb.toFixed(1)} MB`;
+  filePagesCountLabel.textContent = `${totalPdfPages} pgs`;
+  fileMetaStrip.hidden = false;
+  pageOffsetInput.max = totalPdfPages;
+  if (pageShift) { pageOffsetInput.value = 1; pageOffsetInput.dispatchEvent(new Event('change')); } // offsets belong to one book
 
-    // Load PDF with ignoreEncryption to handle protected PDFs
-    loadedPdfDoc = await PDFLib.PDFDocument.load(buffer, { ignoreEncryption: true });
-    totalPdfPages = loadedPdfDoc.getPageCount();
-
-    // Populate metadata strip
-    fileNameLabel.textContent = file.name;
-    fileSizeLabel.textContent = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
-    filePagesCountLabel.textContent = `${totalPdfPages} pgs`;
-    fileMetaStrip.style.display = 'flex';
-
-    detectedPagesBadge.textContent = `${totalPdfPages} pgs`;
-    detectedPagesBadge.style.display = 'inline-flex';
-
-    dropSubtitle.textContent = 'Ready for lossless slicing.';
-
-    // Extract Bookmarks
-    rawBookmarks = await extractBookmarks(loadedPdfDoc);
-
-    if (rawBookmarks.length > 0) {
-      document.querySelector('input[name="splitMode"][value="bookmarks"]').checked = true;
-      showToast(`Loaded ${file.name} (${totalPdfPages} pages, ${rawBookmarks.length} bookmarks).`, 'success');
-    } else {
-      document.querySelector('input[name="splitMode"][value="fixed"]').checked = true;
-      showToast(`Loaded ${file.name} (${totalPdfPages} pages). No bookmarks detected.`, 'info');
-    }
-
-    applyStrategy();
-
-  } catch (err) {
-    console.error(err);
-    showToast('Failed to load PDF: ' + err.message, 'error');
-    dropSubtitle.textContent = 'Failed to parse file. Try another PDF.';
+  setModeUi(rawBookmarks.length > 0 ? 'bookmarks' : 'fixed');
+  applyStrategy(false);
+  if (doc.isEncrypted) {
+    setStatus('This PDF is password-protected. Split files may come out blank; an unlocked copy works best.', 'error');
   }
 }
 
-// Reset All
 resetAppBtn.addEventListener('click', () => {
+  if (isExtracting) return;
+  if (rowsEdited && !window.confirm('Remove this PDF and your edited chapters?')) return;
   loadedPdfDoc = null;
   sourceFileName = "Document.pdf";
   totalPdfPages = 0;
   rawBookmarks = [];
   activeItems = [];
-  pdfFileInput.value = ""; // Crucial bugfix so same file can be reloaded
+  rowsEdited = false;
+  pdfFileInput.value = '';
 
-  dropTitle.textContent = "Drop a PDF file here, or click to browse";
-  dropSubtitle.textContent = "Single textbook, surgical manual, or paper (Runs entirely offline in-browser)";
-  fileMetaStrip.style.display = 'none';
-  detectedPagesBadge.style.display = 'none';
-  queueBadge.textContent = "No PDF Loaded";
-  extractZipBtn.disabled = true;
-
+  dropTitle.textContent = 'Choose a PDF, or drop it here';
+  dropSubtitle.textContent = 'A textbook, manual or paper.';
+  fileMetaStrip.hidden = true;
+  setModeUi(selectedMode());
   renderTable();
-  showToast('Workspace reset.', 'info');
+  setStatus('Choose a PDF to start.');
+  dropZone.focus();
 });
 
-// Add Manual Row
 addRowBtn.addEventListener('click', () => {
   if (!loadedPdfDoc) {
-    showToast('Please load a PDF first.', 'error');
+    setStatus('Choose a PDF first.', 'error');
     return;
   }
-  document.querySelector('input[name="splitMode"][value="custom"]').checked = true;
-  document.querySelectorAll('.mode-item').forEach(el => el.classList.remove('active'));
-  document.getElementById('modeItemCustom').classList.add('active');
-  bookmarkDepthControls.style.display = 'none';
-  intervalControls.style.display = 'none';
-  queueBadge.textContent = 'Custom Manual Plan';
-
+  // Adding a row switches to Your own ranges and keeps the existing rows.
+  currentMode = 'custom';
+  setModeUi('custom');
   const last = activeItems[activeItems.length - 1];
   const start = last ? Math.min(last.end + 1, totalPdfPages) : 1;
   const end = Math.min(start + 5, totalPdfPages);
-
-  activeItems.push({
-    id: `Custom_${activeItems.length + 1}`,
-    title: `Custom Part ${activeItems.length + 1}`,
-    start: start,
-    end: end,
-    selected: true
-  });
-
+  activeItems.push({ id: `Custom_${activeItems.length + 1}`, title: `Chapter ${activeItems.length + 1}`, start, end, selected: true });
+  rowsEdited = true;
   renderTable();
+  const inputs = chapterTableBody.querySelectorAll('.row-title-input');
+  if (inputs.length) inputs[inputs.length - 1].focus();
 });
 
-// Select All Checkbox
 selectAllCheckbox.addEventListener('change', (e) => {
   activeItems.forEach(i => i.selected = e.target.checked);
   renderTable();
 });
 
-// --- Lossless Splitting Engine ---
+// --- Splitting ---
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -659,117 +658,125 @@ function downloadBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-async function exportSingleChapter(index) {
-  if (!loadedPdfDoc) return;
+async function buildChapterPdf(item) {
+  const end = Math.min(item.end, totalPdfPages);
+  if (item.start < 1 || item.start > totalPdfPages || end < item.start) return null;
+  const newDoc = await PDFLib.PDFDocument.create();
+  const pageIndices = [];
+  for (let p = item.start - 1; p < end; p++) pageIndices.push(p);
+  const copied = await newDoc.copyPages(loadedPdfDoc, pageIndices);
+  copied.forEach(p => newDoc.addPage(p));
+  return newDoc.save();
+}
+
+async function exportSingleChapter(index, btn) {
+  if (!loadedPdfDoc || isExtracting) return;
   const item = activeItems[index];
-
-  if (item.start > totalPdfPages || item.start < 1 || item.end < item.start) {
-    showToast(`Invalid page range for "${item.title}".`, 'error');
-    return;
-  }
-
+  const name = (cleanFileName(item.title) || `Chapter ${index + 1}`) + '.pdf';
+  if (btn) { btn.disabled = true; btn.textContent = '...'; }
+  setStatus(`Making ${name}...`);
   try {
-    showToast(`Extracting "${item.title}"...`, 'info');
-    const newDoc = await PDFLib.PDFDocument.create();
-
-    const pageIndices = [];
-    for (let p = item.start - 1; p < Math.min(item.end, totalPdfPages); p++) {
-      pageIndices.push(p);
+    const bytes = await buildChapterPdf(item);
+    if (!bytes) {
+      setStatus(`"${item.title}" has no valid page range.`, 'error');
+      return;
     }
-
-    const copiedPages = await newDoc.copyPages(loadedPdfDoc, pageIndices);
-    copiedPages.forEach(p => newDoc.addPage(p));
-
-    const pdfBytes = await newDoc.save();
-    const blob = new Blob([pdfBytes], { type: 'application/pdf' });
-    let cleanName = item.title.replace(/[/\\?%*:|"<>]/g, '-').trim();
-    if (!cleanName) cleanName = `Chapter_${index + 1}`;
-
-    downloadBlob(blob, `${cleanName}.pdf`);
-
-    showToast(`Downloaded: ${cleanName}.pdf`, 'success');
+    downloadBlob(new Blob([bytes], { type: 'application/pdf' }), name);
+    setStatus(`Downloaded ${name} (${lenLabel(item)}). Check your Downloads.`, 'done');
   } catch (err) {
     console.error(err);
-    showToast('Export failed: ' + err.message, 'error');
+    setStatus(`${name} could not be made. Try a smaller range, or reload the page.`, 'error');
+  } finally {
+    if (btn && btn.isConnected) { btn.disabled = false; btn.textContent = 'PDF'; }
   }
 }
 
-// Batch ZIP Extraction
+function setProgress(pct, text) {
+  progressBarFill.style.width = `${pct}%`;
+  progressPercent.textContent = `${pct}%`;
+  progressBar.setAttribute('aria-valuenow', String(pct));
+  if (text) progressStatus.textContent = text;
+}
+
+function openProgress() {
+  isExtractionCancelled = false;
+  isExtracting = true;
+  cancelExtractionBtn.disabled = false;
+  cancelExtractionBtn.textContent = 'Cancel';
+  setProgress(0, 'Starting');
+  progressModal.hidden = false;
+  cancelExtractionBtn.focus();
+  updateSelectionCounts();
+}
+
+function closeProgress() {
+  isExtracting = false;
+  progressModal.hidden = true;
+  updateSelectionCounts();
+  extractZipBtn.focus();
+}
+
 extractZipBtn.addEventListener('click', async () => {
-  if (!loadedPdfDoc) return;
+  if (!loadedPdfDoc || isExtracting) return;
   const selected = activeItems.filter(i => i.selected);
   if (selected.length === 0) {
-    showToast('No chapters selected for extraction.', 'error');
+    setStatus('Select at least one chapter.', 'error');
     return;
   }
 
-  progressModal.style.display = 'flex';
-  progressBarFill.style.width = '0%';
-  progressPercent.textContent = '0%';
-  isExtractionCancelled = false;
-
+  openProgress();
+  const zipName = sourceFileName.replace(/\.pdf$/i, '') + '_Chapters.zip';
+  let made = 0;
   try {
     const zip = new JSZip();
     const totalCount = selected.length;
+    const pad = String(totalCount).length;
 
     for (let i = 0; i < totalCount; i++) {
-      if (isExtractionCancelled) {
-        showToast('Batch extraction cancelled.', 'info');
-        break;
-      }
-
+      if (isExtractionCancelled) break;
       const item = selected[i];
-      const pct = Math.round(((i + 1) / totalCount) * 100);
-      progressBarFill.style.width = `${pct}%`;
-      progressPercent.textContent = `${pct}%`;
-      progressStatus.textContent = `[${i + 1}/${totalCount}] Slicing: ${item.title}...`;
-
-      const effectiveEnd = Math.min(item.end, totalPdfPages);
-      if (item.start <= totalPdfPages && effectiveEnd >= item.start) {
-        const newDoc = await PDFLib.PDFDocument.create();
-        const pageIndices = [];
-        for (let p = item.start - 1; p < effectiveEnd; p++) {
-          pageIndices.push(p);
-        }
-
-        const copied = await newDoc.copyPages(loadedPdfDoc, pageIndices);
-        copied.forEach(p => newDoc.addPage(p));
-
-        const bytes = await newDoc.save();
-        let clean = item.title.replace(/[/\\?%*:|"<>]/g, '-').trim();
-        if (!clean) clean = `Part_${i + 1}`;
-
-        const indexPad = String(i + 1).padStart(String(totalCount).length, '0');
-        zip.file(`${indexPad} - ${clean}.pdf`, bytes);
+      setProgress(Math.round((i / totalCount) * 90), `${i + 1} of ${totalCount}: ${item.title}`);
+      const bytes = await buildChapterPdf(item);
+      if (isExtractionCancelled) break;
+      if (bytes) {
+        const clean = cleanFileName(item.title) || `Part ${i + 1}`;
+        zip.file(`${String(i + 1).padStart(pad, '0')} - ${clean}.pdf`, bytes);
+        made++;
       }
-
-      // Non-blocking pause for UI thread
-      await new Promise(r => setTimeout(r, 15));
+      await new Promise(r => setTimeout(r, 15)); // let the page repaint
     }
 
     if (!isExtractionCancelled) {
-      progressStatus.textContent = 'Compressing archive...';
+      setProgress(95, 'Packing the ZIP');
       const zipBlob = await zip.generateAsync({ type: 'blob' });
-      const zipName = sourceFileName.replace(/\.pdf$/i, '') + '_Chapters.zip';
-
-      downloadBlob(zipBlob, zipName);
-
-      showToast(`Success! Archived ${totalCount} files in ${zipName}`, 'success');
+      if (!isExtractionCancelled) {
+        setProgress(100, 'Done');
+        downloadBlob(zipBlob, zipName);
+        setStatus(`Downloaded ${zipName}: ${made} PDF${made === 1 ? '' : 's'}. Check your Downloads.`, 'done');
+      }
     }
-
+    if (isExtractionCancelled) setStatus('Cancelled. Nothing was downloaded.');
   } catch (err) {
     console.error(err);
-    showToast('Batch extraction error: ' + err.message, 'error');
+    setStatus('The ZIP could not be made. Try fewer chapters at once, or reload the page.', 'error');
   } finally {
-    progressModal.style.display = 'none';
+    closeProgress();
   }
 });
 
-cancelExtractionBtn.addEventListener('click', () => {
+function requestCancel() {
+  if (!isExtracting) return;
   isExtractionCancelled = true;
-  progressModal.style.display = 'none';
-  showToast('Cancellation requested.', 'info');
+  cancelExtractionBtn.disabled = true;
+  cancelExtractionBtn.textContent = 'Cancelling...';
+  progressStatus.textContent = 'Stopping after this chapter';
+}
+
+cancelExtractionBtn.addEventListener('click', requestCancel);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && isExtracting) requestCancel();
 });
 
 // Initial render
+setModeUi('bookmarks');
 renderTable();
