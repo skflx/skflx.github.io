@@ -301,6 +301,18 @@ window.OKSAT_MANIFEST = [
     data: 'js/oksat/modules/cholesteatoma.js',
     v: '67c8c2a9',
   },
+  {
+    slug: 'brow-lift',
+    title: 'Pretrichial Brow Lift',
+    kicker: 'Self-Assessment · Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    count: 59,
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Forehead layers and nerves, choosing an approach by hairline, the trichophytic bevel, plane, release and closure, complications, and what the evidence supports; one concept per guide section.',
+    data: 'js/oksat/modules/brow-lift.js',
+    v: '80ce4933',
+  },
 ];
 
 /* Interactive learning: first-pass study guides (docs/authoring-oksat-guide.md).
@@ -454,6 +466,22 @@ window.OKSAT_GUIDES = [
       { id: 'genetic', k: 3, short: 'Genetic & syndromic', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/genetic.js', v: '0d1e52a4' },
       { id: 'malformations', k: 4, short: 'Malformations & EVA', min: 18, sections: 5, data: 'js/oksat/guides/congenital-hearing-loss/malformations.js', v: '6ece050c' },
       { id: 'outer-ear-implants', k: 5, short: 'Atresia & implants', min: 20, sections: 6, data: 'js/oksat/guides/congenital-hearing-loss/outer-ear-implants.js', v: '977ededa' },
+    ],
+  },
+  {
+    slug: 'brow-lift',
+    title: 'Pretrichial Brow Lift: Hairline to Orbital Rim',
+    kicker: 'Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Raising the brow through a hairline incision: the layers and nerves in the way, which tissue has dropped, choosing the approach, the operation in six moves, and how far the evidence behind each step reaches.',
+    chapters: [
+      { id: 'start', short: 'Start here', data: 'js/oksat/guides/brow-lift/start.js', v: 'f5db06fe' },
+      { id: 'anatomy', k: 1, short: 'Anatomy in the way', min: 25, sections: 5, data: 'js/oksat/guides/brow-lift/anatomy.js', v: '951b4f0a' },
+      { id: 'planning', k: 2, short: 'Choosing the lift', min: 25, sections: 5, data: 'js/oksat/guides/brow-lift/planning.js', v: '05697808' },
+      { id: 'operation', k: 3, short: 'The operation', min: 35, sections: 6, data: 'js/oksat/guides/brow-lift/operation.js', v: 'b11524fc' },
+      { id: 'evidence', k: 4, short: 'The evidence', min: 25, sections: 5, data: 'js/oksat/guides/brow-lift/evidence.js', v: 'a18bd813' },
     ],
   },
 ];

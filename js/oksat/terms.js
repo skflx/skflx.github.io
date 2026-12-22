@@ -340,6 +340,10 @@
         'AJCC': 'American Joint Committee on Cancer (staging manual)',
         'ASCO': 'American Society of Clinical Oncology',
         'WHO': 'World Health Organization (tumor classification)',
+
+        /* ---- brow lift guide ---- */
+        'MRD1': 'margin reflex distance 1 (corneal light reflex to upper lid margin)',
+        'PDS': 'polydioxanone suture (absorbable monofilament)',
     };
 
     const PLAIN = new Set([
@@ -364,6 +368,8 @@
         'PET', 'FDG', 'CRTC1', 'MAML2', 'MECT1', 'MYB', 'NFIB', 'ETV6', 'NTRK3', 'ER', 'PR', 'T3', 'T4', 'T4a', 'T4b', 'M1', 'M3', 'PLAG1', 'HMGA2',
         /* congenital hearing loss guide: gene symbols, loci, variants, general labs */
         'OTOF', 'GJB2', 'SLC26A4', 'TCOF1', 'PAX3', 'MITF', 'CHD7', 'COL11A2', 'COL11A1', 'COL2A1', 'COL4A5', 'COL4A3', 'DFNB9', 'DFNB1', 'DFNA6', 'DFN3', 'WFS1', 'SIX1', 'MYO7A', 'KCNQ1', 'KCNE1', 'EYA1', 'MT', 'RNR1', '1555A', '35delG', 'QT', 'ECG', 'CBC', 'CMP', 'HL',
+        /* brow lift guide: database name */
+        'PubMed',
     ]);
     /* Roman numerals (Draf IIa, type III), interleukins and their chains by number, figure panels (1A, S4). */
     const PLAIN_RE = /^(?:(?:I{1,3}|IV|VI{0,3}|IX|XI{0,3})[ab]?|IL-\d+[A-F]?|[DE]4|S?\d[A-J]?)$/;
