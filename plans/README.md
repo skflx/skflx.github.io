@@ -13,6 +13,6 @@ for work that was dropped is deleted; git history keeps it.
 | [2026-11-30-learning-first-streamline](2026-11-30-learning-first-streamline.md) | learning-first workflow streamline across site, vault and wiki | #433 | in progress (M2 live flip pending Worker deploy) |
 | [2026-11-30-split-skull-base-atlas](2026-11-30-split-skull-base-atlas.md) | move 3D skull-base viewers to `skflx/skull-base-atlas` | skflx/skull-base-atlas#6 | approved |
 | [2026-11-25-quiz-prep-pipeline](2026-11-25-quiz-prep-pipeline.md) | quiz-prep pipeline: one guide and one companion module per RR quiz session | none (one issue per quiz, under #386; briefs in `quiz/`) | active |
-
+| [2026-12-22-brow-lift-source-conflicts](2026-12-22-brow-lift-source-conflicts.md) | brow lift: every point where papers, textbooks, sk.oto and the OR self-test disagree, and what the guide teaches meanwhile | #470 | active |
 | [2026-11-02-ear-anatomy-guide](2026-11-02-ear-anatomy-guide.md) | normal outer and middle ear: OKSAT guide and question module | #206 (closed) | shipped; record |
 | [2026-11-04-skoto-links](2026-11-04-skoto-links.md) | OKSAT modules and guides linked to sk.oto maps, gated by `live` | #174 (closed) | shipped; record |
