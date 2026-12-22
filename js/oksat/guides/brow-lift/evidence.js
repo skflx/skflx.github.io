@@ -181,7 +181,7 @@ window.__OKSAT_CHAPTER = {
                             h: 'Open has more complications? (Alabdulkarim 2026)',
                             blocks: [
                                 { t: 'p', x: '**Claim:** a review of 15 studies favours endoscopic. [[src|Alabdulkarim 2026]]' },
-                                { t: 'p', x: '**What is inside the group:** five "open" studies were internal browpexy through the lid, and one was a frontotemporal lift done either way. Its results describe no pretrichial lift.' },
+                                { t: 'p', x: '**What is inside the group:** five "open" studies were internal browpexy through the lid, and one was a frontotemporal lift done either way. Its results report no pretrichial lift; the discussion only mentions them.' },
                                 { t: 'p', x: '**So:** the headline does not transfer to a hairline lift. The abstract does not tell you this.' },
                             ],
                         },

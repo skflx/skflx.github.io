@@ -38,7 +38,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     h: 'Primary studies, 1995 to 2026',
                     blocks: [
-                        { t: 'p', x: 'Found on PubMed. Open-access papers were read in full. For the others only the abstract was available, and the source chip says so. The abstract-only group includes Camirand 1997, Mowlavi 2007 and Knize 1995 to 1998, which carry a lot of weight here.' },
+                        { t: 'p', x: 'Found on PubMed. Papers whose full text could be retrieved were read in full. For the others only the abstract was read, and the source chip says so. The abstract-only group includes Camirand 1997, Mowlavi 2007 and Knize 1995 to 1998, which carry a lot of weight here.' },
                     ],
                 },
                 {

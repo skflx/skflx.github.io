@@ -13,7 +13,7 @@ window.__OKSAT_CHAPTER = {
     src: 'Terella 2013 · Lighthall 2013 · Knize 1995, 1996 · Shin 2023 · Yildiz 2026',
     tldr: [
         'Skin, fat, frontalis in the galea, loose areolar tissue, periosteum.',
-        'Frontalis is the only elevator. Its support fades near the **temporal line**, so the lateral brow falls first.',
+        'Frontalis is the main brow elevator. Its support fades near the **temporal line**, so the lateral brow falls first.',
         'The supraorbital nerve splits: **superficial** on the muscle to forehead skin, **deep** under the galea to the scalp.',
         'The temporal branch crosses the temple with the **temporoparietal fascia** and enters muscle from below.',
         'At the temple, stay above the nerve or on the deep temporal fascia. Never between.',
@@ -57,7 +57,7 @@ window.__OKSAT_CHAPTER = {
             n: '1.2',
             title: 'One muscle lifts, the rest pull down',
             blocks: [
-                { t: 'p', x: '**Frontalis** is the only brow elevator. Everything else around it pulls down. [[src|Lighthall 2013 p620]]' },
+                { t: 'p', x: '**Frontalis** is the main brow elevator. The muscles around it pull down. [[src|Terella 2013 p106]] [[src|Lighthall 2013 p620]]' },
                 {
                     t: 'figure',
                     src: 'images/oksat/brow-lift/muscles.svg',

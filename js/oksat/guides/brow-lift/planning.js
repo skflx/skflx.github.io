@@ -152,9 +152,9 @@ window.__OKSAT_CHAPTER = {
                     t: 'deep',
                     title: 'Paralytic brow ptosis',
                     blocks: [
-                        { t: 'p', x: 'With frontalis paralysed, a direct lift is precise and one-sided. One textbook sets the paralysed brow 4 to 8 mm above the other side, because it will drop, and sutures it to periosteum. [[src|Baker p563]]' },
+                        { t: 'p', x: 'With frontalis paralysed, a direct lift is precise and one-sided. One textbook sets the paralysed brow about 4 to 8 mm above the other side, higher when the forehead skin is lax, and sutures it to periosteum. [[src|Baker p564]]' },
                         { t: 'p', x: 'Lifting the brow can worsen incomplete eye closure in facial palsy. Check lagophthalmos first and plan lid support with it. [[src|Owner]]' },
-                        { t: 'p', x: 'Direct lifts are often called the most durable. In a 10-patient randomised pilot the conventional arm was back at its starting height by 12 months. [[src|Wannasupaphol 2026]]' },
+                        { t: 'p', x: 'The owner’s self-test calls the direct lift the most durable. [[src|Owner]] The one randomised trial read here does not support that for the conventional technique: in this 10-patient pilot the brow was back at its starting height by 12 months. [[src|Wannasupaphol 2026]]' },
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'High hairline, even bilateral ptosis, no hair loss. Which approach, and which one would make the proportions worse?', a: 'A hairline incision (pretrichial or trichophytic). A coronal lift would raise the hairline further.' },

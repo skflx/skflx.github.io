@@ -169,7 +169,7 @@ window.__OKSAT_CHAPTER = {
                 {
                     t: 'steps',
                     items: [
-                        { n: '1', x: '**Slow down 1 cm above the rim.** Nerves change layer here. [[src|Terella 2013 p106]]' },
+                        { n: '1', x: '**Slow down 1 cm above the rim.** The supraorbital and supratrochlear bundles pierce frontalis here, [[src|Lighthall 2013 p620]] and the temporal branch enters it from below. [[src|Terella 2013 p106]]' },
                         { n: '2', x: '**Divide the temporal line fusion** on its deep side, sharply and without cautery. The nerve runs in the deep part of the flap here. [[src|Lettieri 2008]]' },
                         { n: '3', x: '**Release the arcus marginalis laterally**, through periosteum to visible fat. [[src|Terella 2013 p112]]' },
                         { n: '4', x: '**Keep a 1 cm cuff** around the supraorbital bundle and work there under direct vision. [[src|Terella 2013 p110]]' },
@@ -185,7 +185,7 @@ window.__OKSAT_CHAPTER = {
                     ],
                 },
                 { t: 'h', x: 'Corrugator and procerus' },
-                { t: 'p', x: 'Weaken them only if there are glabellar lines or a heavy medial brow. [[src|Owner]] Do it **under direct vision**: corrugator lies deep to frontalis, with supraorbital branches through and behind it and the supratrochlear nerve usually on its surface. [[src|Yildiz 2026]]' },
+                { t: 'p', x: 'Weaken them only if there are glabellar lines or a heavy medial brow. [[src|Owner]] Do it **under direct vision**: corrugator lies deep to frontalis, with supraorbital branches through and behind it and the supratrochlear nerve usually on its surface. [[src|Yildiz 2026]] A review book lists corrugator as superficial to frontalis; [[src|CR3 p33]] this guide follows the dissection.' },
                 { t: 'call', k: 'pearl', label: 'Leave some behind', blocks: [{ t: 'p', x: 'Taking too much corrugator and procerus raises the medial brow and gives a surprised look. [[src|Lighthall 2013 p623]]' }] },
                 { t: 'check', id: 'c1', q: 'The flap is up to the rim but the brow will not rise. Name the two places to check, and the test that shows you are done.', a: 'The temporal line fusion and the lateral arcus marginalis. When released, a gentle pull moves the brow and upper lid together.' },
                 { t: 'check', id: 'c2', q: 'Why stop the arcus release at the supraorbital bundle?', a: 'It protects the nerve and keeps the medial brow from rising.' },
@@ -245,9 +245,9 @@ window.__OKSAT_CHAPTER = {
                     rows: [
                         ['**Hematoma**', 'Tense, painful, one-sided swelling that grows', 'Evacuate and control the bleeding [[src|Lighthall 2013 p622]]'],
                         ['**Lagophthalmos**', 'Lids miss on gentle closure; gritty eye', 'Lubricate, examine the cornea, recheck early; aim for under 2 mm [[src|Lighthall 2013 p622]]'],
-                        ['**Temporal branch weakness**', 'Low brow that does not move', 'Document and follow; usually traction if the nerve was seen intact [[src|Lighthall 2013 p622]]'],
+                        ['**Temporal branch weakness**', 'Low brow that does not move', 'Document and follow. Local anaesthetic can cause it early; if nothing improves over several weeks, consider nerve conduction studies [[src|Terella 2013 p114]]'],
                         ['**Flap ischaemia**', 'Dusky or blistered edge', 'Look for tension and hematoma; a thin flap and smoking raise the risk [[src|Atiyeh 2026]]'],
-                        ['**Numb or itchy scalp**', 'Loss behind the incision; itching in about 25% [[src|CR3 p33]]', 'Expected; explain the time course (section 4.2)'],
+                        ['**Numbness or itching**', 'Numb scalp behind the incision; forehead itching in about 25% [[src|CR3 p33]]', 'Expected; explain the time course (section 4.2)'],
                         ['**Wide scar or hair loss**', 'Seen over months', 'Prevent it: tension-free closure, no heat near follicles [[src|Lighthall 2013 p622]] [[src|Terella 2013 p114]]'],
                         ['**Under-lift or asymmetry**', 'Low brow that still moves', 'Look for incomplete release, or a missed lid ptosis [[src|Lighthall 2013 p622–623]]'],
                     ],
