@@ -144,7 +144,7 @@
       "kind": "nav",
       "refersTo": "nav-link",
       "description": "Sticky bar: wordmark, mono page title, mono links; current link underlined red.",
-      "html": "<nav class=\"ds-top\"><a class=\"ds-wm\" href=\"#\">skflx<span>.MD</span></a><span class=\"ds-title\">Shindo Protocol</span><a class=\"ds-nav\" href=\"#\" aria-current=\"true\">Search</a><a class=\"ds-nav\" href=\"#\">Tools</a></nav>",
+      "html": "<nav class=\"ds-top\"><a class=\"ds-wm\" href=\"#\">skflx<span>.MD</span></a><span class=\"ds-title\">Shindo</span><a class=\"ds-nav\" href=\"#\" aria-current=\"true\">Search</a><a class=\"ds-nav\" href=\"#\">Tools</a></nav>",
       "css": ".ds-top{display:flex;align-items:center;gap:1rem;min-height:52px;padding:0 1.5rem;background:var(--bg,#F1F1EC);border-bottom:1px solid var(--rule,#D6D7D0)}.ds-wm{font:700 1.05rem var(--font-sans,Archivo,sans-serif);letter-spacing:-0.02em;color:var(--ink,#121418);text-decoration:none}.ds-wm span{font:500 0.72em var(--font-mono,monospace);color:var(--signal,#941B1B)}.ds-title{font:0.72rem var(--font-mono,monospace);letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-faint,#5F646E);padding-left:1rem;border-left:1px solid var(--rule,#D6D7D0);margin-right:auto}.ds-nav{font:0.72rem var(--font-mono,monospace);letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted,#4A4F57);text-decoration:none;padding:0.5rem 0.6rem}.ds-nav:hover,.ds-nav[aria-current=true]{color:var(--ink,#121418)}.ds-nav[aria-current=true]{box-shadow:inset 0 -2px 0 var(--signal,#941B1B)}"
     },
     {
@@ -169,7 +169,7 @@
       "Warm paper (light) or near-black ink (dark), one theme switch, no other visitor themes.",
       "Hairline rules divide content; cards are rare and never shadowed.",
       "Archivo for prose and headings, IBM Plex Mono in small tracked caps for metadata.",
-      "Two signal colours with fixed meanings; one hue per subspecialty inside OKSAT.",
+      "Two signal colours with fixed meanings; one hue per subspecialty inside Quiz.",
       "Square corners (3–4px), hover is a border or colour change."
     ],
     "rules": [
@@ -200,7 +200,7 @@
       }
     ],
     "dos": [
-      "**Do** use tokens only (`var(--…)`); a new colour is a new token in `css/site.css`, `css/oksat.css` or Airway's `--aw-*` block.",
+      "**Do** use tokens only (`var(--…)`); a new colour is a new token in `css/site.css`, `css/quiz.css` or Airway's `--aw-*` block.",
       "**Do** keep metadata in Plex Mono small caps and prose in Archivo at the body step.",
       "**Do** divide with hairlines and tone before reaching for a card.",
       "**Do** honour `prefers-reduced-motion`; motion is 150–450ms on the house ease (`cubic-bezier(0.2, 0.7, 0.2, 1)`).",
@@ -208,7 +208,7 @@
     ],
     "donts": [
       "**Don't** add pill \"eyebrow\" badges above headings, emoji as icons, icon fonts, gradient or glow backgrounds, soft drop shadows on cards, pastel rainbow tags, or a second visitor-selectable theme (`docs/decisions.md` §5).",
-      "**Don't** use red for an action inside OKSAT; there red is a miss.",
+      "**Don't** use red for an action inside Quiz; there red is a miss.",
       "**Don't** put a thick (4px+) coloured stripe down one side of a card; use an even border or a full-width rule. Thin left rules on text blocks are fine.",
       "**Don't** load a font, script or style from a third-party origin.",
       "**Don't** frame progress as a score, streak or badge."

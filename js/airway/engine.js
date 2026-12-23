@@ -1,5 +1,5 @@
 /* =============================================================
-   js/airway/engine.js — pure game logic for "Airway Rounds", the
+   js/airway/engine.js — pure game logic for Airway, the
    Jeopardy-style board game, and Quick Quiz mode. UI-agnostic:
    no DOM access, no localStorage reads outside history.load/save,
    no globals besides window.AirwayEngine. Consumes plain data

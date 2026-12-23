@@ -1,11 +1,11 @@
 /* =============================================================
    palette.js — the Cmd/Ctrl-K command palette: one native
-   <dialog id="cmd-k-palette"> over the site's pages, OKSAT guides
-   and modules, the CPT table and the sk.oto wiki notes.
+   <dialog id="cmd-k-palette"> over the site's pages, Quiz guides
+   and modules, the CPT table and the Wiki's notes.
 
    Loaded by js/site.js on the first hotkey press, never before, and
    it fetches nothing until then: on the first open, a single
-   js/search-index.json fetch populates OKSAT, CPT and wiki notes.
+   js/search-index.json fetch populates Quiz, CPT and wiki notes.
    A failed load degrades silently.
 
    Every piece of data reaches the DOM through textContent. Each href
@@ -18,31 +18,31 @@
     var WIKI_BASE = 'https://skflx.github.io/ohns-wiki-skflx/';
     var INDEX_URL = 'js/search-index.json';
     var CAP = 8;                         /* rows per group */
-    var GROUP_ORDER = ['pages', 'oksat', 'cpt', 'wiki'];
+    var GROUP_ORDER = ['pages', 'quiz', 'cpt', 'wiki'];
     var GROUP_TITLE = {
         pages: 'Site pages',
-        oksat: 'OKSAT guides and modules',
-        cpt: 'CPT codes',
-        wiki: 'Wiki notes',
+        quiz: 'Quiz',
+        cpt: 'CPT',
+        wiki: 'Wiki',
     };
-    var PAGE_HREF = /^(index|oksat|search|cpt-search|hypocalcemia|pdf-chapter-splitter|airway-jeopardy)\.html(#cpt-\d+)?$/;
-    var OKSAT_HREF = /^oksat-(study|learn)\.html\?[gm]=[A-Za-z0-9._-]+$/;
+    var PAGE_HREF = /^(index|quiz|search|cpt-search|hypocalcemia|pdf-chapter-splitter|airway-jeopardy)\.html(#cpt-\d+)?$/;
+    var QUIZ_HREF = /^quiz-(study|learn)\.html\?[gm]=[A-Za-z0-9._-]+$/;
 
     var PAGES = [
         { title: 'skflx.MD', href: 'index.html', tags: 'home one-pager about research tools' },
-        { title: 'OKSAT study hub', href: 'oksat.html', tags: 'oksat ohns self assessment modules guides questions' },
+        { title: 'Quiz', href: 'quiz.html', tags: 'quiz ohns otolaryngology self assessment modules guides questions operate operative' },
         { title: 'Search', href: 'search.html', tags: 'search find modules cpt codes' },
-        { title: 'CPT code search', href: 'cpt-search.html', tags: 'cpt codes procedures coding' },
-        { title: 'Shindo Protocol (postop hypocalcemia)', href: 'hypocalcemia.html', tags: 'shindo hypocalcemia calcium pth thyroidectomy parathyroidectomy calcitriol tums ohsu protocol' },
-        { title: 'PDF chapter splitter', href: 'pdf-chapter-splitter.html', tags: 'pdf chapters split textbook zip' },
-        { title: 'Airway Rounds', href: 'airway-jeopardy.html', tags: 'airway quiz jeopardy game larynx rounds' },
+        { title: 'CPT', href: 'cpt-search.html', tags: 'cpt code search codes procedures coding' },
+        { title: 'Shindo', href: 'hypocalcemia.html', tags: 'shindo protocol postop postoperative hypocalcemia calcium pth thyroidectomy parathyroidectomy calcitriol tums ohsu protocol' },
+        { title: 'PDF', href: 'pdf-chapter-splitter.html', tags: 'pdf chapter splitter chapters split textbook zip' },
+        { title: 'Airway', href: 'airway-jeopardy.html', tags: 'airway quiz jeopardy game larynx rounds' },
     ];
 
     /* ---------- hrefs: only the known shapes pass ---------- */
     function safeHref(h) {
         if (typeof h !== 'string') return null;
         if (h.indexOf(WIKI_BASE) === 0) return /^[A-Za-z0-9._~%\/,'()-]*$/.test(h.slice(WIKI_BASE.length)) ? h : null;
-        if (PAGE_HREF.test(h) || OKSAT_HREF.test(h)) return h;
+        if (PAGE_HREF.test(h) || QUIZ_HREF.test(h)) return h;
         return null;
     }
 
@@ -84,7 +84,7 @@
         };
     }
 
-    var data = { pages: [], oksat: [], cpt: [], wiki: [] };
+    var data = { pages: [], quiz: [], cpt: [], wiki: [] };
     PAGES.forEach(function (p) {
         var it = makeItem('pages', p.title, 'Site page', p.href, p.tags);
         if (it) data.pages.push(it);
@@ -100,18 +100,18 @@
         return fetch(INDEX_URL, { cache: 'no-cache', credentials: 'omit' })
             .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
             .then(function (j) {
-                var oksatOut = [];
+                var quizOut = [];
                 if (Array.isArray(j.guides)) j.guides.forEach(function (g) {
                     if (!g || !g.slug) return;
-                    var it = makeItem('oksat', g.title, 'OKSAT guide', 'oksat-learn.html?g=' + encodeURIComponent(g.slug), (g.sub || '') + ' ' + (g.kicker || ''));
-                    if (it) oksatOut.push(it);
+                    var it = makeItem('quiz', g.title, 'Quiz guide', 'quiz-learn.html?g=' + encodeURIComponent(g.slug), (g.sub || '') + ' ' + (g.kicker || ''));
+                    if (it) quizOut.push(it);
                 });
                 if (Array.isArray(j.modules)) j.modules.forEach(function (m) {
                     if (!m || !m.slug) return;
-                    var it = makeItem('oksat', m.title, 'OKSAT module', 'oksat-study.html?m=' + encodeURIComponent(m.slug), (m.sub || '') + ' ' + (m.kicker || ''));
-                    if (it) oksatOut.push(it);
+                    var it = makeItem('quiz', m.title, 'Quiz module', 'quiz-study.html?m=' + encodeURIComponent(m.slug), (m.sub || '') + ' ' + (m.kicker || ''));
+                    if (it) quizOut.push(it);
                 });
-                data.oksat = oksatOut;
+                data.quiz = quizOut;
 
                 var cptOut = [];
                 if (Array.isArray(j.cpt)) j.cpt.forEach(function (r, i) {
@@ -137,7 +137,7 @@
                 refresh();
             })
             .catch(function () {
-                data.oksat = [];
+                data.quiz = [];
                 data.cpt = [];
                 data.wiki = [];
                 indexState = 'failed';

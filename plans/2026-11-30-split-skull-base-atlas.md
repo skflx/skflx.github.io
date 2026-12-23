@@ -17,17 +17,17 @@ pointer described in D2), and its CI passes; the six issues live in the atlas re
 
 ## 2. Decisions (defaults; owner may override before phase 1)
 
-- **D1. No live cross-links from the main site.** OKSAT guides drop the "Open in 3D model" link
-  (`js/oksat/learn.js`, `OLSB.html#m=3d&sel=`); `atlas.html` keeps the two regions drawn but they stop
+- **D1. No live cross-links from the main site.** Quiz guides drop the "Open in 3D model" link
+  (`js/quiz/learn.js`, `OLSB.html#m=3d&sel=`); `atlas.html` keeps the two regions drawn but they stop
   linking (`tools/atlas/anatomy.json` `lsb`/`asb` lose `href`, re-bake). Re-link when prime time.
-- **D2. The glossary forks.** OKSAT guides (hotspot, neighbors) read `js/olsb/glossary.js`. It is copied
-  verbatim to `js/oksat/glossary.js` in the main repo, global renamed `window.OLSB` → `window.OKSAT_ANATOMY`
-  (readers: `js/oksat/learn.js`, `tools/check-data.mjs` ×2, `tools/test-oksat-learn.mjs`). The atlas repo's
-  copy is the development copy; a line in `docs/authoring-oksat-guide.md` says the two are merged on
+- **D2. The glossary forks.** Quiz guides (hotspot, neighbors) read `js/olsb/glossary.js`. It is copied
+  verbatim to `js/quiz/glossary.js` in the main repo, global renamed `window.OLSB` → `window.QUIZ_ANATOMY`
+  (readers: `js/quiz/learn.js`, `tools/check-data.mjs` ×2, `tools/test-quiz-learn.mjs`). The atlas repo's
+  copy is the development copy; a line in `docs/authoring-quiz-guide.md` says the two are merged on
   reunification.
 - **D3. History:** one import commit in the atlas repo naming the source commit SHA; no `filter-repo`.
   The full history stays in this repo.
-- **D4. Generated OKSAT crops stay.** `images/oksat/ear-anatomy/` and `iac-anatomy/` are committed output of
+- **D4. Generated Quiz crops stay.** `images/quiz/ear-anatomy/` and `iac-anatomy/` are committed output of
   `tools/tbone-pipeline/slices.py`; they stay here, the generator moves. Their `ATTRIBUTION.md` names the
   generator as `skflx/skull-base-atlas:tools/tbone-pipeline/slices.py`.
 - **D5. Pages for the atlas repo stays off** until the owner enables it.
@@ -61,7 +61,7 @@ pointer described in D2), and its CI passes; the six issues live in the atlas re
 - [ ] `js/site.js`: drop the command palette (fetches `js/palette.js`, indexes the main site); keep theme toggle.
 - [ ] `tools/check-data.mjs`: keep only security (scoped to `ssb.html`, `OLSB.html`), stamps, SSB graph,
       lining meshes, OLSB dioramas/volume/truth, tbone header, openear, pipeline inputs, no-emails. Delete the rest
-      (OKSAT, guides, airway, CPT, figures, atlas, agents) and the `UNLISTED` link rule.
+      (Quiz, guides, airway, CPT, figures, atlas, agents) and the `UNLISTED` link rule.
 - [ ] `tools/stamp-assets.mjs`: keep as is (the SSB module graph is its main job here); root `*.html` = the two pages.
 - [ ] `tools/smoke-pages.mjs`: new, `PAGES` = the SSB and OLSB entries cut from the main one (with `tboneRoutes`).
 - [ ] `.github/workflows/ci.yml`: `check-data`, `smoke-pages`, `test-ssb` (unfrozen here; let it run).
@@ -76,7 +76,7 @@ pointer described in D2), and its CI passes; the six issues live in the atlas re
 Goal: keep the site zippy. Every test, check, smoke entry and CI step that exists for SSB/OLSB goes
 (`test-ssb` moves; nothing here launches WebGL or loads three.js afterwards).
 - [ ] Delete every Moves row.
-- [ ] D2 glossary fork; D1 link removal in `js/oksat/learn.js`, `tools/atlas/anatomy.json` (+ `node tools/atlas.mjs` bake), and the 10-T14e case in `tools/test-oksat-learn.mjs`.
+- [ ] D2 glossary fork; D1 link removal in `js/quiz/learn.js`, `tools/atlas/anatomy.json` (+ `node tools/atlas.mjs` bake), and the 10-T14e case in `tools/test-quiz-learn.mjs`.
 - [ ] `tools/check-data.mjs`: delete `checkOlsb`, `checkOlsbVolume`, `checkOlsbTruth`, `checkSsb`,
       `checkLiningMeshes`, `checkPipelineInputs`, `checkTboneHeader`, `checkOpenear`, the three.js hashes,
       `ssb.html`/`OLSB.html` in `SELF_CONTAINED`/`UNLISTED`, `OLSB_LINKERS` and the OLSB/ssb link rule
@@ -87,7 +87,7 @@ Goal: keep the site zippy. Every test, check, smoke entry and CI step that exist
 - [ ] Docs: `AGENTS.md` (Architecture: delete SSB, OLSB, tbone sections; the Atlas and Other-pages lines;
       one line under "sk.oto wiki"-style: "SSB and OLSB are developed in `skflx/skull-base-atlas`"),
       `README.md`, `docs/decisions.md` (ES-module page row, `ssb:prefs` key, frozen paragraph, OpenEar line),
-      `docs/security.md`, `docs/verification.md`, `docs/wip.md`, `docs/atlas.md`, `docs/authoring-oksat-guide.md`,
+      `docs/security.md`, `docs/verification.md`, `docs/wip.md`, `docs/atlas.md`, `docs/authoring-quiz-guide.md`,
       `js/vendor/README.md`, `plans/README.md`, `plans/2026-11-02-ear-anatomy-guide.md`,
       `plans/2026-11-23-iac-anatomy-guide.md`, `plans/iac-briefs/imaging.md`, `plans/iac-figures/README.md`,
       both `ATTRIBUTION.md` (D4). `ascii3d.js`'s "three.js renderer" comment: confirm it loads no three.js; leave code alone.
@@ -109,7 +109,7 @@ Goal: keep the site zippy. Every test, check, smoke entry and CI step that exist
 ## 5. Risks
 
 - `checkGuides` validates guide `g` ids against the glossary; D2 keeps that rule working on the fork.
-- OKSAT ear/IAC guide crops can no longer be regenerated here; acceptable (D4).
+- Quiz ear/IAC guide crops can no longer be regenerated here; acceptable (D4).
 - `localStorage` `ssb:prefs`: once the atlas repo is served at `skflx.github.io/skull-base-atlas/` it is the same
   origin, so existing prefs survive; nothing to migrate.
 - Main-repo history before the split is the only record of the pre-import SSB/OLSB history (D3).

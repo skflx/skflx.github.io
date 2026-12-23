@@ -1,5 +1,5 @@
 /* =============================================================
-   search.js — search.html: one box over the OKSAT question
+   search.js — search.html: one box over the Quiz question
    modules and the CPT table. The index is fetched from
    js/search-index.json on load (nothing persisted); hits are in
    match order, grouped by corpus. Every piece of data reaches the
@@ -23,15 +23,15 @@
 
     var RECENT_KEY = 'sk_search_recent';
     var RECENT_MAX = 6;
-    var scope = 'all';       /* all | oksat | cpt */
+    var scope = 'all';       /* all | quiz | cpt */
 
     var GROUPS = [
-        { id: 'oksat', title: 'OKSAT question modules' },
+        { id: 'quiz', title: 'Quiz question modules' },
         { id: 'cpt', title: 'CPT codes' },
     ];
 
     var index = [];          /* { group, label, href, fields: [{ name, text }] } */
-    var ready = false;       /* true once every OKSAT module has loaded or failed */
+    var ready = false;       /* true once every Quiz module has loaded or failed */
     var timer = null;
 
     /* ---------- errors (inline, one line each) ---------- */
@@ -65,39 +65,39 @@
         });
     }
 
-    /* ---------- OKSAT corpus: payload.modules from js/search-index.json ---------- */
+    /* ---------- Quiz corpus: payload.modules from js/search-index.json ---------- */
     function studyHref(slug, concept) {
-        return 'oksat-study.html?m=' + encodeURIComponent(slug) + (concept ? '&c=' + encodeURIComponent(concept) : '');
+        return 'quiz-study.html?m=' + encodeURIComponent(slug) + (concept ? '&c=' + encodeURIComponent(concept) : '');
     }
 
-    function oksatEntries(m) {
+    function quizEntries(m) {
         var out = [];
         var mfields = [{ name: 'module', text: String(m.title || '').replace(/\s+/g, ' ') }];
         if (m.kicker && String(m.kicker).length <= 60) mfields.push({ name: 'kicker', text: String(m.kicker) });
-        out.push({ group: 'oksat', label: String(m.title), href: studyHref(m.slug), fields: mfields });
+        out.push({ group: 'quiz', label: String(m.title), href: studyHref(m.slug), fields: mfields });
         (m.concepts || []).forEach(function (c) {
             if (!c || !c[1]) return;
             out.push({
-                group: 'oksat', label: String(m.title), href: studyHref(m.slug, c[0]),
+                group: 'quiz', label: String(m.title), href: studyHref(m.slug, c[0]),
                 fields: [{ name: 'concept', text: String(c[1]) }],
             });
         });
         (m.items || []).forEach(function (it) {
             if (!it || !it[2]) return;
             out.push({
-                group: 'oksat', label: String(m.title), href: studyHref(m.slug, it[1]),
+                group: 'quiz', label: String(m.title), href: studyHref(m.slug, it[1]),
                 fields: [{ name: 'question', text: String(it[2]) }],
             });
         });
         return out;
     }
 
-    function buildOksat(modules) {
+    function buildQuiz(modules) {
         if (!Array.isArray(modules)) {
-            notice('The OKSAT question modules did not load, so they are not searched.');
+            notice('The Quiz question modules did not load, so they are not searched.');
             return [];
         }
-        return [].concat.apply([], modules.map(oksatEntries));
+        return [].concat.apply([], modules.map(quizEntries));
     }
 
     /* ---------- matching: substring, case-insensitive, first matching field ---------- */
@@ -182,7 +182,7 @@
         if (tryList) return tryList;
         var seen = {};
         var all = index.filter(function (e) {
-            if (e.group !== 'oksat' || e.fields[0].name !== 'concept' || /^case\b/i.test(e.fields[0].text)) return false;
+            if (e.group !== 'quiz' || e.fields[0].name !== 'concept' || /^case\b/i.test(e.fields[0].text)) return false;
             var k = e.fields[0].text.toLowerCase();
             if (seen[k]) return false;
             seen[k] = true;
@@ -206,7 +206,7 @@
         if (rl && rs) {
             rl.replaceChildren();
             recent.forEach(function (r) {
-                var where = r.scope === 'cpt' ? 'CPT' : r.scope === 'oksat' ? 'Questions' : 'All';
+                var where = r.scope === 'cpt' ? 'CPT' : r.scope === 'quiz' ? 'Questions' : 'All';
                 rl.appendChild(suggRow(r.q, where + (typeof r.n === 'number' ? ' · ' + r.n : ''), function () { pick(r.q, r.scope); }));
             });
             rs.hidden = !recent.length;
@@ -217,7 +217,7 @@
             tl.replaceChildren();
             var list = ready ? concepts() : [];
             list.forEach(function (e) {
-                tl.appendChild(suggRow(e.fields[0].text, e.label, function () { pick(e.fields[0].text, 'oksat'); }));
+                tl.appendChild(suggRow(e.fields[0].text, e.label, function () { pick(e.fields[0].text, 'quiz'); }));
             });
             ts.hidden = !list.length;
         }
@@ -226,7 +226,7 @@
     /* ---------- scope: All, Questions or CPT ---------- */
     var scopeBtns = Array.prototype.slice.call(document.querySelectorAll('.srch-scope [data-scope]'));
     function setScope(sc) {
-        scope = sc === 'oksat' || sc === 'cpt' ? sc : 'all';
+        scope = sc === 'quiz' || sc === 'cpt' ? sc : 'all';
         scopeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-scope') === scope ? 'true' : 'false'); });
     }
     scopeBtns.forEach(function (b) {
@@ -319,9 +319,9 @@
     fetch(INDEX_URL, { cache: 'no-cache', credentials: 'omit' })
         .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
         .then(function (payload) {
-            var oksat = buildOksat(payload && payload.modules);
+            var quiz = buildQuiz(payload && payload.modules);
             var cptIndex = buildCpt(payload && payload.cpt);
-            index = oksat.concat(cptIndex);
+            index = quiz.concat(cptIndex);
             ready = true;
             document.documentElement.setAttribute('data-search', 'ready');
             run();

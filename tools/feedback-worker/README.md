@@ -2,7 +2,7 @@
 
 Zero-login Cloudflare Worker that receives feedback submissions from `skflx.github.io` and `ohns-wiki-skflx` and opens triaged GitHub issues via a fine-grained PAT.
 
-Routing: every wiki report, and any **Factual error** or **Outdated** report from an OKSAT page, opens in `skflx/ohns-wiki-skflx`; **Wording** and **Suggestion** from OKSAT pages open in `skflx/skflx.github.io`. An OKSAT report names its first linked sk.oto note under `### Note` (or gets `needs-note` when the item has none) and locates the item (id, section, concepts, stem excerpt, data file, deep link). Agent rule: `docs/delegation.md`.
+Routing: every wiki report, and any **Factual error** or **Outdated** report from a Quiz page, opens in `skflx/ohns-wiki-skflx`; **Wording** and **Suggestion** from Quiz pages open in `skflx/skflx.github.io`. A Quiz report names its first linked Wiki note under `### Note` (or gets `needs-note` when the item has none) and locates the item (id, section, concepts, stem excerpt, data file, deep link). Agent rule: `docs/delegation.md`.
 
 After changing `worker.js`, redeploy (`npx wrangler deploy`): the live site posts to the deployed copy.
 

@@ -24,7 +24,7 @@
 | `ECD` | Salzano G et al. Extracapsular dissection vs superficial parotidectomy for PA: meta-analysis. *Med Sci* 2025;13:104. doi:10.3390/medsci13030104 |
 | `SGN` | Owner vault note `Salivary gland neoplasms.md` (benign/malignant tables; unvetted) |
 | `CLAY` | Owner vault note `Parotid pathology prep for Clayburgh - QA.md` (unvetted) |
-| `RRP` | Phillips A. *Salivary glands*, OHSU resident review Jeopardy deck (December 2026; owner upload 2026-12-14). Cites Cummings, Spiro, a Cleveland Clinic series (n=256) and Ruohoalho et al. (n=132); figures reproduced with owner permission (`images/oksat/salivary-tumors/ATTRIBUTION.md`) |
+| `RRP` | Phillips A. *Salivary glands*, OHSU resident review Jeopardy deck (December 2026; owner upload 2026-12-14). Cites Cummings, Spiro, a Cleveland Clinic series (n=256) and Ruohoalho et al. (n=132); figures reproduced with owner permission (`images/quiz/salivary-tumors/ATTRIBUTION.md`) |
 
 ## 1 Approach to a salivary mass
 
@@ -200,8 +200,8 @@ Not used: the deck's starch-iodine clinical photograph (identifiable patient).
 
 ## Audit 2026-12-15: claims vs module, guide and linked sk.oto notes
 
-Tags: every `[TAG]` in `js/oksat/modules/salivary-tumors.js` and every `[[src|TAG]]` chip in
-`js/oksat/guides/salivary-tumors/` is declared above (`SGN` and `CLAY` were missing; added). Each item and
+Tags: every `[TAG]` in `js/quiz/modules/salivary-tumors.js` and every `[[src|TAG]]` chip in
+`js/quiz/guides/salivary-tumors/` is declared above (`SGN` and `CLAY` were missing; added). Each item and
 section `ref`/`skoto` path resolves in `tools/skoto-notes.json` (check-data). Notes were read from the
 published wiki (`ohns-wiki-skflx` `content/`, clone of 2026-12-15) and compared with the keyed rows.
 

@@ -2,7 +2,7 @@
    ascii3d.css — ASCII 3D figures (js/ascii3d.js, js/diagrams/*).
    Loaded by any page that shows one. Token-driven: each ink is a
    role mapped to the page's own tokens — css/site.css names first,
-   OKSAT's --ok-* as the fallback — so one stylesheet serves both
+   Quiz's --ok-* as the fallback — so one stylesheet serves both
    token sets. A dark stage (Airway) remaps --a3d-* in its scope.
 
    The grid scales to its column: font-size = container width over

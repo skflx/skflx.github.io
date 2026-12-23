@@ -20,8 +20,8 @@
           "airway-jeopardy.html",
           "cpt-search.html",
           "hypocalcemia.html",
-          "oksat-learn.html",
-          "oksat.html",
+          "quiz-learn.html",
+          "quiz.html",
           "pdf-chapter-splitter.html",
           "search.html"
         ],
@@ -36,8 +36,8 @@
           "airway-jeopardy.html",
           "cpt-search.html",
           "hypocalcemia.html",
-          "oksat-learn.html",
-          "oksat.html",
+          "quiz-learn.html",
+          "quiz.html",
           "pdf-chapter-splitter.html",
           "search.html"
         ],
@@ -48,7 +48,7 @@
         "rule": "design-system-font",
         "value": "atkinson hyperlegible",
         "createdAt": "2026-12-16T07:20:08.140Z",
-        "reason": "Agent: docs/design-principles.md §3 defines it as OKSAT's opt-in hyperlegible font theme; DESIGN.md Typography names it"
+        "reason": "Agent: docs/design-principles.md §3 defines it as Quiz's opt-in hyperlegible font theme; DESIGN.md Typography names it"
       }
     ]
   }

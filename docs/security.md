@@ -2,7 +2,7 @@
 
 A static personal site with no accounts, no server and no secrets. What there is
 to protect: visitors (script injection on this origin), the owner's reputation
-(defacement, a hijacked dependency), and the browser-local OKSAT progress.
+(defacement, a hijacked dependency), and the browser-local Quiz progress.
 `tools/check-data.mjs` enforces the page rules below in CI.
 
 ## Rules for every page
