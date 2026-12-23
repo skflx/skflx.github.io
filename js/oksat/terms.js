@@ -334,6 +334,8 @@
         'IP-II': 'incomplete partition type II; Mondini dysplasia',
         'AAV': 'adeno-associated virus (gene therapy vector)',
         'PCV13': '13-valent pneumococcal conjugate vaccine',
+        'PCV15': '15-valent pneumococcal conjugate vaccine',
+        'PCV20': '20-valent pneumococcal conjugate vaccine',
         'PPSV23': '23-valent pneumococcal polysaccharide vaccine',
         'SRT': 'speech reception threshold',
         'M0': 'no mutant SLC26A4 allele found (EVA genotype)',
@@ -355,7 +357,7 @@
     const PLAIN = new Set([
         'ACE', 'AIDS', 'ALP', 'ANCA', 'APC', 'BPH', 'c-ANCA', 'CD', 'CF', 'CFTR', 'cGMP', 'CGRP', 'CI', 'CNS',
         'COPD', 'COVID-19', 'COX-1', 'COX-2', 'CPK', 'CRP', 'CSF', 'CT', 'DAMP', 'DC', 'DNA', 'EGPA', 'EM',
-        'ENT', 'EoE', 'ESR', 'FDA', 'FEV1', 'FOXP3', 'GERD', 'GI', 'GM-CSF', 'GPA', 'GRADE', 'H1', 'H2',
+        'ENT', 'EoE', 'ESR', 'FDA', 'CDC', 'FEV1', 'FOXP3', 'GERD', 'GI', 'GM-CSF', 'GPA', 'GRADE', 'H1', 'H2',
         'HIV', 'HPA', 'hpf', 'HTN', 'ICS', 'ID', 'IFN-γ', 'IgA', 'IgE', 'IgG', 'IgG4', 'IgM', 'IV', 'LFT',
         'M2', 'MHC', 'MI', 'mL', 'MRI', 'NEJM', 'NF-κB', 'NGF', 'NK', 'nL', 'NO', 'NPV', 'NSAID', 'OCS', 'OH',
         'OSA', 'OTC', 'P450', 'PAF', 'PCR', 'PDE5', 'PEF', 'PFT', 'PKG', 'PM2', 'PND', 'PPI', 'PPV', 'PR3',

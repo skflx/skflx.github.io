@@ -13,7 +13,7 @@ window.__OKSAT_CHAPTER = {
     tldr: [
         'Screen by 1 month, diagnose by 3, intervene by 6; risk-factor screening alone finds at most half.',
         'OAE misses auditory neuropathy, so any NICU stay over 5 days gets AABR.',
-        'Up to 22–30% of children who pass are diagnosed later; high-risk children are retested at 24–30 months.',
+        'Up to 22–30% of children who pass are diagnosed later; a risk indicator means diagnostic audiology by 9 months, or by 3 months after CMV, ECMO or meningitis.',
         'Effusion after a failed screen does not explain it: 11% still have SNHL.',
         'Workup: CMV first, then bilateral to genetics and unilateral to MRI.',
     ],
@@ -57,7 +57,8 @@ window.__OKSAT_CHAPTER = {
             title: 'Passed, then lost',
             blocks: [
                 { t: 'p', x: 'Up to **22 to 30%** of children who passed the newborn screen are later diagnosed with hearing loss: equipment, technique, mild loss, and delayed onset. Even an infant who failed OAE and then passed AABR had hearing loss 24% of the time on later testing. [[src|CP12 p. 166]]' },
-                { t: 'p', x: 'Children with a risk indicator get diagnostic audiology at **24 to 30 months** whatever the screen showed. Risk indicators include caregiver concern, family history, NICU over 5 days, ECMO, ventilation, ototoxic drugs or loop diuretics, TORCH infections, craniofacial anomalies, syndromes, culture-positive postnatal infection, temporal bone fracture and chemotherapy. [[src|CP12 p. 166]] [[src|CR6 p. 115]]' },
+                { t: 'p', x: 'Children with a risk indicator get diagnostic audiology whatever the screen showed, timed by the risk: **by 9 months** for family history, NICU over 5 days, craniofacial anomalies and syndromes; **no later than 3 months** after in utero CMV, ECMO or meningitis. Older sources, Cummings included, give one check at 24 to 30 months (the 2007 rule). [[src|JCIH19]] [[src|CP12 p. 166]]' },
+                { t: 'p', x: 'Risk indicators include caregiver concern, family history, NICU over 5 days, ECMO, ventilation, ototoxic drugs or loop diuretics, TORCH infections, craniofacial anomalies, syndromes, culture-positive postnatal infection, temporal bone fracture and chemotherapy. [[src|CP12 p. 166]] [[src|CR6 p. 115]]' },
                 {
                     t: 'call',
                     k: 'trap',
@@ -66,7 +67,7 @@ window.__OKSAT_CHAPTER = {
                         { t: 'p', x: 'Middle ear effusion is present in **55 to 65%** of infants who fail the screen, but **11%** of them still have SNHL underneath. Do the diagnostic ABR with bone conduction; do not blame the fluid. The Cummings authors allow about 3 months for the fluid to clear, then place tubes, earlier in high-risk infants. [[src|CP12 p. 169]]' },
                     ],
                 },
-                { t: 'check', id: 'c1', q: 'A baby with a family history of childhood deafness passed the screen. What follow-up?', a: 'Diagnostic audiology by 24–30 months regardless of the pass.' },
+                { t: 'check', id: 'c1', q: 'A baby with a family history of childhood deafness passed the screen. What follow-up?', a: 'Diagnostic audiology by 9 months regardless of the pass (JCIH 2019); older sources say 24–30 months.' },
                 { t: 'check', id: 'c2', q: 'A referred infant has bilateral effusion. Does that explain the referral?', a: 'No: about 11% of such infants still have SNHL; test with bone conduction.' },
                 { t: 'practice', title: 'Apply it', refs: ['pediatrics:q42', 'pediatrics:q10'] },
             ],
