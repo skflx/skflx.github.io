@@ -76,6 +76,12 @@ window.__OKSAT_CHAPTER = {
                         { t: 'p', x: 'In JLN the same potassium channel serves cardiac repolarization and strial potassium secretion. Beta-blockers lower the risk of sudden death but do not remove it. [[src|K10]]' },
                     ],
                 },
+                {
+                    t: 'figure',
+                    src: 'images/oksat/congenital-hearing-loss/syndrome-tests.svg',
+                    alt: 'Table of nine hearing loss syndromes, each with its clinical clue, gene and the test that finds the other organ involved.',
+                    cap: 'Syndrome, clue, gene, test. Original schematic summary for this guide. [[src|CR6]] [[src|K10]]',
+                },
                 { t: 'check', id: 'c1', q: 'Which test do you order in every infant with severe-to-profound congenital SNHL, and for what?', a: 'ECG, for Jervell and Lange-Nielsen (long QT).' },
                 { t: 'check', id: 'c2', q: 'Preauricular pits and a lateral neck sinus in a child with mixed loss: what imaging outside the head?', a: 'Renal ultrasound (BOR).' },
                 { t: 'practice', title: 'Apply it', refs: ['pediatrics:q25', 'pediatrics:q26', 'pediatrics:q33'] },

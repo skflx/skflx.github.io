@@ -91,6 +91,12 @@ window.__OKSAT_CHAPTER = {
                     ],
                 },
                 { t: 'p', x: '**ANSD**: OAEs present, ABR absent or abnormal. Causes include OTOF, ototoxic drugs and cochlear nerve hypoplasia. Hearing aids only if behavioral responses are poor, at conservative gain; some children move to CI, and about 1 in 5 recover thresholds in one series. [[src|CP12 p. 173]] [[src|CR6 p. 117]]' },
+                {
+                    t: 'figure',
+                    src: 'images/oksat/congenital-hearing-loss/test-sites.svg',
+                    alt: 'Pathway from middle ear to outer hair cells, inner hair cells, synapse, cochlear nerve and brainstem, with OAE covering only the first two and ABR the whole path; auditory neuropathy, OTOF, GJB2 and cochlear nerve deficiency are placed on it.',
+                    cap: 'Where each test listens. Original schematic for this guide. [[src|CP12]] [[src|CP17]] [[src|K10]]',
+                },
                 { t: 'check', id: 'c1', q: 'Which behavioral test fits a 9-month-old, and which a 3-year-old?', a: 'VRA at 9 months; conditioned play audiometry at 3 years.' },
                 { t: 'check', id: 'c2', q: 'Present OAEs, absent ABR. Why not fit hearing aids to the ABR?', a: 'In ANSD the ABR does not estimate thresholds; aid conservatively by behavioral response, and consider CI if no progress.' },
                 { t: 'practice', title: 'Apply it', refs: ['pediatrics:q24', 'pediatrics:q8', 'pediatrics:q45'] },

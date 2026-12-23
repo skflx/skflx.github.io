@@ -502,11 +502,11 @@ window.OKSAT_GUIDES = [
     desc: 'What the newborn screen catches and misses: 1-3-6 and the workup, congenital CMV, genetic and syndromic loss, inner ear malformations and EVA, microtia and aural atresia, and implants.',
     chapters: [
       { id: 'start', short: 'Start here', data: 'js/oksat/guides/congenital-hearing-loss/start.js', v: '198de659' },
-      { id: 'detect', k: 1, short: 'Detect', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/detect.js', v: 'e6a5a76c' },
+      { id: 'detect', k: 1, short: 'Detect', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/detect.js', v: '0db2fe58' },
       { id: 'cmv', k: 2, short: 'Congenital CMV', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/cmv.js', v: 'f8f9d10e' },
-      { id: 'genetic', k: 3, short: 'Genetic & syndromic', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/genetic.js', v: '0d1e52a4' },
-      { id: 'malformations', k: 4, short: 'Malformations & EVA', min: 18, sections: 5, data: 'js/oksat/guides/congenital-hearing-loss/malformations.js', v: '6ece050c' },
-      { id: 'outer-ear-implants', k: 5, short: 'Atresia & implants', min: 20, sections: 6, data: 'js/oksat/guides/congenital-hearing-loss/outer-ear-implants.js', v: 'dd1ec28d' },
+      { id: 'genetic', k: 3, short: 'Genetic & syndromic', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/genetic.js', v: '50c53d6f' },
+      { id: 'malformations', k: 4, short: 'Malformations & EVA', min: 18, sections: 5, data: 'js/oksat/guides/congenital-hearing-loss/malformations.js', v: 'fdf1afe5' },
+      { id: 'outer-ear-implants', k: 5, short: 'Atresia & implants', min: 20, sections: 6, data: 'js/oksat/guides/congenital-hearing-loss/outer-ear-implants.js', v: '406abd54' },
     ],
   },
   {

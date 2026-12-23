@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>Two arches build the ear (schematic)</title>
+<desc>Schematic in two panels. Left, a right auricle with the six hillocks of His in board numbering: first arch (red) 1 tragus, 2 helical crus, 3 helix; second arch (blue) 4 antihelix, 5 antitragus, 6 lobule. The auricle starts in week 5 and rises from the neck with the mandible in weeks 8 to 12. Right, the ossicles coloured by origin: Meckel (first arch) cartilage forms the malleus head and neck and the incus body and short process; Reichert (second arch) cartilage forms the manubrium, the long process of the incus and the stapes superstructure; the footplate is not from Reichert cartilage. A note says the hillock map is contested and newer work credits a free ear fold with the helix.</desc>
+<rect width="1000" height="520" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" font-weight="bold">Two arches build the ear</text>
+<text x="28" y="60" font-size="13.5" fill="#5f5a52">Schematic. Board numbering; Cummings Pediatric Otolaryngology 2021 Ch 18; Cummings Review Ch 6.</text>
+<path d="M228,236 C205,150 255,96 318,104 C392,114 412,214 382,292 C362,346 336,374 326,410 C318,446 296,474 266,470 C238,466 230,438 236,414 C240,398 230,384 214,374 C196,362 190,340 196,322 C202,304 214,290 220,276 Z" fill="#F7F5F0" stroke="#1d1d1b" stroke-width="2.2" />
+<path d="M246,240 C246,180 280,150 316,156 C352,162 364,214 350,262 C340,298 318,330 296,356" fill="none" stroke="#1d1d1b" stroke-width="1.8" />
+<path d="M244,250 C262,232 294,226 308,250 C318,272 302,312 280,334 C262,350 240,346 232,326" fill="none" stroke="#5f5a52" stroke-width="1.4" />
+<path d="M200,318 C214,312 224,320 222,336 C220,348 208,352 200,346" fill="#F7F5F0" stroke="#1d1d1b" stroke-width="2" />
+<circle cx="198" cy="334" r="12" fill="#B03A2E" stroke="none"/>
+<text x="198" y="339" font-size="13" text-anchor="middle" font-weight="bold" fill="#ffffff">1</text>
+<circle cx="236" cy="250" r="12" fill="#B03A2E" stroke="none"/>
+<text x="236" y="255" font-size="13" text-anchor="middle" font-weight="bold" fill="#ffffff">2</text>
+<circle cx="336" cy="112" r="12" fill="#B03A2E" stroke="none"/>
+<text x="336" y="117" font-size="13" text-anchor="middle" font-weight="bold" fill="#ffffff">3</text>
+<circle cx="330" cy="238" r="12" fill="#2F5D8A" stroke="none"/>
+<text x="330" y="243" font-size="13" text-anchor="middle" font-weight="bold" fill="#ffffff">4</text>
+<circle cx="282" cy="372" r="12" fill="#2F5D8A" stroke="none"/>
+<text x="282" y="377" font-size="13" text-anchor="middle" font-weight="bold" fill="#ffffff">5</text>
+<circle cx="276" cy="446" r="12" fill="#2F5D8A" stroke="none"/>
+<text x="276" y="451" font-size="13" text-anchor="middle" font-weight="bold" fill="#ffffff">6</text>
+<line x1="184" y1="334" x2="176" y2="334" stroke="#B03A2E" stroke-width="1.2"/>
+<text x="170" y="338" font-size="13.5" text-anchor="end" font-weight="normal" fill="#B03A2E">1 tragus</text>
+<line x1="222" y1="250" x2="176" y2="250" stroke="#B03A2E" stroke-width="1.2"/>
+<text x="170" y="254" font-size="13.5" text-anchor="end" font-weight="normal" fill="#B03A2E">2 helical crus</text>
+<line x1="350" y1="112" x2="424" y2="110" stroke="#B03A2E" stroke-width="1.2"/>
+<text x="430" y="114" font-size="13.5" text-anchor="start" font-weight="normal" fill="#B03A2E">3 helix</text>
+<line x1="344" y1="238" x2="424" y2="238" stroke="#2F5D8A" stroke-width="1.2"/>
+<text x="430" y="242" font-size="13.5" text-anchor="start" font-weight="normal" fill="#2F5D8A">4 antihelix</text>
+<line x1="296" y1="372" x2="424" y2="372" stroke="#2F5D8A" stroke-width="1.2"/>
+<text x="430" y="376" font-size="13.5" text-anchor="start" font-weight="normal" fill="#2F5D8A">5 antitragus</text>
+<line x1="290" y1="446" x2="424" y2="446" stroke="#2F5D8A" stroke-width="1.2"/>
+<text x="430" y="450" font-size="13.5" text-anchor="start" font-weight="normal" fill="#2F5D8A">6 lobule</text>
+<text x="60" y="140" font-size="14" text-anchor="start" font-weight="bold" fill="#B03A2E">First arch (red): 1–3</text>
+<text x="60" y="160" font-size="14" text-anchor="start" font-weight="bold" fill="#2F5D8A">Second arch (blue): 4–6</text>
+<text x="60" y="496" font-size="12.5" text-anchor="start" font-weight="normal" fill="#5f5a52">Starts week 5; rises from the neck as the mandible grows (weeks 8–12).</text>
+<line x1="560" y1="90" x2="560" y2="480" stroke="#CFC6B5" stroke-width="1.2"/>
+<text x="600" y="104" font-size="15" text-anchor="start" font-weight="bold" fill="#1d1d1b">Ossicles by origin</text>
+<ellipse cx="640" cy="170" rx="26" ry="30" fill="#B03A2E33" stroke="#B03A2E" stroke-width="2"/>
+<rect x="632" y="196" width="16" height="26" rx="4" fill="#B03A2E33" stroke="#B03A2E" stroke-width="2" />
+<path d="M640,222 L632,330 L646,330 Z" fill="#2F5D8A33" stroke="#2F5D8A" stroke-width="2" />
+<text x="640" y="350" font-size="13" text-anchor="middle" font-weight="bold" fill="#1d1d1b">malleus</text>
+<text x="600" y="160" font-size="12" text-anchor="end" font-weight="normal" fill="#B03A2E">head,</text>
+<text x="600" y="176" font-size="12" text-anchor="end" font-weight="normal" fill="#B03A2E">neck</text>
+<text x="620" y="300" font-size="12" text-anchor="end" font-weight="normal" fill="#2F5D8A">manubrium</text>
+<path d="M690,150 C716,140 742,152 744,178 C746,200 728,212 706,210 C690,208 680,190 682,172 Z" fill="#B03A2E33" stroke="#B03A2E" stroke-width="2" />
+<path d="M742,170 L786,176 L784,188 L740,186 Z" fill="#B03A2E33" stroke="#B03A2E" stroke-width="2" />
+<path d="M704,208 L716,208 L722,300 L708,300 Z" fill="#2F5D8A33" stroke="#2F5D8A" stroke-width="2" />
+<circle cx="718" cy="306" r="7" fill="#2F5D8A55" stroke="#2F5D8A"/>
+<text x="732" y="232" font-size="12" text-anchor="start" font-weight="normal" fill="#B03A2E">body + short</text>
+<text x="732" y="248" font-size="12" text-anchor="start" font-weight="normal" fill="#B03A2E">process</text>
+<text x="732" y="290" font-size="12" text-anchor="start" font-weight="normal" fill="#2F5D8A">long process</text>
+<text x="712" y="350" font-size="13" text-anchor="middle" font-weight="bold" fill="#1d1d1b">incus</text>
+<rect x="812" y="250" width="16" height="14" rx="3" fill="#2F5D8A33" stroke="#2F5D8A" stroke-width="2" />
+<path d="M812,264 L790,320 M828,264 L852,320" fill="none" stroke="#2F5D8A" stroke-width="3" />
+<rect x="780" y="320" width="82" height="12" rx="3" fill="#e9e4da" stroke="#5f5a52" stroke-width="2" />
+<text x="821" y="350" font-size="13" text-anchor="middle" font-weight="bold" fill="#1d1d1b">stapes</text>
+<text x="842" y="286" font-size="12" text-anchor="start" font-weight="normal" fill="#2F5D8A">superstructure</text>
+<text x="870" y="338" font-size="12" text-anchor="start" font-weight="normal" fill="#5f5a52">footplate:</text>
+<text x="870" y="354" font-size="12" text-anchor="start" font-weight="normal" fill="#5f5a52">not Reichert</text>
+<rect x="600" y="392" width="370" height="88" rx="8" fill="#F7F5F0" stroke="#CFC6B5" stroke-width="1.4" />
+<text x="616" y="414" font-size="13" text-anchor="start" font-weight="normal" fill="#B03A2E">Meckel (first arch): malleus head and neck,</text>
+<text x="616" y="432" font-size="13" text-anchor="start" font-weight="normal" fill="#B03A2E">incus body and short process</text>
+<text x="616" y="454" font-size="13" text-anchor="start" font-weight="normal" fill="#2F5D8A">Reichert (second arch): manubrium, long process,</text>
+<text x="616" y="472" font-size="13" text-anchor="start" font-weight="normal" fill="#2F5D8A">stapes except the footplate</text>
+<text x="600" y="505" font-size="12" text-anchor="start" font-weight="normal" fill="#5f5a52">Hillock map contested; newer work: helix from a free ear fold.</text>
+</svg>
