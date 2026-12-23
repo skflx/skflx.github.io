@@ -126,8 +126,8 @@ is piloted on Hargunani now, timing each step.
 1. Unit: guide + one companion module per quiz.
 2. Size: 3 to 5 chapters, module 40 to 70 items.
 3. Process: §4 drops apply to quiz topics.
-4. Where to codify: one short `quiz-prep` skill as the entry point, calling `/oksat-guide` and
-   `/oksat-module`; adopted standards edited into those two skills, not duplicated.
+4. Where to codify: one short `quiz-prep` skill as the entry point, calling `/quiz-guide` and
+   `/quiz-module`; adopted standards edited into those two skills, not duplicated.
 5. Source ranking: faculty material first (§5).
 6. Gen 1 modules stay module-only unless the owner asks for a guide.
 7. Ship with `draft: true` on Day 3; vetting continues live.
@@ -138,7 +138,7 @@ is piloted on Hargunani now, timing each step.
 
 - `.claude/skills/quiz-prep/SKILL.md` (order of work, roles, executor prompt and protocol);
   `plans/quiz/TEMPLATE.md` (the brief).
-- `/oksat-guide` and `/oksat-module` carry the general rules (one companion module per guide, a concept
+- `/quiz-guide` and `/quiz-module` carry the general rules (one companion module per guide, a concept
   per section, the section ending, required cases, the content review pass).
 
 ## 9. Hargunani draft outline (pending sources)

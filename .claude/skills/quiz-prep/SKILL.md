@@ -1,18 +1,18 @@
 ---
 name: quiz-prep
-description: Build the study unit for one RR quiz session on skflx.github.io (one OKSAT guide + one companion module, linked to sk.oto), from the owner's sources, with Opus orchestrating and Gemini Hydrogen executing. Use when the owner starts a quiz topic, drops sources for a quiz, or says "quiz prep", "next quiz", or names a quiz faculty and topic.
+description: Build the study unit for one RR quiz session on skflx.github.io (one Quiz guide + one companion module, linked to the Wiki), from the owner's sources, with Opus orchestrating and Gemini Hydrogen executing. Use when the owner starts a quiz topic, drops sources for a quiz, or says "quiz prep", "next quiz", or names a quiz faculty and topic.
 ---
 
 # Quiz prep
 
 Spec and decisions: `plans/2026-11-25-quiz-prep-pipeline.md`. Schema and verification come from the two
-OKSAT skills; this file is only the order of work and the split between models.
+authoring skills, `/quiz-guide` and `/quiz-module`; this file is only the order of work and the split between models.
 
-**The unit:** one guide (`/oksat-guide`) and one companion module (`/oksat-module`), one module concept per
+**The unit:** one guide (`/quiz-guide`) and one companion module (`/quiz-module`), one module concept per
 guide section (or `mode: guide-for-existing-module` when a companion module already exists: reuse its items
 via `practice` refs and `drill` links without duplicating questions). Every section ends with 2 to 3 `check`
 prompts, a `practice` block of 1 to 3 module items (never repeating the same `module:item` ref across
-sections in one guide), and its `drill` row. Section `ref` rows name sk.oto notes from
+sections in one guide), and its `drill` row. Section `ref` rows name Wiki notes from
 `tools/skoto-notes.json`. Size: 3 to 5 content chapters, 15 to 25 sections, 40 to 70 items; a bigger topic
 expands only after the owner says so.
 
@@ -49,10 +49,10 @@ Record the wall-clock time of steps 2, 4, 5 and 6 in the issue; the owner uses i
   keyed answer + `[Tag]`, and `distractor_pool` in the brief, and let Hydrogen write the full lesson prose
   and 4 option strings. A fact missing from the brief is a `BLOCKED:` from Hydrogen, not a guess.
 - **Reuse before writing (`guide-for-existing-module` fast path).** Read the modules that already cover the
-  topic (`grep` concepts in `js/oksat/modules/`); an existing item goes in a `practice` ref, not a duplicate.
+  topic (`grep` concepts in `js/quiz/modules/`); an existing item goes in a `practice` ref, not a duplicate.
   When the topic already has a full module, use `mode: guide-for-existing-module` to author only the guide
   (plus synthesis cases or bridge items if requested).
-- **Figures:** textbook figures first, credited and unmodified (`/oksat-module` §2). A bespoke SVG only when
+- **Figures:** textbook figures first, credited and unmodified (`/quiz-module` §2). A bespoke SVG only when
   the owner OKs it in the grill, and only from a geometry spec in the brief.
 - **Synthesis cases are required:** 3 to 4 `case-*` sequences, one whose naive answer is wrong.
 - **Skip what the pipeline drops:** no separate ledger, handoff or chapter briefs, no sub-issues, no
@@ -89,8 +89,8 @@ pause. Warn the owner as soon as either side passes about 70% of a window, befor
 ## Executor protocol
 
 1. `git fetch origin && git checkout master && git pull`. Read `AGENTS.md`, `docs/delegation.md` §3, the
-   brief, and only the spec sections the brief names (`docs/authoring-oksat-guide.md`,
-   `docs/authoring-oksat.md`).
+   brief, and only the spec sections the brief names (`docs/authoring-quiz-guide.md`,
+   `docs/authoring-quiz.md`).
 2. If an earlier split PR (step A) is open and unmerged when running step B, stop and report "Waiting on merge of #<n>".
 3. Branch `gemini/<slug>` (or `gemini/<slug>-<a|b>` when split). Touch only the brief's Touch list.
 4. Write from the brief's blueprints: no ungrounded claim, number, eponym, direction or answer key.

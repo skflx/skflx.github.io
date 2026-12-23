@@ -10,7 +10,7 @@ says **ASK THE OWNER** (§7). Companion docs: `docs/verification.md` (how to pro
 |---|---|---|---|
 | A new tool or utility page | `css/site.css` + a page `<style>` on its tokens | `js/theme-boot.js` in `<head>`, `js/site.js` at the end, logic in `js/<page>.js` | `cpt-search.html` |
 | A page that must work fully offline | as above; **zero remote requests** but the GoatCounter count, CSP with no other remote origin | as above | `airway-jeopardy.html` |
-| An OKSAT page | `css/oksat.css` (+ `css/oksat-learn.css` for the learning viewer) | `js/theme-boot.js` + the `js/oksat/*.js` stack (vanilla JS, zero framework) | `oksat.html`, `oksat-study.html`, `oksat-learn.html` |
+| A Quiz page | `css/quiz.css` (+ `css/quiz-learn.css` for the learning viewer) | `js/theme-boot.js` + the `js/quiz/*.js` stack (vanilla JS, zero framework) | `quiz.html`, `quiz-study.html`, `quiz-learn.html` |
 
 Every new page also gets: the CSP `<meta>` from its closest precedent,
 `<link rel="icon" href="images/favicon.svg">`, stamped asset references
@@ -20,13 +20,13 @@ Every new page also gets: the CSP `<meta>` from its closest precedent,
 Files: the page at the root (URLs do not move); one script as `js/<page>.js`; several as
 `js/<page>/` with unprefixed names; images in `images/<page>/`.
 
-There is one palette, in `css/site.css`, mirrored as `--ok-*` in `css/oksat.css`. Do not create a
+There is one palette, in `css/site.css`, mirrored as `--ok-*` in `css/quiz.css`. Do not create a
 second token set.
 
 There is one top bar: the wordmark, then where you are (`.site-topbar-title` on tool pages; a
-breadcrumb, `.ok-crumbs`, on OKSAT pages, whose last crumb is set by `OKSATPrefs.setCrumb`), then
-links, type and theme on the right. OKSAT keeps display and data settings in one "Aa" menu
-(`OKSATPrefs.mountFontPicker(host, extra)`); do not add a second settings button.
+breadcrumb, `.ok-crumbs`, on Quiz pages, whose last crumb is set by `QuizPrefs.setCrumb`), then
+links, type and theme on the right. Quiz keeps display and data settings in one "Aa" menu
+(`QuizPrefs.mountFontPicker(host, extra)`); do not add a second settings button.
 
 ## 2. Renaming or retiring a shipped page
 
@@ -38,73 +38,77 @@ grep -rn "<retired-page>" --include=*.html --include=*.js --include=*.md .
 ```
 
 A stub is allowed only if the owner says a URL was shared somewhere it cannot be corrected.
+One exists: `oksat.html`, `oksat-study.html` and `oksat-learn.html` forward to the Quiz pages through
+`js/forward.js`, query and hash kept, because the old links are in published Wiki notes and in people's
+bookmarks (owner, 2026-12-23).
 
 ## 3. localStorage keys
 
-Namespaces: `sk_*` (site chrome), `oksat:*` (OKSAT). OKSAT persistence goes through
-`window.OKSATStore` (`js/oksat/store.js`).
+Namespaces: `sk_*` (site chrome), `quiz:*` (Quiz). Quiz persistence goes through
+`window.QuizStore` (`js/quiz/store.js`).
 Every read and write is guarded; a storage failure is a no-op, never an exception. The hub offers
-Export and Import of every `oksat:*` key as one JSON file, validated before anything is written.
+Export and Import of every `quiz:*` key as one JSON file, validated before anything is written; a backup
+from before the rename (`oksat:*` keys) still imports.
 
-OKSAT keys carry a trailing `:<code>` namespace. `OKSATStore.reviewer()` resolves the code from
-`oksat:reviewer` and otherwise returns `guest`. **Existing progress is stored under that namespace;
+Quiz keys carry a trailing `:<code>` namespace. `QuizStore.reviewer()` resolves the code from
+`quiz:reviewer` and otherwise returns `guest`. **Existing progress is stored under that namespace;
 do not flatten it without migrating the data.**
 
 Key registry (`<rev>` = namespace code, `<slug>` = module, `<guide>` = guide slug):
 
 | Key / prefix | Owner file | Notes |
 |---|---|---|
-| `sk_theme` | `js/theme-boot.js` (read), `js/site.js`, `js/oksat/prefs.js` | day/night; `html[data-theme]` |
+| `sk_theme` | `js/theme-boot.js` (read), `js/site.js`, `js/quiz/prefs.js` | day/night; `html[data-theme]` |
 | `sk_airway_games` | `js/airway/app.js` | unfinished games, one entry per tab keyed by `sk_airway_tab`; at most 5, kept 24 h; listed, never auto-resumed |
 | `sk_airway_tab` | `js/airway/app.js` | sessionStorage: this tab's 6-char id |
-| `oksat:reviewer` | `js/oksat/store.js` | storage namespace; read-only |
-| `oksat:migrated` | `js/oksat/store.js` | one-time `mcq:*`→`oksat:*` marker |
-| `oksat:typeface` | `js/oksat/prefs.js`, `js/theme-boot.js` | `html[data-font]`; written only on an explicit pick |
-| `oksat:progress:<slug>:<rev>` | `js/oksat/engine.js` | answers and firstCorrect |
-| `oksat:cmastery:<slug>:<rev>` | `js/oksat/store.js` (written by the engine) | concept mastery; the hub's Weak concepts list |
-| `oksat:learn:<guide>:<rev>` | `js/oksat/store.js` (`getLearn`/`saveLearn`), written by `js/oksat/learn.js` | guide record: sections done, grades, inline module answers, reading mode. Never a module's own progress |
-| `oksat:fb_who` | `js/oksat/feedback.js` | optional remembered name / PGY label for the in-page feedback bar |
+| `quiz:reviewer` | `js/quiz/store.js` | storage namespace; read-only |
+| `quiz:migrated` | `js/quiz/store.js` | marker: progress from `oksat:*` / `mcq:*` was copied here. The old keys stay until a reset; never write them |
+| `quiz:typeface` | `js/quiz/prefs.js`, `js/theme-boot.js` | `html[data-font]`; written only on an explicit pick |
+| `quiz:progress:<slug>:<rev>` | `js/quiz/engine.js` | answers and firstCorrect |
+| `quiz:cmastery:<slug>:<rev>` | `js/quiz/store.js` (written by the engine) | concept mastery; the hub's Weak concepts list |
+| `quiz:learn:<guide>:<rev>` | `js/quiz/store.js` (`getLearn`/`saveLearn`), written by `js/quiz/learn.js` | guide record: sections done, grades, inline module answers, reading mode. Never a module's own progress |
+| `quiz:fb_who` | `js/quiz/feedback.js` | optional remembered name / PGY label for the in-page feedback bar |
 | `cpt-history`, `cpt-analytics` | `js/cpt-search.js` | recent searches and counts; predate the namespaces |
 | `sk_search_recent` | `js/search.js` | the last few queries opened from `search.html`, with scope and hit count; this browser only |
 
-Legacy keys no longer read are cleared by `OKSATStore.resetLocal`; do not write them.
+Legacy keys no longer read are cleared by `QuizStore.resetLocal`; do not write them.
 
 No credential keys remain. **Do not reintroduce a key field** without the owner (§7).
 
-## 4. Adding an OKSAT module
+## 4. Adding a Quiz module
 
-Schema and quality spec: `docs/authoring-oksat.md`. The rules that matter most:
+Schema and quality spec: `docs/authoring-quiz.md`. The rules that matter most:
 
-1. File `js/oksat/modules/<slug>.js`, kebab-case; **`slug` equals the filename** (checked).
-2. Wrap the file in an IIFE setting `window.__MCQ_MODULE = mod` and `window.OKSAT_MODULES['<slug>'] = mod` (where `mod = { meta, DOMAINS, CONCEPTS, ITEMS }`).
-3. One manifest entry in `js/oksat/manifest.js`, with **`count` === `ITEMS.length`** and **`v` === 8-char SHA-256** (populated by `node tools/prep.mjs`, checked)
-   and `subspecialty` a key of `OKSAT_SUBSPECIALTIES`.
-4. Accent hue comes **only** from that subspecialty's entry in `OKSAT_SUBSPECIALTIES`; never invent
+1. File `js/quiz/modules/<slug>.js`, kebab-case; **`slug` equals the filename** (checked).
+2. Wrap the file in an IIFE setting `window.__MCQ_MODULE = mod` and `window.QUIZ_MODULES['<slug>'] = mod` (where `mod = { meta, DOMAINS, CONCEPTS, ITEMS }`).
+3. One manifest entry in `js/quiz/manifest.js`, with **`count` === `ITEMS.length`** and **`v` === 8-char SHA-256** (populated by `node tools/prep.mjs`, checked)
+   and `subspecialty` a key of `QUIZ_SUBSPECIALTIES`.
+4. Accent hue comes **only** from that subspecialty's entry in `QUIZ_SUBSPECIALTIES`; never invent
    a hex. A new subspecialty is an owner decision (§7).
 5. MCQ items need `correct` matching an option id; recall items need `answer` (both checked).
    The engine tolerates missing `DOMAINS` or `CONCEPTS`; the quality spec requires both.
-6. Run `node tools/prep.mjs` and `node tools/verify.mjs --slug <slug>` (plus `node tools/lint-oksat.mjs <slug>`). Recipe:
-   `.claude/skills/oksat-module/SKILL.md`.
+6. Run `node tools/prep.mjs` and `node tools/verify.mjs --slug <slug>` (plus `node tools/lint-quiz.mjs <slug>`). Recipe:
+   `.claude/skills/quiz-module/SKILL.md`.
 
 Modules are authored by hand; there is no generator.
 
-**Interactive learning guides** (`docs/authoring-oksat-guide.md`, `.claude/skills/oksat-guide/SKILL.md`)
+**Interactive learning guides** (`docs/authoring-quiz-guide.md`, `.claude/skills/quiz-guide/SKILL.md`)
 use the same subspecialty hues and the same rule that `accent` is never invented, with one entry in
-`OKSAT_GUIDES`. The question modules a guide drills into are the source of truth for its questions:
+`QUIZ_GUIDES`. The question modules a guide drills into are the source of truth for its questions:
 add questions to a module (new ids, appended, never renumbered), never copy them into a guide.
 
 ## 5. Styling and theming
 
 Components consume CSS custom properties only: **no raw colour values**. A new colour is a token in
-the owning block (`css/site.css`, `css/oksat.css`, or Airway's `--aw-*` stage block). Theme and font
+the owning block (`css/site.css`, `css/quiz.css`, or Airway's `--aw-*` stage block). Theme and font
 switching is only an attribute flip on `<html>` (`data-theme`, `data-font`), never a class swap on
 components.
 
 Colour always means something. Site-wide there are exactly two signals, from the audiogram:
 `--signal` (right-ear red) = act and emphasis; `--signal-2` (left-ear blue) = science and research.
-In OKSAT, one hue per subspecialty. OKSAT's one exception: its actions, focus ring and progress are
+In Quiz, one hue per subspecialty. Quiz's one exception: its actions, focus ring and progress are
 blue (`--ok-accent`), because inside a quiz red already means a miss (`--ok-incorrect`) and an action
-must never read as a wrong answer; red stays for review-due and kickers (act). The sk.oto wiki
+must never read as a wrong answer; red stays for kickers (act). The Wiki
 (`skflx/ohns-wiki-skflx`, `quartz/styles/custom.scss`) follows the site rule: prose and navigation in
 ink, red only for hover, the current item and Active Recall, blue for science. Categorical colours that encode game state (Airway teams, topics,
 difficulty) are allowed; decorative colour is not.
@@ -124,7 +128,7 @@ pass in `AGENTS.md`.
 
 - Any claim about medical correctness in module or figure content. Figures with invented
   shapes or data say "schematic" in the caption.
-- Adding a subspecialty (a new hue) or changing `OKSAT_SUBSPECIALTIES`.
+- Adding a subspecialty (a new hue) or changing `QUIZ_SUBSPECIALTIES`.
 - Adding an API-key field, or any new third-party or network dependency (CDN, font service, analytics).
 - Loosening a page's Content-Security-Policy (`docs/security.md`).
 - Changing the device or measurements in `js/diagrams/cochlea.js`: the owner's own cochlea and implant.
@@ -147,7 +151,7 @@ add an image, an SVG library or a canvas. One scene file per figure in `js/diagr
 
 ## 9. Listing unfinished work (owner)
 
-Unfinished work is listed, not hidden: `draft: true` on the OKSAT guide or module entry (hub badge
+Unfinished work is listed, not hidden: `draft: true` on the Quiz guide or module entry (hub badge
 plus a notice on its entry page), or a visible "Draft" notice on the entry page of any other new page
 or tool. `unlisted` is for pages the owner wants unreachable (`atlas.html`), not for work in
 progress. Removing `draft` is the owner's call.
@@ -162,7 +166,7 @@ page, as the owner reads them; a page goes from live to vetted without waiting f
   so a reader without JavaScript sees the portrait. Text selection across the title is guarded in `js/egg.js`.
 - **Global search hotkey.** `Cmd+K` / `Ctrl+K` in `js/site.js` opens search. Form input elements ignore the
   hotkey, and interactive tool pages opt out via `data-no-hotkey` on `<html>` or `<body>` (`airway-jeopardy`,
-  `oksat-study`, `oksat-learn`, `pdf-chapter-splitter`) so in-progress state is never discarded.
+  `quiz-study`, `quiz-learn`, `pdf-chapter-splitter`) so in-progress state is never discarded.
 - **Surgical red signal color.** `--signal` is calibrated to `#941B1B` (light, WCAG AAA 7.62:1) and `#F03E4D`
   (dark, WCAG AA 5.06:1), eliminating terracotta orange drift while preserving perceptual lightness with `--signal-2`.
 

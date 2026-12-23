@@ -22,7 +22,7 @@ data; a missing `noindex` robots meta on `atlas.html`; or any link to
 
 ```
 { viewBox: [x, y, w, h],
-  groups: { <id>: { sub: <OKSAT_SUBSPECIALTIES key> | null, href: <relative URL> | null,
+  groups: { <id>: { sub: <QUIZ_SUBSPECIALTIES key> | null, href: <relative URL> | null,
                     ariaLabel: string, interactive: bool } },
   shapes: [ { id, group, tissue, points: [[x, y], …], closed: bool, tension: 0..1, z: int,
               dashed?: bool, fan?: { origin: [x, y], count: int }, fibres?: { angle: deg, gap: px } } ] }
@@ -66,7 +66,7 @@ screen. The caption sits outside the SVG, so the figure itself stays label-free.
 
 ## Lighting (page contract)
 
-Hover or focus on a group adds `.is-lit`, sets `--hue` from `OKSAT_SUBSPECIALTIES`
+Hover or focus on a group adds `.is-lit`, sets `--hue` from `QUIZ_SUBSPECIALTIES`
 (`style.setProperty`), and adds `.is-dim` to every other group. `preview --hover <group>` applies
 the same classes, so a preview matches the page.
 

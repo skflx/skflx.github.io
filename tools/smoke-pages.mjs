@@ -14,7 +14,7 @@
    Usage:
      node tools/smoke-pages.mjs                 # start own server
      node tools/smoke-pages.mjs --base <url>    # test an existing server
-     node tools/smoke-pages.mjs --page oksat.html   # just one page
+     node tools/smoke-pages.mjs --page quiz.html   # just one page
      node tools/smoke-pages.mjs --headed        # visible browser (debug)
 
    Prints PASS/FAIL per page; exits nonzero if any page failed.
@@ -45,25 +45,29 @@ const PAGES = [
     return figureReady(p, 'fusion', { themeFlip: true });
   } },
   { path: 'Fusion.html', ready: (p) => wait(p, () => !!document.querySelector('.fusion-qr-svg')) },
-  { path: 'oksat.html', ready: (p) => wait(p, () => document.querySelectorAll('.hub-act[data-kind="module"]').length > 0
+  { path: 'quiz.html', ready: (p) => wait(p, () => document.querySelectorAll('.hub-act[data-kind="module"]').length > 0
     && document.querySelectorAll('.hub-act[data-kind="guide"]').length > 0) },
-  { path: 'oksat-study.html?m=pediatrics', ready: oksatStudyReady },
-  { path: 'oksat-study.html?m=congenital-neck-masses', ready: oksatStudyReady },
-  { path: 'oksat-study.html?m=pediatric-osa', ready: oksatStudyReady },
+  /* The old addresses forward to the same page under its new name, query and hash kept. */
+  { path: 'oksat.html#g-operate', ready: async (p) => { await p.waitForURL(/\/quiz\.html#g-operate$/); return wait(p, () => !document.getElementById('gb-operate').hidden); } },
+  { path: 'oksat-study.html?m=pediatrics&q=q2', ready: async (p) => { await p.waitForURL(/\/quiz-study\.html\?m=pediatrics&q=q2$/); return wait(p, () => !document.querySelector('.ok-notice') && document.title.startsWith('Congenital')); } },
+  { path: 'oksat-learn.html?g=ar-crs-aerd&c=aerd#ae-3', ready: async (p) => { await p.waitForURL(/\/quiz-learn\.html\?g=ar-crs-aerd&c=aerd#ae-3$/); return wait(p, () => document.querySelectorAll('.lr-chapter .lr-sec').length === 6); } },
+  { path: 'quiz-study.html?m=pediatrics', ready: quizStudyReady },
+  { path: 'quiz-study.html?m=congenital-neck-masses', ready: quizStudyReady },
+  { path: 'quiz-study.html?m=pediatric-osa', ready: quizStudyReady },
   /* Interactive learning: the chapter rail built and the start chapter rendered; a content chapter loads its
-     data file, its modules (each in its own frame) and draws sections. Behavior is tools/test-oksat-learn.mjs. */
-  { path: 'oksat-learn.html?g=ar-crs-aerd', ready: (p) => wait(p, () => document.querySelectorAll('.lr-nav').length === 13
+     data file, its modules (each in its own frame) and draws sections. Behavior is tools/test-quiz-learn.mjs. */
+  { path: 'quiz-learn.html?g=ar-crs-aerd', ready: (p) => wait(p, () => document.querySelectorAll('.lr-nav').length === 13
       && document.querySelectorAll('.lr-chapter .lr-card').length > 0) },
-  { path: 'oksat-learn.html?g=ar-crs-aerd&c=aerd', ready: (p) => wait(p, () => document.querySelectorAll('.lr-chapter .lr-sec').length === 6
+  { path: 'quiz-learn.html?g=ar-crs-aerd&c=aerd', ready: (p) => wait(p, () => document.querySelectorAll('.lr-chapter .lr-sec').length === 6
       && document.querySelectorAll('.lr-drill-link').length > 0) },
   /* Regression, same class as ?m= below: ?g=, ?c= and the hash only select among known ids. */
-  { path: 'oksat-learn.html?g=' + encodeURIComponent('<img src=x id=pwn onerror=window.__pwned=1>'),
+  { path: 'quiz-learn.html?g=' + encodeURIComponent('<img src=x id=pwn onerror=window.__pwned=1>'),
     ready: (p) => wait(p, () => !!document.querySelector('.ok-notice') && !document.getElementById('pwn') && !window.__pwned) },
-  { path: 'oksat-learn.html?g=ar-crs-aerd&c=' + encodeURIComponent('<img src=x id=pwn onerror=window.__pwned=1>') + '#' + encodeURIComponent('<b>'),
+  { path: 'quiz-learn.html?g=ar-crs-aerd&c=' + encodeURIComponent('<img src=x id=pwn onerror=window.__pwned=1>') + '#' + encodeURIComponent('<b>'),
     ready: (p) => wait(p, () => document.querySelectorAll('.lr-nav').length === 13 && !document.getElementById('pwn') && !window.__pwned) },
   /* Regression: ?m= once reached innerHTML (reflected DOM XSS). It must
      render as text in the not-found notice, never as markup. */
-  { path: 'oksat-study.html?m=' + encodeURIComponent('<img src=x id=pwn onerror=window.__pwned=1>'),
+  { path: 'quiz-study.html?m=' + encodeURIComponent('<img src=x id=pwn onerror=window.__pwned=1>'),
     ready: (p) => wait(p, () => !!document.querySelector('.ok-notice')
       && !document.getElementById('pwn') && !window.__pwned
       && /<img/.test(document.querySelector('.ok-notice').textContent)) },
@@ -86,7 +90,7 @@ const PAGES = [
     return wait(p, () => document.querySelectorAll('.hc-step').length >= 4 && document.querySelector('.hc-src-item.is-cited')
       && !document.getElementById('hc-in-amCa').closest('.hc-q').hidden);
   } },
-  /* Search: the index is built (OKSAT modules loaded in frames, CPT table present); a query yields hits from both. */
+  /* Search: the index is built (Quiz modules loaded in frames, CPT table present); a query yields hits from both. */
   { path: 'search.html', ready: (p) => wait(p, () => document.documentElement.getAttribute('data-search') === 'ready') },
   /* PDF chapter splitter: vendored libs loaded, negative interval guard terminates with 1-page parts,
      and a synthetic 3-page PDF loads via handleUploadedFile and renders in the chapter table. */
@@ -134,10 +138,10 @@ async function figureReady(page, id, { themeFlip = false } = {}) {
   return true;
 }
 
-/* oksat-study.html loads the module data, then mounts immediately —
+/* quiz-study.html loads the module data, then mounts immediately —
    there is no reviewer prompt any more. Assert the module actually
    rendered (proves manifest + engine + module script all loaded). */
-async function oksatStudyReady(page) {
+async function quizStudyReady(page) {
   await page.waitForFunction(() => /Pediatric/i.test(document.body.innerText)
     && document.querySelector('#root') && document.querySelector('#root').innerText.trim().length > 0,
     null, { timeout: 12000 });

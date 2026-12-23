@@ -11,8 +11,8 @@ Blueprint for `.claude/skills/quiz-prep/SKILL.md`. Issue: #386 (umbrella).
 - Guide slug `congenital-hearing-loss`; subspecialty `pediatrics`; `draft: true`.
 - Mode (owner, 2026-12-15): **rebuild the old `pediatrics` module in place** as the
   companion module. It is already "Pediatric Hearing Loss" (40 MCQ, no sources, no `skoto` refs, no recall
-  items). Keep the slug: saved progress is keyed to it (`docs/decisions.md` §3) and `tools/test-oksat-engine.mjs`
-  and `tools/test-oksat-feedback.mjs` use it as their fixture. Retitle to "Congenital & Pediatric Hearing Loss".
+  items). Keep the slug: saved progress is keyed to it (`docs/decisions.md` §3) and `tools/test-quiz-engine.mjs`
+  and `tools/test-quiz-feedback.mjs` use it as their fixture. Retitle to "Congenital & Pediatric Hearing Loss".
   Item ids `q1`–`q40` keep their ids when kept or fixed; new items start at `q41`.
 - Contrast axis: **what the newborn screen catches vs what it misses** (cCMV delayed onset, EVA progression,
   ANSD on OAE-only screens, mild and unilateral loss).
@@ -135,6 +135,6 @@ Bespoke schematic SVGs, each cited on its caption:
 
 ## 8. Touch list (after §7)
 
-`js/oksat/guides/congenital-hearing-loss/*.js`, `js/oksat/modules/pediatrics.js`, `js/oksat/manifest.js`,
-`js/oksat/sources.js`, `js/oksat/terms.js`, `images/oksat/congenital-hearing-loss/`,
+`js/quiz/guides/congenital-hearing-loss/*.js`, `js/quiz/modules/pediatrics.js`, `js/quiz/manifest.js`,
+`js/quiz/sources.js`, `js/quiz/terms.js`, `images/quiz/congenital-hearing-loss/`,
 `plans/quiz/claims/congenital-hearing-loss.md`, `docs/wip.md`, stamps via `node tools/prep.mjs`.

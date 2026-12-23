@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* =============================================================
    retarget-skoto-refs.mjs — rewrite aliased sk.oto references in
-   OKSAT guide chapters (`ref`) and modules (`skoto` / `option.skoto`)
+   Quiz guide chapters (`ref`) and modules (`skoto` / `option.skoto`)
    to canonical note paths using tools/skoto-notes.json.
 
    Usage:
@@ -71,14 +71,14 @@ function main() {
   const noteSet = new Set(snap.notes || []);
   const changes = [];
 
-  for (const abs of listJsFiles(rel('js/oksat/guides'))) {
+  for (const abs of listJsFiles(rel('js/quiz/guides'))) {
     const label = path.relative(ROOT, abs);
     const src = fs.readFileSync(abs, 'utf8');
     const next = rewriteStringsInExpr(src, 'ref', aliases, noteSet, label, changes);
     if (next !== src && !dryRun) fs.writeFileSync(abs, next, 'utf8');
   }
 
-  for (const abs of listJsFiles(rel('js/oksat/modules'))) {
+  for (const abs of listJsFiles(rel('js/quiz/modules'))) {
     const label = path.relative(ROOT, abs);
     const src = fs.readFileSync(abs, 'utf8');
     const next = rewriteStringsInExpr(src, 'skoto', aliases, noteSet, label, changes);

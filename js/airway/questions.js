@@ -1,5 +1,5 @@
 /* =============================================================
-   js/airway/questions.js — data only for "Airway Rounds" quiz game.
+   js/airway/questions.js — data only for Airway.
 
    Question bank: 200 questions, 40 per topic
    (14 easy / 14 medium / 12 hard each).

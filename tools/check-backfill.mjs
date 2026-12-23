@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* =============================================================
-   check-backfill.mjs — compare OKSAT_MANIFEST (CONCEPTS/ITEMS)
-   and OKSAT_GUIDES (sections ref) against tools/skoto-notes.json
+   check-backfill.mjs — compare QUIZ_MANIFEST (CONCEPTS/ITEMS)
+   and QUIZ_GUIDES (sections ref) against tools/skoto-notes.json
    (notes + ids), printing uncovered concepts and sections grouped
    by subspecialty.
 
@@ -30,8 +30,8 @@ function parseSlugArg(argv) {
 
 function main() {
   const filterSlug = parseSlugArg(process.argv.slice(2));
-  const man = loadWindow(rel('js/oksat/manifest.js'));
-  const subs = man.OKSAT_SUBSPECIALTIES || {};
+  const man = loadWindow(rel('js/quiz/manifest.js'));
+  const subs = man.QUIZ_SUBSPECIALTIES || {};
   const snap = JSON.parse(fs.readFileSync(rel('tools/skoto-notes.json'), 'utf8'));
   const noteSet = new Set(snap.notes || []);
   const idsMap = snap.ids || {};
@@ -44,7 +44,7 @@ function main() {
 
   let totalConcepts = 0;
   let uncoveredConcepts = 0;
-  for (const entry of man.OKSAT_MANIFEST || []) {
+  for (const entry of man.QUIZ_MANIFEST || []) {
     if (filterSlug && entry.slug !== filterSlug) continue;
     const mod = loadWindow(rel(entry.data)).__MCQ_MODULE || {};
     const concepts = mod.CONCEPTS || {};
@@ -84,12 +84,12 @@ function main() {
 
   let totalSections = 0;
   let uncoveredSections = 0;
-  for (const guide of man.OKSAT_GUIDES || []) {
+  for (const guide of man.QUIZ_GUIDES || []) {
     if (filterSlug && guide.slug !== filterSlug) continue;
     const missing = [];
     let guideSections = 0;
     for (const chMeta of guide.chapters || []) {
-      const ch = loadWindow(rel(chMeta.data)).__OKSAT_CHAPTER || {};
+      const ch = loadWindow(rel(chMeta.data)).__QUIZ_CHAPTER || {};
       for (const sec of ch.sections || []) {
         totalSections++;
         guideSections++;

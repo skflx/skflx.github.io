@@ -1,7 +1,7 @@
-# OKSAT design principles
+# Quiz design principles
 
-The design system behind `oksat.html`, `oksat-study.html` and `oksat-learn.html`.
-Implemented as CSS custom properties in `css/oksat.css`: components consume only
+The design system behind `quiz.html`, `quiz-study.html` and `quiz-learn.html`.
+Implemented as CSS custom properties in `css/quiz.css`: components consume only
 tokens, never raw values, so a retheme is a one-block edit.
 
 ## 1. Principles
@@ -12,8 +12,8 @@ tokens, never raw values, so a retheme is a one-block edit.
 2. **Calm feedback.** Correct and incorrect are a deep green and a crimson, each
    with a faint tint, readable across a 100-question session in both themes.
    Neither is reused for decoration.
-3. **One hue per subspecialty.** Each owns a hue (`OKSAT_SUBSPECIALTIES` in
-   `js/oksat/manifest.js`), carried by module accent bars, hub ticks and concept
+3. **One hue per subspecialty.** Each owns a hue (`QUIZ_SUBSPECIALTIES` in
+   `js/quiz/manifest.js`), carried by module accent bars, hub ticks and concept
    chips. Colour always means something.
 4. **Recall before recognition.** Every question opens on a recall gate: the stem
    alone, with **Reveal answer** (answer from memory, then self-grade) or **Show
@@ -22,7 +22,7 @@ tokens, never raw values, so a retheme is a one-block edit.
 5. **First-attempt honesty.** An answer locks on first attempt, whether recalled
    or picked. No re-answering to game the score. The first attempt is never
    overwritten. A pick or self-grade waits 1.5 s (`LOCK_MS` in
-   `js/oksat/engine.js`) before it locks, with no feedback shown, so a slipped
+   `js/quiz/engine.js`) before it locks, with no feedback shown, so a slipped
    key or thumb can be undone (Esc) or changed; Space/Enter or leaving the item
    locks it at once.
 6. **Keyboard first.** At the gate, space or enter reveals a memory attempt and
@@ -48,8 +48,8 @@ tokens, never raw values, so a retheme is a one-block edit.
 
 ## 2. Colour tokens
 
-Values live in `css/oksat.css` (light and dark blocks). Subspecialty hues live in
-`OKSAT_SUBSPECIALTIES`; changing them is an owner decision (`docs/decisions.md` §7).
+Values live in `css/quiz.css` (light and dark blocks). Subspecialty hues live in
+`QUIZ_SUBSPECIALTIES`; changing them is an owner decision (`docs/decisions.md` §7).
 
 | Token | Role |
 |---|---|
@@ -68,21 +68,21 @@ Text on a signal fill is `--on-signal` (`css/site.css`).
 Three roles: `--ok-font-display` (titles, stems, numbers), `--ok-font-body`
 (prose, explanations), `--ok-font-ui` (chips, kickers, controls). Two themes,
 switched by `data-font` from the "Aa" topbar button; persisted only on an
-explicit pick (`oksat:typeface`).
+explicit pick (`quiz:typeface`).
 
 | `data-font` | Display | Body | UI | When |
 |---|---|---|---|---|
 | `instrument` (default) | Archivo | Archivo | IBM Plex Mono | the site's own faces; self-hosted |
 | `hyperlegible` | Atkinson Hyperlegible | Atkinson Hyperlegible | Atkinson Hyperlegible | maximum legibility; self-hosted |
 
-Both are self-hosted in `fonts/`, so OKSAT makes no third-party request. Body text is at
+Both are self-hosted in `fonts/`, so Quiz makes no third-party request. Body text is at
 least 15px; stems use the display face at about 1.15–1.4rem; UI and meta text is
 11px or 12.5px in the UI face, so it reads as chrome, not content. Archivo has no italic
 here, so `em` in titles is set upright (no faux italic).
 
 ## 4. Space, shape, motion
 
-- One type scale, as tokens in `css/oksat.css`: `--ok-fs-xs` and `--ok-fs-sm`
+- One type scale, as tokens in `css/quiz.css`: `--ok-fs-xs` and `--ok-fs-sm`
   for mono UI and meta, `--ok-fs-md`, `--ok-fs-body`, `--ok-fs-lg` and `--ok-fs-h`
   for prose and controls; titles and stems keep their fluid clamp. A new size is
   a new step there, not a literal.
@@ -106,8 +106,6 @@ nothing else:
 - **Completion meter** on each Guide or Questions link of a topic row (sections
   or answers done / total), and one per subspecialty fold, drawn only once
   started. Untouched work shows no meter.
-- **One review banner** above the list: total cards due, with a link to each
-  module that has due items, most due first. Absent when nothing is due.
 - **Resume** (only when there is one): the module or guide touched last, while
   unfinished, as one ruled row above the guides.
 - **Weak concepts** (only when there are any): the lowest-accuracy concepts tried
@@ -117,16 +115,16 @@ Progress is never framed as a score, streak or badge. It is a record.
 
 ## 6. Voice
 
-Kickers are small-caps labels ("Self-Assessment · Neurotology Module").
+Kickers are small-caps labels ("Neurotology Module"): the subject, not the tool's name.
 Explanations teach mechanism → application → pearl. Buttons are verbs ("Begin",
 "Reveal answer", "Show the choices"). No exclamation marks, no
 gamification chrome.
 
 ## 7. Interactive learning
 
-`oksat-learn.html` follows the same system (`css/oksat.css` tokens;
-`css/oksat-learn.css` adds only layout). Its authoring rules are in
-`docs/authoring-oksat-guide.md`.
+`quiz-learn.html` follows the same system (`css/quiz.css` tokens;
+`css/quiz-learn.css` adds only layout). Its authoring rules are in
+`docs/authoring-quiz-guide.md`.
 
 - **Predict, then reveal.** A retrieval prompt offers a box to commit an answer
   before the model answer; the typed text stays in the tab. Grades are a record
@@ -139,5 +137,5 @@ gamification chrome.
   in the guide's own record; the module keeps its locked first attempt and schedule.
 - **Square, hairline, mono for chrome**: no shadows, no pills above headings,
   evidence and source chips in the UI face.
-- **Figures are reused**: an SVG from `images/oksat/` loads as an image on its
+- **Figures are reused**: an SVG from `images/quiz/` loads as an image on its
   own white ground and is labelled schematic. Do not redraw one that exists.

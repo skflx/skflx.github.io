@@ -5,11 +5,11 @@ Everything the executor writes comes from here. Issue: #385.
 
 ## 1. Identity
 
-- Guide slug and module slug: `cholesteatoma` (permanent). Subspecialty: `otology` (`OKSAT_SUBSPECIALTIES.otology`, accent `#2F6E6A`, guide kicker `Otology / Neurotology`, module kicker `Self-Assessment · Otology`, both shipped with `draft: true`).
+- Guide slug and module slug: `cholesteatoma` (permanent). Subspecialty: `otology` (`QUIZ_SUBSPECIALTIES.otology`, accent `#2F6E6A`, guide kicker `Otology / Neurotology`, module kicker `Self-Assessment · Otology`, both shipped with `draft: true`).
 - Contrast axis: **pediatric vs adult** (Dr. Hargunani is pediatric ENT). Appears as:
   - One **"Peds vs adult"** comparison table in every chapter (§1.4, §2.2, §3.2, §4.1).
   - Three of the four synthesis cases (§5) are paired pediatric/adult cases on the same disease (`case-retraction-cholesteatoma`, `case-labyrinthine-fistula`, `case-mastoiditis-complications`).
-- Existing items to reuse by `practice` ref (do not duplicate in `js/oksat/modules/cholesteatoma.js`):
+- Existing items to reuse by `practice` ref (do not duplicate in `js/quiz/modules/cholesteatoma.js`):
   - `ear-anatomy:q48` → §1.1 (incus long process tenuous mucosal blood supply)
   - `ear-anatomy:q24` → §1.2 (pars flaccida lacks fibrous lamina propria)
   - `pediatrics:q14` → §2.1 (congenital cholesteatoma classic presentation: white mass behind intact TM)
@@ -48,26 +48,26 @@ Conflicts:
 ## 3. Steps and Touch
 
 - **A:**
-  - `js/oksat/guides/cholesteatoma/start.js` (sources `cards` block — every card heading MUST include a 4-digit year; `"Currency check"` `call` dated `2026-11`; how-to `ul`; self-rating `table` for Chapters 1–4; synonym `table` for Pars flaccida / Shrapnell membrane, Notch of Rivinus / tympanic notch, Sinodural angle / Citelli angle, Koerner septum / petrosquamous septum, Retrograde / inside-out mastoidectomy, Non-EPI DWI / HASTE; `review: 'draft'`).
-  - `js/oksat/guides/cholesteatoma/com-tm.js` (Chapter 1: 4 sections, `review: 'draft'`).
-  - `js/oksat/guides/cholesteatoma/cholesteatoma-dx.js` (Chapter 2: 4 sections, `review: 'draft'`).
-  - `js/oksat/modules/cholesteatoma.js` (`meta`, `DOMAINS` and `CONCEPTS` for Chapters 1–2, items `q1`–`q19`).
-  - `js/oksat/manifest.js` (register `cholesteatoma` guide with `start`, `com-tm`, `cholesteatoma-dx`, `draft: true`; register `cholesteatoma` module with `count: 19`, `draft: true`).
-  - `js/oksat/terms.js` (add ONLY acronym-shaped tokens actually used in `start.js` + Ch 1–2; candidate `TERMS`: `ABG`, `AOM`, `CHL`, `COM`, `CSOM`, `CWU`, `EPI`, `ET`, `HASTE`, `MMP`, `OM`, `RP`, `TM`, `MIB-1`; candidate `PLAIN`: `GA`, `Ki-67`).
-  - `images/oksat/cholesteatoma/` (copy Ch 1–2 textbook figures listed in §6 unmodified + create `images/oksat/cholesteatoma/ATTRIBUTION.md` listing every copied raster file so `lint-oksat-guide.mjs` accepts textbook captions without "schematic").
+  - `js/quiz/guides/cholesteatoma/start.js` (sources `cards` block — every card heading MUST include a 4-digit year; `"Currency check"` `call` dated `2026-11`; how-to `ul`; self-rating `table` for Chapters 1–4; synonym `table` for Pars flaccida / Shrapnell membrane, Notch of Rivinus / tympanic notch, Sinodural angle / Citelli angle, Koerner septum / petrosquamous septum, Retrograde / inside-out mastoidectomy, Non-EPI DWI / HASTE; `review: 'draft'`).
+  - `js/quiz/guides/cholesteatoma/com-tm.js` (Chapter 1: 4 sections, `review: 'draft'`).
+  - `js/quiz/guides/cholesteatoma/cholesteatoma-dx.js` (Chapter 2: 4 sections, `review: 'draft'`).
+  - `js/quiz/modules/cholesteatoma.js` (`meta`, `DOMAINS` and `CONCEPTS` for Chapters 1–2, items `q1`–`q19`).
+  - `js/quiz/manifest.js` (register `cholesteatoma` guide with `start`, `com-tm`, `cholesteatoma-dx`, `draft: true`; register `cholesteatoma` module with `count: 19`, `draft: true`).
+  - `js/quiz/terms.js` (add ONLY acronym-shaped tokens actually used in `start.js` + Ch 1–2; candidate `TERMS`: `ABG`, `AOM`, `CHL`, `COM`, `CSOM`, `CWU`, `EPI`, `ET`, `HASTE`, `MMP`, `OM`, `RP`, `TM`, `MIB-1`; candidate `PLAIN`: `GA`, `Ki-67`).
+  - `images/quiz/cholesteatoma/` (copy Ch 1–2 textbook figures listed in §6 unmodified + create `images/quiz/cholesteatoma/ATTRIBUTION.md` listing every copied raster file so `lint-quiz-guide.mjs` accepts textbook captions without "schematic").
   - `*.html` stamps (via `node tools/stamp-assets.mjs`).
 - **B:**
-  - `js/oksat/guides/cholesteatoma/surgery.js` (Chapter 3: 5 sections, `review: 'draft'`).
-  - `js/oksat/guides/cholesteatoma/complications.js` (Chapter 4: 5 sections, `review: 'draft'`).
-  - `js/oksat/modules/cholesteatoma.js` (add `DOMAINS` and `CONCEPTS` for Chapters 3–4 + `cases`, append items `q20`–`q55` including all 4 synthesis cases last).
-  - `js/oksat/manifest.js` (add `surgery` and `complications` chapters to `cholesteatoma` guide; update module `count: 55`).
-  - `js/oksat/terms.js` (add remaining acronym-shaped tokens used in Ch 3–4: `BCD`, `CWD`, `CWR`, `ICW`, `LSCC`, `LST`, `MRV`, `OCR`, `PORP`, `SCM`, `TORP`; `PLAIN`: `ICP`, `LP`; verify zero idle entries).
-  - `images/oksat/cholesteatoma/` (copy Ch 3–4 textbook figures listed in §6 + update `ATTRIBUTION.md`; add the two bespoke SVGs from §6 ONLY if the owner has approved them in #385).
+  - `js/quiz/guides/cholesteatoma/surgery.js` (Chapter 3: 5 sections, `review: 'draft'`).
+  - `js/quiz/guides/cholesteatoma/complications.js` (Chapter 4: 5 sections, `review: 'draft'`).
+  - `js/quiz/modules/cholesteatoma.js` (add `DOMAINS` and `CONCEPTS` for Chapters 3–4 + `cases`, append items `q20`–`q55` including all 4 synthesis cases last).
+  - `js/quiz/manifest.js` (add `surgery` and `complications` chapters to `cholesteatoma` guide; update module `count: 55`).
+  - `js/quiz/terms.js` (add remaining acronym-shaped tokens used in Ch 3–4: `BCD`, `CWD`, `CWR`, `ICW`, `LSCC`, `LST`, `MRV`, `OCR`, `PORP`, `SCM`, `TORP`; `PLAIN`: `ICP`, `LP`; verify zero idle entries).
+  - `images/quiz/cholesteatoma/` (copy Ch 3–4 textbook figures listed in §6 + update `ATTRIBUTION.md`; add the two bespoke SVGs from §6 ONLY if the owner has approved them in #385).
   - `README.md`, `docs/wip.md`, `*.html` stamps.
 
 Execution rules for Hydrogen:
-- Every `p`, `why`, `ul`, `ol`, or `table` block containing a number with a unit, %, or ratio MUST contain a `[[src|…]]` chip (`lint-oksat-guide.mjs` enforces this).
-- Never use markdown (`**bold**`, `#`, backticks) in `js/oksat/modules/cholesteatoma.js` (plain text `\n` and `• ` only); in guide `.js` files use only `**bold**`, `*italic*`, `[[src|…]]`.
+- Every `p`, `why`, `ul`, `ol`, or `table` block containing a number with a unit, %, or ratio MUST contain a `[[src|…]]` chip (`lint-quiz-guide.mjs` enforces this).
+- Never use markdown (`**bold**`, `#`, backticks) in `js/quiz/modules/cholesteatoma.js` (plain text `\n` and `• ` only); in guide `.js` files use only `**bold**`, `*italic*`, `[[src|…]]`.
 - Never write exclamation marks, congratulation wording, or `check` prompts asking what an abbreviation stands for.
 - Every `detailed` explanation in the module ends with a clear pearl (and `Discrepancy:` / `Caveat:` where noted).
 
@@ -75,7 +75,7 @@ Execution rules for Hydrogen:
 
 ### 1. Chronic otitis media and tympanic membrane perforation (step A, ~30 min, `src`: `C2 · P16 · J5 · K14 · K15 · K17 · K18 · E33–E45 · E53`)
 
-File: `js/oksat/guides/cholesteatoma/com-tm.js` (`id: 'com-tm'`, `k: 1`, `short: 'COM & tympanoplasty'`, `min: 30`, `sections: 4`).
+File: `js/quiz/guides/cholesteatoma/com-tm.js` (`id: 'com-tm'`, `k: 1`, `short: 'COM & tympanoplasty'`, `min: 30`, `sections: 4`).
 
 TL;DR:
 - Chronic suppurative otitis media (CSOM) is middle ear discharge through a TM perforation lasting >3 months; granulation tissue alone destroys bone via collagenase even without cholesteatoma (`K14`), and chronic ear infections shift toward *Proteus*, *Pseudomonas*, and *Enterococcus* (`K15`).
@@ -102,7 +102,7 @@ TL;DR:
   - `kv` contrasting CSOM, inactive dry perforation, silent OM, granulation-mediated osteolysis, and cholesterol granuloma (`[[src|K14]]`).
   - `call` (`mech`, "Bone erosion without cholesteatoma"): granulation tissue collagenase digests bone (90% collagen) `[K14]`.
   - `call` (`trap`, **"Source conflict"** — Conflict #7): Eustachian tube inclination in adults is keyed to **45 degrees** (`K14`: 18 mm horizontal at birth → 35 mm, 45° in adults); `J5` quotes ~30 degrees from the middle ear cavity and is dropped.
-  - `figure`: `images/oksat/cholesteatoma/tm-vascular-strip.webp` (Jackler 2019, Fig. 5.4, p. 218).
+  - `figure`: `images/quiz/cholesteatoma/tm-vascular-strip.webp` (Jackler 2019, Fig. 5.4, p. 218).
 - Checks:
   - `c1`: How can chronic otitis media destroy ossicles or temporal bone when no cholesteatoma is present? → Granulation tissue releases collagenase that digests mucosa and bone (which is 90% collagen), and the incus long process has a single collateral-free blood supply (`K14`, `C2`).
   - `c2`: Name the three organisms most commonly isolated in chronic otitis media complications, and explain what distinguishes silent otitis media from CSOM. → *Proteus mirabilis*, *Pseudomonas aeruginosa*, and *Enterococcus* (`K15`). Silent OM is chronic middle ear inflammatory pathology behind an intact TM with no perforation or otorrhea (`K14`).
@@ -131,7 +131,7 @@ TL;DR:
   - `table` of Sadé Grades I–V (`[[src|E33]]`, `[[src|K18]]`) with Tos Type IV note beneath it.
   - `call` (`mech`, "Why posterior perforations hurt hearing more"): sound reaches the round window directly through a posterior marginal defect, creating phase cancellation against the oval window `[J5, E36]`.
   - `call` (`pearl`, "Leave the traumatic clot"): an overlying clot acts as a healing scaffold on a posttraumatic perforation `[E40]`.
-  - `figure`: `images/oksat/cholesteatoma/tm-posterior-marginal-perf.webp` (Jackler 2019, Fig. 5.9, p. 219) and `images/oksat/cholesteatoma/retraction-staging.webp` (Kirtane et al. 2013, Fig. 18.1).
+  - `figure`: `images/quiz/cholesteatoma/tm-posterior-marginal-perf.webp` (Jackler 2019, Fig. 5.9, p. 219) and `images/quiz/cholesteatoma/retraction-staging.webp` (Kirtane et al. 2013, Fig. 18.1).
 - Checks:
   - `c1`: For two equal-sized TM perforations, why does a posterior marginal perforation cause more conductive hearing loss and carry higher risk than an anterior central perforation? → Direct sound entry over the round window causes phase cancellation (especially at low frequencies), and loss of the fibrous annulus lets EAC skin migrate medially into the middle ear (`J5`, `E35`, `E36`).
   - `c2`: Distinguish Sadé Grade III from Grade IV pars tensa retraction, and state whether ventilation tubes halt long-term atelectasis progression. → Grade III contacts the promontory without adhesion, whereas Grade IV is adherent to the promontory (`K18`); ventilation tubes do not modify the long-term evolution of atelectasis (`E33`).
@@ -163,7 +163,7 @@ TL;DR:
 - Blocks:
   - `cards` (`cols: 2`): Underlay (temporalis fascia, medial to remnant; standard `[E40]`) vs Lateral/Overlay (lateral to TM remnant, medial to malleus handle; small anterior rim; risks anterior blunting & lateralization `[J5, E39]`) vs Butterfly cartilage (small/medium posterior or central; punch 1 mm wider `[J5]`).
   - `call` (`trap`, "Two absolute red lines"): never perform elective myringoplasty on an **only hearing ear** (`E40`), and never perform concurrent stapedotomy on a fixed tympanosclerotic stapes through a perforated drum—stage myringoplasty first (`E44`).
-  - `figure`: `images/oksat/cholesteatoma/tympanoplasty-lateral-graft.webp` (Jackler 2019, Fig. 5.77, p. 242) and `images/oksat/cholesteatoma/tympanoplasty-anterior-blunting.webp` (Jackler 2019, Fig. 5.85, p. 245).
+  - `figure`: `images/quiz/cholesteatoma/tympanoplasty-lateral-graft.webp` (Jackler 2019, Fig. 5.77, p. 242) and `images/quiz/cholesteatoma/tympanoplasty-anterior-blunting.webp` (Jackler 2019, Fig. 5.85, p. 245).
 - Checks:
   - `c1`: Does adding a cortical mastoidectomy improve graft take or hearing in chronic otitis media without cholesteatoma? → No; tympanoplasty alone yields the same graft failure rate and postoperative hearing status as tympanoplasty with mastoidectomy (`E53`).
   - `c2`: In lateral graft tympanoplasty, where is the fascia positioned relative to the TM remnant and the malleus handle, and what are the two signature complications? → Lateral to the TM remnant and medial to the malleus handle; anterior blunting (from insufficient anterior canal contouring) and TM lateralization (maximal CHL, shortened EAC, featureless drum) (`J5`).
@@ -189,7 +189,7 @@ TL;DR:
   - **Table ("Peds vs adult: COM and tympanoplasty")**:
     - Rows: Eustachian tube (`18 mm, horizontal at birth` vs `35 mm, 45° inclination` `[[src|K14]]`), TM lamina propria (`mesenchyme persists up to 3 years with inflammation, impairing elastin` vs `mature fibrous layer` `[[src|K18]]`), Tympanoplasty timing (`often delayed to ~10 years; earlier if troublesome otorrhea/hearing loss; healthy contralateral ear > age alone` vs `no age delay` `[[src|P16]]`), Failure drivers (`adenoid hypertrophy, immature ET, higher AOM` vs `anterior rim loss, technical blunting/lateralization` `[[src|P16]] [[src|J5]]`), Anesthesia (`general anesthesia` vs `often local anesthesia` `[[src|E40]]`), Isolated ossiculoplasty (`defer to age 5–7 years for ET maturation` vs `no developmental delay` `[[src|K17]]`).
   - `call` (`trap`, **"Source conflict"** — Conflict #5): Pediatric tympanoplasty timing — keyed to `P16` (elective repair often delayed until around age 10, with lower closure rates below index ages 9, 13, and 15, and contralateral ear status more reliable than age alone; earlier repair reasonable for troublesome otorrhea or hearing loss). `K17` defers ossicular reconstruction (without chronic disease) to age 5–7 years for ET maturation, while `E40` states myringoplasty is indicated regardless of age. Do not memorize a single rigid cut-off age.
-  - `figure`: `images/oksat/cholesteatoma/post-tube-perforation.webp` (Jackler 2019, Fig. 5.7, p. 218).
+  - `figure`: `images/quiz/cholesteatoma/post-tube-perforation.webp` (Jackler 2019, Fig. 5.7, p. 218).
 - Checks:
   - `c1`: What clinical finding predicts pediatric tympanoplasty success more reliably than patient age alone, and what three factors worsen outcomes in younger children? → A healthy contralateral ear; adenoid hypertrophy, immature Eustachian tube function, and higher incidence of AOM (`P16`).
   - `c2`: When is it reasonable to perform pediatric tympanoplasty before age 10 rather than delaying? → When the perforation causes troublesome otorrhea or hearing loss (`P16`).
@@ -201,7 +201,7 @@ TL;DR:
 
 ### 2. Cholesteatoma: congenital vs acquired, pathogenesis, staging, and imaging (step A, ~35 min, `src`: `C2 · P16 · J8 · K16 · E35 · E43 · E46–E48 · E52 · E56`)
 
-File: `js/oksat/guides/cholesteatoma/cholesteatoma-dx.js` (`id: 'cholesteatoma-dx'`, `k: 2`, `short: 'Cholesteatoma & imaging'`, `min: 35`, `sections: 4`).
+File: `js/quiz/guides/cholesteatoma/cholesteatoma-dx.js` (`id: 'cholesteatoma-dx'`, `k: 2`, `short: 'Cholesteatoma & imaging'`, `min: 35`, `sections: 4`).
 
 TL;DR:
 - Congenital cholesteatoma (2–7%) is an epidermoid cyst behind an intact TM with no prior otorrhea, perforation, or ear surgery (prior AOM does not exclude it); the board-keyed site is anterosuperior (`J8`, `K16`, `E56`), and early-stage recurrence is 0–13% vs up to two-thirds in advanced disease (`K16`).
@@ -223,7 +223,7 @@ TL;DR:
   - Even in congenital cholesteatoma, pediatric patients have smaller mastoid volume (underdeveloped pneumatization) than normal controls `[P16]`.
 - Blocks:
   - `call` (`trap`, **"Source conflict"** — Conflict #3): Classic site of congenital cholesteatoma — key the board answer, **anterosuperior quadrant / promontory anterior to the malleus** (`J8`, `K16`), matching Michaels' structure (`E56`). Sanna's series (`E56`) reported posterior mesotympanum predominance (46.72% retromalleolar vs 5.55% premalleolar); treat this as a series caveat, never the keyed board answer.
-  - `figure`: `images/oksat/cholesteatoma/congenital-cholesteatoma.webp` (Jackler 2019, Fig. 8.129, p. 374).
+  - `figure`: `images/quiz/cholesteatoma/congenital-cholesteatoma.webp` (Jackler 2019, Fig. 8.129, p. 374).
 - Checks:
   - `c1`: Does a history of two prior episodes of acute otitis media exclude congenital cholesteatoma? → No; criteria exclude prior otorrhea, TM perforation, or ear surgery, but prior AOM does not exclude congenital cholesteatoma (`E56`).
   - `c2`: What is Michaels' structure, when is it present in gestation, and how does Potsic-Nelson stage change recurrence risk? → A fetal epidermoid rest in the anterosuperior tympanum at 10–33 weeks of gestation (`E56`); early-stage disease recurs in 0–13% vs up to two-thirds in advanced disease (`K16`).
@@ -247,7 +247,7 @@ TL;DR:
   - **Table ("Peds vs adult: cholesteatoma presentation and biology")**:
     - Rows: Dominant acquired origin (`pars tensa 2× more likely than pars flaccida → early incus/stapes erosion` vs `pars flaccida / posterior epitympanum most common` `[[src|P16]] [[src|J8]]`), Congenital vs acquired (`acquired still much more common; 3–4-year-olds can have extensive bone erosion` vs `overwhelmingly acquired` `[[src|P16]]`), Mastoid pneumatization (`underdeveloped / smaller mastoid volume is the norm in both congenital and acquired` vs `strong association with mastoid hypopneumatization` `[[src|P16]] [[src|J8]]`), Congenital stage at diagnosis (`first few years: protympanic, single-stage; older child: ossicular/epitympanic spread` vs `rarely first diagnosed in adulthood` `[[src|J8]]`).
   - `call` (`trap`, **"Source conflict"** — Conflict #2): Pediatric mastoid pneumatization — keyed to **`P16`**, which reports underdeveloped mastoid pneumatization (smaller mastoid volume) as the norm in both acquired and congenital pediatric cholesteatoma. `E47` and `E48` state that children have "highly cellular" / "usually very pneumatized" mastoids as a rationale for CWU; `P16` refutes this and favors pediatric CWU instead for cavity intolerance and cortical bone regrowth (§3.2).
-  - `figure`: Reuse `images/oksat/ear-anatomy/coronal-attic.svg` (caption must include `"Schematic"`, showing Prussak space bounded by pars flaccida, lateral malleal fold, and scutum) AND `images/oksat/cholesteatoma/acquired-retraction-pathogenesis.webp` (Kirtane et al. 2013, Fig. 16.1).
+  - `figure`: Reuse `images/quiz/ear-anatomy/coronal-attic.svg` (caption must include `"Schematic"`, showing Prussak space bounded by pars flaccida, lateral malleal fold, and scutum) AND `images/quiz/cholesteatoma/acquired-retraction-pathogenesis.webp` (Kirtane et al. 2013, Fig. 16.1).
 - Checks:
   - `c1`: How does the most common site of origin of acquired cholesteatoma differ between children and adults, and what ossicular consequence follows in children? → In children, acquired cholesteatoma is twice as likely to arise from the pars tensa as from the pars flaccida, leading to early incus and stapes erosion (`P16`); in adults it most often starts in the pars flaccida (`J8`).
   - `c2`: Name the three cellular/molecular hallmarks of cholesteatoma matrix that explain its aggressive bone resorption. → Increased basal keratinocyte proliferation (elevated Ki-67 and MIB-1), decreased apoptosis, and elevated matrix metalloproteinases (MMPs) (`K16`).
@@ -274,7 +274,7 @@ TL;DR:
 - Blocks:
   - `table` of the three growth routes (Posterior epitympanic [1st, lateral to ossicles], Posterior mesotympanic [2nd, medial to ossicles toward mastoid; sinus tympani], Anterior epitympanic [3rd, anterior to cog into supratubal recess near geniculate ganglion]) (`[[src|J8]]`, `[[src|C2]]`).
   - `call` (`pearl`, "The cholesteatoma hearer"): normal or near-normal preoperative hearing does not exclude ossicular erosion—the keratin sac itself bridges the ossicular gap, so counsel patients that hearing may worsen immediately after disease removal (`K16`).
-  - `figure`: `images/oksat/cholesteatoma/cholesteatoma-origins.webp` (Jackler 2019, Fig. 8.9, p. 330) and `images/oksat/cholesteatoma/posterior-epitympanic-route.webp` (Jackler 2019, Fig. 8.12, p. 331).
+  - `figure`: `images/quiz/cholesteatoma/cholesteatoma-origins.webp` (Jackler 2019, Fig. 8.9, p. 330) and `images/quiz/cholesteatoma/posterior-epitympanic-route.webp` (Jackler 2019, Fig. 8.12, p. 331).
 - Checks:
   - `c1`: Contrast how posterior epitympanic and posterior mesotympanic cholesteatomas pass relative to the ossicular chain. → Posterior epitympanic penetrates lateral to the ossicles; posterior mesotympanic penetrates toward the mastoid medial to the ossicles (`J8`).
   - `c2`: What structure is the cog, and what neural structure lies on the medial wall of the anterior epitympanum (supratubal recess) beyond it? → A bony septum suspended from the tegmen tympani dividing anterior and posterior epitympanum (`J8`); the geniculate ganglion, which may be dehiscent (`C2`).
@@ -296,7 +296,7 @@ TL;DR:
 - Blocks:
   - `call` (`trap`, **"Source conflict"** — Conflict #4): Role of CT in cholesteatoma — diagnosis is **clinical** (otomicroscopy), and high-resolution noncontrast temporal bone CT is obtained for **surgical planning and suspected complications** (`E52`, `K16`), consistent with `C2` naming temporal bone CT as the imaging study of choice (with MRI for complicated disease) when imaging is needed.
   - `table` comparing Noncontrast HRCT vs Contrast CT + MRI vs Non-EPI DWI (HASTE) (`[[src|E52]]`, `[[src|K16]]`, `[[src|P16]]`).
-  - `figure`: `images/oksat/cholesteatoma/ct-attic-cholesteatoma.webp` (Kirtane et al. 2013, Fig. 16.2) and `images/oksat/cholesteatoma/mri-haste-cholesteatoma.webp` (Kirtane et al. 2013, Fig. 16.4).
+  - `figure`: `images/quiz/cholesteatoma/ct-attic-cholesteatoma.webp` (Kirtane et al. 2013, Fig. 16.2) and `images/quiz/cholesteatoma/mri-haste-cholesteatoma.webp` (Kirtane et al. 2013, Fig. 16.4).
 - Checks:
   - `c1`: Which five red-flag symptoms make preoperative temporal bone CT mandatory, and when do you add contrast and MRI? → Headache, vertigo, facial nerve paralysis, severe SNHL, or sudden deafness; add contrast-enhanced imaging and MRI whenever intracranial complications are suspected (`E52`).
   - `c2`: On coronal CT, how do you distinguish an attic soft-tissue density caused by tympanosclerosis from attic cholesteatoma? → Both have soft-tissue density, but tympanosclerosis does not erode the scutum (`E43`).
@@ -310,7 +310,7 @@ TL;DR:
 
 ### 3. Surgery: CWU vs CWD, surveillance, recidivism, and ossiculoplasty (step B, ~40 min, `src`: `C2 · P16 · J7 · J8 · K16 · K17 · E41 · E44 · E47 · E48 · E51 · E53–E56`)
 
-File: `js/oksat/guides/cholesteatoma/surgery.js` (`id: 'surgery'`, `k: 3`, `short: 'Mastoidectomy & OCR'`, `min: 40`, `sections: 5`).
+File: `js/quiz/guides/cholesteatoma/surgery.js` (`id: 'surgery'`, `k: 3`, `short: 'Mastoidectomy & OCR'`, `min: 40`, `sections: 5`).
 
 TL;DR:
 - Residual cholesteatoma is squamous epithelium left behind (most often under the tympanic CN VII, around the stapes/oval window, facial recess, and sinus tympani); recurrent cholesteatoma is a new retraction pocket forming de novo (`J8`).
@@ -335,7 +335,7 @@ TL;DR:
 - Blocks:
   - `cards` (`cols: 2`): Residual (left-behind matrix; 4 classic hidden sites) vs Recurrent (new retraction pocket; prevented by cartilage/ventilation/CWD) (`[[src|J8]]`).
   - `call` (`trap`, "Infant postauricular incision"): in the first few years of life the mastoid tip is undeveloped, leaving the extratemporal facial nerve superficial at the inferior limb of the postauricular incision (`J7`).
-  - `figure`: `images/oksat/cholesteatoma/cwu-boundaries.webp` (Jackler 2019, Fig. 7.2, p. 280) and `images/oksat/cholesteatoma/residual-vs-recurrent.webp` (Jackler 2019, Fig. 8.64, p. 350).
+  - `figure`: `images/quiz/cholesteatoma/cwu-boundaries.webp` (Jackler 2019, Fig. 7.2, p. 280) and `images/quiz/cholesteatoma/residual-vs-recurrent.webp` (Jackler 2019, Fig. 8.64, p. 350).
 - Checks:
   - `c1`: Define residual versus recurrent cholesteatoma, and list the four most common sites of residual disease. → Residual is epithelium left behind at surgery; recurrent is a new retraction pocket forming de novo. Top residual sites: under the tympanic CN VII, around stapes/oval window, facial recess, and sinus tympani (`J8`).
   - `c2`: State the three boundaries of the facial recess and the inner ear structure lying just superomedial to the second genu during posterior tympanotomy. → Chorda tympani/annulus laterally, facial nerve medially, incus buttress superiorly (`K16`); the lateral semicircular canal (`E53`).
@@ -361,7 +361,7 @@ TL;DR:
   - **Table ("Peds vs adult: CWU vs CWD surgery")**:
     - Rows: Preferred primary approach (`CWU (~90%); initial CWD only ~10%` vs `CWD has lower recidivism; often preferred for sclerotic/extensive/bilateral disease` `[[src|P16]] [[src|K16]] [[src|J8]]`), Cavity tolerance (`poor; often requires GA for debridement` vs `office debridement tolerated` `[[src|P16]]`), Bone behavior (`robust cortical bone regrowth compromises meatoplasty access` vs `stable bony cavity` `[[src|P16]]`), Only-hearing ear / fistula / bilateral (`CWD NOT mandatory` vs `classic indications for CWD` `[[src|P16]] [[src|K16]] [[src|J8]]`), Revision rate & obliteration (`15–20% CWU/CWD alone → 2–3% at 5 yr with obliteration` vs `up to 20% CWU recidivism; Gantz CWR 1.5% revision CWD` `[[src|P16]] [[src|K16]]`), Second-look interval (`earlier: 6 months` vs `6–18 months` `[[src|K17]]`).
   - `call` (`trap`, **"Source conflict"** — Conflict #1): CWD "mandatory" for only-hearing ear, labyrinthine fistula, or bilateral cholesteatoma — in **adults**, key to `K16`/`J8`/`E48` (favors primary CWD). In **children**, key to **`P16`**, which explicitly disagrees that CWD is mandatory in these three settings. Cross-note Conflict #2: `E47`/`E48` favor pediatric CWU for "highly cellular" mastoids, whereas `P16` shows pediatric mastoids are underdeveloped and favors CWU for cavity intolerance and cortical regrowth.
-  - `figure`: `images/oksat/cholesteatoma/cwd-cavity.webp` (Jackler 2019, Fig. 8.18, p. 333). *(If owner approves Bespoke SVG #1 `peds-adult-management-flow.svg` in §6, place it here.)*
+  - `figure`: `images/quiz/cholesteatoma/cwd-cavity.webp` (Jackler 2019, Fig. 8.18, p. 333). *(If owner approves Bespoke SVG #1 `peds-adult-management-flow.svg` in §6, place it here.)*
 - Checks:
   - `c1`: Give the two main child-specific reasons why CWU is favored over CWD in ~90% of pediatric cholesteatomas despite adult meta-analyses showing lower recidivism with CWD. → Children tolerate open-cavity maintenance poorly (often requiring general anesthesia for debridement), and robust regrowth of pediatric cortical bone compromises meatoplasty access (`P16`).
   - `c2`: In an adult versus a child, how does an only-hearing ear, labyrinthine fistula, or bilateral cholesteatoma influence CWU vs CWD choice? → In adults, these are classic indications for primary CWD (`K16`, `J8`); in children, `P16` explicitly disagrees that CWD is mandatory, reserving initial CWD (~10%) for constricted mastoid, poor follow-up, or reluctance for second-stage surgery (`P16`).
@@ -382,7 +382,7 @@ TL;DR:
   - If recurrent cholesteatoma or posterior canal wall absorption is found at second-stage CWU surgery, convert to CWD `[E53]`.
 - Blocks:
   - `call` (`trap`, **"Source conflict"** — Conflict #6): Second-look timing varies by source—teach as a **range, earlier in children**: `K17` recommends 6 months in children vs 6–18 months in adults; `J8` ~6 months; `E51` 6–8 months; `E53` 8–12 months; `E41` 1 year for diffuse middle ear epidermization. Never key a question to one exact month.
-  - `figure`: `images/oksat/cholesteatoma/second-stage-silastic.webp` (Jackler 2019, Fig. 6.50, p. 277).
+  - `figure`: `images/quiz/cholesteatoma/second-stage-silastic.webp` (Jackler 2019, Fig. 6.50, p. 277).
 - Checks:
   - `c1`: How does the recommended second-look interval compare between children and adults, and why is it taught as a range rather than one exact month? → Shorter in children (6 months) than in adults (6–18 months in `K17`); surgical atlases quote ranges from 6 to 12+ months (`J8`, `E51`, `E53`, `E41`).
   - `c2`: If non-EPI DWI surveillance replaces a routine second look after CWU, how long must otoscopic follow-up still continue and why? → At least 10 years, to detect new retraction pockets or late recurrent cholesteatoma (`E53`).
@@ -411,7 +411,7 @@ TL;DR:
 - Blocks:
   - `table` of the 4 technical causes of a failed wet CWD cavity vs operative fixes (`[[src|E54]]`, `[[src|J8]]`).
   - `cards` (`cols: 2`): Atticotomy (Prussak-only + canal-side scutal cartilage `[K16, J8]`), Retrograde/inside-out (leaves uninvolved mastoid intact `[J8]`), Modified Bondy (one-stage CWD lateral to intact chain; cartilage not bone paste; acoustic-trauma HF SNHL risk `[E55]`), and Obliteration / Gantz CWR (peds 15–20% → 2–3% at 5 yr `[P16]`; Gantz 1.5% revision CWD `[K16]`).
-  - `figure`: `images/oksat/cholesteatoma/cwd-facial-ridge.webp` (Jackler 2019, Fig. 8.34, p. 339) and `images/oksat/cholesteatoma/modified-bondy.webp` (Jackler 2019, Fig. 8.42, p. 341).
+  - `figure`: `images/quiz/cholesteatoma/cwd-facial-ridge.webp` (Jackler 2019, Fig. 8.34, p. 339) and `images/quiz/cholesteatoma/modified-bondy.webp` (Jackler 2019, Fig. 8.42, p. 341).
 - Checks:
   - `c1`: List the four technical errors that create a chronically draining CWD cavity, and name the two consistent landmarks for the facial nerve during CWD surgery. → Narrow meatus, high facial ridge, overhanging edges, and prominent mastoid tip ("sink trap"); cochleariform process and digastric ridge (`E54`).
   - `c2`: Who is the ideal candidate for a modified Bondy procedure, what is its main inner ear risk, and why is cartilage used instead of bone paste medial to the ossicular heads? → Epitympanic cholesteatoma lateral to an intact ossicular chain with intact TM and good hearing; high-frequency SNHL from acoustic trauma drilling near the intact chain; bone paste risks ossicular fixation (`E55`).
@@ -438,7 +438,7 @@ TL;DR:
 - Blocks:
   - `call` (`trap`, **"Source conflict"**): Tuning-fork Rinne reversal is keyed to standard US board values: **256 Hz** at about **15 dB** ABG, **512 Hz** at about **25 dB**, and **1024 Hz** at about **35 dB**. `K17` gives lower thresholds (**512 Hz >15 dB** and **1024 Hz >25 dB**).
   - `table` of ossiculoplasty options & expected outcomes (Bone cement <1–2 mm, Autologous incus interposition [75% normal in peds], PORP [2/3 ≤15 dB], TORP [2/3 ≤25 dB adult; ~1/3 at 5 yr peds], Cartilage interposition [3.7% vs 7.9% extrusion], Percutaneous BCD in peds [44% revision, 8% fracture]) (`[[src|K17]]`, `[[src|P16]]`, `[[src|E51]]`).
-  - `figure`: `images/oksat/cholesteatoma/autologous-incus-ocr.webp` (Jackler 2019, Fig. 6.9, p. 261) and `images/oksat/cholesteatoma/torp-cartilage-interposition.webp` (Jackler 2019, Fig. 6.20, p. 264).
+  - `figure`: `images/quiz/cholesteatoma/autologous-incus-ocr.webp` (Jackler 2019, Fig. 6.9, p. 261) and `images/quiz/cholesteatoma/torp-cartilage-interposition.webp` (Jackler 2019, Fig. 6.20, p. 264).
 - Checks:
   - `c1`: Contrast expected adult PORP versus TORP hearing outcomes, and state how omitting cartilage interposition changes hydroxyapatite extrusion. → Two-thirds within 15 dB of bone for PORP vs within 25 dB for TORP; omitting cartilage doubled extrusion from 3.7% to 7.9% (`K17`).
   - `c2`: In children, how do incus interposition and long-term TORP outcomes compare, and what complication rates distinguish pediatric percutaneous BCDs? → Incus interposition achieves normal hearing in 75% vs poor long-term TORP (~1/3 at 5 years); pediatric percutaneous BCDs have a 44% revision rate, 8% traumatic fracture rate, and often need GA for soft-tissue overgrowth (`P16`).
@@ -453,7 +453,7 @@ TL;DR:
 
 ### 4. Complications of chronic otitis media and cholesteatoma (step B, ~35 min, `src`: `C2 · P16 · J7 · J8 · K15 · K16 · E52`)
 
-File: `js/oksat/guides/cholesteatoma/complications.js` (`id: 'complications'`, `k: 4`, `short: 'Complications'`, `min: 35`, `sections: 5`).
+File: `js/quiz/guides/cholesteatoma/complications.js` (`id: 'complications'`, `k: 4`, `short: 'Complications'`, `min: 35`, `sections: 5`).
 
 TL;DR:
 - Complications occur 9:1 in chronic OM/cholesteatoma vs acute OM, with 7–25% postantibiotic mortality (`K15`); pediatric mastoiditis presents with fossa mastoidea tenderness and open cribriform postauricular abscesses, whereas adults show mastoid tip tenderness and Bezold abscesses (`K15`), and cochlear implants are nearly always saved with early I&D, tube, and IV antibiotics (`P16`).
@@ -476,7 +476,7 @@ TL;DR:
 - Blocks:
   - **Table ("Peds vs adult: otogenic complications")**:
     - Rows: Coalescent mastoiditis tenderness (`fossa mastoidea near antrum` vs `mastoid tip` `[[src|K15]]`), Subperiosteal abscess path (`postauricular via open newborn cribriform channels` vs `Bezold abscess medial to SCM through mastoid tip` `[[src|K15]]`), Facial palsy (AOM vs COM/cholesteatoma) (`AOM: abrupt, incomplete paresis, rapid full recovery` vs `COM/cholesteatoma: erosive; 52–83% HB I–II after matrix removal` `[[src|K15]] [[src|K16]]`), Lateral sinus thrombosis workup (`screen for prothrombotic disorders — 5 of 7 children` vs `contrast CT empty delta / MRV + mastoidectomy/IV antibiotics` `[[src|K15]]`), Cochlear-implanted child with abscess (`early I&D + myringotomy/tube + IV antibiotics almost always saves implant` vs `n/a (pediatric focus)` `[[src|P16]]`).
-  - `figure`: `images/oksat/cholesteatoma/mastoiditis-postauricular-abscess.webp` (Kirtane et al. 2013, Fig. 15.1) and `images/oksat/cholesteatoma/ct-coalescent-mastoiditis.webp` (Kirtane et al. 2013, Fig. 15.2). *(If owner approves Bespoke SVG #2 `complication-routes-map.svg` in §6, place it here.)*
+  - `figure`: `images/quiz/cholesteatoma/mastoiditis-postauricular-abscess.webp` (Kirtane et al. 2013, Fig. 15.1) and `images/quiz/cholesteatoma/ct-coalescent-mastoiditis.webp` (Kirtane et al. 2013, Fig. 15.2). *(If owner approves Bespoke SVG #2 `complication-routes-map.svg` in §6, place it here.)*
 - Checks:
   - `c1`: Contrast where tenderness sits in acute coalescent mastoiditis in young children versus adults, and explain why infants get postauricular abscesses while adults get Bezold abscesses. → Fossa mastoidea near the antrum in children (open newborn cribriform channels lead to postauricular abscess) vs mastoid tip in adults (pus breaks through the thin medial tip cortex medial to SCM in Bezold abscess) (`K15`).
   - `c2`: Name the triad of Gradenigo syndrome and the pneumatization rate of the anterior versus posterior petrous apex. → Diplopia (ipsilateral CN VI palsy), retrobulbar pain, and persistent otorrhea (`K15`); anterior petrous apex 10% vs posterior 30% (`C2`).
@@ -496,7 +496,7 @@ TL;DR:
   - Facial paralysis from **AOM typically presents in children** with **abrupt onset, incomplete paresis, and rapid full recovery**, unlike COM/cholesteatoma palsy `[K15]`.
 - Blocks:
   - `cards` (`cols: 2`): Pediatric AOM facial palsy (abrupt onset, incomplete paresis, rapid full recovery `[K15]`) vs COM/cholesteatoma facial palsy (erosion superior to stapes or at geniculate; 52–83% HB I–II recovery after matrix removal `[J8, K16]`).
-  - `figure`: `images/oksat/cholesteatoma/fn-second-genu-swipe.webp` (Jackler 2019, Fig. 7.58, p. 311) and `images/oksat/cholesteatoma/fn-cholesteatoma-erosion.webp` (Jackler 2019, Fig. 8.76, p. 355).
+  - `figure`: `images/quiz/cholesteatoma/fn-second-genu-swipe.webp` (Jackler 2019, Fig. 7.58, p. 311) and `images/quiz/cholesteatoma/fn-cholesteatoma-erosion.webp` (Jackler 2019, Fig. 8.76, p. 355).
 - Checks:
   - `c1`: Where is the classic iatrogenic mastoidectomy injury to the facial nerve, and with which instrument? → Cutting-burr swipe injury at the second genu (`J7`).
   - `c2`: Compare the site of fallopian canal erosion for posterior versus anterior epitympanic cholesteatoma, and state the expected HB I–II recovery rate after matrix removal. → Posterior epitympanic erodes just superior to the stapes; anterior epitympanic erodes near the geniculate ganglion (`J8`); 52–83% recover to HB grade I or II (`K16`).
@@ -516,7 +516,7 @@ TL;DR:
   - If a semicircular canal lumen is entered during surgery, **potentially ototoxic ear drops must be avoided on the packing** `[J8]`.
 - Blocks:
   - `call` (`trap`, "Never trust a normal CT over the lateral canal"): CT accuracy for labyrinthine fistula is only 57–60% (`K15`)—assume a fistula (and an adjacent bare tympanic facial nerve, `J8`) until the matrix over the lateral canal is inspected directly.
-  - `figure`: `images/oksat/cholesteatoma/ct-lscc-fistula.webp` (Kirtane et al. 2013, Fig. 16.3).
+  - `figure`: `images/quiz/cholesteatoma/ct-lscc-fistula.webp` (Kirtane et al. 2013, Fig. 16.3).
 - Checks:
   - `c1`: What percentage of cholesteatomas have a labyrinthine fistula, which canal accounts for 90%, and why do poorly pneumatized bones have higher rates? → 7–10% overall, 90% lateral/horizontal semicircular canal (`K15`); dense lateral bone in poorly pneumatized mastoids directs erosive force medially onto the otic capsule (`J8`).
   - `c2`: Why must you assume a fistula even when preoperative CT reads intact otic capsule, and what adjacent structure is commonly eroded alongside it? → CT detects fistulae accurately in only 57–60% of cases (`K15`); the tympanic segment of the facial nerve is frequently eroded alongside a canal fistula (`J8`).
@@ -536,7 +536,7 @@ TL;DR:
   - **Pediatric otogenic lateral sinus thrombosis** is frequently associated with underlying **prothrombotic disorders** (5 of 7 children in one series) `[K15]`.
 - Blocks:
   - `call` (`trap`, "No cautery on bare tegmen dura"): electrocautery on exposed middle fossa dura burns a hole and creates a CSF leak—press a gelatin sponge–adrenalin pledget instead, and reconstruct large defects to prevent encephalocele (`J7`).
-  - `figure`: `images/oksat/cholesteatoma/tegmen-dural-exposure.webp` (Jackler 2019, Fig. 7.45, p. 305) and `images/oksat/cholesteatoma/ct-empty-delta-sign.webp` (Kirtane et al. 2013, Fig. 15.5).
+  - `figure`: `images/quiz/cholesteatoma/tegmen-dural-exposure.webp` (Jackler 2019, Fig. 7.45, p. 305) and `images/quiz/cholesteatoma/ct-empty-delta-sign.webp` (Kirtane et al. 2013, Fig. 15.5).
 - Checks:
   - `c1`: How should you stop bleeding from exposed tegmen dura during mastoidectomy, and why repair extensive tegmen exposure? → Gelatin sponge–adrenalin pledgets—avoid electrocautery (causes dural disruption/CSF leak); repair with cartilage, bone paste, or fascia to reduce encephalocele risk (`J7`).
   - `c2`: Name the classic clinical and contrast-CT triad of lateral sinus thrombosis, and the extra workup needed in children. → "Picket fence" fever, Griesinger sign (postauricular tenderness/edema from mastoid emissary vein thrombosis), and empty delta sign on contrast CT; in children, evaluate for underlying prothrombotic disorders (found in 5 of 7 children) (`K15`).
@@ -554,7 +554,7 @@ TL;DR:
   - Whenever intracranial complications of cholesteatoma are suspected, **contrast-enhanced imaging and MRI** are required in addition to noncontrast temporal bone CT `[E52]`.
 - Blocks:
   - `table` comparing the five intracranial complications (Meningitis, Lateral sinus thrombosis, Otitic hydrocephalus, Subdural empyema, Parenchymal brain abscess: hallmark presentation, imaging/CSF, LP rule, mortality/critical trigger) (`[[src|K15]]`, `[[src|K16]]`, `[[src|E52]]`).
-  - `figure`: `images/oksat/cholesteatoma/mri-cerebellar-abscess.webp` (Kirtane et al. 2013, Fig. 15.7).
+  - `figure`: `images/quiz/cholesteatoma/mri-cerebellar-abscess.webp` (Kirtane et al. 2013, Fig. 15.7).
 - Checks:
   - `c1`: Why is "otitic hydrocephalus" a misnomer on neuroimaging, and what clinical change triggers optic nerve decompression? → Ventricles are NOT enlarged (and CSF is normal) despite elevated ICP, papilledema, and CN VI palsy; worsening ophthalmologic exam/vision is the indication for optic nerve decompression (`K16`).
   - `c2`: Compare the mortality and LP rules for subdural empyema versus otogenic parenchymal brain abscess. → Subdural empyema has 5–30% mortality, MRI is preferred, and LP is contraindicated; parenchymal brain abscess (temporal lobe or cerebellum) has 10% mortality, jumping to 80% with intraventricular rupture (`K16`).
@@ -567,7 +567,7 @@ TL;DR:
 
 ## 5. Synthesis cases (step B)
 
-Append to `js/oksat/modules/cholesteatoma.js` under domain `cases`, strictly at the end of `ITEMS` (`q44`–`q55`; total 55 items = 43 section items `q1`–`q43` + 12 case items `q44`–`q55`, with 9 recall items [16.4%] and 46 MCQs; update `manifest.js` `count: 55` in Step B). Three of the four cases are paired pediatric/adult cases on the same disease; `q46` and `q48` carry the naive wrong answers.
+Append to `js/quiz/modules/cholesteatoma.js` under domain `cases`, strictly at the end of `ITEMS` (`q44`–`q55`; total 55 items = 43 section items `q1`–`q43` + 12 case items `q44`–`q55`, with 9 recall items [16.4%] and 46 MCQs; update `manifest.js` `count: 55` in Step B). Three of the four cases are paired pediatric/adult cases on the same disease; `q46` and `q48` carry the naive wrong answers.
 
 ### `case-retraction-cholesteatoma` (Paired peds vs adult — acquired cholesteatoma & CWU vs CWD)
 - **Vignette (raw findings):** Two patients present with foul-smelling otorrhea and conductive hearing loss. **Patient A** is a 4-year-old boy with a deep posterosuperior pars tensa retraction pocket containing keratin debris, absent distal incus long process, and small, poorly pneumatized mastoid air cells on noncontrast temporal bone CT. **Patient B** is a 52-year-old man with bilateral attic retraction pockets eroding both scuta, severely hypopneumatized sclerotic mastoids, and only a 10-dB conductive gap on the side with extensive ossicular erosion.
@@ -629,17 +629,17 @@ Append to `js/oksat/modules/cholesteatoma.js` under domain `cases`, strictly at 
   - Answer: • Bone cement is only for limited distal incus gaps <1–2 mm `[K17]` • Autologous incus interposition achieves normal hearing in 75% of pediatric ears (vs poor ~1/3 5-year hearing for TORP) `[P16, E51]` • Interposing cartilage between an alloplastic prosthesis and the TM halves hydroxyapatite extrusion from 7.9% to 3.7% `[K17]`.
   - Pearl: Over 2 mm gap → sculpted autologous incus first in children (75% normal hearing), and always cap an alloplastic prosthesis with cartilage.
 
-*(Answer-letter balance across all 46 MCQs in `q1`–`q55`: `a` = 11, `b` = 13, `c` = 11, `d` = 11; max letter share 28.3%, well under the 40% `lint-oksat.mjs` warning limit. Recall items: `q3`, `q10`, `q17`, `q27`, `q33`, `q37`, `q41`, `q49`, `q55` = 9 items, 16.4%.)*
+*(Answer-letter balance across all 46 MCQs in `q1`–`q55`: `a` = 11, `b` = 13, `c` = 11, `d` = 11; max letter share 28.3%, well under the 40% `lint-quiz.mjs` warning limit. Recall items: `q3`, `q10`, `q17`, `q27`, `q33`, `q37`, `q41`, `q49`, `q55` = 9 items, 16.4%.)*
 
 ## 6. Figures
 
 Credits: this table is authoritative; the figure number comes from the file name (`fig-08-19` is Fig. 8.19). Figure numbers and pages quoted inline in §4 are placeholders: use this table.
 
-All textbook figures below are copied **unmodified** from `study-guide-test/` to `images/oksat/cholesteatoma/` and recorded in `images/oksat/cholesteatoma/ATTRIBUTION.md` (with source, figure number, author/edition, and rights note). Reused repo figure: `images/oksat/ear-anatomy/coronal-attic.svg` (§2.2, schematic).
+All textbook figures below are copied **unmodified** from `study-guide-test/` to `images/quiz/cholesteatoma/` and recorded in `images/quiz/cholesteatoma/ATTRIBUTION.md` (with source, figure number, author/edition, and rights note). Reused repo figure: `images/quiz/ear-anatomy/coronal-attic.svg` (§2.2, schematic).
 
 ### Textbook figures (1–2 per section)
 
-| Sec | Step | Source file (under `study-guide-test/`) | Destination (`images/oksat/cholesteatoma/`) | Credit | Alt text |
+| Sec | Step | Source file (under `study-guide-test/`) | Destination (`images/quiz/cholesteatoma/`) | Credit | Alt text |
 |---|---|---|---|---|---|
 | 1.1 | A | `jackler_ear_figures/ch05/fig-05-04-vascular-strip-posterior-superior-ear-canal-provides.png` | `tm-vascular-strip.webp` | Jackler, *Ear Surgery Illustrated* (Thieme, 2019), Fig. 5.4 | Otoscopic illustration showing the posterior-superior ear canal vascular strip supplying the central tympanic membrane. |
 | 1.2 | A | `jackler_ear_figures/ch05/fig-05-09-posterior-marginal-tympanic-membrane-perforation-location.png` | `tm-posterior-marginal-perf.webp` | Jackler, *Ear Surgery Illustrated* (Thieme, 2019), Fig. 5.9 | Illustration of a posterior marginal tympanic membrane perforation overlying the round window niche. |
@@ -648,7 +648,7 @@ All textbook figures below are copied **unmodified** from `study-guide-test/` to
 | 1.3 | A | `jackler_ear_figures/ch05/fig-05-79-anterior-blunting-complication-lateral-graft-technique.png` | `tympanoplasty-anterior-blunting.webp` | Jackler, *Ear Surgery Illustrated* (Thieme, 2019), Fig. 5.79 | Illustration of anterior tympanomeatal angle blunting following lateral graft tympanoplasty. |
 | 1.4 | A | `jackler_ear_figures/ch05/fig-05-07-posttympanostomy-tube-residual-perforation-often-such.png` | `post-tube-perforation.webp` | Jackler, *Ear Surgery Illustrated* (Thieme, 2019), Fig. 5.7 | Illustration of a small residual anterior tympanic membrane perforation following tympanostomy tube extrusion. |
 | 2.1 | A | `jackler_ear_figures/ch08/fig-08-128-congenital-cholesteatoma-characteristically-arises-embryological-remnant.png` | `congenital-cholesteatoma.webp` | Jackler, *Ear Surgery Illustrated* (Thieme, 2019), Fig. 8.128 | Illustration of a congenital cholesteatoma arising on the promontory anterior to the malleus behind an intact tympanic membrane. |
-| 2.2 | A | *(repo reuse)* `images/oksat/ear-anatomy/coronal-attic.svg` | *(reused in place)* | OKSAT `ear-anatomy` schematic | Coronal schematic of a right attic showing Prussak space bounded by the pars flaccida, lateral malleal fold, and scutum. |
+| 2.2 | A | *(repo reuse)* `images/quiz/ear-anatomy/coronal-attic.svg` | *(reused in place)* | Quiz `ear-anatomy` schematic | Coronal schematic of a right attic showing Prussak space bounded by the pars flaccida, lateral malleal fold, and scutum. |
 | 2.2 | A | `kirtane_oto_figures/ch16/fig-16-01-proposed-pathophysiology-acquired-cholesteatoma-negative-pressure.jpg` | `acquired-retraction-pathogenesis.webp` | Kirtane, de Souza & Sanna, *Otology and Neurotology* (Thieme, 2013), Fig. 16.1 | Schematic progression of negative middle ear pressure drawing the pars flaccida into a keratin-accumulating retraction pocket. |
 | 2.3 | A | `jackler_ear_figures/ch08/fig-08-09-origin-cholesteatoma-posterior-epitympanum-most-commonly.png` | `cholesteatoma-origins.webp` | Jackler, *Ear Surgery Illustrated* (Thieme, 2019), Fig. 8.9 | Illustration ranking acquired cholesteatoma origin sites: posterior epitympanum first, posterior mesotympanum second, and anterior epitympanum third. |
 | 2.3 | A | `jackler_ear_figures/ch08/fig-08-12-posterior-epitympanic-cholesteatoma-penetrates-epitympanum-posterior.png` | `posterior-epitympanic-route.webp` | Jackler, *Ear Surgery Illustrated* (Thieme, 2019), Fig. 8.12 | Illustration showing posterior epitympanic cholesteatoma extending into the attic and posterior mesotympanum lateral to the ossicular chain. |
@@ -677,7 +677,7 @@ All textbook figures below are copied **unmodified** from `study-guide-test/` to
 
 #### (a) Peds vs adult cholesteatoma management flowchart — **Owner approved 2026-11-25, Opus-reviewed**
 
-- **Destination (if approved):** `images/oksat/cholesteatoma/peds-adult-management-flow.svg` (placed in §3.2).
+- **Destination (if approved):** `images/quiz/cholesteatoma/peds-adult-management-flow.svg` (placed in §3.2).
 - **Canvas:** `viewBox="0 0 960 660"`, white `#ffffff` background, 12 px rounded rectangles (`rx="8"`), 1.5 px strokes, clean orthogonal arrows with triangular markers.
 - **Layout & exact claim-only labels:**
   - **Row 1 — Presentation (centered box `x=210, y=20, w=540, h=76`, neutral fill `#f7f5f0`, stroke `#8a7b5f`):**
@@ -707,7 +707,7 @@ All textbook figures below are copied **unmodified** from `study-guide-test/` to
 
 #### (b) Complication routes map — **Owner approved 2026-11-25, Opus-reviewed**
 
-- **Destination (if approved):** `images/oksat/cholesteatoma/complication-routes-map.svg` (placed in §4.1).
+- **Destination (if approved):** `images/quiz/cholesteatoma/complication-routes-map.svg` (placed in §4.1).
 - **Canvas:** `viewBox="0 0 960 640"`, white `#ffffff` background, central temporal-bone hub radiating cleanly along five anatomical directions (superior, posterior, medial-otic, medial-neural/anterior, inferior). Note on prompt wording: `chole_claims.md` does not include an epidural abscess claim, so the superior route uses only verified claim labels (`tegmen dural exposure -> encephalocele / CSF leak, meningitis, subdural empyema, temporal lobe or cerebellar abscess`).
 - **Layout & exact claim-only labels:**
   - **Central hub (`x=340, y=250, w=280, h=110`, fill `#efe6d2`, stroke `#8a7b5f`, 2 px):**
@@ -752,10 +752,10 @@ All textbook figures below are copied **unmodified** from `study-guide-test/` to
 
 #### (c) Potsic staging — **Owner approved 2026-11-25, Opus-reviewed**
 
-- **Destination:** `images/oksat/cholesteatoma/potsic-staging.svg` (placed in §2.1).
+- **Destination:** `images/quiz/cholesteatoma/potsic-staging.svg` (placed in §2.1).
 - **Alt text:** Four-panel schematic of Potsic staging for congenital cholesteatoma in a right tympanic membrane: Stage I single anterosuperior quadrant, Stage II multiple quadrants without ossicular or mastoid involvement, Stage III ossicular involvement without mastoid involvement, and Stage IV mastoid involvement.
 
 #### (d) EAONO/JOS STAM sites — **Owner approved 2026-11-25, Opus-reviewed**
 
-- **Destination:** `images/oksat/cholesteatoma/stam-sites.svg` (placed in §2.2).
+- **Destination:** `images/quiz/cholesteatoma/stam-sites.svg` (placed in §2.2).
 - **Alt text:** Lateral schematic of a right middle ear cleft showing the five EAONO/JOS STAM regions: attic (A), tympanic cavity (T), mastoid (M), supratubal recess (S1), and sinus tympani (S2), with Stage I through IV definitions.

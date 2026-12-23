@@ -2,7 +2,7 @@
 
 - **Status**: open; each conflict waits on the owner's decision in #470
 - **Created**: 2026-12-22
-- **Used by**: the `brow-lift` guide and module (`js/oksat/guides/brow-lift/`, `js/oksat/modules/brow-lift.js`), which teach both sides of every conflict below until it is decided
+- **Used by**: the `brow-lift` guide and module (`js/quiz/guides/brow-lift/`, `js/quiz/modules/brow-lift.js`), which teach both sides of every conflict below until it is decided
 
 ## 1. Objective & scope
 

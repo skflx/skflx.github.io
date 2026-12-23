@@ -1,6 +1,6 @@
-# Cholesteatoma OKSAT module: item-by-item fix plan
+# Cholesteatoma Quiz module: item-by-item fix plan
 
-Target: `js/oksat/modules/cholesteatoma.js` (55 items, `draft: true`). Content source: `plans/quiz/2026-11-30-cholesteatoma-chronic-ear.md` (the brief). Tags in square brackets are the brief's source tags. Anything not in the brief is labelled "added - verify". This is a plan only; no rewrite is in this PR.
+Target: `js/quiz/modules/cholesteatoma.js` (55 items, `draft: true`). Content source: `plans/quiz/2026-11-30-cholesteatoma-chronic-ear.md` (the brief). Tags in square brackets are the brief's source tags. Anything not in the brief is labelled "added - verify". This is a plan only; no rewrite is in this PR.
 
 ## Summary
 
@@ -18,7 +18,7 @@ Target: `js/oksat/modules/cholesteatoma.js` (55 items, `draft: true`). Content s
 3. One ask per stem. A two-part stem is allowed only when each option varies one fact against the key (see q20).
 4. Each stem answers from memory with the choices hidden. Stems name the structure, not the number. Numbers go only in options and explanations.
 5. Distractors reuse brief facts (neighbouring lists, source conflicts, inverted ratios). A new claim outside the brief is marked "added - verify" in the table, and the executor tags it `Caveat:` in `detailed`.
-6. Keyed letters stay where they are for items that keep their id (a=11, b=13, c=11, d=11 now). New items: q56=a, q57=c, q58=d. Run `lint-oksat` to confirm no letter exceeds 40%.
+6. Keyed letters stay where they are for items that keep their id (a=11, b=13, c=11, d=11 now). New items: q56=a, q57=c, q58=d. Run `lint-quiz` to confirm no letter exceeds 40%.
 7. No markdown in the module. `\n` and `• ` only. `detailed` ends with "Pearl:". Where sources disagree, add "Discrepancy:" (brief conflicts #1-#7).
 8. Ids stay. Reusing ids does NOT reset stored history by itself; bump `rev` on rewritten items so the engine clears their stale progress and SRS (acceptable because the module is `draft: true`; owner to confirm). New items get new ids, appended.
 9. Never test a single cut-off age, month, or ET angle (brief conflicts #5, #6, #7).
@@ -124,31 +124,31 @@ Clean (no stem or option change): q3, q17, q27, q37, q41. Recall items with no p
 
 ## 4. Source-conflict ref (finding 6)
 
-- `js/oksat/guides/cholesteatoma/surgery.js`, section `staging-surveillance`, `ref` array: the sk.oto title "Second-look surgery or non-EPI DWI MRI is indicated twelve to eighteen months after canal wall up mastoidectomy" fixes a single adult interval, against the guide's "range, earlier in children" (K17: 6 months children, 6-18 adults; conflict #6).
+- `js/quiz/guides/cholesteatoma/surgery.js`, section `staging-surveillance`, `ref` array: the sk.oto title "Second-look surgery or non-EPI DWI MRI is indicated twelve to eighteen months after canal wall up mastoidectomy" fixes a single adult interval, against the guide's "range, earlier in children" (K17: 6 months children, 6-18 adults; conflict #6).
 - Plan A (preferred): swap it out of the `ref` array for another sk.oto title. The executor searches the sk.oto titles (`Otology/...`) for a second-look/DWI card whose title states no interval; if none exists, drop the ref.
 - Plan B (fallback): keep the ref and add one sentence to the Source-conflict `call` in that section: "The sk.oto card gives one adult interval; teach the range."
 - Run `check-data` after the change, since ref titles may be validated.
 
 ## 5. What the executor (Sonnet) touches
 
-- `js/oksat/modules/cholesteatoma.js`: all edits above; append q56-q58; ids retained for q1-q55.
-- `js/oksat/manifest.js`: module `count` 55 to 58.
-- `js/oksat/guides/cholesteatoma/surgery.js`: the `ref` swap (section 3.3, §4 above).
-- `js/oksat/guides/cholesteatoma/complications.js`: `practice` refs for 4.1 (add `cholesteatoma:q56`, `q57`); section 4.3/4.4 refs keep q38-q43.
-- `js/oksat/guides/cholesteatoma/cholesteatoma-dx.js`: `practice` refs for 2.3 (add `cholesteatoma:q58`).
+- `js/quiz/modules/cholesteatoma.js`: all edits above; append q56-q58; ids retained for q1-q55.
+- `js/quiz/manifest.js`: module `count` 55 to 58.
+- `js/quiz/guides/cholesteatoma/surgery.js`: the `ref` swap (section 3.3, §4 above).
+- `js/quiz/guides/cholesteatoma/complications.js`: `practice` refs for 4.1 (add `cholesteatoma:q56`, `q57`); section 4.3/4.4 refs keep q38-q43.
+- `js/quiz/guides/cholesteatoma/cholesteatoma-dx.js`: `practice` refs for 2.3 (add `cholesteatoma:q58`).
 - Nothing else. `*.html` stamps: run `node tools/stamp-assets.mjs` only if an asset file changed.
 
 ## 6. Verify (from repo root)
 
 ```
 node tools/check-data.mjs
-node tools/lint-oksat.mjs cholesteatoma
-node tools/lint-oksat-guide.mjs cholesteatoma
-node tools/test-oksat-learn.mjs
-node tools/smoke-pages.mjs --page 'oksat-study.html?m=cholesteatoma'
+node tools/lint-quiz.mjs cholesteatoma
+node tools/lint-quiz-guide.mjs cholesteatoma
+node tools/test-quiz-learn.mjs
+node tools/smoke-pages.mjs --page 'quiz-study.html?m=cholesteatoma'
 ```
 
-Also: confirm no option is longer than the key (script check), no stem contains "same paired" or "Patient A/B", and answer letters stay under 40% (lint-oksat).
+Also: confirm no option is longer than the key (script check), no stem contains "same paired" or "Patient A/B", and answer letters stay under 40% (lint-quiz).
 
 ## 7. Open points for the owner
 

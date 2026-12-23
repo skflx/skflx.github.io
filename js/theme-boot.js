@@ -1,9 +1,9 @@
 /* =============================================================
    theme-boot.js — pre-paint theme, loaded synchronously in <head>
    on every page so the first frame is already in the right theme.
-   Reads sk_theme (falls back to prefers-color-scheme). On OKSAT
+   Reads sk_theme (falls back to prefers-color-scheme). On Quiz
    pages (html carries data-font) it also applies the stored
-   typeface (oksat:typeface). External rather than inline so the
+   typeface (quiz:typeface). External rather than inline so the
    pages' Content-Security-Policy can forbid inline script.
    ============================================================= */
 (function () {
@@ -18,7 +18,7 @@
 
     if (root.hasAttribute('data-font')) {
         try {
-            var f = localStorage.getItem('oksat:typeface');
+            var f = localStorage.getItem('quiz:typeface');
             if (f) root.setAttribute('data-font', f);
         } catch (e) { /* keep the page default */ }
     }

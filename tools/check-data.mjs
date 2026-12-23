@@ -2,7 +2,7 @@
 /* ===============================================   check-data.mjs — committed-data invariant checker (dev-only).
 
    The site ships no build step, so the committed JS data files ARE
-   the databases: nothing re-checks the OKSAT manifest/modules or the
+   the databases: nothing re-checks the Quiz manifest/modules or the
    airway bank once they land. This does.
 
    Pure Node, ZERO npm dependencies. Reports PASS/FAIL per check and
@@ -50,17 +50,17 @@ function loadWindow(absPath) {
   return win;
 }
 
-/* ====================================================   1. OKSAT manifest <-> modules
+/* ====================================================   1. Quiz manifest <-> modules
    =========================================================== */
-function checkOksat() {
-  console.log('\njs/oksat/manifest.js <-> js/oksat/modules/*');
+function checkQuiz() {
+  console.log('\njs/quiz/manifest.js <-> js/quiz/modules/*');
   let man;
-  try { man = loadWindow(rel('js/oksat/manifest.js')); }
+  try { man = loadWindow(rel('js/quiz/manifest.js')); }
   catch (e) { fail('manifest load: ' + e.message); return; }
 
-  const manifest = man.OKSAT_MANIFEST;
-  const subs = man.OKSAT_SUBSPECIALTIES || {};
-  ok(Array.isArray(manifest) && manifest.length > 0, 'OKSAT_MANIFEST is a non-empty array', 'OKSAT_MANIFEST missing/empty');
+  const manifest = man.QUIZ_MANIFEST;
+  const subs = man.QUIZ_SUBSPECIALTIES || {};
+  ok(Array.isArray(manifest) && manifest.length > 0, 'QUIZ_MANIFEST is a non-empty array', 'QUIZ_MANIFEST missing/empty');
   if (!Array.isArray(manifest)) return;
 
   // item.skoto / option.skoto: sk.oto note paths, checked against the snapshot (no network)
@@ -91,7 +91,7 @@ function checkOksat() {
     ok(entry.slug === path.basename(entry.data, '.js'), `${tag}: slug matches filename`,
       `${tag}: slug !== filename ${path.basename(entry.data, '.js')}`);
     ok(!!subs[entry.subspecialty], `${tag}: subspecialty '${entry.subspecialty}' is a known hue`,
-      `${tag}: subspecialty '${entry.subspecialty}' not in OKSAT_SUBSPECIALTIES`);
+      `${tag}: subspecialty '${entry.subspecialty}' not in QUIZ_SUBSPECIALTIES`);
 
     // per-item shape
     const bad = [];
@@ -118,8 +118,8 @@ function checkOksat() {
       `${tag}: ${bad.length} malformed items (e.g. ${bad.slice(0, 3).join(' ; ')})`);
   }
 
-  // orphan detection: every js/oksat/modules/*.js must be in the manifest
-  const onDisk = fs.readdirSync(rel('js/oksat/modules')).filter((f) => f.endsWith('.js'));
+  // orphan detection: every js/quiz/modules/*.js must be in the manifest
+  const onDisk = fs.readdirSync(rel('js/quiz/modules')).filter((f) => f.endsWith('.js'));
   const orphans = onDisk.filter((f) => !manifestFiles.has(f));
   ok(orphans.length === 0, 'no orphan module files', `module files not in manifest: ${orphans.join(', ')}`);
 }
@@ -133,7 +133,7 @@ function checkOksat() {
    =========================================================== */
 const DIRS6 = ['sup', 'inf', 'ant', 'post', 'lat', 'med'];
 const REVERSE_DIR = { sup: 'inf', inf: 'sup', ant: 'post', post: 'ant', med: 'lat', lat: 'med' };
-/* Slugs whose non-SVG files must all be listed in images/oksat/<slug>/ATTRIBUTION.md (rule 8). */
+/* Slugs whose non-SVG files must all be listed in images/quiz/<slug>/ATTRIBUTION.md (rule 8). */
 const ATTRIBUTED = ['ear-anatomy', 'jc-whisking-auditory-cortex', 'iac-anatomy', 'salivary-tumors'];
 /* Graded blocks share the check id key space (rule 1) and store a grade. */
 const GRADED_BLOCKS = new Set(['hotspot', 'neighbors', 'sequence']);
@@ -187,7 +187,7 @@ function hotspotProblems(b, env) {
   if (!Array.isArray(b.frames) || b.frames.length < 1) { p.push('hotspot needs at least one frame'); return p; }
   b.frames.forEach((f, i) => {
     const w = `frame ${i + 1}`;
-    if (!f || typeof f.src !== 'string' || !f.src.startsWith('images/oksat/')) { p.push(`${w}: src must be under images/oksat/`); return; }
+    if (!f || typeof f.src !== 'string' || !f.src.startsWith('images/quiz/')) { p.push(`${w}: src must be under images/quiz/`); return; }
     if (!env.exists(f.src)) { p.push(`${w}: file not found ${f.src}`); return; }
     let regions;
     if (/\.svg$/i.test(f.src)) {
@@ -265,7 +265,7 @@ function blockProblems(b, env) {
   return [];
 }
 
-/* Rule 8: every non-SVG file under images/oksat/<slug>/ appears by relative path in ATTRIBUTION.md. */
+/* Rule 8: every non-SVG file under images/quiz/<slug>/ appears by relative path in ATTRIBUTION.md. */
 function attributionProblems(slug, files, text) {
   const out = [];
   for (const f of files) {
@@ -336,7 +336,7 @@ function checkBlockValidators() {
     lone: { name: 'Lone', rel: { ant: ['manubrium'] } },
   };
   const SVG_OK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path data-g="manubrium" d="M0 0"/><circle data-g="umbo" cx="5" cy="5" r="2"/><rect data-g="latproc" width="4" height="4"/></svg>';
-  const DIR = 'images/oksat/ear-anatomy/';
+  const DIR = 'images/quiz/ear-anatomy/';
   const TM = DIR + 'tm-right.svg';
   const TM_BAD_G = DIR + 'tm-bad-g.svg';
   const TM_ONLOAD = DIR + 'tm-onload.svg';
@@ -412,27 +412,27 @@ function checkBlockValidators() {
     'guide block validator self-test: ' + selfFail.join(' | '));
 }
 
-/* ====================================================   1b. OKSAT interactive guides <-> chapters <-> modules
-   (docs/authoring-oksat-guide.md.) Counts agree with the manifest, every
+/* ====================================================   1b. Quiz interactive guides <-> chapters <-> modules
+   (docs/authoring-quiz-guide.md.) Counts agree with the manifest, every
    block is a known type with balanced inline markup, every figure exists
    with alt text, and every module question or concept a guide points at
    resolves, so a renamed concept or id fails here instead of in a browser.
    =========================================================== */
 function checkGuides() {
-  console.log('\njs/oksat/manifest.js OKSAT_GUIDES <-> js/oksat/guides/*');
+  console.log('\njs/quiz/manifest.js QUIZ_GUIDES <-> js/quiz/guides/*');
   let man;
-  try { man = loadWindow(rel('js/oksat/manifest.js')); } catch (e) { fail('manifest load: ' + e.message); return; }
-  const guides = man.OKSAT_GUIDES || [];
-  const subs = man.OKSAT_SUBSPECIALTIES || {};
-  ok(Array.isArray(guides) && guides.length > 0, 'OKSAT_GUIDES is a non-empty array', 'OKSAT_GUIDES missing/empty');
+  try { man = loadWindow(rel('js/quiz/manifest.js')); } catch (e) { fail('manifest load: ' + e.message); return; }
+  const guides = man.QUIZ_GUIDES || [];
+  const subs = man.QUIZ_SUBSPECIALTIES || {};
+  ok(Array.isArray(guides) && guides.length > 0, 'QUIZ_GUIDES is a non-empty array', 'QUIZ_GUIDES missing/empty');
   const mods = {};
-  for (const m of man.OKSAT_MANIFEST) {
-    try { mods[m.slug] = loadWindow(rel(m.data)).__MCQ_MODULE; } catch (e) { /* reported by checkOksat */ }
+  for (const m of man.QUIZ_MANIFEST) {
+    try { mods[m.slug] = loadWindow(rel(m.data)).__MCQ_MODULE; } catch (e) { /* reported by checkQuiz */ }
   }
   const BLOCKS = new Set(['p', 'why', 'h', 'ul', 'ol', 'table', 'kv', 'call', 'deep', 'cards', 'steps', 'figure', 'tool', 'practice', 'check', ...NEW_BLOCKS]);
   /* Anatomy glossary (rule 9): loaded once with loadWindow; a failed load makes every glossary id unknown. */
   let G = {};
-  try { G = loadWindow(rel('js/oksat/glossary.js')).OKSAT_ANATOMY.glossary || {}; } catch (e) { fail('js/oksat/glossary.js load: ' + e.message); }
+  try { G = loadWindow(rel('js/quiz/glossary.js')).QUIZ_ANATOMY.glossary || {}; } catch (e) { fail('js/quiz/glossary.js load: ' + e.message); }
   const liveEnv = liveGuideEnv(G);
   const CALLS = new Set(['pearl', 'trap', 'mech', 'hook']);
   /* **bold** and *italic* toggle, \* is a literal star, [[...]] is a chip: every string must close what it opens. */
@@ -442,11 +442,11 @@ function checkGuides() {
     const stars = (bare.match(/\*/g) || []).length;
     return stars % 2 ? 'odd number of * (unclosed bold or italic; escape a literal star as \\*)' : null;
   };
-  /* Terms (js/oksat/terms.js): the viewer marks every lexicon term; here the same scanner
+  /* Terms (js/quiz/terms.js): the viewer marks every lexicon term; here the same scanner
      runs over every string a reader sees (markup and source chips stripped) and fails on
      an acronym-shaped token the lexicon does not know, and on a lexicon entry no guide uses. */
   let T = null;
-  try { T = loadWindow(rel('js/oksat/terms.js')).OKSATTerms; } catch (e) { fail('js/oksat/terms.js load: ' + e.message); }
+  try { T = loadWindow(rel('js/quiz/terms.js')).QuizTerms; } catch (e) { fail('js/quiz/terms.js load: ' + e.message); }
   let noteSet = new Set(), skAliases = {};
   try {
     const snap = JSON.parse(fs.readFileSync(rel('tools/skoto-notes.json'), 'utf8'));
@@ -461,17 +461,17 @@ function checkGuides() {
       if (SKIP.has(key)) return;
       const r = T.scan(v.replace(/\[\[[^\]]+\]\]/g, ' ').replace(/\\?\*/g, ''));
       r.hits.forEach((x) => used.add(x.key));
-      r.unknown.forEach((u) => out.push(`${where}: '${u}' is not in js/oksat/terms.js`));
+      r.unknown.forEach((u) => out.push(`${where}: '${u}' is not in js/quiz/terms.js`));
     } else if (Array.isArray(v)) v.forEach((x) => termScan(x, key, where, out));
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) termScan(x, k, where, out);
   };
   const files = [];
   for (const g of guides) {
     const tag = g.slug;
-    ok(!!subs[g.subspecialty] && g.accent === subs[g.subspecialty].hue, `${tag}: subspecialty '${g.subspecialty}' and accent match OKSAT_SUBSPECIALTIES`,
+    ok(!!subs[g.subspecialty] && g.accent === subs[g.subspecialty].hue, `${tag}: subspecialty '${g.subspecialty}' and accent match QUIZ_SUBSPECIALTIES`,
       `${tag}: subspecialty '${g.subspecialty}' unknown or accent ${g.accent} is not its hue`);
     if (g.modules !== undefined) {
-      const bad = Array.isArray(g.modules) && g.modules.length ? g.modules.filter((x) => !mods[x] && !man.OKSAT_MANIFEST.some((m) => m.slug === x)) : ['(not a non-empty array)'];
+      const bad = Array.isArray(g.modules) && g.modules.length ? g.modules.filter((x) => !mods[x] && !man.QUIZ_MANIFEST.some((m) => m.slug === x)) : ['(not a non-empty array)'];
       ok(bad.length === 0, `${tag}: hub pairs it with modules ${g.modules.join(', ')}`, `${tag}: modules names no manifest entry: ${bad.join(', ')}`);
     }
     const secIds = new Set(), problems = [];
@@ -481,8 +481,8 @@ function checkGuides() {
       const wantChV = hashOf(c.data);
       if (c.v !== wantChV) problems.push(`${c.id}: manifest v ${c.v || '<missing>'} !== ${wantChV} (run node tools/prep.mjs)`);
       let ch;
-      try { ch = loadWindow(rel(c.data)).__OKSAT_CHAPTER; } catch (e) { problems.push(`${c.id}: load threw ${e.message}`); continue; }
-      if (!ch) { problems.push(`${c.id}: no __OKSAT_CHAPTER`); continue; }
+      try { ch = loadWindow(rel(c.data)).__QUIZ_CHAPTER; } catch (e) { problems.push(`${c.id}: load threw ${e.message}`); continue; }
+      if (!ch) { problems.push(`${c.id}: no __QUIZ_CHAPTER`); continue; }
       if (ch.id !== c.id || c.id !== path.basename(c.data, '.js')) problems.push(`${c.id}: id/filename disagree`);
       const n = (ch.sections || []).length;
       if ((c.sections || 0) !== n) problems.push(`${c.id}: manifest sections ${c.sections || 0} !== ${n}`);
@@ -547,14 +547,14 @@ function checkGuides() {
     ok(problems.length === 0, `${tag}: ${g.chapters.length} chapters, blocks, markup, figures and module references resolve`,
       `${tag}: ${problems.length} problem(s):\n        ` + problems.slice(0, 12).join('\n        '));
   }
-  /* Source tags (js/oksat/sources.js): every guide [[src|TAG]] chip, and every [TAG] bracket in a module
+  /* Source tags (js/quiz/sources.js): every guide [[src|TAG]] chip, and every [TAG] bracket in a module
      whose meta.sources declares tags, must resolve to a full citation, since the reader sees only the tag. */
   {
     let C = null;
     const modWin = {};
     for (const [k, m] of Object.entries(mods)) if (m) modWin[k] = m;
-    try { C = new Function('window', 'document', fs.readFileSync(rel('js/oksat/sources.js'), 'utf8') + '\n;return window;')({ OKSAT_MODULES: modWin }, {}).OKSATCite; }
-    catch (e) { fail('js/oksat/sources.js load: ' + e.message); }
+    try { C = new Function('window', 'document', fs.readFileSync(rel('js/quiz/sources.js'), 'utf8') + '\n;return window;')({ QUIZ_MODULES: modWin }, {}).QuizCite; }
+    catch (e) { fail('js/quiz/sources.js load: ' + e.message); }
     if (C) {
       const miss = [];
       for (const g of guides) for (const c of g.chapters) {
@@ -576,55 +576,55 @@ function checkGuides() {
           }
         }
       }
-      ok(miss.length === 0, `js/oksat/sources.js: every guide source chip and tagged-module bracket (${tagged} modules) resolves to a citation`,
-        `${miss.length} source tag(s) resolve to no citation (add them to js/oksat/sources.js or the module's meta.sources):\n        ` + miss.slice(0, 12).join('\n        '));
+      ok(miss.length === 0, `js/quiz/sources.js: every guide source chip and tagged-module bracket (${tagged} modules) resolves to a citation`,
+        `${miss.length} source tag(s) resolve to no citation (add them to js/quiz/sources.js or the module's meta.sources):\n        ` + miss.slice(0, 12).join('\n        '));
     }
   }
   if (T) {
     const idle = T.keys().filter((k) => !used.has(k));
-    pass(`js/oksat/terms.js: ${T.keys().length} terms loaded (${idle.length} currently unused by guides)`);
-    if (idle.length) console.log(`  INFO  js/oksat/terms.js: unused terms (optional cleanup via node tools/prep.mjs --prune-terms): ${idle.join(', ')}`);
+    pass(`js/quiz/terms.js: ${T.keys().length} terms loaded (${idle.length} currently unused by guides)`);
+    if (idle.length) console.log(`  INFO  js/quiz/terms.js: unused terms (optional cleanup via node tools/prep.mjs --prune-terms): ${idle.join(', ')}`);
   }
-  const dir = rel('js/oksat/guides');
+  const dir = rel('js/quiz/guides');
   const onDisk = fs.existsSync(dir) ? fs.readdirSync(dir, { recursive: true }).filter((f) => String(f).endsWith('.js')).map((f) => path.basename(String(f))) : [];
   const orphans = onDisk.filter((f) => !files.includes(f));
-  ok(orphans.length === 0, 'no orphan guide chapter files', `chapter files not in OKSAT_GUIDES: ${orphans.join(', ')}`);
+  ok(orphans.length === 0, 'no orphan guide chapter files', `chapter files not in QUIZ_GUIDES: ${orphans.join(', ')}`);
 
   /* Rule 7: `unlisted` is a boolean wherever it is set (guides and module entries). */
-  const badUnlisted = [...guides, ...(man.OKSAT_MANIFEST || [])].map((e) => [e.slug || e.id, unlistedProblem(e)]).filter(([, m]) => m);
+  const badUnlisted = [...guides, ...(man.QUIZ_MANIFEST || [])].map((e) => [e.slug || e.id, unlistedProblem(e)]).filter(([, m]) => m);
   ok(badUnlisted.length === 0, 'unlisted is a boolean on every guide and module entry where it is set',
     `non-boolean unlisted: ${badUnlisted.map(([s, m]) => `${s} (${m})`).join(' ; ')}`);
   /* sk.oto links (plans/2026-11-04-skoto-links.md): plain string rules, no network. */
-  const sk = man.OKSAT_SKOTO;
-  const usedSubs = new Set([...guides, ...(man.OKSAT_MANIFEST || [])].map((e) => e.subspecialty));
+  const sk = man.QUIZ_SKOTO;
+  const usedSubs = new Set([...guides, ...(man.QUIZ_MANIFEST || [])].map((e) => e.subspecialty));
   const skProblems = [];
-  if (!sk || typeof sk !== 'object') skProblems.push('OKSAT_SKOTO missing');
+  if (!sk || typeof sk !== 'object') skProblems.push('QUIZ_SKOTO missing');
   else {
     if (typeof sk.live !== 'boolean') skProblems.push(`live must be a boolean (got ${JSON.stringify(sk.live)})`);
     if (sk.base !== 'https://skflx.github.io/ohns-wiki-skflx/') skProblems.push(`base is ${JSON.stringify(sk.base)}`);
     for (const [key, v] of Object.entries(sk.maps || {})) {
-      if (!subs[key]) skProblems.push(`${key}: not a key of OKSAT_SUBSPECIALTIES`);
+      if (!subs[key]) skProblems.push(`${key}: not a key of QUIZ_SUBSPECIALTIES`);
       if (!usedSubs.has(key)) skProblems.push(`${key}: no module or guide uses it`);
       if (typeof v !== 'string' || !v || v.includes('..') || /^[a-z][a-z0-9+.-]*:/i.test(v) || /\s/.test(v)) skProblems.push(`${key}: bad map path ${JSON.stringify(v)}`);
     }
   }
-  ok(skProblems.length === 0, 'OKSAT_SKOTO: fixed base, boolean live, every map key a used subspecialty, every path a plain relative string', skProblems.join('; '));
-  const fb = man.OKSAT_FEEDBACK;
+  ok(skProblems.length === 0, 'QUIZ_SKOTO: fixed base, boolean live, every map key a used subspecialty, every path a plain relative string', skProblems.join('; '));
+  const fb = man.QUIZ_FEEDBACK;
   const fbProblems = [];
-  if (!fb || typeof fb !== 'object') fbProblems.push('OKSAT_FEEDBACK missing');
+  if (!fb || typeof fb !== 'object') fbProblems.push('QUIZ_FEEDBACK missing');
   else {
     if (typeof fb.live !== 'boolean') fbProblems.push(`live must be a boolean (got ${JSON.stringify(fb.live)})`);
     if (typeof fb.endpoint !== 'string') fbProblems.push('endpoint must be a string');
     else if (fb.live === true && (!/^https:\/\/[^\s]+$/.test(fb.endpoint))) fbProblems.push(`live endpoint must be https:// URL (got ${JSON.stringify(fb.endpoint)})`);
   }
-  ok(fbProblems.length === 0, 'OKSAT_FEEDBACK: boolean live and valid endpoint string', fbProblems.join('; '));
-  const badDraft = [...guides, ...(man.OKSAT_MANIFEST || [])].map((e) => [e.slug || e.id, draftProblem(e)]).filter(([, m]) => m);
+  ok(fbProblems.length === 0, 'QUIZ_FEEDBACK: boolean live and valid endpoint string', fbProblems.join('; '));
+  const badDraft = [...guides, ...(man.QUIZ_MANIFEST || [])].map((e) => [e.slug || e.id, draftProblem(e)]).filter(([, m]) => m);
   ok(badDraft.length === 0, 'draft is a boolean on every guide and module entry where it is set',
     `non-boolean draft: ${badDraft.map(([s, m]) => `${s} (${m})`).join(' ; ')}`);
 
   /* Rule 8: the figure attribution rule for every attributed slug. */
   for (const slug of ATTRIBUTED) {
-    const base = `images/oksat/${slug}`;
+    const base = `images/quiz/${slug}`;
     const bad = attributionProblems(slug, liveEnv.list(base), liveEnv.text(`${base}/ATTRIBUTION.md`) || '');
     ok(bad.length === 0, `${slug}: every non-SVG file under ${base}/ is listed in ATTRIBUTION.md`,
       `${bad.length} unattributed file(s) under ${base}/: ${bad.join(' ; ')}`);
@@ -898,6 +898,17 @@ function checkNoEmails() {
   ok(hits.length === 0, `no e-mail addresses in ${scanned} tracked text files`, 'e-mail address shape at ' + hits.join(', '));
 }
 
+/* One name per tool (AGENTS.md, Names): the retired name stays only where code must still read it
+   (saved progress, old backups, old addresses, old feedback surfaces) or a record explains it. */
+function checkRetiredName() {
+  console.log('\nnames: the retired tool name');
+  const ALLOW = /^(oksat(-study|-learn)?\.html|js\/forward\.js|js\/quiz\/(store|hub)\.js|tools\/(check-data|smoke-pages|test-quiz-engine)\.mjs|tools\/feedback-worker\/(test-)?worker\.(m?js)|AGENTS\.md|docs\/decisions\.md|docs\/wip\.md|plans\/2026-11-30-learning-first-streamline\.md)$/;
+  const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, maxBuffer: 1 << 28 }).toString('utf8').split('\0').filter(Boolean);
+  const hits = files.filter((f) => !ALLOW.test(f) && fs.existsSync(rel(f)) && fs.lstatSync(rel(f)).isFile()
+    && (/oksat/i.test(f) || /oksat/i.test(fs.readFileSync(rel(f), 'latin1'))));
+  ok(hits.length === 0, 'no OKSAT in a tracked path or text (it is Quiz)', `OKSAT is now Quiz (js/oksat -> js/quiz, OKSAT_ -> QUIZ_): ${hits.slice(0, 12).join(', ')}`);
+}
+
 function checkSearchIndex() {
   console.log('\nsearch index: js/search-index.json');
   const idxPath = rel('js/search-index.json');
@@ -911,7 +922,7 @@ function checkSearchIndex() {
 /* ---- run ---- */
 console.log('=== check-data.mjs ===');
 checkAgents();
-checkOksat();
+checkQuiz();
 checkGuides();
 checkSearchIndex();
 checkAirway();
@@ -921,5 +932,6 @@ checkFigures();
 checkCpt();
 checkAtlasAndUnlisted();
 checkNoEmails();
+checkRetiredName();
 console.log(`\n${failures ? 'FAILED' : 'OK'} — ${checks - failures}/${checks} checks passed.`);
 process.exit(failures ? 1 : 0);

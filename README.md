@@ -22,18 +22,18 @@ decoration. A day/night toggle flips `html[data-theme]`, persisted as `sk_theme`
 
 ## The tools
 
-- **OKSAT** (`oksat.html`): OHNS self-assessment study modules with a recall gate and
-  plus interactive first-pass guides (`oksat-learn.html`).
-- **CPT Code Search** (`cpt-search.html`): surgical CPT lookup for otolaryngology.
-- **Shindo Protocol** (`hypocalcemia.html`): the OHSU OTO-HNS postoperative
+- **Quiz** (`quiz.html`): otolaryngology question modules with a recall gate, plus interactive
+  first-pass guides (`quiz-learn.html`), including operative guides under **Operate**.
+- **CPT** (`cpt-search.html`): surgical CPT lookup for otolaryngology.
+- **Shindo** (`hypocalcemia.html`): the Shindo Protocol, the OHSU OTO-HNS postoperative
   hypocalcemia protocol as a step-by-step plan; each step quotes the protocol line it
   comes from, and the full text is on the page.
-- **Search** (`search.html`): one box over the OKSAT question modules and the CPT table.
-- **PDF Chapter Splitter** (`pdf-chapter-splitter.html`): splits a PDF into chapters
+- **Search** (`search.html`): one box over the Quiz question modules and the CPT table.
+- **PDF** (`pdf-chapter-splitter.html`): splits a PDF into chapters
   entirely in the browser.
-- **Airway Rounds** (`airway-jeopardy.html`): team ENT/H&N airway quiz; self-contained,
+- **Airway** (`airway-jeopardy.html`): team ENT/H&N airway quiz; self-contained,
   so it works with no network.
-- **sk.oto**: the Obsidian knowledge graph as a Quartz wiki, published from its own repo
+- **Wiki**: the owner's Obsidian notes as a Quartz wiki, published from its own repo
   (`skflx/ohns-wiki-skflx`), live at `skflx.github.io/ohns-wiki-skflx/`.
 
 Current state of each system: `docs/wip.md`. Architecture and agent rules: `AGENTS.md`.

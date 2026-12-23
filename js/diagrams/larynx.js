@@ -1,5 +1,5 @@
 /* =============================================================
-   larynx — ASCII 3D figure on the Airway Rounds setup screen.
+   larynx — ASCII 3D figure on the Airway setup screen.
    The laryngeal skeleton and upper trachea, turning, so the facts
    a flat drawing hides become obvious: the cricoid is the one
    complete ring (a signet: low arch in front, tall lamina behind),
