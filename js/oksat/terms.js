@@ -344,6 +344,12 @@
         /* ---- brow lift guide ---- */
         'MRD1': 'margin reflex distance 1 (corneal light reflex to upper lid margin)',
         'PDS': 'polydioxanone suture (absorbable monofilament)',
+
+        /* ---- operative guides ---- */
+        'ESMO': 'European Society for Medical Oncology',
+        'NCCN': 'National Comprehensive Cancer Network',
+        'SMAS': 'superficial musculoaponeurotic system',
+        'SSO': 'Society of Surgical Oncology',
     };
 
     const PLAIN = new Set([
@@ -365,7 +371,7 @@
         /* pediatric OSA guide: gases, units, general clinical terms */
         'EtCO₂', 'SpO₂', 'CO₂', 'H₂O', 'REM', 'PMID', 'CYP2D6', 'C1', 'dL', 'PEEP', 'OR', 'ADH',
         /* salivary tumors guide: imaging, gene symbols, receptors, T categories */
-        'PET', 'FDG', 'CRTC1', 'MAML2', 'MECT1', 'MYB', 'NFIB', 'ETV6', 'NTRK3', 'ER', 'PR', 'T3', 'T4', 'T4a', 'T4b', 'M1', 'M3', 'PLAG1', 'HMGA2',
+        'PET', 'FDG', 'CRTC1', 'MAML2', 'MECT1', 'MYB', 'NFIB', 'ETV6', 'NTRK3', 'ER', 'PR', 'T3', 'T4', 'T4a', 'T4b', 'T1a', 'T1b', 'M1', 'M3', 'PLAG1', 'HMGA2',
         /* congenital hearing loss guide: gene symbols, loci, variants, general labs */
         'OTOF', 'GJB2', 'SLC26A4', 'TCOF1', 'PAX3', 'MITF', 'CHD7', 'COL11A2', 'COL11A1', 'COL2A1', 'COL4A5', 'COL4A3', 'DFNB9', 'DFNB1', 'DFNA6', 'DFN3', 'WFS1', 'SIX1', 'MYO7A', 'KCNQ1', 'KCNE1', 'EYA1', 'MT', 'RNR1', '1555A', '35delG', 'QT', 'ECG', 'CBC', 'CMP', 'HL',
         /* brow lift guide: database name */

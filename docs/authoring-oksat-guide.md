@@ -123,6 +123,8 @@ the flashcard deck.
 
 - `unlisted: true` on a guide or module entry hides it from the hub; the URL
   still works. Boolean only.
+- `group: 'operate'` lists an operative guide (and its module) under the hub's **Operate** fold
+  instead of its subspecialty; `'trauma'` does the same for Trauma. Both: `docs/authoring-oksat.md`.
 - `draft: true` lists the entry with a **Draft: in progress** badge and a notice
   on the guide's Start-here chapter (or above the module). Every new entry is
   `draft: true` from the day it is built; only the owner removes it
