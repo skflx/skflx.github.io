@@ -66,7 +66,7 @@ room: predict first, then explain, then check.
 ## 2. Operative guides (Operate)
 
 One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `scalp-reconstruction`,
-`cheek-reconstruction`. What differs from a topic guide:
+`cheek-reconstruction`, `spa-ligation`. What differs from a topic guide:
 
 - **`group: 'operate'`** on the guide and its module lists both under the hub's Operate section.
 - **Three chapters after Start, always the same**: *Why operate* (the indication and the choice it forces),
@@ -74,11 +74,14 @@ One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `s
   step fails, in the room and afterwards).
 - **Figures are practice sheets**: a blank drawing as a `layers` block, answers (labels, incisions, planes,
   grafts) switched on one at a time. Drawn for the purpose and labelled schematic; never traced from a book.
+  List the labels layer last so it stays on top, then switch **every** layer on at once and look: labels collide there.
 - **Say what a step rests on.** A step no source states is tagged `[[src|Reasoning]]`; one resting only on
   the owner's unpublished outline, `[[src|Study doc]]`. Declare both in the companion module's `meta.sources`.
 - **Surgeons disagree more than textbooks admit.** With more than a couple of conflicts, record them in
   `plans/<date>-<slug>-source-conflicts.md` (each position, its source, how much of it was read, what the
   guide teaches meanwhile) and open one issue for the owner's decisions. Teach both sides until decided.
+- **Check a textbook's "never" against the paper it cites.** One atlas said nerve deficits "have not been described"
+  and cited a series that reports them in 13%.
 
 ## 3. Converting an existing study guide
 

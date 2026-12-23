@@ -120,6 +120,9 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   listed under Operate. Same three chapters each: why operate, critical steps, backup plan. Figures are blank drawings
   with switch-on answers (`layers` blocks), in `images/quiz/<slug>/`. Steps that rest only on the owner's machine-drafted
   outline are tagged `Study doc`; steps no source states are tagged `Reasoning`.
+- **Sphenopalatine artery ligation** (`spa-ligation`, source conflicts `plans/2026-12-23-spa-ligation-source-conflicts.md`,
+  decisions #476): the first rhinology operative guide, same shape and companion module, both **Draft**, listed under Operate.
+  Keyed to two atlas chapters, with most series and cadaver papers read as abstracts only.
 
 Question module without a guide: **Congenital neck masses** (`congenital-neck-masses`, brief
 `plans/quiz/2026-12-07-congenital-neck-masses.md`), listed as **Draft**.
