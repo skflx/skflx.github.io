@@ -902,7 +902,7 @@ function checkNoEmails() {
    (saved progress, old backups, old addresses, old feedback surfaces) or a record explains it. */
 function checkRetiredName() {
   console.log('\nnames: the retired tool name');
-  const ALLOW = /^(oksat(-study|-learn)?\.html|js\/forward\.js|js\/quiz\/(store|hub)\.js|tools\/(check-data|smoke-pages|test-quiz-engine)\.mjs|tools\/feedback-worker\/(test-)?worker\.(m?js)|AGENTS\.md|docs\/decisions\.md|docs\/wip\.md|plans\/2026-11-30-learning-first-streamline\.md)$/;
+  const ALLOW = /^(oksat(-study|-learn)?\.html|js\/forward\.js|js\/quiz\/(store|hub|feedback)\.js|tools\/(check-data|smoke-pages|test-quiz-engine|test-quiz-feedback)\.mjs|tools\/feedback-worker\/(test-)?worker\.(m?js)|AGENTS\.md|docs\/decisions\.md|docs\/wip\.md|plans\/2026-11-30-learning-first-streamline\.md)$/;
   const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, maxBuffer: 1 << 28 }).toString('utf8').split('\0').filter(Boolean);
   const hits = files.filter((f) => !ALLOW.test(f) && fs.existsSync(rel(f)) && fs.lstatSync(rel(f)).isFile()
     && (/oksat/i.test(f) || /oksat/i.test(fs.readFileSync(rel(f), 'latin1'))));

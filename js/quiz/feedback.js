@@ -179,7 +179,8 @@
       err.textContent = '';
 
       const payload = {
-        surface: meta.surface || '',
+        // The deployed Worker still knows the Quiz pages by their old names (docs/wip.md).
+        surface: (meta.surface || '').replace(/^quiz-/, 'oksat-'),
         slug: meta.slug || '',
         target: meta.target || '',
         title: meta.title || '',

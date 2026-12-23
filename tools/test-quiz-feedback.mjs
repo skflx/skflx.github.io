@@ -112,7 +112,7 @@ export async function runFeedbackTests({ browser: givenBrowser, base: givenBase 
 
       const sentText = await page.textContent('.ok-fb-sent');
       const payloadOk = !!posted
-        && posted.surface === 'quiz-study'
+        && posted.surface === 'oksat-study'
         && posted.slug === SLUG
         && posted.target === 'q1'
         && posted.kind === 'error'

@@ -8,7 +8,7 @@ changelog. Detail lives in the owning doc named under each heading. Last reviewe
 - **Owner vetting:** parent issue #412, one sub-issue per guide/module (and the Atlas). Live = listed with a
   Draft notice; vetted = claims verified page by page.
 - **CV page (#422).** **Quiz prep** queue: #386.
-- **In-page feedback Worker (`QUIZ_FEEDBACK`):** live. A change to `tools/feedback-worker/worker.js` reaches readers only after `npx wrangler deploy` from that folder (owner).
+- **In-page feedback Worker (`QUIZ_FEEDBACK`):** live. A change to `tools/feedback-worker/worker.js` reaches readers only after `npx wrangler deploy --keep-vars` from that folder (owner). The deployed copy predates the rename, so `js/quiz/feedback.js` sends the old surface names (`oksat-study`, `oksat-learn`); after the next deploy, send `quiz-*` again and drop the mapping.
 
 ---
 
