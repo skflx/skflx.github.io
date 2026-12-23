@@ -145,6 +145,8 @@ A near-monochrome paper-and-ink palette with two audiogram signals that only app
 - **Body** (`--step-0`): prose, held to the measure (about 80 characters).
 - **Label**: kickers, top-bar title, nav links, footers, table heads. Uppercase, tracked, never below 11px.
 
+OKSAT pages use their own compact ramp (`--ok-fs-xs` 11px and `--ok-fs-sm` 12.5px for mono UI and meta; `--ok-fs-md`, `--ok-fs-body`, `--ok-fs-lg`, `--ok-fs-h` for prose and controls; `css/oksat.css`). A new OKSAT size is a step on that ramp, never a literal.
+
 ### Named Rules
 **The Mono Means Data Rule.** If it is metadata (a count, a code, a date, a section number, a source tag), it is Plex Mono. Prose is never mono.
 
