@@ -334,6 +334,8 @@
         'IP-II': 'incomplete partition type II; Mondini dysplasia',
         'AAV': 'adeno-associated virus (gene therapy vector)',
         'PCV13': '13-valent pneumococcal conjugate vaccine',
+        'PCV15': '15-valent pneumococcal conjugate vaccine',
+        'PCV20': '20-valent pneumococcal conjugate vaccine',
         'PPSV23': '23-valent pneumococcal polysaccharide vaccine',
         'SRT': 'speech reception threshold',
         'M0': 'no mutant SLC26A4 allele found (EVA genotype)',
@@ -344,12 +346,18 @@
         /* ---- brow lift guide ---- */
         'MRD1': 'margin reflex distance 1 (corneal light reflex to upper lid margin)',
         'PDS': 'polydioxanone suture (absorbable monofilament)',
+
+        /* ---- operative guides ---- */
+        'ESMO': 'European Society for Medical Oncology',
+        'NCCN': 'National Comprehensive Cancer Network',
+        'SMAS': 'superficial musculoaponeurotic system',
+        'SSO': 'Society of Surgical Oncology',
     };
 
     const PLAIN = new Set([
         'ACE', 'AIDS', 'ALP', 'ANCA', 'APC', 'BPH', 'c-ANCA', 'CD', 'CF', 'CFTR', 'cGMP', 'CGRP', 'CI', 'CNS',
         'COPD', 'COVID-19', 'COX-1', 'COX-2', 'CPK', 'CRP', 'CSF', 'CT', 'DAMP', 'DC', 'DNA', 'EGPA', 'EM',
-        'ENT', 'EoE', 'ESR', 'FDA', 'FEV1', 'FOXP3', 'GERD', 'GI', 'GM-CSF', 'GPA', 'GRADE', 'H1', 'H2',
+        'ENT', 'EoE', 'ESR', 'FDA', 'CDC', 'FEV1', 'FOXP3', 'GERD', 'GI', 'GM-CSF', 'GPA', 'GRADE', 'H1', 'H2',
         'HIV', 'HPA', 'hpf', 'HTN', 'ICS', 'ID', 'IFN-γ', 'IgA', 'IgE', 'IgG', 'IgG4', 'IgM', 'IV', 'LFT',
         'M2', 'MHC', 'MI', 'mL', 'MRI', 'NEJM', 'NF-κB', 'NGF', 'NK', 'nL', 'NO', 'NPV', 'NSAID', 'OCS', 'OH',
         'OSA', 'OTC', 'P450', 'PAF', 'PCR', 'PDE5', 'PEF', 'PFT', 'PKG', 'PM2', 'PND', 'PPI', 'PPV', 'PR3',
@@ -365,7 +373,7 @@
         /* pediatric OSA guide: gases, units, general clinical terms */
         'EtCO₂', 'SpO₂', 'CO₂', 'H₂O', 'REM', 'PMID', 'CYP2D6', 'C1', 'dL', 'PEEP', 'OR', 'ADH',
         /* salivary tumors guide: imaging, gene symbols, receptors, T categories */
-        'PET', 'FDG', 'CRTC1', 'MAML2', 'MECT1', 'MYB', 'NFIB', 'ETV6', 'NTRK3', 'ER', 'PR', 'T3', 'T4', 'T4a', 'T4b', 'M1', 'M3', 'PLAG1', 'HMGA2',
+        'PET', 'FDG', 'CRTC1', 'MAML2', 'MECT1', 'MYB', 'NFIB', 'ETV6', 'NTRK3', 'ER', 'PR', 'T3', 'T4', 'T4a', 'T4b', 'T1a', 'T1b', 'M1', 'M3', 'PLAG1', 'HMGA2',
         /* congenital hearing loss guide: gene symbols, loci, variants, general labs */
         'OTOF', 'GJB2', 'SLC26A4', 'TCOF1', 'PAX3', 'MITF', 'CHD7', 'COL11A2', 'COL11A1', 'COL2A1', 'COL4A5', 'COL4A3', 'DFNB9', 'DFNB1', 'DFNA6', 'DFN3', 'WFS1', 'SIX1', 'MYO7A', 'KCNQ1', 'KCNE1', 'EYA1', 'MT', 'RNR1', '1555A', '35delG', 'QT', 'ECG', 'CBC', 'CMP', 'HL',
         /* brow lift guide: database name */

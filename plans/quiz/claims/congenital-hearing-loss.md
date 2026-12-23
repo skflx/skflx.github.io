@@ -3,7 +3,7 @@
 
 # Congenital Hearing Loss — Claim Table
 
-Tags: MK = Miller and Kim, OHSU teaching notes (Dr. Yuna Kim, cCMV and Oregon HB 2685); CP12, CP13, CP14, CP17,
+Tags (2026-12-19 additions: AAP26, ECCI24, CHU24, CDC26, OHA26, FDA25, FDA26; full citations in the module meta.sources). MK = Miller and Kim, OHSU teaching notes (Dr. Yuna Kim, cCMV and Oregon HB 2685); CP12, CP13, CP14, CP17,
 CP19 = Cummings Pediatric Otolaryngology 2021, Ch 12 (Graham, Dedhia, Park: early detection and diagnosis),
 Ch 13 (inner ear malformations), Ch 14 (enlarged vestibular aqueduct), Ch 17 (Francis et al.: pediatric
 cochlear implantation), Ch 19 (Kesser, Chang: congenital aural atresia); KIR10 = Kirtane, de Souza, Sanna,
@@ -23,7 +23,8 @@ Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a
 - Referral rates: TEOAE 5.8%, two-step TEOAE then AABR 1.6%, AABR 0.8% (Lin). | CP12 | p. 165
 - Up to 22–30% of children who passed the NHS are later diagnosed with hearing loss (equipment, technique, mild loss, delayed onset). | CP12 | p. 166
 - Fail OAE then pass AABR: 24% had hearing loss on testing at 10–30 days (Levit). | CP12 | p. 166
-- High-risk children (Box 12.1) get repeat evaluation at 24–30 months regardless of the NHS (AAP). | CP12 | p. 166
+- Previous practice (superseded): high-risk children (Box 12.1) get repeat evaluation at 24–30 months regardless of the NHS (JCIH 2007). | CP12 | p. 166
+- Keyed (checked 2026-12-19): JCIH 2019 times follow-up by indicator: by 9 months for family history, NICU >5 days, craniofacial, syndromes; no later than 3 months after in utero CMV, ECMO, meningitis. Read via a state EHDI summary of the JCIH 2019 table. | JCIH19 | risk indicator table
 - Box 12.1 risk indicators: caregiver concern, family history, NICU >5 days, ECMO/ventilation/ototoxics/loop diuretics/exchange transfusion, TORCH infections, craniofacial anomalies (pinna, canal, tags, pits, temporal bone), syndromic findings, neurodegenerative disorders, culture-positive postnatal infection, head trauma with temporal bone fracture, chemotherapy. | CP12 | p. 166
 - First screen at least 12 hours after birth, ideally near discharge; rescreen before diagnostic testing. | CP12 | p. 166
 - Diagnostic standard: frequency-specific tone-burst ABR with air and bone conduction; most infants under 6 months can be tested in natural sleep. | CP12 | p. 167
@@ -64,12 +65,17 @@ Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a
 - Valganciclovir is the oral prodrug of ganciclovir; 6-month course started within the first month improved hearing and neurodevelopment vs 6 weeks in symptomatic infants (Kimberlin 2015). | CP12; MK | p. 171
 - IV ganciclovir 6 weeks (CASG, CNS disease, <30 days old): no deterioration at 6 months vs 41% untreated. | CP12 | p. 171
 - Main toxicity: neutropenia. | CP12 | p. 171
-- Isolated SNHL or mild disease: consensus statements do not recommend treatment (evidence lacking; trial underway). | CP12 | p. 171
+- Previous practice (superseded): isolated SNHL or mild disease, consensus statements did not recommend treatment (evidence lacking; trial underway). | CP12 | p. 171
+- Keyed (checked 2026-12-19): isolated SNHL, a 6-week valganciclovir course may be offered case by case after pediatric ID consultation; cCMV with normal hearing and no disease is not treated. AAP26 = Tesini et al., Pediatrics 2026;158(4):e2026078595 (PMID 42764165); read via abstract and secondary summary, full text not reachable from the cloud. | AAP26 | key action statement
+- European consensus treats isolated hearing loss (6 months, grade C); start before 1 month (grade A), 1–3 months case by case (grade C). ECCI24 = Leruez-Ville et al., Lancet Reg Health Eur 2024;40:100892 (PMID 38590940). | ECCI24 | neonatal treatment recs
+- Rationale: nonrandomized trial, 6 weeks valganciclovir started <13 weeks in isolated cCMV hearing loss, less hearing deterioration at 18–22 months vs controls. CHU24 = Chung et al., J Pediatr 2024;268:113945. No randomized (ValEAR) result yet. | CHU24 | abstract
 - Workup after a positive test: CBC with differential, CMP, ophthalmology within 2 weeks, head ultrasound (MRI if abnormal or CNS signs), diagnostic ABR regardless of NHS result, early intervention (Fig 12.5). | CP12 | pp. 172–173
 - Hearing monitoring (AAA): diagnostics by 3 months even if NHS passed; every 3–6 months in year 1; every 6 months ages 1–3; yearly ages 3–6. | MK | monitoring table
 - Hearing-targeted CMV testing (fail NHS, <3 weeks old): Utah first state, 2013; universal screening found more but cost about 5× per cCMV case and 28× per hearing-loss case (Gantt). | CP12 | pp. 170–172
-- Universal screening only in Minnesota and Connecticut (as of MK notes); targeted screening is the default. | MK | screening approaches
-- Oregon HB 2685: OHA builds a cCMV screening protocol; test within 14 days of birth (ideally before discharge); results to parents and PCP; insurers cover; operative once CMV is on the newborn blood spot panel. | MK | HB 2685
+- Universal screening only in Minnesota and Connecticut (as of MK notes); targeted screening is the default. Still true per AAO-HNS state cCMV law page (Feb 2026); Connecticut universal from July 2025. | MK | screening approaches
+- AAP 2026 recommends hearing-targeted plus expanded testing. | AAP26 | abstract
+- Previous (bill as introduced): Oregon HB 2685: OHA builds a cCMV screening protocol; test within 14 days of birth (ideally before discharge); results to parents and PCP; insurers cover; operative once CMV is on the newborn blood spot panel. | MK | HB 2685
+- Keyed: HB 2685 passed 2025; from 1 April 2026 hospitals and birthing centers run expanded targeted screening: every newborn assessed for cCMV risk factors and signs, flagged infants tested before discharge or within 14 days unless parents refuse in writing; diagnosis by 21 days; blood spot testing on request within 1 year. | OHA26 | OHA cCMV page
 - Maternal hyperimmune globulin failed in a phase III RCT; gB/MF59 vaccine 50% efficacy against maternal primary infection. | CP12 | p. 172
 
 ## 4. Inner ear malformations (guide ch 4)
@@ -134,14 +140,16 @@ Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a
 
 ## 7. Cochlear implantation in children (guide ch 5)
 
-- FDA labelling supports CI from 9 or 12 months; one manufacturer now 9 months for bilateral profound SNHL; earlier (off label) when meningitic ossification threatens insertion. | CP17 | p. 236
+- Previous: FDA labelling supports CI from 9 or 12 months; one manufacturer now 9 months for bilateral profound SNHL; earlier (off label) when meningitic ossification threatens insertion. | CP17 | p. 236
+- Keyed: MED-EL indication expanded to bilateral SNHL from 7 months (FDA PMA P000025/S134, Dec 2025); Cochlear from 9 months (2020). | FDA25 | PMA supplement
 - Candidacy: limited benefit from a hearing aid trial, missed auditory milestones, and (if verbal) MLNT/LNT <20–30%. | CP17 | p. 237
 - CI before 12 months: language comprehension and expression comparable to hearing peers. | CP17 | p. 237
 - Only absolute contraindications: absent cochlea, ossification that precludes insertion. Cochlear nerve deficiency is not absolute (imaging cannot always separate aplasia from hypoplasia; results variable). | CP17 | p. 238
 - Bilateral CND: try CI in one ear before considering ABI. | CP17 | p. 238
 - Post-meningitis (especially pneumococcal): serial audiograms and imaging; early ossification → implant promptly even outside FDA criteria; fibrosis precedes ossification and shows first as loss of perilymph signal on T2 MRI, not on CT. | CP17 | p. 238
 - Deficient modiolus (malformations) risks array insertion into the IAC, CSF leak and meningitis. | CP17 | p. 238
-- CI raises meningitis risk (more with malformations); CDC: PCV13 series started before CI, then PPSV23 8 weeks later or at age 2. | CP17 | p. 240
+- CI raises meningitis risk (more with malformations). Previous CDC plan: PCV13 series started before CI, then PPSV23 8 weeks later or at age 2. | CP17 | p. 240
+- Keyed: under 5, same PCV15 or PCV20 series as age-matched children; 2–18 years, if no PCV20 dose, one dose of PCV20 or PPSV23; 6–18 never vaccinated, PCV15 (then PPSV23) or PCV20. | CDC26 | CDC CI page, reviewed 2026-02-25
 - CI for single-sided deafness: FDA approved for one manufacturer from age 5. | CP17 | p. 238
 - Bilateral access (bilateral CI or bimodal) gives better speech and language than unilateral; shorten the interval in sequential CI. | CP17 | pp. 237–238
 
@@ -178,6 +186,7 @@ JCIH19 = Joint Committee on Infant Hearing, Year 2019 Position Statement (J Earl
 - Well-born infants screened by AABR who do not pass may be rescreened and pass by OAE. | JCIH19 | executive summary
 - Systematic review (41 studies): osseointegrated device gain 38.0 dB vs atresiaplasty 24.1 dB; PTA <30 dB in 95.9% vs 60.3%; atresiaplasty results deteriorate over time. | NAD13 | abstract
 - FDA approved an AAV OTOF gene therapy for biallelic OTOF loss; 75% of evaluable children met the 24-week hearing endpoint in early trials; CI remains the bypass when restoration is not possible. | OTOF26 | abstract
+- Lunsotogene parvec (Otarmeni), intracochlear infusion, accelerated approval April 2026; CHORD phase 1/2: 16 of 20 met the primary endpoint. | FDA26 | ASGCT news
 
 ## 9b. Rows added during the build (2026-12-15)
 

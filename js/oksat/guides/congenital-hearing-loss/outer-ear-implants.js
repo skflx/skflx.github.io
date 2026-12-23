@@ -15,8 +15,8 @@ window.__OKSAT_CHAPTER = {
         'Bilateral atresia: softband bone conduction device in infancy. Unilateral: device optional.',
         'CT at 4–5 years when surgery is considered (earlier for stenosis: cholesteatoma). Atresiaplasty not before 6; after rib graft, before Medpor; never with an inner ear anomaly.',
         'Jahrsdoerfer: stapes 2 points; 7 or more, 89% good result. Devices out-gain atresiaplasty (38 vs 24 dB).',
-        'CI from 9–12 months; only an absent cochlea or blocking ossification is absolute; implant fast after meningitis; PCV13 then PPSV23.',
-        'OTOF gene therapy is FDA approved for biallelic OTOF loss.',
+        'CI labelled from 7–9 months; only an absent cochlea or blocking ossification is absolute; implant fast after meningitis; vaccines per the current CDC schedule (PCV15 or PCV20).',
+        'OTOF gene therapy has accelerated FDA approval (2026) for biallelic OTOF loss.',
     ],
     sections: [
         {
@@ -133,7 +133,7 @@ window.__OKSAT_CHAPTER = {
             n: '5.5',
             title: 'Pediatric cochlear implants',
             blocks: [
-                { t: 'p', x: 'FDA labelling supports implantation from **9 or 12 months**; candidacy is limited benefit from a hearing aid trial and missed auditory milestones. Implanted before 12 months, children reach language comparable to hearing peers; bilateral access beats one implant, so keep sequential intervals short. [[src|CP17 pp. 236–238]]' },
+                { t: 'p', x: 'FDA labelling now starts at **7 months** for one manufacturer (2025) and 9 months for another; Cummings (2021) gives 9 or 12. [[src|FDA25]] Candidacy is candidacy is limited benefit from a hearing aid trial and missed auditory milestones. Implanted before 12 months, children reach language comparable to hearing peers; bilateral access beats one implant, so keep sequential intervals short. [[src|CP17 pp. 236–238]]' },
                 {
                     t: 'table',
                     head: ['Situation', 'Rule'],
@@ -141,7 +141,7 @@ window.__OKSAT_CHAPTER = {
                         ['Absolute contraindications', 'only an absent cochlea or ossification that prevents insertion [[src|CP17 p. 238]]'],
                         ['Cochlear nerve deficiency', 'not absolute; with bilateral deficiency try CI in one ear before an ABI [[src|CP17 p. 238]]'],
                         ['After pneumococcal meningitis', 'serial testing; fibrosis shows first as lost T2 fluid signal; implant promptly, even outside FDA criteria [[src|CP17 p. 238]]'],
-                        ['Vaccines', 'PCV13 series before CI, then PPSV23 8 weeks later or at age 2 [[src|CP17 p. 240]]'],
+                        ['Vaccines', 'routine PCV15 or PCV20 series up to date before CI; from age 2, one PCV20 or PPSV23 dose if none was PCV20 [[src|CDC26]]. Previous practice: PCV13, then PPSV23 [[src|CP17 p. 240]]'],
                         ['Single-sided deafness', 'FDA approved for one manufacturer from age 5 [[src|CP17 p. 238]]'],
                     ],
                 },
@@ -158,7 +158,7 @@ window.__OKSAT_CHAPTER = {
             title: 'OTOF gene therapy',
             blocks: [
                 { t: 'p', x: 'OTOF (DFNB9) causes profound prelingual recessive auditory neuropathy with normal emissions: the hair cells are alive but the synapse fails. [[src|K10]]' },
-                { t: 'p', x: 'The FDA has approved an AAV OTOF gene therapy for biallelic OTOF loss; in early trials 75% of evaluable children met the 24-week hearing endpoint. The implant remains the bypass when restoration is not possible. [[src|OTOF26]]' },
+                { t: 'p', x: 'The FDA has approved an AAV OTOF gene therapy for biallelic OTOF loss; in early trials 75% of evaluable children met the 24-week hearing endpoint. The implant remains the bypass when restoration is not possible. [[src|OTOF26]] The product is lunsotogene parvec (Otarmeni), an intracochlear infusion with **accelerated** approval (April 2026), so confirmatory data are still owed. [[src|FDA26]]' },
                 {
                     t: 'call',
                     k: 'pearl',

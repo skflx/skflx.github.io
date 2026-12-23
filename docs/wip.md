@@ -69,8 +69,9 @@ first press) over site pages, OKSAT guides and modules, CPT codes and wiki notes
 ## OKSAT (`oksat.html`, `oksat-study.html`, `oksat-learn.html`)
 
 **State:** a hub, a question viewer and an Interactive learning viewer. The hub
-has one fold per subspecialty, plus a hub-only **Trauma** fold for entries marked
-`group: 'trauma'`, all closed at load (a `#g-<key>` hash opens one), with Open all
+has one fold per subspecialty, plus two hub-only folds set by an entry's `group`:
+**Operate** (`'operate'`, first: operative guides, one operation prepared for the room)
+and **Trauma** (`'trauma'`), all closed at load (a `#g-<key>` hash opens one), with Open all
 and a filter over every topic. Each row is a topic: a guide and its question
 modules (paired by slug or the guide's `modules`), one link per way in.
 Modules are hand-authored data files in `js/oksat/modules/`, one manifest entry
@@ -113,7 +114,12 @@ Interactive learning guides (`docs/authoring-oksat-guide.md`):
 - **Pretrichial Brow Lift** (`brow-lift`, source conflicts `plans/2026-12-22-brow-lift-source-conflicts.md`, decisions #470):
   guide and companion module, both **Draft**; teaches both sides of each open conflict until the owner decides it; many
   primary papers were read as abstracts only, and each citation says so; purpose-drawn schematic SVGs in
-  `images/oksat/brow-lift/`.
+  `images/oksat/brow-lift/`. Listed under Operate.
+- **Operative guides** (`nasal-valve-repair`, `scalp-reconstruction`, `cheek-reconstruction`; source conflicts
+  `plans/2026-12-23-operative-guides-source-conflicts.md`, decisions #472): guides and companion modules, all **Draft**,
+  listed under Operate. Same three chapters each: why operate, critical steps, backup plan. Figures are blank drawings
+  with switch-on answers (`layers` blocks), in `images/oksat/<slug>/`. Steps that rest only on the owner's machine-drafted
+  outline are tagged `Study doc`; steps no source states are tagged `Reasoning`.
 
 Question module without a guide: **Congenital neck masses** (`congenital-neck-masses`, brief
 `plans/quiz/2026-12-07-congenital-neck-masses.md`), listed as **Draft**.

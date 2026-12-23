@@ -1,6 +1,6 @@
 /* =============================================================
    js/oksat/hub.js — oksat.html: one fold per subspecialty (plus the hub-only
-   Trauma group), one row per topic (a guide and its question modules), a
+   Operate and Trauma groups), one row per topic (a guide and its question modules), a
    filter over every topic, Resume, weak concepts, and the settings modal.
    Reads progress only through window.OKSATStore. No markup from data:
    every string reaches the DOM as textContent.
@@ -56,12 +56,15 @@
   });
   topics.sort(function (a, b) { return a.title.localeCompare(b.title); });
 
-  /* ---- groups: one fold per subspecialty, except entries marked `group: 'trauma'`,
-     which gather under Trauma (after Facial Plastics) while each keeps its
-     subspecialty's hue and sk.oto link. ---- */
-  var EXTRA = { trauma: { label: 'Trauma', after: 'fprs' }, other: { label: 'Other' } };
-  function groupOf(x) { return x.group === 'trauma' ? 'trauma' : (subs[x.subspecialty] ? x.subspecialty : 'other'); }
-  var order = [];
+  /* ---- groups: one fold per subspecialty, except entries whose `group` names a
+     hub-only fold: 'operate' (operative guides, listed first) or 'trauma' (after
+     Facial Plastics). Each keeps its subspecialty's hue and sk.oto link. ---- */
+  var EXTRA = { operate: { label: 'Operate' }, trauma: { label: 'Trauma', after: 'fprs' }, other: { label: 'Other' } };
+  function groupOf(x) {
+    if (x.group === 'operate' || x.group === 'trauma') return x.group;
+    return subs[x.subspecialty] ? x.subspecialty : 'other';
+  }
+  var order = ['operate'];
   Object.keys(subs).forEach(function (k) {
     order.push(k);
     if (k === EXTRA.trauma.after) order.push('trauma');

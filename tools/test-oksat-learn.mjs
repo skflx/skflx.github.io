@@ -391,7 +391,7 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
         check('8c: the question modules are still listed', (await page.$$eval('.hub-act[data-kind="module"]', (e) => e.length)) >= 15);
         await page.fill('#hub-filter', 'parotid');
         const vis = await page.$$eval('.hub-topic', (rs) => rs.filter((r) => r.offsetParent !== null).map((r) => r.querySelector('.hub-topic-title a').textContent));
-        check('8e: the filter shows only matching topics, in open folds', vis.length >= 1 && vis.every((x) => /Salivary/.test(x)), JSON.stringify(vis));
+        check('8e: the filter shows only matching topics, in open folds', vis.length >= 1 && vis.every((x) => /Salivary|Parotid/.test(x)), JSON.stringify(vis));
         await page.fill('#hub-filter', 'zzzz');
         check('8f: no match shows the empty note', !(await page.$eval('#hub-empty', (e) => e.hidden)));
         check('8d: no console errors', errors.length === 0, JSON.stringify(errors.slice(0, 2)));

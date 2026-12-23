@@ -9,9 +9,10 @@
 
    `subspecialty` keys into OKSAT_SUBSPECIALTIES below; the hub uses
    it to group module cards and color their accent bar. Optional
-   `group: 'trauma'` files a module under the hub's Trauma section
+   `group: 'operate'` (operative guides: one operation, prepared for
+   the OR) or `group: 'trauma'` files an entry under that hub section
    instead (hub layout only: hue, sk.oto link and feedback keep the
-   subspecialty).
+   subspecialty). A topic takes its group from its guide.
 
    OKSAT_GUIDES (below the modules) registers the Interactive learning
    guides the same way: one entry per guide, one data file per chapter.
@@ -60,7 +61,7 @@ window.OKSAT_MANIFEST = [
     draft: true,
     desc: 'What the newborn screen catches and misses: screening, congenital CMV, genetic and syndromic loss, inner ear malformations and EVA, microtia and atresia, implants, and synthesis cases.',
     data: 'js/oksat/modules/pediatrics.js',
-    v: '043a01d2',
+    v: 'e0bf4e28',
   },
   {
     slug: 'ta-tubes',
@@ -306,12 +307,52 @@ window.OKSAT_MANIFEST = [
     title: 'Pretrichial Brow Lift',
     kicker: 'Self-Assessment · Facial Plastics & Recon',
     subspecialty: 'fprs',
+    group: 'operate',
     count: 59,
     accent: '#7A5A3A',
     draft: true,
     desc: 'Forehead layers and nerves, choosing an approach by hairline, the trichophytic bevel, plane, release and closure, complications, and what the evidence supports; one concept per guide section.',
     data: 'js/oksat/modules/brow-lift.js',
     v: '80ce4933',
+  },
+  {
+    slug: 'nasal-valve-repair',
+    title: 'Septoplasty & Nasal Valve Repair',
+    kicker: 'Self-Assessment · Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    count: 25,
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Which valve fails and which graft fixes it, septum or ear or rib, the strut, harvest and placement, turbinate reduction, and the backup for each step.',
+    data: 'js/oksat/modules/nasal-valve-repair.js',
+    v: 'bab8e8d1',
+  },
+  {
+    slug: 'scalp-reconstruction',
+    title: 'Scalp Melanoma Reconstruction',
+    kicker: 'Self-Assessment · Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    count: 24,
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Margins and nodes that shape the defect, scalp planes and laxity, flap design and scoring, bare bone, and the backup when the scalp will not close.',
+    data: 'js/oksat/modules/scalp-reconstruction.js',
+    v: 'fd32b387',
+  },
+  {
+    slug: 'cheek-reconstruction',
+    title: 'Cheek Reconstruction After Parotidectomy',
+    kicker: 'Self-Assessment · Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    count: 23,
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Cheek zones, the cervicofacial flap and its plane over a fresh parotid bed, eyelid protection, contour and Frey syndrome, nerve repair, and complications.',
+    data: 'js/oksat/modules/cheek-reconstruction.js',
+    v: 'a2112e3e',
   },
 ];
 
@@ -460,12 +501,12 @@ window.OKSAT_GUIDES = [
     draft: true,
     desc: 'What the newborn screen catches and misses: 1-3-6 and the workup, congenital CMV, genetic and syndromic loss, inner ear malformations and EVA, microtia and aural atresia, and implants.',
     chapters: [
-      { id: 'start', short: 'Start here', data: 'js/oksat/guides/congenital-hearing-loss/start.js', v: '6ca48060' },
-      { id: 'detect', k: 1, short: 'Detect', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/detect.js', v: 'c12078cf' },
-      { id: 'cmv', k: 2, short: 'Congenital CMV', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/cmv.js', v: '25514131' },
+      { id: 'start', short: 'Start here', data: 'js/oksat/guides/congenital-hearing-loss/start.js', v: '198de659' },
+      { id: 'detect', k: 1, short: 'Detect', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/detect.js', v: 'e6a5a76c' },
+      { id: 'cmv', k: 2, short: 'Congenital CMV', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/cmv.js', v: 'f8f9d10e' },
       { id: 'genetic', k: 3, short: 'Genetic & syndromic', min: 15, sections: 4, data: 'js/oksat/guides/congenital-hearing-loss/genetic.js', v: '0d1e52a4' },
       { id: 'malformations', k: 4, short: 'Malformations & EVA', min: 18, sections: 5, data: 'js/oksat/guides/congenital-hearing-loss/malformations.js', v: '6ece050c' },
-      { id: 'outer-ear-implants', k: 5, short: 'Atresia & implants', min: 20, sections: 6, data: 'js/oksat/guides/congenital-hearing-loss/outer-ear-implants.js', v: '977ededa' },
+      { id: 'outer-ear-implants', k: 5, short: 'Atresia & implants', min: 20, sections: 6, data: 'js/oksat/guides/congenital-hearing-loss/outer-ear-implants.js', v: 'dd1ec28d' },
     ],
   },
   {
@@ -473,6 +514,7 @@ window.OKSAT_GUIDES = [
     title: 'Pretrichial Brow Lift: Hairline to Orbital Rim',
     kicker: 'Facial Plastics & Recon',
     subspecialty: 'fprs',
+    group: 'operate',
     accent: '#7A5A3A',
     draft: true,
     desc: 'Raising the brow through a hairline incision: the layers and nerves in the way, which tissue has dropped, choosing the approach, the operation in six moves, and how far the evidence behind each step reaches.',
@@ -482,6 +524,54 @@ window.OKSAT_GUIDES = [
       { id: 'planning', k: 2, short: 'Choosing the lift', min: 25, sections: 5, data: 'js/oksat/guides/brow-lift/planning.js', v: '05697808' },
       { id: 'operation', k: 3, short: 'The operation', min: 35, sections: 6, data: 'js/oksat/guides/brow-lift/operation.js', v: 'b11524fc' },
       { id: 'evidence', k: 4, short: 'The evidence', min: 25, sections: 5, data: 'js/oksat/guides/brow-lift/evidence.js', v: 'a18bd813' },
+    ],
+  },
+  {
+    slug: 'nasal-valve-repair',
+    title: 'Septoplasty, Nasal Valve Repair & Turbinate Reduction',
+    kicker: 'Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Prepare the operation: find the site that fails, match the graft and the cartilage, the critical steps with switch-on drawings, and what to do when a step goes wrong.',
+    chapters: [
+      { id: 'start', short: 'Start here', data: 'js/oksat/guides/nasal-valve-repair/start.js', v: '977339eb' },
+      { id: 'why', k: 1, short: 'Why operate', min: 15, sections: 3, data: 'js/oksat/guides/nasal-valve-repair/why.js', v: 'c357a4e8' },
+      { id: 'steps', k: 2, short: 'Critical steps', min: 20, sections: 4, data: 'js/oksat/guides/nasal-valve-repair/steps.js', v: '66c0f0d2' },
+      { id: 'backup', k: 3, short: 'Backup plan', min: 15, sections: 3, data: 'js/oksat/guides/nasal-valve-repair/backup.js', v: '443dc5d2' },
+    ],
+  },
+  {
+    slug: 'scalp-reconstruction',
+    title: 'Scalp Reconstruction After Melanoma Excision',
+    kicker: 'Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Prepare the operation: what the melanoma decides, when to close and when to wait, choosing by size and site, the flap steps with switch-on drawings, and the backup plan.',
+    chapters: [
+      { id: 'start', short: 'Start here', data: 'js/oksat/guides/scalp-reconstruction/start.js', v: 'fec21e29' },
+      { id: 'why', k: 1, short: 'Why operate', min: 15, sections: 3, data: 'js/oksat/guides/scalp-reconstruction/why.js', v: 'aff6b950' },
+      { id: 'steps', k: 2, short: 'Critical steps', min: 20, sections: 4, data: 'js/oksat/guides/scalp-reconstruction/steps.js', v: '8d465e91' },
+      { id: 'backup', k: 3, short: 'Backup plan', min: 15, sections: 3, data: 'js/oksat/guides/scalp-reconstruction/backup.js', v: '7ce5dd19' },
+    ],
+  },
+  {
+    slug: 'cheek-reconstruction',
+    title: 'Cheek Reconstruction After Parotidectomy',
+    kicker: 'Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Prepare the operation: read the defect, choose the flap and the plane when the facial nerve is exposed, hold the eyelid up, fill the hollow, and know the backup.',
+    chapters: [
+      { id: 'start', short: 'Start here', data: 'js/oksat/guides/cheek-reconstruction/start.js', v: '47dba616' },
+      { id: 'why', k: 1, short: 'Why operate', min: 15, sections: 3, data: 'js/oksat/guides/cheek-reconstruction/why.js', v: 'b9a045c9' },
+      { id: 'steps', k: 2, short: 'Critical steps', min: 20, sections: 4, data: 'js/oksat/guides/cheek-reconstruction/steps.js', v: 'eeb9c007' },
+      { id: 'backup', k: 3, short: 'Backup plan', min: 15, sections: 3, data: 'js/oksat/guides/cheek-reconstruction/backup.js', v: '95519a95' },
     ],
   },
 ];
