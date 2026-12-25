@@ -35,6 +35,12 @@ window.__QUIZ_CHAPTER = {
                         { t: 'p', x: 'An atretic ear has no canal and an almost always fixed, malformed chain, so it loses the whole conductive path: a maximal loss of about **60 dB**, with bone conduction usually normal. About 5% of atretic ears have a cochlear deformity and 10% a canal malformation, so check bone conduction. [[src|CP19 p. 260]] [[src|CP13 p. 192]]' },
                     ],
                 },
+                {
+                    t: 'figure',
+                    src: 'images/quiz/congenital-hearing-loss/arch-map.svg',
+                    alt: 'Right auricle with the six hillocks numbered by arch, first arch 1 to 3 (tragus, helical crus, helix) and second arch 4 to 6 (antihelix, antitragus, lobule), beside the ossicles coloured by first or second arch origin.',
+                    cap: 'Two arches build the ear. Original schematic for this guide; board numbering, which Cummings notes is contested. [[src|CP18]] [[src|CR6 p. 123]]',
+                },
                 { t: 'check', id: 'c1', q: 'When does the auricle start to form, and what part survives even severe microtia?', a: 'Week 5 (hillocks of His); the lobule.' },
                 { t: 'check', id: 'c2', q: 'What hearing do you expect in a typical atretic ear?', a: 'About 60 dB conductive with normal bone conduction.' },
                 { t: 'practice', title: 'Apply it', refs: ['pediatrics:q1', 'pediatrics:q4', 'pediatrics:q6'] },
@@ -117,6 +123,12 @@ window.__QUIZ_CHAPTER = {
                     blocks: [
                         { t: 'p', x: 'Atresiaplasty comes **after** autologous rib reconstruction (build the ear in unscarred skin) but **before** a Medpor framework (implant exposure). A bone conduction implant goes in after the microtia repair or at the second-stage elevation. [[src|CP19 p. 259]] [[src|CP18 p. 251]]' },
                     ],
+                },
+                {
+                    t: 'figure',
+                    src: 'images/quiz/congenital-hearing-loss/atresia-timeline.svg',
+                    alt: 'Age timeline from birth to 12 years with hearing, imaging, auricle and canal tracks, and a Jahrsdoerfer decision box.',
+                    cap: 'Microtia and atresia by age. Original schematic for this guide. [[src|CP18]] [[src|CP19]] [[src|NAD13]]',
                 },
                 { t: 'check', id: 'c1', q: 'Bilateral atresia at 2 months with normal bone conduction. Amplification?', a: 'Softband bone conduction device now.' },
                 { t: 'check', id: 'c2', q: 'Rib graft or Medpor: which goes before the canal surgery?', a: 'Rib graft first, then canal; with Medpor, canal first.' },

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>Microtia and atresia: what happens at which age (schematic)</title>
+<desc>Timeline schematic, ages not to scale, birth to 12 years, in four tracks. Hearing: ABR with air and bone conduction in the first 2 to 3 months; a bone conduction device on a soft band from infancy for bilateral atresia (optional in unilateral); an osseointegrated implant from age 5, single stage when the skull is 3 mm or thicker. Imaging: CT at 4 to 5 years in canal stenosis because of cholesteatoma risk, otherwise only when surgery is considered. Auricle: porous polyethylene (Medpor) framework from 3 to 5 years; rib cartilage from 6 to 10 years. Canal: atresiaplasty not before 6 to 10 years, after a rib reconstruction but before a Medpor framework. A decision box: Jahrsdoerfer 7 or more gives 89 percent a speech reception threshold of 30 dB or better, 6 or less 45 percent, so a device is favoured; any inner ear anomaly excludes atresiaplasty; the stapes is worth 2 points.</desc>
+<rect width="1000" height="560" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" font-weight="bold">Microtia and atresia: what happens at which age</text>
+<text x="28" y="60" font-size="13.5" fill="#5f5a52">Schematic, ages not to scale. Cummings Pediatric Otolaryngology 2021 Ch 18 and 19; Nadaraja 2013.</text>
+<line x1="190" y1="110" x2="190" y2="420" stroke="#CFC6B5" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="190" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1d1d1b">birth</text>
+<line x1="300" y1="110" x2="300" y2="420" stroke="#CFC6B5" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="300" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1d1d1b">3 mo</text>
+<line x1="410" y1="110" x2="410" y2="420" stroke="#CFC6B5" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="410" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1d1d1b">1 y</text>
+<line x1="520" y1="110" x2="520" y2="420" stroke="#CFC6B5" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="520" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1d1d1b">3 y</text>
+<line x1="630" y1="110" x2="630" y2="420" stroke="#CFC6B5" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="630" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1d1d1b">5 y</text>
+<line x1="740" y1="110" x2="740" y2="420" stroke="#CFC6B5" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="740" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1d1d1b">6 y</text>
+<line x1="850" y1="110" x2="850" y2="420" stroke="#CFC6B5" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="850" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1d1d1b">10 y</text>
+<line x1="960" y1="110" x2="960" y2="420" stroke="#CFC6B5" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="960" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1d1d1b">12 y</text>
+<text x="28" y="155" font-size="14.5" text-anchor="start" font-weight="bold" fill="#1d1d1b">Hearing</text>
+<text x="28" y="230" font-size="14.5" text-anchor="start" font-weight="bold" fill="#1d1d1b">Imaging</text>
+<text x="28" y="305" font-size="14.5" text-anchor="start" font-weight="bold" fill="#1d1d1b">Auricle</text>
+<text x="28" y="380" font-size="14.5" text-anchor="start" font-weight="bold" fill="#1d1d1b">Canal</text>
+<rect x="190" y="134" width="110" height="32" rx="6" fill="#1d1d1b22" stroke="#1d1d1b" stroke-width="1.4" />
+<text x="245.0" y="155" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1d1d1b">ABR air + bone</text>
+<rect x="300" y="134" width="330" height="32" rx="6" fill="#2F5D8A22" stroke="#2F5D8A" stroke-width="1.4" />
+<text x="465.0" y="155" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#2F5D8A">softband bone conduction</text>
+<text x="465.0" y="182" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">bilateral: early; unilateral: optional</text>
+<rect x="630" y="134" width="330" height="32" rx="6" fill="#2F5D8A22" stroke="#2F5D8A" stroke-width="1.4" />
+<text x="795.0" y="155" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#2F5D8A">osseointegrated implant ≥ 5 y</text>
+<text x="795.0" y="182" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">single stage if skull ≥ 3 mm</text>
+<rect x="586.0" y="209" width="88.0" height="32" rx="6" fill="#B03A2E22" stroke="#B03A2E" stroke-width="1.4" />
+<text x="630.0" y="230" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#B03A2E">CT 4–5 y</text>
+<text x="630.0" y="257" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">stenosis: cholesteatoma risk</text>
+<text x="806.0" y="230" font-size="12" text-anchor="middle" font-weight="normal" fill="#5f5a52">atresia: CT only when surgery is planned</text>
+<rect x="520" y="284" width="110" height="32" rx="6" fill="#1d1d1b22" stroke="#1d1d1b" stroke-width="1.4" />
+<text x="575.0" y="305" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1d1d1b">Medpor 3–5 y</text>
+<rect x="740" y="284" width="110" height="32" rx="6" fill="#1d1d1b22" stroke="#1d1d1b" stroke-width="1.4" />
+<text x="795.0" y="305" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1d1d1b">rib graft 6–10 y</text>
+<rect x="740" y="359" width="220" height="32" rx="6" fill="#B03A2E22" stroke="#B03A2E" stroke-width="1.4" />
+<text x="850.0" y="380" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#B03A2E">atresiaplasty from 6–10 y</text>
+<text x="850.0" y="407" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">after rib; before Medpor</text>
+<rect x="28" y="440" width="944" height="100" rx="8" fill="#F7F5F0" stroke="#B03A2E" stroke-width="1.6" />
+<text x="48" y="466" font-size="14" text-anchor="start" font-weight="bold" fill="#B03A2E">Jahrsdoerfer (10 points; stapes = 2):</text>
+<text x="48" y="488" font-size="13.5" text-anchor="start" font-weight="normal" fill="#1d1d1b">7 or more: 89% reach a speech threshold ≤ 30 dB.   6 or less: 45%, so a device is favoured.</text>
+<text x="48" y="510" font-size="13.5" text-anchor="start" font-weight="normal" fill="#1d1d1b">Any inner ear anomaly excludes atresiaplasty. Devices out-gain surgery (38 vs 24 dB) and do not decay.</text>
+<text x="48" y="530" font-size="12.5" text-anchor="start" font-weight="normal" fill="#5f5a52">Rebuilding the auricle does not restore hearing; the two problems are separate.</text>
+</svg>
