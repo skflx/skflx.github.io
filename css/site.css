@@ -1,6 +1,6 @@
 /* =============================================================
    site.css — the skflx.MD design system (tokens + shared chrome)
-   Loaded by every page. OKSAT loads css/oksat.css after it, whose
+   Loaded by every page. Quiz loads css/quiz.css after it, whose
    --ok-* tokens are aliases of these.
 
    Idea: an instrument, not a brochure. Paper and ink, hairline

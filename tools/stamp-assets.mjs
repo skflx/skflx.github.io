@@ -16,7 +16,7 @@
 
    Covers <link href> and <script src> pointing into css/ or js/ in
    every root *.html. Fonts, images and the module/chapter files
-   (stamped via ?v= in js/oksat/manifest.js by tools/prep.mjs) are not
+   (stamped via ?v= in js/quiz/manifest.js by tools/prep.mjs) are not
    stamped here. js/palette.js, which js/site.js fetches at runtime, is
    stamped through a marked constant in js/site.js (stampPalette, run
    before the HTML pass).

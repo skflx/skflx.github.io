@@ -10,13 +10,13 @@ node tools/verify.mjs --full       # all static checks + full Playwright suite (
 # Individual suites (can also be run standalone)
 node tools/check-data.mjs          # data, search index, security rules, asset stamps (deps-free)
 node tools/test-hypocalcemia.mjs   # the clinical protocol, every branch (deps-free)
-node tools/lint-oksat.mjs [slug]   # OKSAT modules
-node tools/lint-oksat-guide.mjs [slug]  # OKSAT guides
+node tools/lint-quiz.mjs [slug]   # Quiz modules
+node tools/lint-quiz-guide.mjs [slug]  # Quiz guides
 node tools/feedback-worker/test-worker.mjs  # feedback Cloudflare Worker relay (deps-free)
 node tools/smoke-pages.mjs         # every page boots with zero real console errors
-node tools/test-oksat-engine.mjs   # answer lock, keyboard, rich text & terms
-node tools/test-oksat-learn.mjs    # the learning viewer
-node tools/test-oksat-feedback.mjs # in-page feedback widget
+node tools/test-quiz-engine.mjs   # answer lock, keyboard, rich text & terms
+node tools/test-quiz-learn.mjs    # the learning viewer
+node tools/test-quiz-feedback.mjs # in-page feedback widget
 ```
 
 The browser suites need only Chromium; every page script is same-origin, so they run offline.

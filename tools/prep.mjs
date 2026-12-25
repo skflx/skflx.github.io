@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /* =============================================================
-   prep.mjs — build-free prep step for OKSAT manifests, search
+   prep.mjs — build-free prep step for Quiz manifests, search
    index, and asset stamps.
 
-   1. Updates `count` and `v` on every OKSAT_MANIFEST entry and
-      `sections` and `v` on every OKSAT_GUIDES chapter in
-      js/oksat/manifest.js.
+   1. Updates `count` and `v` on every QUIZ_MANIFEST entry and
+      `sections` and `v` on every QUIZ_GUIDES chapter in
+      js/quiz/manifest.js.
    2. Writes deterministic js/search-index.json (for palette.js
       and search.js, replacing runtime iframe/script loading).
    3. Runs stampPalette({ write: true }) and stampHtml across all
       root HTML pages.
    4. With --prune-terms, removes unused keys from TERMS in
-      js/oksat/terms.js.
+      js/quiz/terms.js.
 
    Usage:
      node tools/prep.mjs [--prune-terms]
@@ -33,11 +33,11 @@ function loadWindow(absPath) {
 }
 
 export function buildSearchIndexPayload() {
-  const man = loadWindow(rel('js/oksat/manifest.js'));
-  const subs = man.OKSAT_SUBSPECIALTIES || {};
+  const man = loadWindow(rel('js/quiz/manifest.js'));
+  const subs = man.QUIZ_SUBSPECIALTIES || {};
   const subLabel = (key) => (subs[key] && subs[key].label ? String(subs[key].label) : '');
 
-  const guides = (man.OKSAT_GUIDES || [])
+  const guides = (man.QUIZ_GUIDES || [])
     .filter((g) => g && g.unlisted !== true)
     .map((g) => ({
       kicker: g.kicker || '',
@@ -46,7 +46,7 @@ export function buildSearchIndexPayload() {
       title: g.title,
     }));
 
-  const modules = (man.OKSAT_MANIFEST || [])
+  const modules = (man.QUIZ_MANIFEST || [])
     .filter((m) => m && m.unlisted !== true)
     .map((m) => {
       const mod = loadWindow(rel(m.data)).__MCQ_MODULE || {};
@@ -79,11 +79,11 @@ function escapeRe(s) {
 }
 
 function updateManifest() {
-  const manPath = rel('js/oksat/manifest.js');
+  const manPath = rel('js/quiz/manifest.js');
   let src = fs.readFileSync(manPath, 'utf8');
   const man = loadWindow(manPath);
 
-  for (const entry of man.OKSAT_MANIFEST || []) {
+  for (const entry of man.QUIZ_MANIFEST || []) {
     const mod = loadWindow(rel(entry.data)).__MCQ_MODULE;
     const count = (mod && Array.isArray(mod.ITEMS)) ? mod.ITEMS.length : entry.count;
     const v = hashOf(entry.data);
@@ -106,9 +106,9 @@ function updateManifest() {
     src = src.replace(blockMatch[1], block);
   }
 
-  for (const guide of man.OKSAT_GUIDES || []) {
+  for (const guide of man.QUIZ_GUIDES || []) {
     for (const ch of guide.chapters || []) {
-      const chObj = loadWindow(rel(ch.data)).__OKSAT_CHAPTER;
+      const chObj = loadWindow(rel(ch.data)).__QUIZ_CHAPTER;
       const hasSections = Array.isArray(chObj && chObj.sections);
       const secCount = hasSections ? chObj.sections.length : null;
       const v = hashOf(ch.data);
@@ -138,14 +138,14 @@ function updateManifest() {
   const prev = fs.readFileSync(manPath, 'utf8');
   if (src !== prev) {
     fs.writeFileSync(manPath, src, 'utf8');
-    console.log('updated js/oksat/manifest.js');
+    console.log('updated js/quiz/manifest.js');
   }
 }
 
 function pruneUnusedTerms() {
-  const man = loadWindow(rel('js/oksat/manifest.js'));
-  const termsPath = rel('js/oksat/terms.js');
-  const T = loadWindow(termsPath).OKSATTerms;
+  const man = loadWindow(rel('js/quiz/manifest.js'));
+  const termsPath = rel('js/quiz/terms.js');
+  const T = loadWindow(termsPath).QuizTerms;
   if (!T) return;
 
   const SKIP = new Set(['t', 'id', 'src', 'k', 'alt', 'm', 'c', 'ref', 'refs', 'tone', 'data', 'g', 'base', 'dirs', 'poly', 'modes', 'mode', 'on']);
@@ -162,9 +162,9 @@ function pruneUnusedTerms() {
     }
   };
 
-  for (const g of man.OKSAT_GUIDES || []) {
+  for (const g of man.QUIZ_GUIDES || []) {
     for (const c of g.chapters || []) {
-      const ch = loadWindow(rel(c.data)).__OKSAT_CHAPTER;
+      const ch = loadWindow(rel(c.data)).__QUIZ_CHAPTER;
       if (ch) scanVal(ch, '');
     }
   }
@@ -181,7 +181,7 @@ function pruneUnusedTerms() {
     src = src.replace(lineRe, '');
   }
   fs.writeFileSync(termsPath, src, 'utf8');
-  console.log(`pruned ${idle.length} unused term(s) from js/oksat/terms.js: ${idle.join(', ')}`);
+  console.log(`pruned ${idle.length} unused term(s) from js/quiz/terms.js: ${idle.join(', ')}`);
 }
 
 function main() {

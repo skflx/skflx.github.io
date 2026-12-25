@@ -1,4 +1,4 @@
-# Spec — Normal ear anatomy: OKSAT guide + question module (2026-11-02)
+# Spec — Normal ear anatomy: Quiz guide + question module (2026-11-02)
 
 > **Status lives in GitHub Issues** (parent issue to be opened on import), one sub-issue per work
 > package (WP), labelled `wave:n` / `model:*` / `type:*`. This file is the spec: decisions, contracts,
@@ -8,7 +8,7 @@
 
 ## 0. Context
 
-A first-pass OKSAT Interactive learning guide on **normal outer and middle ear anatomy**, plus its
+A first-pass Quiz Interactive learning guide on **normal outer and middle ear anatomy**, plus its
 companion question module, built for PGY-3 level: ABOHNS written/OTE recall and OR fluency for
 tympanoplasty, mastoidectomy, stapes surgery and the facial recess approach.
 
@@ -16,32 +16,32 @@ The guide teaches the ear as a **relational map**. Every structure is learned by
 neighbours in six directions, its contents, its nerve and arterial supply, its embryologic origin
 where that explains its position, and the surgical consequence of that position.
 
-It follows the existing OKSAT pattern (`docs/authoring-oksat-guide.md`): **teach first** (guide
+It follows the existing Quiz pattern (`docs/authoring-quiz-guide.md`): **teach first** (guide
 sections with predict-then-reveal prompts), **then test** (module questions answered in place and
 drilled by concept), **then review** (the module's Leitner schedule). It adapts that pattern for
 anatomy and visual learning with four new guide block types and purpose-drawn SVG figures. It does
 not link to external 3D viewers (D6).
 
-Second guide after `ar-crs-aerd`, so `tools/lint-oksat-guide.mjs` is built alongside it
-(`docs/oksat-learn-roadmap.md` §2).
+Second guide after `ar-crs-aerd`, so `tools/lint-quiz-guide.mjs` is built alongside it
+(`docs/quiz-learn-roadmap.md` §2).
 
 ## 1. Locked decisions (owner, 2026-11-02)
 
 | # | Decision |
 |---|---|
-| D1 | Format = **OKSAT guide** (`oksat-learn.html?g=ear-anatomy`) + **companion question module** (`oksat-study.html?m=ear-anatomy`). Teach → test → Leitner review. No standalone app, no P2-style build. |
+| D1 | Format = **Quiz guide** (`quiz-learn.html?g=ear-anatomy`) + **companion question module** (`quiz-study.html?m=ear-anatomy`). Teach → test → Leitner review. No standalone app, no P2-style build. |
 | D2 | Hosted in this repo; repo conventions govern (`AGENTS.md`, `docs/decisions.md`). |
 | D3 | **Order: external to internal, transcanal, woven.** Auricle → EAC → TM → tympanic cavity → ossicles → spaces → ET → mastoid → petrous apex. Each nerve, vessel and embryologic origin is taught where the reader first meets it; one consolidation chapter at the end gathers the systems. |
-| D4 | **Interactives: four lightweight block types** added to `js/oksat/learn.js` (§4.2): `hotspot`, `layers`, `neighbors`, `sequence`. Spatial and cut-plane work is carried by multi-frame SVG `hotspot` and `layers` blocks. No 3D in this guide; better 3D modelling is a separate later project. |
-| D5 | **One registry.** `js/oksat/glossary.js` is extended to carry every structure the guide names (auricle, EAC, vessels, nerves, ET, petrous apex). Guide blocks read it. No second ontology. |
+| D4 | **Interactives: four lightweight block types** added to `js/quiz/learn.js` (§4.2): `hotspot`, `layers`, `neighbors`, `sequence`. Spatial and cut-plane work is carried by multi-frame SVG `hotspot` and `layers` blocks. No 3D in this guide; better 3D modelling is a separate later project. |
+| D5 | **One registry.** `js/quiz/glossary.js` is extended to carry every structure the guide names (auricle, EAC, vessels, nerves, ET, petrous apex). Guide blocks read it. No second ontology. |
 | D6 | **No link to 3D viewers** (owner, 2026-11-02, reversing the draft's amendment of plan 2026-10-28 D7). Reading the anatomy glossary as a data file (D5) is not a link. |
 | D7 | Subspecialty = **otology** (`#2F6E6A`). |
 | D8 | **Unlisted for now.** The guide is registered but hidden from the hub (`unlisted: true`, §4.1). |
 | D9 | **Figures: own SVG for everything not publicly postable.** Drive figures are drawing references only: pulled into a session scratchpad, never committed. An open-license image is used instead of an SVG only when it shows the same view and the same teaching points as the Drive figure; it is vendored with its license and attribution. SVGs ship as first teaching drafts and are refined iteratively later. |
 | D10 | **HRCT images:** open-license normal cases, vendored with attribution, plus a plan for built line-drawing slices. |
 | D11 | **Petrous apex is in scope** (own chapter). CWD cavity anatomy is an optional `deep` block in the mastoid chapter. |
-| D12 | **Vault kept separate.** No links to `sk.oto` now. Each section reserves the roadmap's Phase C `ref: []` slot, left empty, for later linking (`docs/oksat-learn-roadmap.md` §4). |
-| D13 | **No static Markdown export.** OKSAT is the home. |
+| D12 | **Vault kept separate.** No links to `sk.oto` now. Each section reserves the roadmap's Phase C `ref: []` slot, left empty, for later linking (`docs/quiz-learn-roadmap.md` §4). |
+| D13 | **No static Markdown export.** Quiz is the home. |
 | D14 | Retrotympanum terms: vault/KJ Lee terms primary, Marchioni and Proctor synonyms shown beside them. |
 | D15 | Co-design self-rating is optional, in the Start chapter. |
 | D16 | Build is staged in the waves of §3 (fixed on import, 2026-11-02). |
@@ -59,18 +59,18 @@ block types, validation, hub flag, lint. Sonnet ∥ Argon review each wave. Owne
 | ID | Title | Model | Depends | Touch (indicative) | Accept |
 |---|---|---|---|---|---|
 | W0.1 | Land this spec; note D6 under 2026-10-28 D7; index in `plans/README.md` | Opus | — | `plans/` | `check-data` |
-| W0.2 | Glossary extension data: new ids, `rel`, `syn`, `supply`, `origin` (§4.4, §7) | Opus | W0.1 | `js/oksat/glossary.js` | `check-data` passes |
+| W0.2 | Glossary extension data: new ids, `rel`, `syn`, `supply`, `origin` (§4.4, §7) | Opus | W0.1 | `js/quiz/glossary.js` | `check-data` passes |
 | W0.3 | Pin block contracts and test cases (§4.2) | Opus | W0.1 | this spec | review |
 | W0.4 | Figure references: pull Drive figures to a scratchpad (never committed); visual check of *verify* rows; open-license search per figure (same view and teaching points only, §4.5) | Opus | W0.1 | this spec (§6 table) | §6 records per figure: SVG or a named open-license file with license |
-| W1.1 | Block types `hotspot`, `layers`, `neighbors`, `sequence` in the viewer | Haiku | W0.3 | `js/oksat/learn.js`, `css/oksat-learn.css`, `oksat-learn.html` | `test-oksat-learn.mjs` new cases pass; `smoke-pages` |
+| W1.1 | Block types `hotspot`, `layers`, `neighbors`, `sequence` in the viewer | Haiku | W0.3 | `js/quiz/learn.js`, `css/quiz-learn.css`, `quiz-learn.html` | `test-quiz-learn.mjs` new cases pass; `smoke-pages` |
 | W1.2 | `check-data` rules for the new blocks, `unlisted`, figure licence rule (§4.5) | Haiku | W0.3 | `tools/check-data.mjs` | fixtures fail/pass as specified |
-| W1.3 | Hub honours `unlisted: true` | Haiku | W0.1 (§4.1 is already pinned) | `js/oksat/hub.js` | `test-oksat-learn.mjs` hub case |
-| W1.4 | `tools/lint-oksat-guide.mjs` (roadmap §2 rules) | Haiku | W0.1 | `tools/` | runs clean on `ar-crs-aerd` |
-| W2 | R1 content: `start`, `orientation`, `auricle`, `eac`, `tm`, `cavity`, `ossicles` + module items + their SVGs | Opus | W0.2, W0.4, W1.1, W1.2 | `js/oksat/guides/ear-anatomy/`, `js/oksat/modules/ear-anatomy.js`, `js/oksat/manifest.js`, `js/oksat/terms.js` | all checks; owner phone-width read |
+| W1.3 | Hub honours `unlisted: true` | Haiku | W0.1 (§4.1 is already pinned) | `js/quiz/hub.js` | `test-quiz-learn.mjs` hub case |
+| W1.4 | `tools/lint-quiz-guide.mjs` (roadmap §2 rules) | Haiku | W0.1 | `tools/` | runs clean on `ar-crs-aerd` |
+| W2 | R1 content: `start`, `orientation`, `auricle`, `eac`, `tm`, `cavity`, `ossicles` + module items + their SVGs | Opus | W0.2, W0.4, W1.1, W1.2 | `js/quiz/guides/ear-anatomy/`, `js/quiz/modules/ear-anatomy.js`, `js/quiz/manifest.js`, `js/quiz/terms.js` | all checks; owner phone-width read |
 | W3 | R2 content: `spaces`, `et`, `mastoid`, `petrous-apex` + items + SVGs | Opus | W2 | same | same |
-| W4 | R3 content: `imaging` (CT vendored), `synthesis`, `appraisal` (PubMed pull) + items + SVGs | Opus | W3 | same + `images/oksat/ear-anatomy/ct/` | same |
-| W6 | Listing decision (remove `unlisted`) | Owner | W4 | `js/oksat/manifest.js` | — |
-| W7 | Docs pass per `AGENTS.md` (Documentation second pass) after each wave: new block types into `docs/authoring-oksat-guide.md`; `README.md`, `docs/wip.md`, `AGENTS.md`, `docs/verification.md`, `docs/oksat-learn-roadmap.md` | Haiku | each wave | docs only | `check-data` |
+| W4 | R3 content: `imaging` (CT vendored), `synthesis`, `appraisal` (PubMed pull) + items + SVGs | Opus | W3 | same + `images/quiz/ear-anatomy/ct/` | same |
+| W6 | Listing decision (remove `unlisted`) | Owner | W4 | `js/quiz/manifest.js` | — |
+| W7 | Docs pass per `AGENTS.md` (Documentation second pass) after each wave: new block types into `docs/authoring-quiz-guide.md`; `README.md`, `docs/wip.md`, `AGENTS.md`, `docs/verification.md`, `docs/quiz-learn-roadmap.md` | Haiku | each wave | docs only | `check-data` |
 | R1–R3 | Adversarial review per content wave | Sonnet ∥ Argon | each wave | — | PR reviews adjudicated by Opus |
 
 SVGs are drawn inside each content wave (no separate SVG wave). Concurrency: W0.2, W0.3, W0.4, W1.3
@@ -82,17 +82,17 @@ written in parallel sessions.
 ### 4.1 Registry entries
 
 ```js
-// OKSAT_GUIDES
+// QUIZ_GUIDES
 { slug: 'ear-anatomy', title: 'Normal Ear Anatomy: Outer and Middle Ear',
   kicker: 'Otology / Neurotology', subspecialty: 'otology', accent: '#2F6E6A',
   unlisted: true,
   desc: 'Auricle to petrous apex as a relational map: walls, neighbours, nerves and vessels where you meet them, read the way a surgeon explores.',
   chapters: [ /* §5 */ ] }
 
-// OKSAT_MANIFEST
+// QUIZ_MANIFEST
 { slug: 'ear-anatomy', title: 'Normal Ear Anatomy', kicker: 'Otology Module',
   subspecialty: 'otology', accent: '#2F6E6A', count: <n>, unlisted: true,
-  desc: '…', data: 'js/oksat/modules/ear-anatomy.js' }
+  desc: '…', data: 'js/quiz/modules/ear-anatomy.js' }
 ```
 
 - `unlisted: true` hides the entry from the hub; its URL still works. Confirmed in W0.3: `check-data`
@@ -105,7 +105,7 @@ written in parallel sessions.
 
 Four types: `hotspot`, `layers`, `neighbors`, `sequence`. These are general anatomy primitives, used
 across every chapter here and by any later anatomy guide, so they satisfy the skill rule against
-adding a block type for one chapter. They go into `docs/authoring-oksat-guide.md` in W7. Existing
+adding a block type for one chapter. They go into `docs/authoring-quiz-guide.md` in W7. Existing
 types (`p`, `table`, `call`, `deep`, `cards`, `steps`, `figure`, `tool`, `check`, `practice`, `drill`)
 are used unchanged.
 
@@ -113,15 +113,15 @@ are used unchanged.
 
 - **Ids and storage.** `hotspot` (when find mode is offered), `neighbors` and `sequence` are *graded*
   blocks. Each has an `id`, unique within its section across `check` and graded blocks (one key
-  space). A grade is an integer 0–3 on the existing four tiers (`GRADES` in `js/oksat/learn.js`). It
-  is stored at `rec.checks[checkKey(ch, sec, b)]`, the same map `check` uses, so `js/oksat/store.js`
+  space). A grade is an integer 0–3 on the existing four tiers (`GRADES` in `js/quiz/learn.js`). It
+  is stored at `rec.checks[checkKey(ch, sec, b)]`, the same map `check` uses, so `js/quiz/store.js`
   is not changed. Each completed attempt overwrites the stored grade, as a re-graded `check` does.
   `layers`, and `hotspot` in explore mode, store nothing.
 - **Section tally.** Graded blocks count in the section's graded/total tally beside `check` prompts.
   They are not added to the flashcard deck.
 - **Glossary.** Only when a rendered chapter contains `hotspot` or `neighbors` does the viewer load
-  `js/oksat/glossary.js`, through the existing `inject(src, 'OKSAT_ANATOMY')` path, once per page, and keep
-  `OKSAT_ANATOMY.glossary`. Relations = each entry's `rel` plus every reverse, deduplicated,
+  `js/quiz/glossary.js`, through the existing `inject(src, 'QUIZ_ANATOMY')` path, once per page, and keep
+  `QUIZ_ANATOMY.glossary`. Relations = each entry's `rel` plus every reverse, deduplicated,
   implemented in `learn.js`. Glossary text (`name`, `syn`, `note`) reaches the DOM as `textContent` only, with no
   inline markup and no term marking.
 - **No `innerHTML`.** Every node is built with the existing DOM helpers. Strings from the chapter go
@@ -139,14 +139,14 @@ are used unchanged.
 { t: 'hotspot', id: 'tm-marks-hs', alt: 'Right tympanic membrane, otoscopic view', label: 'Find it',
   modes: ['explore', 'find'],            // default ['explore']; order = tab order, first is initial
   frames: [
-    { src: 'images/oksat/ear-anatomy/tm-right.svg', cap: 'Right ear',
+    { src: 'images/quiz/ear-anatomy/tm-right.svg', cap: 'Right ear',
       regions: [{ g: 'umbo' }, { g: 'latproc' }] },        // SVG: regions optional (see below)
-    { src: 'images/oksat/ear-anatomy/ct/ax-3.png', cap: 'Axial, oval window level',
+    { src: 'images/quiz/ear-anatomy/ct/ax-3.png', cap: 'Axial, oval window level',
       regions: [{ g: 'cochlea', poly: [52,40, 60,38, 63,47, 54,50] }] },   // raster: poly required
   ] }
 ```
 
-- **SVG frames** (`.svg` under `images/oksat/`). The viewer `fetch`es the file and parses it with
+- **SVG frames** (`.svg` under `images/quiz/`). The viewer `fetch`es the file and parses it with
   `DOMParser` (`image/svg+xml`). It rejects the file on a `parsererror` and falls back (degrade rule).
   It then sanitizes and imports the tree: it removes `script`, `foreignObject`, `iframe`, `object`,
   `embed`, `use` with a non-`#` href, and every element outside the SVG namespace; it removes every
@@ -177,7 +177,7 @@ are used unchanged.
 
 ```js
 { t: 'layers', id: 'au-nerve-ly', alt: 'Sensory territories of the auricle, lateral face',
-  base: 'images/oksat/ear-anatomy/auricle-base.svg', mode: 'toggle',   // 'toggle' | 'step'
+  base: 'images/quiz/ear-anatomy/auricle-base.svg', mode: 'toggle',   // 'toggle' | 'step'
   layers: [{ id: 'gan', label: 'Great auricular (C2-C3)', src: '…/auricle-gan.svg' }, …],
   on: ['gan'], cumulative: false, cap: '…' }
 ```
@@ -221,7 +221,7 @@ are used unchanged.
 **4.2.5 `check-data` rules (W1.2)**
 
 1. `BLOCKS` gains the four types. The `check` id-uniqueness set also covers graded blocks.
-2. `hotspot`: `id`, `alt`, `frames` ≥ 1. Every `src` exists under `images/oksat/`. SVG frames: every
+2. `hotspot`: `id`, `alt`, `frames` ≥ 1. Every `src` exists under `images/quiz/`. SVG frames: every
    `data-g` value in the file is a glossary id, and every listed region `g` occurs as a `data-g` in
    the file (regex over the file text). Raster frames: `regions` ≥ 1, each `poly` an even-length
    number list ≥ 6 with values in 0..100. `modes` ⊆ {explore, find}. With find, each frame has ≥ 3
@@ -238,9 +238,9 @@ are used unchanged.
    viewer's sanitizer is a second line of defence, not the first.
 7. `unlisted`: when present on a guide or a module entry, it is a boolean.
 8. **Attribution** (§4.5). For each slug in `ATTRIBUTED = ['ear-anatomy']`, every non-SVG file under
-   `images/oksat/<slug>/` (recursive, excluding `ATTRIBUTION.md`) appears by relative path in
-   `images/oksat/<slug>/ATTRIBUTION.md`.
-9. **Glossary** loads with the existing `loadWindow` (`window.OKSAT_ANATOMY.glossary`).
+   `images/quiz/<slug>/` (recursive, excluding `ATTRIBUTION.md`) appears by relative path in
+   `images/quiz/<slug>/ATTRIBUTION.md`.
+9. **Glossary** loads with the existing `loadWindow` (`window.QUIZ_ANATOMY.glossary`).
 10. **Fixtures without files.** The validators are functions. A self-test runs synthetic good and bad
     blocks through them, with an injected file-exists/file-text lookup, and reports one PASS line
     ("guide block validators reject the W0.3 bad fixtures"). Bad fixtures, at least one each: unknown
@@ -249,11 +249,11 @@ are used unchanged.
     with duplicate items; SVG text containing `onload=`; `unlisted: 'yes'`; a raster absent from
     `ATTRIBUTION.md`. Good fixtures: one valid block of each type.
 
-**4.2.6 Viewer tests (W1.1, in `tools/test-oksat-learn.mjs`)**
+**4.2.6 Viewer tests (W1.1, in `tools/test-quiz-learn.mjs`)**
 
 The fixture guide `fx-anat` (one chapter, one section per case) is served by Playwright route
 interception, with the manifest extended in-route and SVGs served from strings. No fixture file is
-written into the repo. The real `js/oksat/glossary.js` is used, so expected names come from it at test
+written into the repo. The real `js/quiz/glossary.js` is used, so expected names come from it at test
 time.
 
 | # | Case | Expect |
@@ -273,7 +273,7 @@ time.
 
 Not used.
 
-### 4.4 Glossary extension (`js/oksat/glossary.js`)
+### 4.4 Glossary extension (`js/quiz/glossary.js`)
 
 - New optional fields per entry: `syn: [string]` (synonyms and eponyms), `supply: {n: [id], a: [id]}`
   (nerve and arterial supply; ids in the glossary), `origin: [code]`, an array because many structures
@@ -285,24 +285,24 @@ Not used.
 
 ### 4.5 Figures and the listing gate
 
-- `images/oksat/ear-anatomy/<name>.svg`: purpose-drawn, captioned *schematic*. Copyrighted figures
+- `images/quiz/ear-anatomy/<name>.svg`: purpose-drawn, captioned *schematic*. Copyrighted figures
   (textbook, Netter-style, Kenhub, Gralapp) are never committed, not even unlisted.
 - An open-license raster replaces an SVG only when it shows the same view and teaching points. It
-  lives in `images/oksat/ear-anatomy/` with an entry in `images/oksat/ear-anatomy/ATTRIBUTION.md`
+  lives in `images/quiz/ear-anatomy/` with an entry in `images/quiz/ear-anatomy/ATTRIBUTION.md`
   (file, source URL, author, license); its caption credits the source.
-- `check-data` fails a raster under `images/oksat/ear-anatomy/` without an `ATTRIBUTION.md` entry.
+- `check-data` fails a raster under `images/quiz/ear-anatomy/` without an `ATTRIBUTION.md` entry.
   (Replaces the draft's `ref/` gate.)
-- Open-license CT images live in `images/oksat/ear-anatomy/ct/` under the same `ATTRIBUTION.md` rule.
+- Open-license CT images live in `images/quiz/ear-anatomy/ct/` under the same `ATTRIBUTION.md` rule.
 
 ### 4.6 Terms
 
-Every specialty abbreviation goes through `js/oksat/terms.js` (EAC, TM, LSCC, SSCC, PSCC, ISJ, IMJ,
+Every specialty abbreviation goes through `js/quiz/terms.js` (EAC, TM, LSCC, SSCC, PSCC, ISJ, IMJ,
 GSPN exists, LPN, CWU, CWD, TEES, IAC, PORP/TORP if used). **ET** may collide later with
 endotracheal tube; add the per-guide override only if a second guide needs the other meaning.
 
 ## 5. Guide content
 
-Chapter files in `js/oksat/guides/ear-anatomy/`. Each chapter: `tldr` 3–6 bullets, 3–10 sections,
+Chapter files in `js/quiz/guides/ear-anatomy/`. Each chapter: `tldr` 3–6 bullets, 3–10 sections,
 2–3 `check` prompts per section, a `drill` row per section once items exist, an empty `ref: []` per
 section (D12). Numbers carry a `[[src|…]]` chip; values marked † are checked in §8 before writing.
 Section ids below are permanent once shipped.
@@ -565,7 +565,7 @@ Content draft from standard sources; Opus pulls numbers in W3.
 
 ### 11 · imaging — Normal HRCT temporal bone (3 sections)
 
-Images: open-license normal cases (D10) in `images/oksat/ear-anatomy/ct/`, attributed; built
+Images: open-license normal cases (D10) in `images/quiz/ear-anatomy/ct/`, attributed; built
 line-drawing slices planned to replace or complement them.
 
 - `im-axial` **Axial, superior to inferior.** (1) SSCC, arcuate eminence, petrous apex cells.
@@ -705,7 +705,7 @@ open-license image replaces one, and nothing was added under `images/`. HRCT (`i
 fallback: built line-drawing slices, or the owner's own de-identified normal CT.
 
 **W2 figure list (owner-approved 2026-11-02).** Purpose-drawn schematic SVGs of a right ear, in
-`images/oksat/ear-anatomy/`:
+`images/quiz/ear-anatomy/`:
 
 | Section | Figure | Block |
 |---|---|---|
@@ -823,9 +823,9 @@ unsourced: petrous axis 45°, drum thickness and 55° angle, bony canal skin 0.2
 tympanomastoid-to-CN VII depth. Auricle proportions come from Baker Ch. 22 via the otoplasty module.
 `eac-rel` anchors its `neighbors` block on `eac-bony`, because `eac` has no `rel` in the glossary.
 
-## 9. Question module (`js/oksat/modules/ear-anatomy.js`)
+## 9. Question module (`js/quiz/modules/ear-anatomy.js`)
 
-- Schema and voice per `docs/authoring-oksat.md`; `node tools/lint-oksat.mjs ear-anatomy` clean.
+- Schema and voice per `docs/authoring-quiz.md`; `node tools/lint-quiz.mjs ear-anatomy` clean.
 - About 2 items per section with teachable content (about 130 items across the guide). Mix of
   recall-first items and MCQs; each item = short answer plus explanation, mechanism → application
   where the item allows.
@@ -840,10 +840,10 @@ tympanomastoid-to-CN VII depth. Auricle proportions come from Baker Ch. 22 via t
 ```bash
 node tools/stamp-assets.mjs
 node tools/check-data.mjs          # registry, blocks, glossary ids, figure attribution, terms
-node tools/lint-oksat.mjs ear-anatomy
-node tools/lint-oksat-guide.mjs ear-anatomy
-node tools/test-oksat-learn.mjs    # new block behaviour, unlisted hub
-node tools/test-oksat-engine.mjs
+node tools/lint-quiz.mjs ear-anatomy
+node tools/lint-quiz-guide.mjs ear-anatomy
+node tools/test-quiz-learn.mjs    # new block behaviour, unlisted hub
+node tools/test-quiz-engine.mjs
 node tools/smoke-pages.mjs
 ```
 

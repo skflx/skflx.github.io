@@ -1,49 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-font="instrument">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://skflx-feedback.skflx-feedback.workers.dev https://skflx.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>OKSAT Study | skflx.MD</title>
-  <meta name="description" content="OKSAT — OHNS Knowledge Self-Assessment study viewer, with concept filtering and spaced-repetition review.">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-
-  <!-- Theme + typeface before paint (shares sk_theme with the main site) -->
-  <script src="js/theme-boot.js?v=61b69b81"></script>
-  <script data-goatcounter="https://skflx.goatcounter.com/count" async src="js/vendor/goatcounter-count.v5.js?v=9e4391f5"></script>
-
-  <!-- Optional typefaces for the "Aa" picker; only fetched when chosen -->
-  <link rel="stylesheet" href="css/site.css?v=ce7fa7fb">
-  <link rel="stylesheet" href="css/oksat.css?v=98316170">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; connect-src https://skflx.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Moved to Quiz | skflx.MD</title>
+    <!-- The old address of quiz-study.html: js/forward.js keeps the query and hash (docs/decisions.md section 2) -->
+    <script src="js/forward.js?v=32b005f5"></script>
+    <script data-goatcounter="https://skflx.goatcounter.com/count" async src="js/vendor/goatcounter-count.v5.js?v=9e4391f5"></script>
+    <link rel="canonical" href="https://skflx.github.io/quiz-study.html">
 </head>
-<body data-no-hotkey>
-  <nav class="ok-topbar" aria-label="Site">
-      <a class="ok-brand" href="index.html">skflx<span class="ok-brand-md">.MD</span></a>
-      <ol class="ok-crumbs">
-          <li><a href="oksat.html"><span class="ok-crumb-long">Self-Assessment</span><span class="ok-crumb-short" aria-hidden="true">OKSAT</span></a></li>
-          <li id="ok-crumb-here" aria-current="page" hidden></li>
-      </ol>
-      <div class="ok-topbar-actions">
-          <a class="ok-topbar-link" href="search.html">Search</a>
-          <span id="font-picker"></span>
-          <button type="button" class="ok-theme-toggle" id="theme-toggle" aria-label="Night mode" aria-pressed="false">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
-          </button>
-      </div>
-  </nav>
-
-  <div id="root" style="padding-top:52px"></div>
-
-  <!-- React + htm removed; engine is pure Vanilla JS -->
-  <script src="js/oksat/manifest.js?v=39617e90"></script>
-  <script src="js/oksat/store.js?v=8b4fdfff"></script>
-  <script src="js/oksat/prefs.js?v=660f2ea8"></script>
-  <script src="js/oksat/terms.js?v=839764db"></script>
-  <script src="js/oksat/sources.js?v=d09f4b48"></script>
-  <script src="js/oksat/feedback.js?v=db8fa987"></script>
-  <script src="js/oksat/engine.js?v=095afecf"></script>
-
-  <script src="js/oksat/viewer.js?v=29cf1e38"></script>
+<body>
+    <p>This page is now <a href="quiz.html">Quiz</a>.</p>
 </body>
 </html>

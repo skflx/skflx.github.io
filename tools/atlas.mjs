@@ -40,14 +40,14 @@ const SHADED = ['skin', 'soft', 'muscle', 'mucosa', 'cavity', 'air', 'bone', 'di
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const isNum = (n) => typeof n === 'number' && Number.isFinite(n);
 
-/* OKSAT subspecialty keys, read from the manifest the page loads. */
+/* Quiz subspecialty keys, read from the manifest the page loads. */
 function subspecialties() {
   try {
     const ctx = {};
     ctx.window = ctx;
     vm.createContext(ctx);
-    vm.runInContext(fs.readFileSync(rel('js/oksat/manifest.js'), 'utf8'), ctx);
-    return Object.keys(ctx.OKSAT_SUBSPECIALTIES || {});
+    vm.runInContext(fs.readFileSync(rel('js/quiz/manifest.js'), 'utf8'), ctx);
+    return Object.keys(ctx.QUIZ_SUBSPECIALTIES || {});
   } catch (e) { return null; }
 }
 
@@ -69,7 +69,7 @@ export function validate(data) {
     if (!/^[a-z][a-z0-9_-]*$/.test(id)) errs.push(`${at}: id must be lowercase [a-z0-9_-]`);
     if (!g || typeof g !== 'object') { errs.push(`${at}: not an object`); continue; }
     if (g.sub !== null && typeof g.sub !== 'string') errs.push(`${at}: sub must be a subspecialty key or null`);
-    else if (g.sub !== null && subs && !subs.includes(g.sub)) errs.push(`${at}: unknown subspecialty "${g.sub}" (OKSAT_SUBSPECIALTIES)`);
+    else if (g.sub !== null && subs && !subs.includes(g.sub)) errs.push(`${at}: unknown subspecialty "${g.sub}" (QUIZ_SUBSPECIALTIES)`);
     if (g.href !== null && (typeof g.href !== 'string' || !SAFE_HREF.test(g.href))) errs.push(`${at}: href must be null or a relative same-site URL`);
     if (typeof g.ariaLabel !== 'string' || !g.ariaLabel.trim()) errs.push(`${at}: ariaLabel missing`);
     if (typeof g.interactive !== 'boolean') errs.push(`${at}: interactive must be true or false`);
@@ -263,9 +263,9 @@ async function preview(args) {
     if (hover) {
       const hue = (() => {
         const ctx = {}; ctx.window = ctx; vm.createContext(ctx);
-        try { vm.runInContext(read('js/oksat/manifest.js'), ctx); } catch (e) { return null; }
+        try { vm.runInContext(read('js/quiz/manifest.js'), ctx); } catch (e) { return null; }
         const sub = data.groups[hover].sub;
-        return sub && ctx.OKSAT_SUBSPECIALTIES[sub] ? ctx.OKSAT_SUBSPECIALTIES[sub].hue : null;
+        return sub && ctx.QUIZ_SUBSPECIALTIES[sub] ? ctx.QUIZ_SUBSPECIALTIES[sub].hue : null;
       })();
       await page.evaluate(([id, h]) => {
         document.querySelectorAll('.at-group').forEach((g) => {

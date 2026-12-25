@@ -2,12 +2,13 @@
    worker.js — Zero-login feedback relay (Cloudflare Worker)
    Accepts feedback JSON from allowed site origins and creates a
    triaged GitHub issue. Content fixes (error, outdated) and
-   every wiki report go to skflx/ohns-wiki-skflx, naming the OKSAT item
-   to fix alongside; wording and suggestions from OKSAT pages go to skflx/skflx.github.io.
+   every wiki report go to skflx/ohns-wiki-skflx, naming the Quiz item
+   to fix alongside; wording and suggestions from Quiz pages go to skflx/skflx.github.io.
    ============================================================= */
 
 const DEFAULT_ALLOW_ORIGIN = 'https://skflx.github.io,http://localhost:8000,http://127.0.0.1:8000';
-const SURFACES = new Set(['oksat-study', 'oksat-learn', 'wiki']);
+/* oksat-*: the Quiz pages' names before the rename, still sent by a page left open or cached. */
+const SURFACES = new Set(['quiz-study', 'quiz-learn', 'oksat-study', 'oksat-learn', 'wiki']);
 const KINDS = new Map([
   ['error', 'Factual error'],
   ['outdated', 'Outdated guideline / evidence'],
@@ -170,7 +171,7 @@ export default {
         stem ? `- Stem: "${stem}"` : '',
         file ? `- File: \`${file}\`` : '',
         pageUrl ? `- Open: ${pageUrl}` : '',
-        notes.length > 1 ? `- sk.oto notes:\n${notes.map((n) => `  - ${n}`).join('\n')}` : '',
+        notes.length > 1 ? `- Wiki notes:\n${notes.map((n) => `  - ${n}`).join('\n')}` : '',
       ].filter(Boolean).join('\n');
       sections.push(`### ${toWiki ? 'Also fix on site (skflx/skflx.github.io)' : 'Site item'}\n\n${item}`);
     } else {

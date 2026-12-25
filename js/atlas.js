@@ -1,6 +1,6 @@
 /* =============================================================
    atlas.js — atlas.html. Hover or focus a group and it lights in its
-   subspecialty hue (OKSAT_SUBSPECIALTIES) while the rest dim; the
+   subspecialty hue (QUIZ_SUBSPECIALTIES) while the rest dim; the
    figure itself is baked by tools/atlas.mjs (docs/atlas.md).
 
      pointer   hover lights; a click follows a link, or pins an
@@ -20,7 +20,7 @@
     if (!svg) return;
 
     var groups = Array.prototype.slice.call(svg.querySelectorAll('.at-group'));
-    var SUBS = (window.OKSAT_SUBSPECIALTIES) || {};
+    var SUBS = (window.QUIZ_SUBSPECIALTIES) || {};
     var hovered = null, focused = null, pinned = null, lit = null;
     var lastType = 'mouse';
 

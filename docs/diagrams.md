@@ -152,7 +152,7 @@ Labels never overwrite each other; a crowded row is nudged. Keep each line to ab
 
 ### Inks: meaning first, then the token
 
-| Ink | Means | Site token | OKSAT token |
+| Ink | Means | Site token | Quiz token |
 |---|---|---|---|
 | `ink` | the subject | `--ink` | `--ok-text` |
 | `muted` | supporting structure | `--ink-muted` | `--ok-text-muted` |

@@ -14,8 +14,8 @@ the bounded steps through `/agy`).
 the orchestrating session runs it through `/agy`, reviews the diff, and owns the commit.
 
 **Reader feedback** (the in-page widget, via `tools/feedback-worker/`): factual-error and outdated reports,
-and every report from a wiki note, open in `skflx/ohns-wiki-skflx`; wording and suggestions from OKSAT
-pages open here. One issue per report, never a mirror. A wiki issue from an OKSAT page names the note
+and every report from a wiki note, open in `skflx/ohns-wiki-skflx`; wording and suggestions from Quiz
+pages open here. One issue per report, never a mirror. A wiki issue from a Quiz page names the note
 under `### Note` (or carries `needs-note`) and the module or guide item under `### Also fix on site`:
 fix the vault note first, then open one site PR for the item that says `Fixes skflx/ohns-wiki-skflx#n`,
 so the two stay concordant. Triage both repos with `node tools/feedback.mjs`.

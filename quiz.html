@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font="instrument">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://skflx.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Quiz | skflx.MD</title>
+  <meta name="description" content="Otolaryngology questions and guides: recall first, then choices, with the first attempt locked.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Theme + typeface before paint (shares sk_theme with the main site) -->
+  <script src="js/theme-boot.js?v=aefb1fc8"></script>
+  <script data-goatcounter="https://skflx.goatcounter.com/count" async src="js/vendor/goatcounter-count.v5.js?v=9e4391f5"></script>
+
+  <!-- Optional typefaces for the "Aa" picker; only fetched when chosen -->
+  <link rel="stylesheet" href="css/site.css?v=6a71b72c">
+  <link rel="stylesheet" href="css/quiz.css?v=01114b95">
+
+</head>
+<body>
+  <nav class="ok-topbar" aria-label="Site">
+      <a class="ok-brand" href="index.html">skflx<span class="ok-brand-md">.MD</span></a>
+      <ol class="ok-crumbs">
+          <li><span aria-current="page">Quiz</span></li>
+      </ol>
+      <div class="ok-topbar-actions">
+          <a class="ok-topbar-link" href="search.html">Search</a>
+          <span id="font-picker"></span>
+          <button type="button" class="ok-theme-toggle" id="theme-toggle" aria-label="Night mode" aria-pressed="false">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+          </button>
+      </div>
+  </nav>
+
+  <div class="ok-root">
+    <div class="ok-wrap" style="padding-top:6rem;max-width:46rem">
+      <div class="hub-kicker"><span>Tool · Otolaryngology</span><hr></div>
+      <h1 class="hub-title">Quiz</h1>
+      <p class="hub-subtitle">Start with an interactive guide for a first pass, then drill the question modules: answer from memory before the choices show, and your first attempt is locked. Work a module in order or jump straight to a concept. <a href="search.html">Search</a> the questions and CPT codes.</p>
+
+      <!-- Where you left off: the module or guide touched last, while unfinished -->
+      <a class="hub-resume" id="resume" href="quiz.html" hidden>
+        <span class="hub-resume-k">Resume</span>
+        <span class="hub-resume-title"></span>
+        <span class="hub-resume-meta"></span>
+        <span class="hub-resume-go" aria-hidden="true">&rarr;</span>
+      </a>
+      <!-- Lowest-accuracy concepts, from stored mastery -->
+      <div class="hub-review" id="weak" hidden>
+        <div class="rv-text">
+          Weak concepts
+          <span class="rv-sub" id="weak-list"></span>
+        </div>
+      </div>
+
+      <!-- One fold per subspecialty, one row per topic: js/quiz/hub.js -->
+      <div class="hub-tools" id="hub-tools" hidden>
+        <input type="search" class="hub-filter" id="hub-filter" placeholder="Filter topics" aria-label="Filter topics" autocomplete="off">
+        <button type="button" class="hub-linkbtn" id="hub-all">Open all</button>
+      </div>
+      <ul class="ok-domains hub-folds" id="groups" aria-label="Subspecialties"></ul>
+      <p class="hub-empty" id="hub-empty" hidden>No topic matches. <a href="search.html">Search</a> looks inside the questions.</p>
+
+      <p class="hub-dots">Progress lives in this browser only. Nothing is uploaded.</p>
+    </div>
+  </div>
+
+  <!-- ===== Settings modal ===== -->
+  <div class="ok-modal-overlay" id="settings-overlay" hidden>
+    <div class="ok-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem">
+        <div>
+          <h2 id="settings-title">Settings</h2>
+          <p class="ok-modal-sub" style="margin-bottom:0">Progress lives in this browser only — nothing is uploaded.</p>
+        </div>
+        <button type="button" class="ok-btn ok-btn--sm" id="settings-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="ok-modal-section">
+        <h3>Local data</h3>
+        <div class="ok-field">
+          <span class="ok-note" style="flex:1">Clear every answer stored in this browser. This cannot be undone.</span>
+          <button type="button" class="ok-btn ok-btn--sm" id="reset-local" style="border-color:var(--ok-incorrect);color:var(--ok-incorrect)">Reset…</button>
+        </div>
+        <div class="ok-status" id="reset-status"></div>
+        <div class="ok-field">
+          <span class="ok-note" style="flex:1">Back up progress to a file, or restore it from one.</span>
+          <button type="button" class="ok-btn ok-btn--sm" id="export-progress">Export progress</button>
+          <button type="button" class="ok-btn ok-btn--sm" id="import-progress">Import progress</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+        <div class="ok-status" id="backup-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/quiz/manifest.js?v=1ba1b2a7"></script>
+  <script src="js/quiz/store.js?v=eced6e19"></script>
+  <script src="js/quiz/prefs.js?v=b5ccc373"></script>
+  <script src="js/quiz/hub.js?v=5c8361bf"></script>
+</body>
+</html>

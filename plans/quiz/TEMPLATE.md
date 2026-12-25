@@ -5,7 +5,7 @@ Blueprint for `.claude/skills/quiz-prep/SKILL.md`. Issue: #<n>. Target `<=250` l
 ## 1. Identity & Mode
 
 - Mode: `new-unit` | `guide-for-existing-module`
-- Slug: `<slug>` · Subspecialty: `<OKSAT_SUBSPECIALTIES key>` · Contrast axis: `<axis or none>`
+- Slug: `<slug>` · Subspecialty: `<QUIZ_SUBSPECIALTIES key>` · Contrast axis: `<axis or none>`
 - Existing `practice` refs to reuse (never duplicate): `<module>:<id>`, ...
 
 ## 2. Sources & Conflict Rulings
@@ -19,7 +19,7 @@ Blueprint for `.claude/skills/quiz-prep/SKILL.md`. Issue: #<n>. Target `<=250` l
 
 ## 3. Touch List
 
-- **Single pass (`<=6` chapters and `<=75` items, default):** `js/oksat/guides/<slug>/*.js`, `js/oksat/modules/<slug>.js` (if `new-unit`), `js/oksat/manifest.js`, `js/oksat/terms.js`, `images/oksat/<slug>/`, `README.md`, `docs/wip.md`, `*.html` stamps.
+- **Single pass (`<=6` chapters and `<=75` items, default):** `js/quiz/guides/<slug>/*.js`, `js/quiz/modules/<slug>.js` (if `new-unit`), `js/quiz/manifest.js`, `js/quiz/terms.js`, `images/quiz/<slug>/`, `README.md`, `docs/wip.md`, `*.html` stamps.
 - **A/B split (only if `>6` chapters or `>75` items):** list A vs B files explicitly.
 
 ## 4. Chapter & Section Blueprints

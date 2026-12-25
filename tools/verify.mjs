@@ -16,10 +16,10 @@ import { fileURLToPath } from 'node:url';
 import { installHooks } from './install-hooks.mjs';
 import { startServer, launchBrowser, collectErrors, ROOT } from './smoke-lib.mjs';
 import { runSmoke } from './smoke-pages.mjs';
-import { runEngineTests } from './test-oksat-engine.mjs';
-import { runLearnTests } from './test-oksat-learn.mjs';
+import { runEngineTests } from './test-quiz-engine.mjs';
+import { runLearnTests } from './test-quiz-learn.mjs';
 
-const CONTENT_OR_DOC_RE = /^(js\/oksat\/(modules|guides)\/|js\/oksat\/(manifest|terms)\.js$|js\/search-index\.json$|images\/oksat\/|docs\/|plans\/|README\.md$)/;
+const CONTENT_OR_DOC_RE = /^(js\/quiz\/(modules|guides)\/|js\/quiz\/(manifest|terms)\.js$|js\/search-index\.json$|images\/quiz\/|docs\/|plans\/|README\.md$)/;
 const DOC_ONLY_RE = /^(docs|plans)\/|^README\.md$/;
 
 const args = process.argv.slice(2);
@@ -98,11 +98,11 @@ function getChangedFiles() {
 function extractSlugs(files, extraSlugs) {
   const slugs = new Set(extraSlugs);
   for (const f of files) {
-    let m = /^js\/oksat\/modules\/([^/]+)\.js$/.exec(f);
+    let m = /^js\/quiz\/modules\/([^/]+)\.js$/.exec(f);
     if (m) slugs.add(m[1]);
-    m = /^js\/oksat\/guides\/([^/]+)\//.exec(f);
+    m = /^js\/quiz\/guides\/([^/]+)\//.exec(f);
     if (m) slugs.add(m[1]);
-    m = /^images\/oksat\/([^/]+)\//.exec(f);
+    m = /^images\/quiz\/([^/]+)\//.exec(f);
     if (m) slugs.add(m[1]);
   }
   return [...slugs];
@@ -110,10 +110,10 @@ function extractSlugs(files, extraSlugs) {
 
 function loadManifest() {
   const w = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/oksat/manifest.js'), 'utf8'), w);
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/quiz/manifest.js'), 'utf8'), w);
   return {
-    manifest: w.window.OKSAT_MANIFEST || [],
-    guides: w.window.OKSAT_GUIDES || [],
+    manifest: w.window.QUIZ_MANIFEST || [],
+    guides: w.window.QUIZ_GUIDES || [],
   };
 }
 
@@ -121,8 +121,8 @@ async function runTargetedBrowser(slugs) {
   const { manifest, guides } = loadManifest();
   const checks = [
     {
-      label: 'oksat.html',
-      url: 'oksat.html',
+      label: 'quiz.html',
+      url: 'quiz.html',
       ready: (p) => p.waitForFunction(
         () => document.querySelectorAll('.hub-act[data-kind="module"]').length > 0
           && document.querySelectorAll('.hub-act[data-kind="guide"]').length > 0,
@@ -142,8 +142,8 @@ async function runTargetedBrowser(slugs) {
   for (const slug of slugs) {
     if (manifest.some((m) => m.slug === slug)) {
       checks.push({
-        label: `oksat-study.html?m=${slug}`,
-        url: `oksat-study.html?m=${slug}`,
+        label: `quiz-study.html?m=${slug}`,
+        url: `quiz-study.html?m=${slug}`,
         ready: (p) => p.waitForFunction(
           () => document.querySelector('#root') && document.querySelector('#root').innerText.trim().length > 0,
           null, { timeout: 12000 },
@@ -153,8 +153,8 @@ async function runTargetedBrowser(slugs) {
     const g = guides.find((x) => x.slug === slug);
     if (g) {
       checks.push({
-        label: `oksat-learn.html?g=${slug}`,
-        url: `oksat-learn.html?g=${slug}`,
+        label: `quiz-learn.html?g=${slug}`,
+        url: `quiz-learn.html?g=${slug}`,
         ready: (p) => p.waitForFunction(
           () => document.querySelector('.lr-chapter .lr-card, .lr-chapter .lr-sec, .lr-chapter .lr-how')
             && document.querySelectorAll('.lr-nav').length > 0,
@@ -164,8 +164,8 @@ async function runTargetedBrowser(slugs) {
       const ch1 = (g.chapters || []).find((c) => c.id !== 'start');
       if (ch1) {
         checks.push({
-          label: `oksat-learn.html?g=${slug}&c=${ch1.id}`,
-          url: `oksat-learn.html?g=${slug}&c=${ch1.id}`,
+          label: `quiz-learn.html?g=${slug}&c=${ch1.id}`,
+          url: `quiz-learn.html?g=${slug}&c=${ch1.id}`,
           ready: (p) => p.waitForFunction(
             () => document.querySelectorAll('.lr-chapter .lr-sec').length > 0,
             null, { timeout: 12000 },
@@ -244,8 +244,8 @@ async function main() {
   const staticScripts = [
     ['check-data', 'tools/check-data.mjs'],
     ['test-hypocalcemia', 'tools/test-hypocalcemia.mjs'],
-    ['lint-oksat', 'tools/lint-oksat.mjs'],
-    ['lint-oksat-guide', 'tools/lint-oksat-guide.mjs'],
+    ['lint-quiz', 'tools/lint-quiz.mjs'],
+    ['lint-quiz-guide', 'tools/lint-quiz-guide.mjs'],
     ['feedback-worker', 'tools/feedback-worker/test-worker.mjs'],
   ];
   const staticResults = await Promise.all(staticScripts.map(([label, rel]) => runScript(label, rel)));
@@ -309,14 +309,14 @@ async function main() {
     };
 
     await runSuite('smoke-pages', runSmoke);
-    await runSuite('test-oksat-engine', runEngineTests);
-    await runSuite('test-oksat-learn', runLearnTests);
+    await runSuite('test-quiz-engine', runEngineTests);
+    await runSuite('test-quiz-learn', runLearnTests);
 
-    const feedbackTestPath = path.join(ROOT, 'tools/test-oksat-feedback.mjs');
+    const feedbackTestPath = path.join(ROOT, 'tools/test-quiz-feedback.mjs');
     if (fs.existsSync(feedbackTestPath)) {
-      const mod = await import('./test-oksat-feedback.mjs');
+      const mod = await import('./test-quiz-feedback.mjs');
       if (typeof mod.runFeedbackTests === 'function') {
-        await runSuite('test-oksat-feedback', mod.runFeedbackTests);
+        await runSuite('test-quiz-feedback', mod.runFeedbackTests);
       }
     }
   } finally {

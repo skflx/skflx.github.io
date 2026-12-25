@@ -47,7 +47,7 @@ typography:
     letterSpacing: "0.08em"
 rounded:
   site: "3px"
-  oksat: "4px"
+  quiz: "4px"
   pill: "999px"
 spacing:
   gutter: "clamp(1rem, 0.5rem + 2.5vw, 2.5rem)"
@@ -86,7 +86,7 @@ components:
 
 # Design System: skflx.MD
 
-The tokens above are the light theme as `css/site.css` defines them; the dark theme and OKSAT's `--ok-*` aliases (`css/oksat.css`) live in the CSS. **If this file and the CSS disagree, the CSS wins**: re-run `/impeccable document`. Rules that are owner decisions live in `docs/decisions.md` §5 and `docs/design-principles.md`; this file summarises them for design work and does not override them.
+The tokens above are the light theme as `css/site.css` defines them; the dark theme and Quiz's `--ok-*` aliases (`css/quiz.css`) live in the CSS. **If this file and the CSS disagree, the CSS wins**: re-run `/impeccable document`. Rules that are owner decisions live in `docs/decisions.md` §5 and `docs/design-principles.md`; this file summarises them for design work and does not override them.
 
 ## Overview
 
@@ -100,7 +100,7 @@ Density is set for a resident on a phone between cases: one column, short labels
 - Warm paper (light) or near-black ink (dark), one theme switch, no other visitor themes.
 - Hairline rules divide content; cards are rare and never shadowed.
 - Archivo for prose and headings, IBM Plex Mono in small tracked caps for metadata.
-- Two signal colours with fixed meanings; one hue per subspecialty inside OKSAT.
+- Two signal colours with fixed meanings; one hue per subspecialty inside Quiz.
 - Square corners (3–4px), hover is a border or colour change.
 
 ## Colors
@@ -108,10 +108,10 @@ Density is set for a resident on a phone between cases: one column, short labels
 A near-monochrome paper-and-ink palette with two audiogram signals that only appear when they mean something.
 
 ### Primary
-- **Right-Ear Red** (`signal`): act and emphasis. Primary-button hover, focus rings, the current nav item underline, section numbers, the wordmark's `.MD`, link hover underlines, text selection. In OKSAT it marks kickers and review-due, never an action (red is a miss there).
+- **Right-Ear Red** (`signal`): act and emphasis. Primary-button hover, focus rings, the current nav item underline, section numbers, the wordmark's `.MD`, link hover underlines, text selection. In Quiz it marks kickers and review-due, never an action (red is a miss there).
 
 ### Secondary
-- **Left-Ear Blue** (`signal-2`): science and research. Research links and figures; in OKSAT it is the accent for actions, focus and progress (`--ok-accent`).
+- **Left-Ear Blue** (`signal-2`): science and research. Research links and figures; in Quiz it is the accent for actions, focus and progress (`--ok-accent`).
 
 ### Neutral
 - **Paper** (`paper`): page canvas.
@@ -136,7 +136,7 @@ A near-monochrome paper-and-ink palette with two audiogram signals that only app
 **Body Font:** Archivo
 **Label/Mono Font:** IBM Plex Mono 400/500
 
-**Character:** A sturdy grotesque at tight negative tracking for headings, against a typewriter-plain mono in small tracked caps for anything that is metadata. Both are self-hosted; no page asks a third party for a font. OKSAT adds an opt-in Atkinson Hyperlegible theme (`data-font="hyperlegible"`).
+**Character:** A sturdy grotesque at tight negative tracking for headings, against a typewriter-plain mono in small tracked caps for anything that is metadata. Both are self-hosted; no page asks a third party for a font. Quiz adds an opt-in Atkinson Hyperlegible theme (`data-font="hyperlegible"`).
 
 ### Hierarchy
 - **Display**: the hero name only. Huge, tight leading, staggered rise on load.
@@ -145,7 +145,7 @@ A near-monochrome paper-and-ink palette with two audiogram signals that only app
 - **Body** (`--step-0`): prose, held to the measure (about 80 characters).
 - **Label**: kickers, top-bar title, nav links, footers, table heads. Uppercase, tracked, never below 11px.
 
-OKSAT pages use their own compact ramp (`--ok-fs-xs` 11px and `--ok-fs-sm` 12.5px for mono UI and meta; `--ok-fs-md`, `--ok-fs-body`, `--ok-fs-lg`, `--ok-fs-h` for prose and controls; `css/oksat.css`). A new OKSAT size is a step on that ramp, never a literal.
+Quiz pages use their own compact ramp (`--ok-fs-xs` 11px and `--ok-fs-sm` 12.5px for mono UI and meta; `--ok-fs-md`, `--ok-fs-body`, `--ok-fs-lg`, `--ok-fs-h` for prose and controls; `css/quiz.css`). A new Quiz size is a step on that ramp, never a literal.
 
 ### Named Rules
 **The Mono Means Data Rule.** If it is metadata (a count, a code, a date, a section number, a source tag), it is Plex Mono. Prose is never mono.
@@ -167,7 +167,7 @@ Flat. Depth comes from tone (paper, surface, wash, plate) and hairlines, not sha
 
 ## Shapes
 
-Square by default: 3px corners on site controls, 4px in OKSAT, full rounds only for pills and the circular theme toggle. Borders are 1px hairlines; emphasis on a box is an even border in a signal colour (2px all round) or a full-width top rule. A thin left rule (2–3px) marks quoted or feedback text blocks (OKSAT feedback, cited protocol lines); a thick coloured stripe down one side of a card is not used.
+Square by default: 3px corners on site controls, 4px in Quiz, full rounds only for pills and the circular theme toggle. Borders are 1px hairlines; emphasis on a box is an even border in a signal colour (2px all round) or a full-width top rule. A thin left rule (2–3px) marks quoted or feedback text blocks (Quiz feedback, cited protocol lines); a thick coloured stripe down one side of a card is not used.
 
 ## Components
 
@@ -183,19 +183,19 @@ Square and quiet.
 - **State:** hover inks the text and border; active is an ink fill with paper text. Filters, not tags.
 
 ### Rows and Cards
-- **Rows first.** Lists (OKSAT modules, CPT results, one-pager logs) are ruled rows, not floating cards.
+- **Rows first.** Lists (Quiz modules, CPT results, one-pager logs) are ruled rows, not floating cards.
 - **Cards** where needed: surface fill, 1px hairline border, 3–4px corners, no shadow.
 
 ### Inputs
 - **Style:** surface or transparent, hairline border or bottom rule, Archivo text.
-- **Focus:** 2px red outline (blue inside OKSAT) offset 3px, or the bottom rule turns red in the command palette.
+- **Focus:** 2px red outline (blue inside Quiz) offset 3px, or the bottom rule turns red in the command palette.
 - **Placeholder:** faint ink.
 
 ### Navigation
 - **Top bar:** sticky, 52px, translucent paper with blur and a bottom hairline. Wordmark left, mono page title after a hairline divider, mono uppercase links right. Current link is ink with a 2px red underline.
 
 ### Kicker
-A small-caps mono label above a page title ("Tool · Study", "OKSAT · Otolaryngology"): plain text in faint ink, never a pill or badge.
+A small-caps mono label above a page title ("Tool · Study", "Quiz · Otolaryngology"): plain text in faint ink, never a pill or badge.
 
 ### Egg Figures
 A word in the text (`.egg[data-egg]`) unfolds an ASCII 3D figure in place, drawn in the same tokens and re-shaded on a theme flip. Printable ASCII only.
@@ -203,7 +203,7 @@ A word in the text (`.egg[data-egg]`) unfolds an ASCII 3D figure in place, drawn
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use tokens only (`var(--…)`); a new colour is a new token in `css/site.css`, `css/oksat.css` or Airway's `--aw-*` block.
+- **Do** use tokens only (`var(--…)`); a new colour is a new token in `css/site.css`, `css/quiz.css` or Airway's `--aw-*` block.
 - **Do** keep metadata in Plex Mono small caps and prose in Archivo at the body step.
 - **Do** divide with hairlines and tone before reaching for a card.
 - **Do** honour `prefers-reduced-motion`; motion is 150–450ms on the house ease (`cubic-bezier(0.2, 0.7, 0.2, 1)`).
@@ -211,7 +211,7 @@ A word in the text (`.egg[data-egg]`) unfolds an ASCII 3D figure in place, drawn
 
 ### Don't:
 - **Don't** add pill "eyebrow" badges above headings, emoji as icons, icon fonts, gradient or glow backgrounds, soft drop shadows on cards, pastel rainbow tags, or a second visitor-selectable theme (`docs/decisions.md` §5).
-- **Don't** use red for an action inside OKSAT; there red is a miss.
+- **Don't** use red for an action inside Quiz; there red is a miss.
 - **Don't** put a thick (4px+) coloured stripe down one side of a card; use an even border or a full-width rule. Thin left rules on text blocks are fine.
 - **Don't** load a font, script or style from a third-party origin.
 - **Don't** frame progress as a score, streak or badge.

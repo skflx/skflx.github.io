@@ -15,5 +15,5 @@ for work that was dropped is deleted; git history keeps it.
 | [2026-11-25-quiz-prep-pipeline](2026-11-25-quiz-prep-pipeline.md) | quiz-prep pipeline: one guide and one companion module per RR quiz session | none (one issue per quiz, under #386; briefs in `quiz/`) | active |
 | [2026-12-22-brow-lift-source-conflicts](2026-12-22-brow-lift-source-conflicts.md) | brow lift: every point where papers, textbooks, sk.oto and the OR self-test disagree, and what the guide teaches meanwhile | #470 | active |
 | [2026-12-23-operative-guides-source-conflicts](2026-12-23-operative-guides-source-conflicts.md) | nasal valve, scalp and cheek operative guides: where the sources disagree, and what the guides teach meanwhile | #472 | active |
-| [2026-11-02-ear-anatomy-guide](2026-11-02-ear-anatomy-guide.md) | normal outer and middle ear: OKSAT guide and question module | #206 (closed) | shipped; record |
-| [2026-11-04-skoto-links](2026-11-04-skoto-links.md) | OKSAT modules and guides linked to sk.oto maps, gated by `live` | #174 (closed) | shipped; record |
+| [2026-11-02-ear-anatomy-guide](2026-11-02-ear-anatomy-guide.md) | normal outer and middle ear: Quiz guide and question module | #206 (closed) | shipped; record |
+| [2026-11-04-skoto-links](2026-11-04-skoto-links.md) | Quiz modules and guides linked to sk.oto maps, gated by `live` | #174 (closed) | shipped; record |

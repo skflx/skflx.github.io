@@ -47,8 +47,8 @@ Conflicts, keyed:
 
 ## 3. Touch List
 
-`js/oksat/guides/salivary-tumors/*.js`, `js/oksat/modules/salivary-tumors.js`, `js/oksat/manifest.js`,
-`js/oksat/terms.js`, `images/oksat/salivary-tumors/` (3 SVGs + textbook figures), `README.md`, `docs/wip.md`,
+`js/quiz/guides/salivary-tumors/*.js`, `js/quiz/modules/salivary-tumors.js`, `js/quiz/manifest.js`,
+`js/quiz/terms.js`, `images/quiz/salivary-tumors/` (3 SVGs + textbook figures), `README.md`, `docs/wip.md`,
 `*.html` stamps. Single pass (5 chapters, ~58 items + 12 case items).
 
 ## 4. Chapter & Section Blueprints
@@ -185,7 +185,7 @@ list; no routine chemo; Frey vs first bite. Table: complication × mechanism × 
 
 ## 6. Figures
 
-Textbook (credited, unmodified, `/oksat-module` §2): `cummings_figures/ch12/fig-12-40` (PA MRI),
+Textbook (credited, unmodified, `/quiz-module` §2): `cummings_figures/ch12/fig-12-40` (PA MRI),
 `fig-12-41` (MEC), `cummings_figures/ch11/fig-11-94` (SDC), `cummings_ped_figures/ch24/fig-24-3` (gland
 anatomy). Bespoke SVGs (owner-approved 2026-12-14; label "schematic"; tokens only, no raw colors):
 

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font="instrument">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://skflx-feedback.skflx-feedback.workers.dev https://skflx.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Quiz | skflx.MD</title>
+  <meta name="description" content="Quiz question modules for otolaryngology: recall first, then choices, with filtering by concept.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Theme + typeface before paint (shares sk_theme with the main site) -->
+  <script src="js/theme-boot.js?v=aefb1fc8"></script>
+  <script data-goatcounter="https://skflx.goatcounter.com/count" async src="js/vendor/goatcounter-count.v5.js?v=9e4391f5"></script>
+
+  <!-- Optional typefaces for the "Aa" picker; only fetched when chosen -->
+  <link rel="stylesheet" href="css/site.css?v=6a71b72c">
+  <link rel="stylesheet" href="css/quiz.css?v=01114b95">
+</head>
+<body data-no-hotkey>
+  <nav class="ok-topbar" aria-label="Site">
+      <a class="ok-brand" href="index.html">skflx<span class="ok-brand-md">.MD</span></a>
+      <ol class="ok-crumbs">
+          <li><a href="quiz.html">Quiz</a></li>
+          <li id="ok-crumb-here" aria-current="page" hidden></li>
+      </ol>
+      <div class="ok-topbar-actions">
+          <a class="ok-topbar-link" href="search.html">Search</a>
+          <span id="font-picker"></span>
+          <button type="button" class="ok-theme-toggle" id="theme-toggle" aria-label="Night mode" aria-pressed="false">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+          </button>
+      </div>
+  </nav>
+
+  <div id="root" style="padding-top:52px"></div>
+
+  <script src="js/quiz/manifest.js?v=1ba1b2a7"></script>
+  <script src="js/quiz/store.js?v=eced6e19"></script>
+  <script src="js/quiz/prefs.js?v=b5ccc373"></script>
+  <script src="js/quiz/terms.js?v=4270a17f"></script>
+  <script src="js/quiz/sources.js?v=acd8bc54"></script>
+  <script src="js/quiz/feedback.js?v=ddfe8ac1"></script>
+  <script src="js/quiz/engine.js?v=07f5e8c8"></script>
+
+  <script src="js/quiz/viewer.js?v=7edb2a45"></script>
+</body>
+</html>

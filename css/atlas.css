@@ -7,7 +7,7 @@
    tissue's own colour darkened, so there is no black ink line.
    No visible text on the figure: groups are told apart by light,
    not labels (D6). Lit = .is-lit with --hue set by js/atlas.js from
-   OKSAT_SUBSPECIALTIES; the rest .is-dim. Spec: docs/atlas.md.
+   QUIZ_SUBSPECIALTIES; the rest .is-dim. Spec: docs/atlas.md.
    ============================================================= */
 :root, html[data-theme="light"] {
   --atlas-plate: #FBF9F4;
