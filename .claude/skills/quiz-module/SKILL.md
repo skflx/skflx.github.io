@@ -53,6 +53,9 @@ the exceptions. Get the full text, or end that source's line in `meta.sources` w
 the full paper)" and cite it for no more than the abstract states. Before keying a claim, check that the
 paper tested it: right population, right comparison, and a finding rather than an aside in its discussion.
 For anything a guideline governs, check for a newer edition first; name the edition in the citation.
+**Copy authors, title and pages from the PubMed record, never from memory**, then compare every `meta.sources` line
+with its record by DOI before hand-off. Recalled co-authors and titles read as right and are often wrong.
+When a review pools complications, add up its own table: a series with no exact count may be missing from the total.
 
 ### Reconcile, do not average
 
