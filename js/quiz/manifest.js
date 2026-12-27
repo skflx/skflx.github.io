@@ -517,7 +517,7 @@ window.QUIZ_GUIDES = [
       { id: 'detect', k: 1, short: 'Detect', min: 15, sections: 4, data: 'js/quiz/guides/congenital-hearing-loss/detect.js', v: '9cfe70bb' },
       { id: 'cmv', k: 2, short: 'Congenital CMV', min: 15, sections: 4, data: 'js/quiz/guides/congenital-hearing-loss/cmv.js', v: '9521d4ed' },
       { id: 'genetic', k: 3, short: 'Genetic & syndromic', min: 15, sections: 4, data: 'js/quiz/guides/congenital-hearing-loss/genetic.js', v: 'fd5557bd' },
-      { id: 'malformations', k: 4, short: 'Malformations & EVA', min: 18, sections: 5, data: 'js/quiz/guides/congenital-hearing-loss/malformations.js', v: 'e1285760' },
+      { id: 'malformations', k: 4, short: 'Malformations & EVA', min: 18, sections: 5, data: 'js/quiz/guides/congenital-hearing-loss/malformations.js', v: 'cf568bca' },
       { id: 'outer-ear-implants', k: 5, short: 'Atresia & implants', min: 20, sections: 6, data: 'js/quiz/guides/congenital-hearing-loss/outer-ear-implants.js', v: '369f8946' },
     ],
   },
