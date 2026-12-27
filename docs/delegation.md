@@ -3,6 +3,11 @@
 Who decides and how work ships: the shared rules at the top of `AGENTS.md`. Most tasks need no spec in
 `plans/`. No waves, rosters or review gates.
 
+**`ready`** is the owner's label for "an agent may start this". Once a week a scheduled session takes one such
+issue from the active repos and opens its PR. With two of its PRs still waiting it starts nothing new; it
+rereads those for a bug, a failing check or code to delete, at most three passes each. Once a month
+`.claude/skills/practice-audit/SKILL.md` reviews how the work itself is going.
+
 **Quiz topics** follow `.claude/skills/quiz-prep/SKILL.md` (Claude orchestrates; Gemini Hydrogen can do
 the bounded steps through `/agy`).
 

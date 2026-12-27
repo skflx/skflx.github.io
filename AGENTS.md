@@ -30,7 +30,7 @@ The canonical operating manual for every coding agent in this repository (Claude
 
 ## Skills
 
-`.claude/skills/<name>/SKILL.md` are playbooks (`ascii-diagram`, `quiz-guide`, `quiz-module`, `quiz-prep`; third-party ones in `.claude/skills/THIRD_PARTY_SKILLS.md`). Other agents read the file and follow it.
+`.claude/skills/<name>/SKILL.md` are playbooks (`ascii-diagram`, `practice-audit`, `quiz-guide`, `quiz-module`, `quiz-prep`; third-party ones in `.claude/skills/THIRD_PARTY_SKILLS.md`). Other agents read the file and follow it.
 
 ## What this is
 
