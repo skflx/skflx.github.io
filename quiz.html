@@ -15,7 +15,7 @@
 
   <!-- Optional typefaces for the "Aa" picker; only fetched when chosen -->
   <link rel="stylesheet" href="css/site.css?v=6a71b72c">
-  <link rel="stylesheet" href="css/quiz.css?v=01114b95">
+  <link rel="stylesheet" href="css/quiz.css?v=1201d748">
 
 </head>
 <body>
@@ -34,35 +34,38 @@
   </nav>
 
   <div class="ok-root">
-    <div class="ok-wrap" style="padding-top:6rem;max-width:46rem">
-      <div class="hub-kicker"><span>Tool · Otolaryngology</span><hr></div>
-      <h1 class="hub-title">Quiz</h1>
-      <p class="hub-subtitle">Start with an interactive guide for a first pass, then drill the question modules: answer from memory before the choices show, and your first attempt is locked. Work a module in order or jump straight to a concept. <a href="search.html">Search</a> the questions and CPT codes.</p>
+    <div class="hub">
+      <header class="hub-head">
+        <h1 class="hub-title">Quiz</h1>
+        <p class="hub-subtitle">New topic? Read its guide first. Then test yourself with its questions: answer from memory, and only your first try counts.</p>
+      </header>
 
       <!-- Where you left off: the module or guide touched last, while unfinished -->
       <a class="hub-resume" id="resume" href="quiz.html" hidden>
-        <span class="hub-resume-k">Resume</span>
         <span class="hub-resume-title"></span>
         <span class="hub-resume-meta"></span>
-        <span class="hub-resume-go" aria-hidden="true">&rarr;</span>
+        <span class="hub-resume-go">Continue <span aria-hidden="true">&rarr;</span></span>
+        <span class="hub-resume-line"><span></span></span>
       </a>
       <!-- Lowest-accuracy concepts, from stored mastery -->
-      <div class="hub-review" id="weak" hidden>
-        <div class="rv-text">
-          Weak concepts
-          <span class="rv-sub" id="weak-list"></span>
-        </div>
+      <div class="hub-weak" id="weak" hidden>
+        <h2>Worth another look</h2>
+        <p id="weak-list"></p>
       </div>
 
-      <!-- One fold per subspecialty, one row per topic: js/quiz/hub.js -->
-      <div class="hub-tools" id="hub-tools" hidden>
-        <input type="search" class="hub-filter" id="hub-filter" placeholder="Filter topics" aria-label="Filter topics" autocomplete="off">
-        <button type="button" class="hub-linkbtn" id="hub-all">Open all</button>
+      <div class="hub-find">
+        <label class="visually-hidden" for="hub-filter">Find a topic</label>
+        <input type="search" id="hub-filter" placeholder="Find a topic" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <p>Looking for one question or a CPT code? <a href="search.html">Search everything</a></p>
       </div>
-      <ul class="ok-domains hub-folds" id="groups" aria-label="Subspecialties"></ul>
-      <p class="hub-empty" id="hub-empty" hidden>No topic matches. <a href="search.html">Search</a> looks inside the questions.</p>
 
-      <p class="hub-dots">Progress lives in this browser only. Nothing is uploaded.</p>
+      <!-- Jump list and topics, one section per subspecialty: js/quiz/hub.js -->
+      <nav class="hub-nav" id="hub-nav" aria-label="Subspecialties"></nav>
+      <div class="hub-main">
+        <div id="groups"></div>
+        <p class="hub-empty" id="hub-empty" hidden>No topic matches. <a href="search.html">Search</a> looks inside the questions.</p>
+        <p class="hub-foot">A line shows how much there is; it fills as you go. Progress stays in this browser. Nothing is uploaded.</p>
+      </div>
     </div>
   </div>
 
@@ -98,6 +101,6 @@
   <script src="js/quiz/manifest.js?v=1ba1b2a7"></script>
   <script src="js/quiz/store.js?v=eced6e19"></script>
   <script src="js/quiz/prefs.js?v=b5ccc373"></script>
-  <script src="js/quiz/hub.js?v=5c8361bf"></script>
+  <script src="js/quiz/hub.js?v=4cd1e085"></script>
 </body>
 </html>

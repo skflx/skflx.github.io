@@ -68,16 +68,17 @@ first press) over site pages, Quiz guides and modules, CPT codes and wiki notes;
 ## Quiz (`quiz.html`, `quiz-study.html`, `quiz-learn.html`)
 
 **State:** a hub, a question viewer and an Interactive learning viewer. The hub
-has one fold per subspecialty, plus two hub-only folds set by an entry's `group`:
-**Operate** (`'operate'`, first: operative guides, one operation prepared for the room)
-and **Trauma** (`'trauma'`), all closed at load (a `#g-<key>` hash opens one), with Open all
-and a filter over every topic. Each row is a topic: a guide and its question
-modules (paired by slug or the guide's `modules`), one link per way in.
+shows every topic on one page, one section per subspecialty, plus two hub-only sections set
+by an entry's `group`: **Operate** (`'operate'`, first: operative guides, one operation
+prepared for the room) and **Trauma** (`'trauma'`). A jump list follows the scroll (a strip
+under the top bar on phones), a filter covers every topic, and `#g-<key>` goes to a section.
+Each row is a topic: its guide and its questions (paired by slug or the guide's `modules`)
+in fixed columns, one link per way in.
 Modules are hand-authored data files in `js/quiz/modules/`, one manifest entry
 each; the engine renders all of them. Progress stays in the browser. Each module
 and guide links to its Wiki map (`QUIZ_SKOTO`, `live: true`). All three pages share
 the site's top bar (wordmark, breadcrumb, Search, Aa, theme); the hub's progress and
-backup dialog opens from the Aa menu, and a Resume row leads to the last unfinished
+backup dialog opens from the Aa menu, and a Continue panel leads to the last unfinished
 module or guide.
 
 Interactive learning guides (`docs/authoring-quiz-guide.md`):
