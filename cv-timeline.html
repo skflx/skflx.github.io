@@ -58,13 +58,12 @@ h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin: 2.6r
 .grid-lines .now { border-left: 2px solid var(--signal); opacity: 1; }
 .row { position: relative; height: 1.7rem; }
 .role-bar { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; gap: 0.4rem; color: var(--ink); text-decoration: none; font-size: 0.75rem; white-space: nowrap; }
-.role-bar .bar { flex: 1 0 100%; height: 1.3rem; line-height: 1.3rem; padding: 0 0.4rem; border-radius: 2px; background: var(--rule); overflow: clip; }
+.role-bar .bar { flex: 1 0 100%; height: 1.3rem; line-height: 1.3rem; padding: 0 0.4rem; border-radius: 2px; background: color-mix(in srgb, var(--ink) 17%, var(--bg)); overflow: clip; }
 .role-bar .bar span { position: sticky; left: 0.4rem; }
 .role-bar.left { flex-direction: row-reverse; }
 .role-bar.research .bar { background: color-mix(in srgb, var(--signal-2) 22%, var(--bg)); }
 .role-bar.now .bar { background: var(--ink); color: var(--bg); }
 .role-bar.research.now .bar { background: var(--signal-2); color: var(--bg); }
-.role-bar.mile .bar { flex: 0 0 3px; padding: 0; background: var(--ink); border-radius: 0; }
 .role-bar:hover, .role-bar:focus-visible { text-decoration: underline; text-decoration-color: var(--signal); }
 .pts { position: relative; }
 .pt { position: absolute; width: 0.7rem; height: 0.7rem; margin-left: -0.35rem; }
@@ -82,8 +81,9 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
 .key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-muted); }
 .key span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .key .pt { position: static; margin: 0; }
-.key .bar { width: 1.6rem; height: 0.8rem; border-radius: 2px; background: var(--rule); }
-.key .bar.now { background: var(--ink); }
+/* Research bars are blue, the rest gray: each key swatch shows both. */
+.key .bar { width: 1.6rem; height: 0.8rem; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 17%, var(--bg)) 50%, color-mix(in srgb, var(--signal-2) 22%, var(--bg)) 50%); }
+.key .bar.now { background: linear-gradient(90deg, var(--ink) 50%, var(--signal-2) 50%); }
 
 /* Year-by-year log. */
 .year { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
@@ -103,12 +103,14 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
 .lang { margin-top: 2rem; color: var(--ink-muted); }
 .lang strong { color: var(--ink); }
 
-@media (max-width: 720px) {
-  /* The lane name sits above its track and stays put while the chart scrolls. */
+@media (max-width: 1180px) {
+  /* The chart scrolls here: the lane name sits above its track and stays put. */
   .chart { grid-template-columns: minmax(0, 1fr); }
   .lane-name { position: sticky; left: 0; right: 0; width: max-content; padding-top: 0.5rem; border-top: 0; z-index: 1; }
   .track { border-top: 0; }
   .chart > div:empty { display: none; }
+}
+@media (max-width: 720px) {
   .year { grid-template-columns: 1fr; gap: 0.6rem; }
   .year > h3 { position: static; font-size: 1.6rem; }
   .log li { grid-template-columns: 1fr; gap: 0.15rem; }
@@ -156,36 +158,34 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
     <div class="track first">
       <div class="grid-lines" aria-hidden="true"><i style="left:0.0%"></i><i style="left:6.25%"></i><i style="left:12.5%"></i><i style="left:18.75%"></i><i style="left:25.0%"></i><i style="left:31.25%"></i><i style="left:37.5%"></i><i style="left:43.75%"></i><i style="left:50.0%"></i><i style="left:56.25%"></i><i style="left:62.5%"></i><i style="left:68.75%"></i><i style="left:75.0%"></i><i style="left:81.25%"></i><i style="left:87.5%"></i><i style="left:93.75%"></i><i style="left:100.0%"></i><i class="now" style="left:99.479%"></i></div>
       <div class="row">
-        <a class="role-bar right  mile" href="#e3" style="left:39.583%;width:0.25%"
-           title="BS, University of Nevada, Reno (May 2017)"><span class="bar"></span><span>BS, University of Nevada</span></a>
-        <a class="role-bar left  now" href="#e1" style="right:0.5210000000000008%;width:15.625%"
-           title="Residency, Oregon Health &amp; Science University (Jun 2024 – Present)"><span class="bar"></span><span>Oregon Health &amp; Science University</span></a>
-      </div>
-      <div class="row">
-        <a class="role-bar left  mile" href="#e2" style="right:16.417%;width:0.25%"
-           title="MD, Yale School of Medicine (May 2024)"><span class="bar"></span><span>MD, Yale School of Medicine</span></a>
+        <a class="role-bar in " href="#e3" style="left:21.875%;width:18.229%"
+           title="BS, University of Nevada, Reno (2014 – May 2017)"><span class="bar"><span>University of Nevada, Reno</span></span></a>
+        <a class="role-bar in " href="#e2" style="left:53.646%;width:30.208%"
+           title="MD, Yale School of Medicine (Aug 2019 – May 2024)"><span class="bar"><span>Yale School of Medicine</span></span></a>
+        <a class="role-bar in  now" href="#e1" style="left:83.854%;width:15.625%"
+           title="Residency, Oregon Health &amp; Science University (Jun 2024 – Present)"><span class="bar"><span>OHSU residency</span></span></a>
       </div>
     </div>
     <div class="lane-name">Research</div>
     <div class="track">
       <div class="grid-lines" aria-hidden="true"><i style="left:0.0%"></i><i style="left:6.25%"></i><i style="left:12.5%"></i><i style="left:18.75%"></i><i style="left:25.0%"></i><i style="left:31.25%"></i><i style="left:37.5%"></i><i style="left:43.75%"></i><i style="left:50.0%"></i><i style="left:56.25%"></i><i style="left:62.5%"></i><i style="left:68.75%"></i><i style="left:75.0%"></i><i style="left:81.25%"></i><i style="left:87.5%"></i><i style="left:93.75%"></i><i style="left:100.0%"></i><i class="now" style="left:99.479%"></i></div>
       <div class="row">
-        <a class="role-bar right research" href="#e11" style="left:24.479%;width:15.625%"
-           title="Undergraduate Research Assistant (PIs - Dennis Mathew, PhD and Alex C. Keene, PhD), University of Nevada, Reno, Department of Biology (Dec 2014 – May 2017)"><span class="bar"></span><span>University of Nevada · Mathew</span></a>
-        <a class="role-bar left research now" href="#e7" style="right:0.5210000000000008%;width:6.771000000000001%"
-           title="Principal Investigator (Mentors - Lina Reiss, PhD and Jay Gantz, MD, PhD), Oregon Hearing Research Center, Oregon Health &amp; Science University (Nov 2025 – Present)"><span class="bar"></span><span>Oregon Hearing Research Center · Reiss</span></a>
-      </div>
-      <div class="row">
+        <a class="role-bar in research" href="#e11" style="left:24.479%;width:15.625%"
+           title="Undergraduate Research Assistant (PIs - Dennis Mathew, PhD and Alex C. Keene, PhD), University of Nevada, Reno, Department of Biology (Dec 2014 – May 2017)"><span class="bar"><span>UNR · Mathew</span></span></a>
         <a class="role-bar in research" href="#e9" style="left:56.771%;width:28.125%"
            title="Clinical Research Student (PI - Benjamin L. Judson, MD, MBA), Yale Surgery, Division of Otolaryngology - Head and Neck Surgery (Feb 2020 – Jul 2024)"><span class="bar"><span>Yale Surgery · Judson</span></span></a>
+      </div>
+      <div class="row">
+        <a class="role-bar in research" href="#e10" style="left:58.854%;width:26.042%"
+           title="Clinical Research Student (PI - Yan H. Lee, MD), Yale Surgery, Division of Otolaryngology - Head and Neck Surgery (Jun 2020 – Jul 2024)"><span class="bar"><span>Yale Surgery · Lee</span></span></a>
       </div>
       <div class="row">
         <a class="role-bar left research" href="#e8" style="right:15.104%;width:9.896%"
            title="Clinical Research Student (PI - Nofrat Schwartz, MD), Yale Surgery, Division of Otolaryngology - Head and Neck Surgery (Jan 2023 – Jul 2024)"><span class="bar"></span><span>Yale Surgery · Schwartz</span></a>
       </div>
       <div class="row">
-        <a class="role-bar in research" href="#e10" style="left:58.854%;width:26.042%"
-           title="Clinical Research Student (PI - Yan H. Lee, MD), Yale Surgery, Division of Otolaryngology - Head and Neck Surgery (Jun 2020 – Jul 2024)"><span class="bar"><span>Yale Surgery · Lee</span></span></a>
+        <a class="role-bar left research now" href="#e7" style="right:0.5210000000000008%;width:6.771000000000001%"
+           title="Principal Investigator (Mentors - Lina Reiss, PhD and Jay Gantz, MD, PhD), Oregon Hearing Research Center, Oregon Health &amp; Science University (Nov 2025 – Present)"><span class="bar"></span><span>OHSU · Reiss, Gantz</span></a>
       </div>
     </div>
     <div class="lane-name">Work</div>
@@ -194,16 +194,14 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
       <div class="row">
         <a class="role-bar in " href="#e15" style="left:22.396%;width:31.25%"
            title="Food Server, Bartender, Bookkeeper, BJ&#39;s Restaurant &amp; Brewhouse, Las Vegas, NV; Manhattan Deli, Reno, NV (Aug 2014 – Jul 2019)"><span class="bar"><span>BJ’s Restaurant &amp; Brewhouse</span></span></a>
-        <a class="role-bar left  now" href="#e12" style="right:0.5210000000000008%;width:15.625%"
-           title="Resident Physician, Oregon Health &amp; Science University, Department of Otolaryngology - Head and Neck Surgery (Jun 2024 – Present)"><span class="bar"></span><span>Oregon Health &amp; Science University</span></a>
+        <a class="role-bar in " href="#e13" style="left:69.271%;width:15.104%"
+           title="Co-founder, CEO, and Medical Director (hearing technology startup), Clairity in Sound (Feb 2022 – 2024)"><span class="bar"><span>Clairity in Sound</span></span></a>
       </div>
       <div class="row">
         <a class="role-bar in " href="#e14" style="left:38.021%;width:35.417%"
-           title="MCAT Tutor and Admissions Consultant, Self-employed (Feb 2017 – Sep 2022)"><span class="bar"><span>Self-employed</span></span></a>
-      </div>
-      <div class="row">
-        <a class="role-bar in " href="#e13" style="left:69.271%;width:15.104%"
-           title="Co-founder, CEO, and Medical Director (hearing technology startup), Clairity in Sound (Feb 2022 – 2024)"><span class="bar"><span>Clairity in Sound</span></span></a>
+           title="MCAT Tutor and Admissions Consultant, Self-employed (Feb 2017 – Sep 2022)"><span class="bar"><span>MCAT tutoring</span></span></a>
+        <a class="role-bar in  now" href="#e12" style="left:83.854%;width:15.625%"
+           title="Resident Physician, Oregon Health &amp; Science University, Department of Otolaryngology - Head and Neck Surgery (Jun 2024 – Present)"><span class="bar"><span>OHSU</span></span></a>
       </div>
     </div>
     <div class="lane-name">Teaching and service</div>
@@ -214,14 +212,6 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
            title="Club Service Officer, Rotary International (Rotaract, Interact) (Feb 2011 – Aug 2016)"><span class="bar"><span>Rotary International</span></span></a>
         <a class="role-bar in " href="#e23" style="left:37.5%;width:6.25%"
            title="Co-Founder and President, ROTEX (Jan 2017 – Dec 2017)"><span class="bar"><span>ROTEX</span></span></a>
-        <a class="role-bar left " href="#e16" style="right:22.396%;width:0.5210000000000008%"
-           title="Student Course Director, Co-instructor, Thyroid Ultrasonography Resident Didactic Course, Yale School of Medicine (May 2023)"><span class="bar"></span><span>Thyroid Ultrasonography Resident Didactic Course</span></a>
-      </div>
-      <div class="row">
-        <a class="role-bar left " href="#e18" style="right:20.833%;width:6.771000000000001%"
-           title="Student Course Director, Surgery Livestreaming Elective, Yale School of Medicine (Aug 2022 – Aug 2023)"><span class="bar"></span><span>Surgery Livestreaming Elective</span></a>
-      </div>
-      <div class="row">
         <a class="role-bar right " href="#e22" style="left:54.167%;width:4.686999999999998%"
            title="Co-President, Global Surgery Interest Group (GSIG), Yale School of Medicine (Sep 2019 – May 2020)"><span class="bar"></span><span>Global Surgery Interest Group</span></a>
       </div>
@@ -230,16 +220,22 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
            title="Senior Clinical Team Member; Junior Clinical Team Member, HAVEN Free Clinic, Yale School of Medicine (Feb 2020 – May 2024)"><span class="bar"><span>HAVEN Free Clinic</span></span></a>
       </div>
       <div class="row">
-        <a class="role-bar right " href="#e21" style="left:57.292%;width:7.811999999999998%"
-           title="Council Member, Medical Student Council Clerkship Review Committee, Yale School of Medicine (Mar 2020 – May 2021)"><span class="bar"></span><span>Medical Student Council Clerkship Review Committee</span></a>
+        <a class="role-bar right " href="#e20" style="left:57.292%;width:9.375%"
+           title="Co-President, Yale Otolaryngology (YOTO) Student Interest Group, Yale School of Medicine (Mar 2020 – Aug 2021)"><span class="bar"></span><span>Otolaryngology interest group</span></a>
       </div>
       <div class="row">
-        <a class="role-bar right " href="#e20" style="left:57.292%;width:9.375%"
-           title="Co-President, Yale Otolaryngology (YOTO) Student Interest Group, Yale School of Medicine (Mar 2020 – Aug 2021)"><span class="bar"></span><span>Yale Otolaryngology</span></a>
+        <a class="role-bar right " href="#e21" style="left:57.292%;width:7.811999999999998%"
+           title="Council Member, Medical Student Council Clerkship Review Committee, Yale School of Medicine (Mar 2020 – May 2021)"><span class="bar"></span><span>Clerkship review</span></a>
+        <a class="role-bar right " href="#e16" style="left:77.083%;width:0.5210000000000008%"
+           title="Student Course Director, Co-instructor, Thyroid Ultrasonography Resident Didactic Course, Yale School of Medicine (May 2023)"><span class="bar"></span><span>Thyroid ultrasound course</span></a>
       </div>
       <div class="row">
         <a class="role-bar in " href="#e19" style="left:62.5%;width:21.354%"
            title="Peer Instructor, Point-of-Care Ultrasound (POCUS) Peer Teaching, Yale School of Medicine (Jan 2021 – May 2024)"><span class="bar"><span>Point-of-Care Ultrasound</span></span></a>
+      </div>
+      <div class="row">
+        <a class="role-bar right " href="#e18" style="left:72.396%;width:6.771000000000001%"
+           title="Student Course Director, Surgery Livestreaming Elective, Yale School of Medicine (Aug 2022 – Aug 2023)"><span class="bar"></span><span>Surgery Livestreaming Elective</span></a>
       </div>
     </div>
     <div class="lane-name">Journal articles</div>
@@ -309,7 +305,7 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
       <div class="grid-lines" aria-hidden="true"><i style="left:0.0%"></i><i style="left:6.25%"></i><i style="left:12.5%"></i><i style="left:18.75%"></i><i style="left:25.0%"></i><i style="left:31.25%"></i><i style="left:37.5%"></i><i style="left:43.75%"></i><i style="left:50.0%"></i><i style="left:56.25%"></i><i style="left:62.5%"></i><i style="left:68.75%"></i><i style="left:75.0%"></i><i style="left:81.25%"></i><i style="left:87.5%"></i><i style="left:93.75%"></i><i style="left:100.0%"></i><i class="now" style="left:99.479%"></i></div>
       <div class="pts" style="height:1.1rem">
         <a class="pt award" href="#e4"
-           style="left:96.875%;top:0.2rem" title="CORE Resident Research Award Grant Recipient (2026), ABO-HNS funded, Oregon Health &amp; Science University" aria-label="CORE Resident Research Award Grant Recipient (2026), ABO-HNS funded, Oregon Health &amp; Science University"></a>
+           style="left:96.875%;top:0.2rem" title="CORE Resident Research Award Grant Recipient (2026), AAO-HNSF funded, Oregon Health &amp; Science University" aria-label="CORE Resident Research Award Grant Recipient (2026), AAO-HNSF funded, Oregon Health &amp; Science University"></a>
         <a class="pt award" href="#e5"
            style="left:84.375%;top:0.2rem" title="Audience Choice Award Finalist Prize, Startup Yale (2024), Clairity in Sound" aria-label="Audience Choice Award Finalist Prize, Startup Yale (2024), Clairity in Sound"></a>
         <a class="pt award" href="#e6"
@@ -338,7 +334,7 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
     <li id="e4">
       <div class="what award">Award</div>
       <div>
-          <strong>CORE Resident Research Award Grant Recipient</strong> (2026), ABO-HNS funded, Oregon Health &amp; Science University
+          <strong>CORE Resident Research Award Grant Recipient</strong> (2026), AAO-HNSF funded, Oregon Health &amp; Science University
       </div>
     </li>
     <li id="e48">
@@ -366,7 +362,7 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
       <div class="what research">Research</div>
       <div>
           <span class="org">Principal Investigator (Mentors – Lina Reiss, PhD and Jay Gantz, MD, PhD)</span> <span class="role">· Oregon Hearing Research Center, Oregon Health &amp; Science University</span><span class="when">Nov 2025 – <span class="now">Present</span></span>
-<ul><li>Recipient of ABO-HNS funded CORE grant to study binaural pitch fusion in bimodal cochlear implant users before and after second-side cochlear implantation.</li></ul>      </div>
+<ul><li>Recipient of AAO-HNSF funded CORE grant to study binaural pitch fusion in bimodal cochlear implant users before and after second-side cochlear implantation.</li></ul>      </div>
     </li>
     <li id="e25">
       <div class="what paper">Journal article</div>
@@ -428,12 +424,6 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
 <span><a href="https://doi.org/10.1002/lary.31213">DOI</a></span><span><a href="https://pubmed.ncbi.nlm.nih.gov/38053413/">PMID 38053413</a></span></div>
 
       </div>
-    </li>
-    <li id="e2">
-      <div class="what ">Training</div>
-      <div>
-          <span class="org">MD</span>, Medicine <span class="role">· Yale School of Medicine</span><span class="when">May 2024</span>
-<ul><li>MD Thesis: “Have you been vaccinated for HPV?” – Piloting a Novel Brief Educational Intervention in Otolaryngology Clinics to Improve Patient Knowledge of Oropharyngeal Cancer and Promote Human Papilloma Virus Vaccination</li></ul>      </div>
     </li>
   </ul>
 </section>
@@ -692,6 +682,12 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
           <span class="org">Co-President</span> <span class="role">· Global Surgery Interest Group (GSIG), Yale School of Medicine</span><span class="when">Sep 2019 – May 2020</span>
 <ul><li>Organized student exposure to global surgery, hosted a surgical skills and suturing workshop, and organized an interdisciplinary research event</li></ul>      </div>
     </li>
+    <li id="e2">
+      <div class="what ">Training</div>
+      <div>
+          <span class="org">MD</span>, Medicine <span class="role">· Yale School of Medicine</span><span class="when">Aug 2019 – May 2024</span>
+<ul><li>MD Thesis: “Have you been vaccinated for HPV?” – Piloting a Novel Brief Educational Intervention in Otolaryngology Clinics to Improve Patient Knowledge of Oropharyngeal Cancer and Promote Human Papilloma Virus Vaccination</li></ul>      </div>
+    </li>
   </ul>
 </section>
 <section class="year">
@@ -712,12 +708,6 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
 <section class="year">
   <h3>2017</h3>
   <ul class="log">
-    <li id="e3">
-      <div class="what ">Training</div>
-      <div>
-          <span class="org">BS</span>, Neuroscience <span class="role">· University of Nevada, Reno</span><span class="when">May 2017</span>
-<ul><li>Research focus on neurobiology and sensory circuits in Drosophila models, culminating in publication of “Tracking Drosophila Larval Behavior in Response to Optogenetic Stimulation of Olfactory Neurons”</li></ul>      </div>
-    </li>
     <li id="e14">
       <div class="what ">Work</div>
       <div>
@@ -746,6 +736,12 @@ a.pt:hover, a.pt:focus-visible { outline: 2px solid var(--signal); outline-offse
       <div>
           <span class="org">Food Server, Bartender, Bookkeeper</span> <span class="role">· BJ’s Restaurant &amp; Brewhouse, Las Vegas, NV; Manhattan Deli, Reno, NV</span><span class="when">Aug 2014 – Jul 2019</span>
 <ul><li>Delivered customer service and teamwork in a high-pressure environment as server and bartender</li><li>Performed bookkeeping (vault counts, invoice management, discrepancy reconciliation, financial reporting) for a high-volume restaurant</li></ul>      </div>
+    </li>
+    <li id="e3">
+      <div class="what ">Training</div>
+      <div>
+          <span class="org">BS</span>, Neuroscience <span class="role">· University of Nevada, Reno</span><span class="when">2014 – May 2017</span>
+<ul><li>Research focus on neurobiology and sensory circuits in Drosophila models, culminating in publication of “Tracking Drosophila Larval Behavior in Response to Optogenetic Stimulation of Olfactory Neurons”</li></ul>      </div>
     </li>
   </ul>
 </section>
