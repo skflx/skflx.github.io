@@ -50,6 +50,12 @@ const PAGES = [
     await p.click('.egg[data-egg="fusion"]');
     return figureReady(p, 'fusion', { themeFlip: true });
   } },
+  /* CV: both views render, and every mark in the chart leads to an entry that exists. */
+  { path: 'cv.html', ready: (p) => wait(p, () => document.querySelectorAll('ol.refs > li').length > 10) },
+  { path: 'cv-timeline.html', ready: (p) => wait(p, () => {
+    const marks = [...document.querySelectorAll('.chart a')];
+    return marks.length > 20 && marks.every((a) => document.getElementById(a.hash.slice(1)));
+  }) },
   { path: 'Fusion.html', ready: (p) => wait(p, () => !!document.querySelector('.fusion-qr-svg')) },
   { path: 'quiz.html', ready: (p) => wait(p, () => document.querySelectorAll('.hub-act[data-kind="module"]').length > 0
     && document.querySelectorAll('.hub-act[data-kind="guide"]').length > 0) },

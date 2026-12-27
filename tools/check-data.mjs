@@ -697,7 +697,7 @@ const VENDOR_SHA384 = {
 };
 
 /* Pages that must make no third-party request at all. */
-const SELF_CONTAINED = new Set(['airway-jeopardy.html', 'index.html', 'cpt-search.html', 'hypocalcemia.html', 'search.html', 'pdf-chapter-splitter.html']);
+const SELF_CONTAINED = new Set(['airway-jeopardy.html', 'index.html', 'cv.html', 'cv-timeline.html', 'cpt-search.html', 'hypocalcemia.html', 'search.html', 'pdf-chapter-splitter.html']);
 
 /* The one remote origin a self-contained page may name: GoatCounter's count
    endpoint, in connect-src. Every page loads the counter; offline, the count

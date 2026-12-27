@@ -20,6 +20,10 @@ Design is one system in `css/site.css`: paper and ink, hairline rules, and two
 audiogram signal colours (red for action, blue for science). Nothing is coloured for
 decoration. A day/night toggle flips `html[data-theme]`, persisted as `sk_theme`.
 
+## The CV
+
+`cv.html` (compact), `cv-timeline.html` and `documents/cv.pdf` are generated from a private repo. Do not edit them here.
+
 ## The tools
 
 - **Quiz** (`quiz.html`): otolaryngology question modules with a recall gate, plus interactive

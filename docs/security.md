@@ -23,7 +23,7 @@ to protect: visitors (script injection on this origin), the owner's reputation
    (`js/ascii3d.js`) builds its grid with `textContent`; its baked frames are escaped by `tools/ascii3d.mjs`.
 5. **`target="_blank"` carries `rel="noopener"`** (plus `noreferrer` on the one-pager).
 6. **Self-contained pages make no remote request at all:** `index.html`,
-   `cpt-search.html`, `airway-jeopardy.html`, `hypocalcemia.html`, `search.html`,
+   `cv.html`, `cv-timeline.html`, `cpt-search.html`, `airway-jeopardy.html`, `hypocalcemia.html`, `search.html`,
    `pdf-chapter-splitter.html`. Their CSPs name no remote origin except the
    GoatCounter count endpoint below.
 7. **Visit counting is GoatCounter, owner's choice.** Every page loads the

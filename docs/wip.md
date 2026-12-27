@@ -7,7 +7,7 @@ changelog. Detail lives in the owning doc named under each heading. Last reviewe
 
 - **Owner vetting:** parent issue #412, one sub-issue per guide/module (and the Atlas). Live = listed with a
   Draft notice; vetted = claims verified page by page.
-- **CV page (#422).** **Quiz prep** queue: #386.
+- **Quiz prep** queue: #386.
 - **In-page feedback Worker (`QUIZ_FEEDBACK`):** live. A change to `tools/feedback-worker/worker.js` reaches readers only after `npx wrangler deploy --keep-vars` from that folder (owner). The deployed copy predates the rename, so `js/quiz/feedback.js` sends the old surface names (`oksat-study`, `oksat-learn`); after the next deploy, send `quiz-*` again and drop the mapping.
 
 ---
@@ -45,8 +45,8 @@ at load; each opens from its head or from a link into it; with no JavaScript all
 five are open. Sticky section heads on desktop. The residency year is computed
 in `js/onepager.js` and duplicated as a no-JS fallback in the HTML: change both or neither.
 
-**Next (owner):** add the CV. The hero link stays removed until `documents/cv.pdf`
-exists; then add a `Curriculum vitae` item to `.hero-links` in `index.html`.
+**CV:** `cv.html` (compact), `cv-timeline.html` and `documents/cv.pdf`, linked from the hero. All three are
+generated from `cv.yaml` in the private `skflx/cv` repo; its `README.md` has the command.
 
 ---
 
