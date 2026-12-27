@@ -293,7 +293,7 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
   background: var(--rule); border: 1px solid var(--rule);
 }
 .tile { display: flex; background: var(--bg); transition: background-color 0.2s var(--ease); }
-.tile--lead, .tile:last-child { grid-column: 1 / -1; } /* phones: no empty cell after the odd last tile */
+.tile--lead { grid-column: 1 / -1; }
 /* A single tile is one link. QUIZ is a stretched main link (its ::after covers
    the tile) with the subspecialty links raised above it, so no link nests. */
 .tile:not(.tile--lead) > a, .tile--lead {
@@ -333,9 +333,11 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 .tile > a:focus-visible { outline-offset: -3px; }
 @media (min-width: 720px) {
   .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tile:last-child { grid-column: auto; }
   .tile--lead { grid-column: span 2; grid-row: span 2; }
   .tile:not(.tile--lead) > a { aspect-ratio: 1; min-height: 0; }
+  /* the last tile starts a row of its own: it fills it */
+  .tile:last-child { grid-column: 1 / -1; }
+  .tile:last-child:not(.tile--lead) > a { aspect-ratio: auto; min-height: 8rem; }
   .tile-subs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 /* the block rule sits above; keep the hairline grid off the section's top padding */

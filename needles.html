@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://skflx.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Needles | skflx.MD</title>
+    <meta name="description" content="Ethicon needles and sutures for otolaryngology residents: points, curves, strength over time and common combinations.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <script src="js/theme-boot.js?v=aefb1fc8"></script>
+    <script data-goatcounter="https://skflx.goatcounter.com/count" async src="js/vendor/goatcounter-count.v5.js?v=9e4391f5"></script>
+    <link rel="stylesheet" href="css/site.css?v=6a71b72c">
+
+    <style>
+        /* ── Needles — page layout on css/site.css tokens ── */
+        .nd { max-width: 62rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) var(--gutter) 4rem; }
+        .nd h1 { margin: 0; font-size: var(--step-3); font-weight: 620; letter-spacing: -0.035em; line-height: 0.95; }
+        .nd-lede { max-width: 38rem; margin: 0.9rem 0 0; font-size: var(--step-1); line-height: 1.45; color: var(--ink-muted); }
+        .nd-lede em, .nd-red { font-style: normal; color: var(--signal); font-weight: 600; }
+        .nd-jump { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 1rem 0 0; }
+        .nd-jump a { padding: 0.6rem 0; }
+        .nd section { margin-top: clamp(3rem, 7vw, 5rem); scroll-margin-top: 4.5rem; }
+        .nd h2 { margin: 0 0 0.4rem; font-size: var(--step-2); font-weight: 620; letter-spacing: -0.025em; line-height: 1.1; }
+        .nd-sub { max-width: 38rem; margin: 0 0 1.25rem; color: var(--ink-muted); }
+        .nd-draft { max-width: 38rem; margin: 0 0 1.25rem; padding: 0.7rem 0.9rem; background: var(--wash); }
+        .nd-draft b { color: var(--signal); }
+        .nd button { font: inherit; color: inherit; }
+
+        /* drawing inks */
+        .nd svg { display: block; overflow: visible; }
+        .nd-shine { fill: none; stroke: var(--bg); opacity: 0.45; stroke-linecap: round; }
+        .nd-edge { fill: none; stroke: var(--signal); stroke-linecap: round; stroke-linejoin: round; }
+        .nd-spine { stroke: none; }
+        .nd-thread { fill: none; stroke: var(--signal-2); stroke-width: 0.28; stroke-linecap: round; }
+        .nd-tick { stroke: var(--rule-strong); stroke-width: 0.12; }
+        .nd-dime { fill: none; stroke: var(--rule-strong); stroke-width: 0.2; stroke-dasharray: 0.8 0.6; }
+        .nd-dime-t { font: 400 1.9px var(--font-mono); fill: var(--ink-faint); text-anchor: middle; }
+        .nd-hole { fill: var(--bg); stroke: var(--ink); stroke-width: 0.3; }
+        .nd-skin { fill: var(--plate); }
+        .nd-wound { fill: none; stroke: var(--ink); stroke-width: 0.45; }
+        .nd-pull { stroke: var(--signal-2); stroke-width: 0.35; stroke-linecap: round; fill: none; }
+        .nd-pull.is-off { transform: translateX(0.9px); }
+        .nd-tear { fill: none; stroke: var(--signal); stroke-width: 0.4; stroke-linejoin: round; }
+        .nd-ring { fill: none; stroke: var(--rule-strong); stroke-width: 0.25; stroke-dasharray: 0.9 0.7; }
+        .nd-drive.is-new { animation: nd-drive 0.7s var(--ease); }
+        @keyframes nd-drive { from { transform: rotate(-70deg); opacity: 0; } }
+
+        /* the bench: two picks, side by side */
+        .nd-bench { position: sticky; top: 52px; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--ink); padding-top: 0.75rem; }
+        #nd-stage svg { width: 100%; max-height: 15rem; }
+        .nd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(1rem, 4vw, 3rem); padding: 0.9rem 0; }
+        .nd-fact h3 { margin: 0 0 0.35rem; font-size: var(--step-1); font-weight: 650; letter-spacing: -0.01em; }
+        .nd-fact dl { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0.1rem 0.75rem; margin: 0; font-size: 0.95rem; line-height: 1.4; }
+        .nd-fact dt { color: var(--ink-faint); }
+        .nd-fact dd { margin: 0; }
+        .nd-fam { margin: 1.75rem 0 0; padding-bottom: 0.45rem; border-bottom: 1px solid var(--ink); font-size: 1rem; font-weight: 650; }
+        .nd-rack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
+        .nd-pick { display: grid; gap: 0.1rem; width: 100%; height: 100%; padding: 0.8rem 0.6rem 0.6rem; background: none; border: 0; border-bottom: 1px solid var(--rule); text-align: left; cursor: pointer; }
+        .nd-pick .nd-pic { height: 3rem; margin-bottom: 0.4rem; display: flex; align-items: flex-end; }
+        .nd-pick small { font: 400 0.8125rem var(--font-mono); color: var(--ink-faint); }
+        .nd-pick:hover { background: var(--wash); }
+        .nd-pick[aria-pressed="true"] { background: var(--wash); box-shadow: inset 0 -3px 0 var(--ink); cursor: default; }
+
+        /* points and curves */
+        .nd-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.25rem, 3vw, 2.5rem); }
+        .nd-points h3, .nd-curves h3 { margin: 0.9rem 0 0.25rem; font-size: var(--step-1); font-weight: 650; }
+        .nd-points p, .nd-curves p { margin: 0 0 0.4rem; }
+        .nd-points .nd-for, .nd-curves p { color: var(--ink-muted); }
+        .nd-curves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1rem, 3vw, 2rem); margin-top: 3rem; }
+        .nd-curves svg { width: 100%; max-width: 7rem; }
+
+        /* sutures */
+        #nd-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+        #nd-pills .site-pill { min-height: 40px; font-family: var(--font-sans); font-size: 0.9rem; color: var(--ink); }
+        #nd-pills .site-pill[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+        .nd-grid { stroke: var(--rule); fill: none; }
+        .nd-ax { font: 400 13px var(--font-mono); fill: var(--ink-faint); }
+        .nd-val { font: 600 14px var(--font-sans); fill: var(--ink); }
+        .nd-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke: var(--ink); }
+        .nd-line.is-1 { stroke: var(--signal-2); stroke-dasharray: 7 4; }
+        .nd-dot { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+        .nd-dot.is-1 { fill: var(--signal-2); }
+        .nd-key::before { content: ""; display: block; width: 2.2rem; margin-bottom: 0.5rem; border-top: 3px solid var(--ink); }
+        .nd-key.is-1::before { border-top: 3px dashed var(--signal-2); }
+        .nd details { margin-top: 1rem; border-top: 1px solid var(--rule); }
+        .nd summary { padding: 0.8rem 0; cursor: pointer; font-weight: 600; }
+        .nd-scroll { overflow-x: auto; }
+        .nd table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .nd th, .nd td { padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+        .nd thead th { border-color: var(--ink); }
+        .nd tbody th { font-weight: 600; }
+
+        /* combinations */
+        .nd-combos { list-style: none; margin: 0; padding: 0; }
+        .nd-combos li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 6rem 9.5rem 2.6rem; gap: 0.2rem 1rem; align-items: center; min-height: 3.6rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+        .nd-code { font: 400 0.875rem/1.4 var(--font-mono); color: var(--ink-muted); }
+        .nd-end { display: block; font-size: 0.9rem; color: var(--ink-muted); }
+        .is-ended .nd-code { text-decoration: line-through; }
+        .nd-src { font-size: 0.95rem; color: var(--ink-muted); }
+        .nd-src li { margin: 0.3rem 0; }
+
+        @media (max-width: 760px) {
+            .nd-points { grid-template-columns: minmax(0, 1fr); }
+            .nd-points > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 1rem; align-items: start; }
+            .nd-points h3 { margin-top: 0; }
+            .nd-curves { grid-template-columns: 1fr 1fr; }
+            .nd-fact dl { grid-template-columns: minmax(0, 1fr); font-size: 0.9rem; }
+            .nd-bench dt { display: none; }
+            .nd-bench .nd-two { padding: 0.5rem 0; }
+            .nd-bench .nd-fact h3 { margin-bottom: 0; }
+            .nd-bench .nd-fact dd:nth-of-type(1) { display: none; }
+            #nd-sfacts dt { margin-top: 0.4rem; font-size: 0.85rem; }
+            .nd-ax { font-size: 20px; } .nd-val { font-size: 21px; }
+            .nd-combos li { grid-template-columns: minmax(0, 1fr) auto; }
+            .nd-job { color: var(--ink-muted); }
+            .nd-what { grid-column: 1; }
+            .nd-combos .nd-pic { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+            .nd-combos a { justify-self: end; padding: 0.4rem 0; }
+        }
+        @media (max-height: 640px) { .nd-bench { position: static; } }
+    </style>
+</head>
+<body>
+    <header class="site-topbar">
+        <a class="site-wordmark" href="index.html">skflx<span class="wm-md">.MD</span></a>
+        <span class="site-topbar-title">Needles</span>
+        <div class="site-topbar-actions">
+            <a class="site-navlink" href="search.html">Search</a>
+            <a class="site-navlink" href="index.html#tools">Tools</a>
+            <button class="site-theme-toggle" type="button" aria-label="Night mode" aria-pressed="false">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+            </button>
+        </div>
+    </header>
+
+        <main class="nd" id="nd">
+        <h1>Needles</h1>
+        <p class="nd-lede">What the letters mean, what the point does, and what goes on it. Every needle is drawn from its real length and curve. <em>Red</em> marks the edge that cuts.</p>
+        <nav class="nd-jump" aria-label="On this page">
+            <a href="#compare">Compare needles</a><a href="#points">Points and curves</a><a href="#sutures">Sutures</a><a href="#gut">Fast gut</a><a href="#combinations">Combinations</a>
+        </nav>
+
+        <section id="compare" aria-labelledby="compare-h">
+            <h2 id="compare-h">Compare two needles</h2>
+            <p class="nd-sub">Pick any needle below. It takes the place of the older one. The ruler is in millimeters.</p>
+            <div class="nd-bench">
+                <div id="nd-stage"></div>
+                <div class="nd-two" id="nd-facts" aria-live="polite"></div>
+            </div>
+            <div id="nd-racks"></div>
+            <p class="nd-sub" style="margin-top:1rem">Ethicon’s codes. Lengths run along the curve. The rack is one scale, except KS, which is too long for it. Wire thickness is not to scale.</p>
+        </section>
+
+        <section id="points" aria-labelledby="points-h">
+            <h2 id="points-h">What the point does</h2>
+            <p class="nd-sub">Each needle, and the hole it leaves next to a wound edge. The stitch pulls the hole toward the wound.</p>
+            <div class="nd-points">
+                <div><div data-point="taper"></div><div><h3>Taper</h3><p>Spreads tissue and leaves the smallest hole.</p><p class="nd-for">Bowel, muscle, subcutaneous tissue, fascia, dura.</p></div></div>
+                <div><div data-point="reverse"></div><div><h3>Reverse cutting</h3><p>Cuts on the outer curve. The flat side of the hole faces the wound, so the stitch resists tearing through.</p><p class="nd-for">Skin, above all dense dermis such as the back.</p></div></div>
+                <div><div data-point="cutting"></div><div><h3>Conventional cutting</h3><p>Cuts on the inner curve. A corner of the hole faces the wound, where a tight stitch can cut out.</p><p class="nd-for">Tough scar; skin. The fine PC needles are for cosmetic work.</p></div></div>
+            </div>
+            <div class="nd-curves">
+                <div><div data-curve="0.375"></div><h3>3/8 circle</h3><p>PS-1, PS-2, P-3, FS, PC</p></div>
+                <div><div data-curve="0.5"></div><h3>1/2 circle</h3><p>RB, SH, CT, PS-4</p></div>
+                <div><div data-curve="0.625"></div><h3>5/8 circle</h3><p>UR, for deep or confined spaces</p></div>
+                <div><div data-curve="0"></div><h3>Straight</h3><p>KS and SC-1, passed by hand</p></div>
+            </div>
+            <p class="nd-sub" style="margin-top:1.5rem">Choice depends on the tissue, where it is, how much room you have, and who is operating.</p>
+        </section>
+
+        <section id="sutures" aria-labelledby="sutures-h">
+            <h2 id="sutures-h">How long does it hold?</h2>
+            <p class="nd-sub">Vicryl and Vicryl Rapide are the same polymer. Rapide is made from shorter chains, so half its strength is gone by day 5. Pick any two to compare.</p>
+            <div id="nd-pills" role="group" aria-label="Sutures to compare"></div>
+            <div id="nd-plot"></div>
+            <div class="nd-two" id="nd-sfacts" aria-live="polite"></div>
+            <p class="nd-sub">Strength left, by day. Dots are Ethicon’s published figures; the lines only join them. Strength goes long before the stitch does.</p>
+            <details><summary>All sutures in one table</summary><div class="nd-scroll"><table><thead><tr><th scope="col">Suture</th><th scope="col">Build</th><th scope="col">Strength left</th><th scope="col">Gone by</th></tr></thead><tbody id="nd-all"></tbody></table></div></details>
+        </section>
+
+        <section id="gut" aria-labelledby="gut-h">
+            <h2 id="gut-h">Fast gut out, Express Gut in</h2>
+            <p class="nd-sub">Ethicon told US customers in February 2026 that it is ending all of its gut: fast absorbing, chromic and plain. Final sales were expected by September 30, 2026, or when stock ran out. Its letter says safety did not change, and stock on the shelf can be used until it expires.</p>
+            <p class="nd-sub"><b>Express Gut</b> is the close match, and it is not Ethicon’s. Corza makes it (Sharpoint). Corza gives it 5 to 7 days of wound support, like fast gut. Ethicon’s own suggestion is Vicryl Rapide.</p>
+            <div class="nd-scroll"><table>
+                <thead><tr><th scope="col">You used</th><th scope="col">Express Gut</th><th scope="col">Vicryl Rapide</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">5-0 fast gut, PC-1 (1915G)</th><td>B1915N, PC-1</td><td>VR834, PC-1</td></tr>
+                    <tr><th scope="row">6-0 fast gut, PC-1 (1916G)</th><td>B1916N, PC-1</td><td>None finer than 5-0 in the US catalog</td></tr>
+                    <tr><th scope="row">5-0 on P-3</th><td>B1919N</td><td>VR493</td></tr>
+                </tbody>
+            </table></div>
+            <p class="nd-sub" style="margin-top:1rem">For chromic, Ethicon suggests Vicryl or violet Monocryl. For plain gut, undyed Monocryl.</p>
+        </section>
+
+        <section id="combinations" aria-labelledby="combinations-h">
+            <h2 id="combinations-h">Common combinations</h2>
+            <p class="nd-draft"><b>Draft.</b> The sutures come from the linked Wiki notes and Quiz question. The needle is one that Ethicon sells that suture on, not yet checked against what we use.</p>
+            <div id="nd-combo"></div>
+        </section>
+
+        <section aria-labelledby="sources-h">
+            <h2 id="sources-h">Sources</h2>
+            <ul class="nd-src">
+                <li><a href="https://p1.aprimocdn.net/jjamp/en/ethicon/product-catalogs/eth-wc-wc-catalog-2024-update-us-eth-woun-113232.1-v3--1--113232.pdf" target="_blank" rel="noopener noreferrer">Ethicon Wound Closure Catalog, US, 2024</a>: needle lengths, curves, points and product codes. Some codes have since ended, so check the pack.</li>
+                <li><a href="https://anwresidency.com/simulation/guide/resources/Ethicon_Wound_Closure_manual.pdf" target="_blank" rel="noopener noreferrer">Ethicon Wound Closure Manual</a>: what the letters stand for, what each point is for, gut and Monocryl strength.</li>
+                <li><a href="https://www.e-julkaisu.fi/ethicon_sutures/pdf/Wound_Closure_and_Healing_Catalog.pdf" target="_blank" rel="noopener noreferrer">Ethicon Wound Closure and Healing Catalog, 2022</a>: Vicryl, Rapide and PDS II strength.</li>
+                <li><a href="https://www.eboshealthcare.com.au/globalassets/ebos-au/pdf/gut-transition-sales-aid.pdf" target="_blank" rel="noopener noreferrer">Ethicon Australia, gut transition sheet, January 2026</a>: gut absorption times and suggested replacements.</li>
+                <li><a href="https://www.jnjmedtech.com/system/files/pdf/us-medtech-surgery-portfolio-transformation-customer-letter.pdf" target="_blank" rel="noopener noreferrer">Johnson &amp; Johnson letter to US customers, February 12, 2026</a>: the end of gut.</li>
+                <li><a href="https://corza.com/products/sharpoint-express-gut-sutures/" target="_blank" rel="noopener noreferrer">Corza Medical, Sharpoint Express Gut</a>: codes and wound support, read December 2026.</li>
+            </ul>
+        </section>
+        <noscript><p class="nd-draft">The drawings and tables on this page need JavaScript.</p></noscript>
+    </main>
+
+
+    <footer class="site-footer">
+        <a href="index.html">skflx.MD</a>
+        <span>A study aid, not affiliated with Ethicon or Corza. Check the pack.</span>
+    </footer>
+
+    <script src="js/needles-data.js?v=96a2094d"></script>
+    <script src="js/needles.js?v=89a96fcb"></script>
+    <script src="js/site.js?v=e5fd5bdb"></script>
+</body>
+</html>

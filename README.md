@@ -32,6 +32,8 @@ decoration. A day/night toggle flips `html[data-theme]`, persisted as `sk_theme`
 - **Shindo** (`hypocalcemia.html`): the Shindo Protocol, the OHSU OTO-HNS postoperative
   hypocalcemia protocol as a step-by-step plan; each step quotes the protocol line it
   comes from, and the full text is on the page.
+- **Needles** (`needles.html`): Ethicon needles drawn to scale, how long each suture holds, and
+  common combinations.
 - **Search** (`search.html`): one box over the Quiz question modules and the CPT table.
 - **PDF** (`pdf-chapter-splitter.html`): splits a PDF into chapters
   entirely in the browser.

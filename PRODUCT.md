@@ -48,7 +48,7 @@ The tools are written by a practising otolaryngology resident for co-residents a
 
 ## Evidence on Hand
 
-- Real tools and content in this repo: Quiz modules and guides, CPT table, hypocalcemia protocol, Airway question bank, PDF splitter.
+- Real tools and content in this repo: Quiz modules and guides, CPT table, hypocalcemia protocol, needle and suture reference, Airway question bank, PDF splitter.
 - The owner's research (bimodal hearing, binaural pitch fusion; 2026 CORE Grant Resident Research Award) and publications via PubMed.
 - No testimonials, usage numbers or endorsements exist; do not invent them.
 

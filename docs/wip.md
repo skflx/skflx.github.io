@@ -186,6 +186,18 @@ unspecified. No storage.
 
 ---
 
+## Needles (`needles.html`)
+
+**State:** listed tool (one-pager Tools, hero index, palette), from the owner's handout. Compare two needles
+drawn to scale, what each point does, strength over time for any two sutures, the end of Ethicon gut, and
+common combinations. Where the handout and Ethicon differ, the page follows Ethicon: PS stands for Plastic
+Surgery (handout: "Plastic Skin").
+
+**Next (owner):** check the needle in each combination, then remove the Draft notice. No source found for
+why gut ended beyond the maker's letter. The Wiki and Quiz still recommend chromic and fast gut.
+
+---
+
 ## Atlas (`atlas.html`)
 
 **State:** unlisted (`noindex`). Hand-authored midsagittal SVG; values are draft until
