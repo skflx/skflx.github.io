@@ -47,6 +47,7 @@ the few files that must still read it.
 | **Wiki** | the published notes; `sk.oto` means only the owner's private vault they come from | `skflx/ohns-wiki-skflx` |
 | **Airway** | team airway game (one of its modes is called Rounds) | `airway-jeopardy.html`, `js/airway/` |
 | **Shindo** | postop hypocalcemia; the protocol itself keeps its title, "Shindo Protocol" | `hypocalcemia.html` |
+| **Needles** | needle and suture reference | `needles.html` |
 | **CPT** | code lookup | `cpt-search.html` |
 | **PDF** | chapter splitter | `pdf-chapter-splitter.html` |
 
@@ -115,6 +116,7 @@ Unlisted (`noindex`). A midsagittal right hemisection drawn as hand-authored SVG
 - `search.html`: one box over the Quiz question modules and the CPT table; logic in `js/search.js`, reading the prebuilt `js/search-index.json` (built by `tools/prep.mjs`); nothing is persisted.
 - `cpt-search.html`: `css/site.css` + a page `<style>`; logic in `js/cpt-search.js`. Do not create a second token set.
 - `hypocalcemia.html` (Shindo): the Shindo Protocol, the OHSU OTO-HNS postop hypocalcemia protocol as a step-by-step plan. The protocol text is `js/hypocalcemia-protocol.js`, **verbatim** (the document's wording, spelling and numbering; never paraphrase it there); `js/hypocalcemia.js` holds a DOM-free `evaluate()` that cites those ids, plus the page. Where the protocol is silent or contradicts itself, the owner's rules decide: they are items marked `added: true` (ids `x.*`) in the section they belong to, shown as "Owner rule" and cited like the text: cutoffs, Payne, units, the 11 AM trend after a 5 AM calcium of 8 or above, equal values, symptoms at every PTH < 10 check, item 4 below 7, 6b over 6a, and PTH 10–15 with AM PTH < 10 and calcium < 8.5 moving to the PTH < 10 pathway. The test sweeps the inputs and fails on any combination with no outcome. Add a new owner rule the same way, never by editing a verbatim item. Nothing is stored. A protocol change is an owner call: edit the text and the branch together, then `node tools/test-hypocalcemia.mjs`.
+- `needles.html` (Needles): Ethicon needles, sutures and common combinations; data `js/needles-data.js`, page `js/needles.js`, which draws each needle in millimetres from its published length and curve. Every number comes from the maker's catalogue or manual, named in the page's Sources; a combination's suture comes from the Wiki note or Quiz item it links (`check-data` resolves both). The Draft notice on the needle pairings is the owner's to remove.
 - `pdf-chapter-splitter.html`: in-browser PDF chapter splitter on `css/site.css` + `css/pdf-chapter-splitter.css` (page-only rules); logic in `js/pdf-chapter-splitter.js`; pdf-lib and JSZip vendored in `js/vendor/`. Makes no third-party request.
 
 ### Wiki

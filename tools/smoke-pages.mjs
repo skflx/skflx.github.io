@@ -102,6 +102,15 @@ const PAGES = [
     return wait(p, () => document.querySelectorAll('.hc-step').length >= 4 && document.querySelector('.hc-src-item.is-cited')
       && !document.getElementById('hc-in-amCa').closest('.hc-q').hidden);
   } },
+  /* Needles: picking one draws it at its true length (in mm), and picking a suture redraws the strength plot. */
+  { path: 'needles.html', ready: async (p) => {
+    await wait(p, () => document.getElementById('nd').dataset.ready === '1' && document.querySelectorAll('.nd-combos li').length > 0);
+    await p.click('.nd-pick[data-id="UR-6"]');
+    await p.click('#nd-pills [data-id="PDS II, 3-0 and larger"]');
+    return wait(p, () => [...document.querySelectorAll('#nd-stage .nd-spine')].some((s) => Math.abs(s.getTotalLength() - 26) < 0.1)
+      && document.querySelectorAll('.nd-pick[aria-pressed="true"]').length === 2
+      && /PDS II/.test(document.querySelector('#nd-plot svg').getAttribute('aria-label')));
+  } },
   /* Search: the index is built (Quiz modules loaded in frames, CPT table present); a query yields hits from both. */
   { path: 'search.html', ready: (p) => wait(p, () => document.documentElement.getAttribute('data-search') === 'ready') },
   /* PDF chapter splitter: vendored libs loaded, negative interval guard terminates with 1-page parts,
