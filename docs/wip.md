@@ -25,7 +25,7 @@ Airway's stage follows the site theme on `--aw-*` tokens (see `AGENTS.md`).
 ## Figures: ASCII 3D (`js/ascii3d.js`, `js/diagrams/`)
 
 **State:** three scenes, each an egg (`js/egg.js`): **Cochlea** (About, from
-"electrode"), **Fusion** (Research, from "Binaural pitch fusion") and **Larynx**
+"cochlear implant"), **Fusion** (Research, from "Binaural pitch fusion") and **Larynx**
 (Airway, from the "Airway" heading). The cochlea is fitted to the owner's
 CT and implant; turn count, canal width, ganglion radius and contact angles are
 assumed. The fusion curves are schematic. The larynx has schematic adult-male
