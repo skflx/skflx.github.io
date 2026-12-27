@@ -89,7 +89,8 @@ here, so `em` in titles is set upright (no faux italic).
 - Radii `--ok-radius` (4px), except pills (999px) and circles. Square is the house style.
 - One content column, `--ok-maxw`, with generous bottom padding.
 - Hub modules are ruled rows under a subspecialty rule, not floating cards.
-- The module landing follows the hub: a left mono kicker, the wide title, one
+- Hub topics are never folded away: every one is visible, with a jump list beside them.
+- The module landing: a left mono kicker, the wide title, one
   mono facts line, then actions and the domains as ruled rows with the hue tick.
   No meter until the first answer, and then a 2px rule, not a card.
 - Recall grades sit in one row, the two that send a card back set apart from the
@@ -103,11 +104,11 @@ here, so `em` in titles is set upright (no faux italic).
 The hub answers one question, *what should I do next?*, with these signals and
 nothing else:
 
-- **Completion meter** on each Guide or Questions link of a topic row (sections
-  or answers done / total), and one per subspecialty fold, drawn only once
-  started. Untouched work shows no meter.
-- **Resume** (only when there is one): the module or guide touched last, while
-  unfinished, as one ruled row above the guides.
+- **Line** under each Guide or Questions link of a topic row: its length is how much
+  there is (sections or questions, against the largest entry), and it fills in the
+  subspecialty hue as work is done.
+- **Continue** (only when there is one): the module or guide touched last, while
+  unfinished, as the one solid panel on the page.
 - **Weak concepts** (only when there are any): the lowest-accuracy concepts tried
   at least three times with a miss, each linking to the concept in the viewer.
 

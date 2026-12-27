@@ -1,7 +1,8 @@
 /* =============================================================
-   js/quiz/hub.js — quiz.html: one fold per subspecialty (plus the hub-only
-   Operate and Trauma groups), one row per topic (a guide and its question modules), a
-   filter over every topic, Resume, weak concepts, and the settings modal.
+   js/quiz/hub.js — quiz.html: every topic on one page, one section per
+   subspecialty (plus the hub-only Operate and Trauma) with a jump list beside it, one
+   row per topic (a guide and its question modules), a filter, Resume, weak concepts,
+   and the settings modal.
    Reads progress only through window.QuizStore. No markup from data:
    every string reaches the DOM as textContent.
    ============================================================= */
@@ -56,8 +57,8 @@
   });
   topics.sort(function (a, b) { return a.title.localeCompare(b.title); });
 
-  /* ---- groups: one fold per subspecialty, except entries whose `group` names a
-     hub-only fold: 'operate' (operative guides, listed first) or 'trauma' (after
+  /* ---- groups: one section per subspecialty, except entries whose `group` names a
+     hub-only one: 'operate' (operative guides, listed first) or 'trauma' (after
      Facial Plastics). Each keeps its subspecialty's hue and Wiki link. ---- */
   var EXTRA = { operate: { label: 'Operate' }, trauma: { label: 'Trauma', after: 'fprs' }, other: { label: 'Other' } };
   function groupOf(x) {
@@ -78,19 +79,14 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  /* A line as long as the work in it (against the largest entry), filled as far as you are. */
+  var most = Math.max.apply(null, guides.map(function (g) { return guideTotals(g).total; }).concat(manifest.map(function (m) { return m.count; }), 1));
   function meter(done, of) {
     var b = el('span', 'hub-bar'), f = el('span');
+    b.style.width = Math.max(6, of / most * 100) + '%';
     f.style.width = Math.round(done / of * 100) + '%';
     b.appendChild(f);
     return b;
-  }
-  function chevron() {
-    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
-    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', '16'); svg.setAttribute('height', '16'); svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('class', 'ok-domain-chev');
-    path.setAttribute('d', 'm6 9 6 6 6-6'); path.setAttribute('fill', 'none'); path.setAttribute('stroke', 'currentColor'); path.setAttribute('stroke-width', '2');
-    svg.appendChild(path);
-    return svg;
   }
   /* The ways into a topic: its guide, then each question module. */
   function act(kind, href, label, facts, done, of, title) {
@@ -100,7 +96,7 @@
     if (title) a.title = title;
     a.appendChild(el('span', 'hub-act-k', label));
     a.appendChild(el('span', 'hub-act-n', done > 0 ? done + ' / ' + of : facts));
-    if (done > 0) a.appendChild(meter(done, of));
+    a.appendChild(meter(done, of));
     return a;
   }
   /* Short labels for a guide's modules when it has more than one. */
@@ -108,118 +104,88 @@
   function topicRow(t) {
     var row = el('div', 'hub-topic');
     var info = subs[t.base.subspecialty];
-    var tick = el('span', 'hub-topic-tick');
-    tick.style.background = hue(info && info.hue) || 'currentColor';
-    row.appendChild(tick);
+    row.style.setProperty('--h', hue(info && info.hue) || 'var(--ink)');
     var head = el('div', 'hub-topic-title');
-    var link = el('a', '', t.title);
+    var link = el('a', '', t.title.replace(/^Journal Club:\s*/, '')); /* its tag says so */
     link.href = t.guide ? 'quiz-learn.html?g=' + encodeURIComponent(t.guide.slug) : 'quiz-study.html?m=' + encodeURIComponent(t.mods[0].slug);
     head.appendChild(link);
     /* `draft: true` on the guide or any of its modules: a visible Draft badge (docs/decisions.md section 9). */
-    if (t.draft) head.appendChild(el('span', 'module-draft', 'Draft: in progress'));
+    if (t.draft) head.appendChild(el('span', 'module-draft', 'Draft'));
     if (t.guide && /journal club/i.test(t.guide.kicker || '')) head.appendChild(el('span', 'hub-topic-tag', 'Journal club'));
     row.appendChild(head);
     var acts = el('div', 'hub-acts');
     if (t.guide) {
       acts.appendChild(act('guide', 'quiz-learn.html?g=' + encodeURIComponent(t.guide.slug), 'Guide',
-        t.gt.chapters + ' ch', t.gd, t.gt.total, t.gt.chapters + ' chapters · ~' + Math.round(t.gt.mins / 6) / 10 + ' h' + (t.gd ? ' · ' + t.gd + ' / ' + t.gt.total + ' sections' : '')));
+        t.gt.chapters + (t.gt.chapters === 1 ? ' chapter' : ' chapters'), t.gd, t.gt.total, t.gt.chapters + ' chapters · ~' + Math.round(t.gt.mins / 6) / 10 + ' h' + (t.gd ? ' · ' + t.gd + ' / ' + t.gt.total + ' sections' : '')));
     }
     t.mods.forEach(function (m, i) {
       acts.appendChild(act('module', 'quiz-study.html?m=' + encodeURIComponent(m.slug), t.mods.length > 1 ? modLabel(m) : 'Questions',
-        m.count + ' Q', t.ms[i].answered, m.count, m.title + ' · ' + m.count + ' questions'));
+        String(m.count), t.ms[i].answered, m.count, m.title + ' · ' + m.count + ' questions'));
     });
     row.appendChild(acts);
     row.title = t.base.desc || '';
     return row;
   }
 
-  var root = document.getElementById('groups');
-  var folds = [];
+  /* The jump list is short enough to scan: "Otology / Neurotology" is "Otology" there. */
+  var root = document.getElementById('groups'), nav = document.getElementById('hub-nav');
+  var groups = [];
   order.forEach(function (key) {
     var ts = topics.filter(function (t) { return groupOf(t.base) === key; });
     if (!ts.length) return;
     var info = subs[key] || EXTRA[key];
-    var nG = ts.filter(function (t) { return t.guide; }).length, nQ = 0, d = 0, n = 0;
-    ts.forEach(function (t) { nQ += t.q; d += t.done; n += t.of; });
-
-    var li = el('li', 'ok-domain hub-fold');
-    li.id = 'g-' + key;
-    var row = el('button', 'ok-domain-row');
-    row.type = 'button';
-    row.setAttribute('aria-expanded', 'false');
-    row.setAttribute('aria-controls', 'gb-' + key);
-    var tick = el('span', 'ok-domain-tick');
-    tick.style.background = hue(subs[key] && subs[key].hue) || 'currentColor';
-    row.appendChild(tick);
-    row.appendChild(el('span', 'ok-domain-name', info.label));
-    var meta = el('span', 'ok-domain-meta hub-fold-meta');
-    meta.appendChild(el('span', '', [ts.length + (ts.length === 1 ? ' topic' : ' topics')]
-      .concat(nG ? [nG + (nG === 1 ? ' guide' : ' guides')] : []).concat([nQ + ' Q']).join(' · ')));
-    if (d > 0) meta.appendChild(meter(d, n));
-    row.appendChild(meta);
-    row.appendChild(chevron());
-    var body = el('div', 'hub-fold-body');
-    body.id = 'gb-' + key;
-    body.hidden = true;
-    var rows = ts.map(function (t) { var r = topicRow(t); body.appendChild(r); return { t: t, el: r }; });
-    li.appendChild(row);
-    li.appendChild(body);
-    root.appendChild(li);
-    var f = { key: key, li: li, row: row, body: body, rows: rows, open: false };
-    row.addEventListener('click', function () { setOpen(f, !f.open); });
-    folds.push(f);
+    var h = hue(subs[key] && subs[key].hue) || 'var(--ink)';
+    var sec = el('section', 'hub-group');
+    sec.id = 'g-' + key;
+    sec.style.setProperty('--h', h);
+    var head = el('h2', '', info.label);
+    head.id = 'gh-' + key;
+    sec.setAttribute('aria-labelledby', head.id);
+    sec.appendChild(head);
+    var rows = ts.map(function (t) { var r = topicRow(t); t.find += ' ' + info.label.toLowerCase(); sec.appendChild(r); return { t: t, el: r }; });
+    root.appendChild(sec);
+    var a = el('a', '', info.label.split(' / ')[0]);
+    a.href = '#' + sec.id;
+    a.style.setProperty('--h', h);
+    a.appendChild(el('small', '', String(ts.length)));
+    nav.appendChild(a);
+    groups.push({ sec: sec, link: a, rows: rows });
   });
-  function setOpen(f, open) {
-    f.open = open;
-    f.row.setAttribute('aria-expanded', String(open));
-    f.body.hidden = !open;
-  }
 
-  /* Open all / close all, and a filter over every topic's titles and descriptions:
-     while it has text, every fold with a match opens and shows only its matches. */
-  var tools = document.getElementById('hub-tools');
+  /* The filter reads every topic's titles, descriptions and subspecialty. */
   var filter = document.getElementById('hub-filter');
-  var allBtn = document.getElementById('hub-all');
   var empty = document.getElementById('hub-empty');
-  function syncAll() { allBtn.textContent = folds.every(function (f) { return f.open; }) ? 'Close all' : 'Open all'; }
-  allBtn.addEventListener('click', function () {
-    var open = allBtn.textContent === 'Open all';
-    folds.forEach(function (f) { setOpen(f, open); });
-    syncAll();
-  });
-  folds.forEach(function (f) { f.row.addEventListener('click', syncAll); });
-  var saved = null;
   filter.addEventListener('input', function () {
-    var q = filter.value.trim().toLowerCase();
-    if (q && !saved) saved = folds.map(function (f) { return f.open; });
-    var hits = 0;
-    folds.forEach(function (f, i) {
+    var q = filter.value.trim().toLowerCase(), hits = 0;
+    groups.forEach(function (g) {
       var n = 0;
-      f.rows.forEach(function (r) { var on = !q || r.t.find.indexOf(q) !== -1; r.el.hidden = !on; if (on) n++; });
-      f.li.hidden = !!q && n === 0;
+      g.rows.forEach(function (r) { var on = !q || r.t.find.indexOf(q) !== -1; r.el.hidden = !on; if (on) n++; });
+      g.sec.hidden = g.link.hidden = n === 0;
       hits += n;
-      setOpen(f, q ? n > 0 : (saved ? saved[i] : f.open));
     });
-    if (!q) saved = null;
     empty.hidden = hits > 0;
-    allBtn.hidden = !!q;
-    syncAll();
   });
-  if (folds.length) tools.hidden = false;
 
-  /* A hash naming a group (the one-pager links #g-otology and so on) opens it. */
-  function openHash() {
-    var id = (location.hash || '').slice(1);
-    folds.forEach(function (f) {
-      if ('g-' + f.key === id) {
-        setOpen(f, true);
-        syncAll();
-        try { f.li.scrollIntoView(); } catch (e) {}
-      }
+  /* The jump list follows the scroll: the last section whose head has passed the top. */
+  function follow() {
+    var at = groups.filter(function (g) { return !g.sec.hidden; }).reduce(function (last, g) {
+      return !last || g.sec.getBoundingClientRect().top < innerHeight * 0.35 ? g : last;
+    }, null);
+    groups.forEach(function (g) {
+      if ((g === at) === g.link.hasAttribute('aria-current')) return;
+      if (g !== at) { g.link.removeAttribute('aria-current'); return; }
+      g.link.setAttribute('aria-current', 'true');
+      /* phones: keep the current name in view, without moving the page */
+      nav.scrollLeft = g.link.offsetLeft - nav.clientWidth / 2 + g.link.offsetWidth / 2;
     });
   }
-  openHash();
-  window.addEventListener('hashchange', openHash);
+  window.addEventListener('scroll', follow, { passive: true });
+  window.addEventListener('resize', follow);
+  follow();
+
+  /* The sections are built here, after the browser looked for the hash (the one-pager links #g-otology). */
+  var target = document.getElementById((location.hash || '').slice(1));
+  if (target) target.scrollIntoView();
 
   /* ---- resume: the module or guide touched last, while it is unfinished ---- */
   var last = null;
@@ -227,7 +193,7 @@
   manifest.forEach(function (m) {
     var st = stateFor(m.slug);
     if (st.answered > 0 && st.answered < m.count) {
-      consider({ updated: st.updated, title: m.title, href: 'quiz-study.html?m=' + encodeURIComponent(m.slug), meta: st.answered + ' / ' + m.count + ' answered' });
+      consider({ updated: st.updated, title: m.title, href: 'quiz-study.html?m=' + encodeURIComponent(m.slug), meta: st.answered + ' of ' + m.count + ' questions', part: st.answered / m.count });
     }
   });
   guides.forEach(function (g) {
@@ -240,7 +206,7 @@
       consider({
         updated: String(rec.updated || ''), title: g.title,
         href: 'quiz-learn.html?g=' + encodeURIComponent(g.slug) + (at ? '&c=' + encodeURIComponent(at.id) : ''),
-        meta: (at && at.short ? at.short + ' · ' : '') + done + ' / ' + total + ' sections',
+        meta: 'Guide, ' + done + ' of ' + total + ' sections' + (at && at.short ? '. Last open: ' + at.short : ''), part: done / total,
       });
     }
   });
@@ -249,6 +215,7 @@
     resumeEl.href = last.href;
     resumeEl.querySelector('.hub-resume-title').textContent = last.title;
     resumeEl.querySelector('.hub-resume-meta').textContent = last.meta;
+    resumeEl.querySelector('.hub-resume-line span').style.width = Math.round(last.part * 100) + '%';
     resumeEl.hidden = false;
   }
 
@@ -270,9 +237,8 @@
     var weakList = document.getElementById('weak-list');
     weak.slice(0, 8).forEach(function (w) {
       var a = document.createElement('a');
-      a.className = 'rv-link';
       a.href = 'quiz-study.html?m=' + encodeURIComponent(w.slug) + '&c=' + encodeURIComponent(w.id);
-      a.textContent = w.title + ' · ' + w.id;
+      a.textContent = w.title + ' · ' + w.id.replace(/-/g, ' ');
       weakList.appendChild(a);
     });
     document.getElementById('weak').hidden = false;
