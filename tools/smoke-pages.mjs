@@ -36,6 +36,12 @@ const PAGES = [
       && [...document.querySelectorAll('.block[data-fold]:not(#tools) > .block-body')].every((b) => getComputedStyle(b).display === 'none'));
     await p.click('#about-h .block-toggle');
     await wait(p, () => getComputedStyle(document.getElementById('about-body')).display !== 'none');
+    for (const egg of ['name', 'portrait']) {
+      const fig = await p.$('#hero-' + (egg === 'name' ? 'realname' : 'portrait'));
+      if (await fig.isVisible()) throw new Error(`hero ${egg} shows before its click`);
+      await p.click(`.egg[data-egg="${egg}"]`);
+      if (!(await fig.isVisible())) throw new Error(`hero ${egg} did not open`);
+    }
     await p.click('.egg[data-egg="cochlea"]');       /* eggs start hidden */
     await figureReady(p, 'cochlea');
     await p.click('#research-h .block-toggle');

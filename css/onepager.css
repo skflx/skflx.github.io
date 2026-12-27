@@ -54,43 +54,22 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 }
 .hero-name {
   margin: 0;
-  font-size: clamp(3.4rem, 15vw, 10.5rem);
+  font-size: clamp(3.4rem, 17vw, 10.5rem);
   font-weight: 560; font-stretch: 100%;
-  line-height: 0.86; letter-spacing: -0.035em;
+  line-height: 0.95; letter-spacing: -0.035em; white-space: nowrap;
   font-variant-ligatures: none;
 }
-.hero-name .hn-1, .hero-name .hn-2 { display: block; animation: rise 0.9s var(--ease) both; }
-.hero-name .hn-2 { animation-delay: 0.08s; }
-.hero-name .hn-md {
-  font-family: var(--font-mono); font-weight: 500; font-stretch: 100%;
-  font-size: max(0.8rem, 0.13em); letter-spacing: 0.04em;
-  margin-left: 0.5em; color: var(--signal);
+/* the dot opens the name, MD the portrait; only the dot is red */
+.hn-egg {
+  position: relative; display: inline-block; cursor: pointer;
+  user-select: none; -webkit-user-select: none; border-radius: 2px;
 }
-.hero-name .hn-md.egg {
-  cursor: pointer;
-  display: inline-block;
-  user-select: none;
-  -webkit-user-select: none;
-  border-radius: 2px;
-  text-decoration: underline dotted transparent;
-  text-underline-offset: 0.28em;
-  transition: opacity 0.18s ease, text-decoration-color 0.18s ease, transform 0.18s ease;
+.hn-egg[data-egg="name"]::after { content: ''; position: absolute; inset: 0 -0.04em; min-width: 24px; }
+.hn-egg[data-egg="name"], .hn-egg:hover { color: var(--signal); }
+.hn-egg:focus-visible { outline: 1.5px solid var(--signal); outline-offset: 3px; }
+.hero-realname {
+  margin: 0.75rem 0 0; font-size: var(--step-2); font-weight: 560; letter-spacing: -0.015em; line-height: 1.2;
 }
-.hero-name .hn-md.egg:hover {
-  text-decoration-color: var(--signal);
-  opacity: 0.85;
-}
-.hero-name .hn-md.egg:active {
-  transform: translateY(1px);
-}
-.hero-name .hn-md.egg:focus-visible {
-  outline: 1.5px solid var(--signal);
-  outline-offset: 3px;
-}
-.hero-name .hn-md.egg[aria-expanded="true"] {
-  text-decoration-color: var(--signal);
-}
-@keyframes rise { from { opacity: 0; transform: translateY(0.18em); } to { opacity: 1; transform: none; } }
 
 .hero-lede {
   max-width: 30rem; margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
@@ -114,13 +93,15 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
     grid-template-areas:
       "meta meta meta meta meta meta meta meta meta meta meta meta"
       "name name name name name name name name fig  fig  fig  fig"
+      "real real real real real real real .    fig  fig  fig  fig"
       "lede lede lede lede lede lede lede .    fig  fig  fig  fig"
       "link link link link link link link .    fig  fig  fig  fig";
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto 1fr;
     padding-bottom: 1rem;
   }
   .hero-meta { grid-area: meta; }
-  .hero-name { grid-area: name; align-self: end; }
+  .hero-name { grid-area: name; align-self: end; font-size: min(14.5vw, 10.5rem); }
+  .hero-realname { grid-area: real; }
   .hero-lede { grid-area: lede; }
   .hero-links { grid-area: link; align-self: start; }
   .hero-figure { grid-area: fig; margin: 0; max-width: none; align-self: start; }

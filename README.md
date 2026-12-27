@@ -5,10 +5,10 @@ self-contained clinical study tools. Live at [skflx.github.io](https://skflx.git
 
 ## The site
 
-`index.html` is one scrollable page set like an index: a large name, five
+`index.html` is one scrollable page set like an index: `skflx.MD` in large type, five
 numbered sections (About, Tools, Clinical projects, Research, Off hours). Tools starts
 open; the others start folded and open on a tap of their heads, and a deep link such as `index.html#research`
-opens its section. The portrait opens from the "MD" in the name. On desktop an open
+opens its section. The dot opens the owner's name and "MD" the portrait. On desktop an open
 section's head stays pinned in a left column; on phones it is one column. The
 residency year computes itself and rolls over every July 1.
 
