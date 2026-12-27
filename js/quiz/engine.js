@@ -57,18 +57,11 @@
     };
   }
 
-  const ChevronLeft = makeIcon(['m15 18-6-6 6-6']);
-  const ChevronRight = makeIcon(['m9 18 6-6-6-6']);
   const Check = makeIcon(['M20 6 9 17l-5-5']);
   const X = makeIcon(['M18 6 6 18', 'm6 6 12 12']);
   const ChevronDown = makeIcon(['m6 9 6 6 6-6']);
-  const Sparkles = makeIcon(['M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z', 'M20 3v4', 'M22 5h-4', 'M4 17v2', 'M5 18H3']);
   const ArrowRight = makeIcon(['M5 12h14', 'm12 5 7 7-7 7']);
-  const Layers = makeIcon(['M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z', 'M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12', 'M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17']);
-  const Filter = makeIcon(['M22 3H2l8 9.46V19l4 2v-8.54L22 3z']);
   const Home = makeIcon(['m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', 'M9 22V12h6v10']);
-  const Shuffle = makeIcon(['M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22', 'm18 2 4 4-4 4', 'M2 6h1.9c1.5 0 2.9.9 3.6 2.2', 'M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8', 'm18 14 4 4-4 4']);
-  const Eye = makeIcon(['M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z', 'M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z']);
 
   // How long a pick waits, undoable, before it locks as the first attempt.
   const LOCK_MS = 1500;
@@ -405,7 +398,7 @@
     let pending = null;
     let pendingTimer = null;
     let scrollTimer = null;
-    let scrub = null;
+    let mapOpen = false;   /* phones: the question map is folded until asked for */
 
     const cardRoot = h('div', 'ok-root');
     const wrapEl = h('div', 'ok-wrap');
@@ -514,7 +507,7 @@
       showDetailed = false;
       revealed = false;
       choicesShown = false;
-      scrub = null;
+      mapOpen = false;
       view = 'item';
       render();
       if (scrollTimer) clearTimeout(scrollTimer);
@@ -527,7 +520,6 @@
     const goHome = () => {
       commitPending(true);
       hideTip();
-      scrub = null;
       view = 'home';
       render();
     };
@@ -561,12 +553,6 @@
         const q = filteredItems[(Math.max(currentIdx, -1) + k + n) % n];
         if (q && q.id !== currentId && isOpen(q.id)) { goToItem(q.id); return; }
       }
-    };
-
-    const jumpToIdx = (idx) => {
-      const filteredItems = getFilteredItems();
-      const q = filteredItems[idx];
-      if (q && q.id !== currentId) goToItem(q.id);
     };
 
     const handleConceptClick = (conceptId) => {
@@ -709,6 +695,7 @@
         home.appendChild(sec);
       }
 
+      wrapEl.className = 'ok-wrap';
       wrapEl.replaceChildren(home);
     }
 
@@ -746,6 +733,53 @@
       return bar;
     }
 
+    /* ---- The rail: every question by section, coloured by its first attempt, and the ways to move ---- */
+    function textBtn(cls, label, onClick) {
+      const b = txt('button', cls, label);
+      b.type = 'button';
+      b.addEventListener('click', onClick);
+      return b;
+    }
+    function renderRail(filteredItems) {
+      const map = h('div', 'ok-q-map');
+      let cells = null;
+      let section;
+      filteredItems.forEach((q, i) => {
+        if (!cells || q.section !== section) {
+          section = q.section;
+          if (section) map.appendChild(txt('h2', '', section));
+          cells = map.appendChild(h('div', 'ok-q-cells'));
+        }
+        const a = shownAttempt(q.id);
+        const cls = !a ? '' : a.correct === true ? ' is-correct' : a.correct === null ? ' is-partial' : ' is-incorrect';
+        const b = textBtn('ok-q-cell' + cls, String(i + 1), () => goToItem(q.id));
+        b.setAttribute('aria-label', 'Question ' + (i + 1) + ', ' + statusOf(q.id));
+        if (q.id === currentId) b.setAttribute('aria-current', 'true');
+        cells.appendChild(b);
+      });
+
+      const openCount = filteredItems.filter((q) => isOpen(q.id)).length;
+      const others = openCount - (isOpen(currentId) ? 1 : 0);
+      const nextOpen = textBtn('ok-next-open', others > 0 ? 'Next unanswered \u00b7 ' + openCount + ' left' : (openCount ? 'This is the last unanswered' : 'All answered'), handleNextOpen);
+      nextOpen.disabled = others < 1;
+      const keys = textBtn('', 'Keyboard shortcuts', () => { keysOpen = !keysOpen; mapOpen = false; render(); });
+      keys.setAttribute('aria-expanded', keysOpen ? 'true' : 'false');
+      keys.setAttribute('aria-controls', 'ok-keys');
+      keys.className = 'ok-q-keys';
+
+      const toggle = textBtn('ok-q-toggle', mapOpen ? 'Close' : 'All questions', () => { mapOpen = !mapOpen; render(); });
+      toggle.setAttribute('aria-expanded', mapOpen ? 'true' : 'false');
+      const home = textBtn('ok-q-home', String(meta.title || 'Overview').replace(/\s*\n\s*/g, ' '), goHome);
+      home.title = 'Module overview (h)';
+      const rail = h('aside', 'ok-q-rail' + (mapOpen ? ' is-open' : ''), [
+        h('div', 'ok-q-rail-head', [home, toggle]),
+        map,
+        h('div', 'ok-q-tools', [nextOpen, textBtn('', 'Random question', handleRandom), keys]),
+      ]);
+      rail.setAttribute('aria-label', 'Questions');
+      return rail;
+    }
+
     /* ---- Render ItemView ---- */
     function renderItem() {
       const filteredItems = getFilteredItems();
@@ -777,78 +811,29 @@
       const showRecallBlock = revealed || (answered && answeredViaRecall);
       const atGate = !isRecall && !answered && !revealed && !choicesShown;
 
-      const filterConcept = conceptFilter ? CONCEPTS[conceptFilter] : null;
-      const filterDomain = filterConcept ? DOMAINS[filterConcept.domain] : null;
-
-      const container = h('div', 'fade-up');
-
-      // Top bar
-      const homeBtn = h('button', 'ok-item-home', [
-        Home({ size: 14 }),
-        txt('span', 'display-font ok-item-home-label', 'Menu'),
-      ]);
-      homeBtn.type = 'button';
-      homeBtn.addEventListener('click', goHome);
-
-      const keysBtn = txt('button', 'ok-keys-btn', '?');
-      keysBtn.type = 'button';
-      keysBtn.setAttribute('aria-expanded', keysOpen ? 'true' : 'false');
-      keysBtn.setAttribute('aria-controls', 'ok-keys');
-      keysBtn.title = 'Keyboard shortcuts (?)';
-      keysBtn.setAttribute('aria-label', 'Keyboard shortcuts');
-      keysBtn.addEventListener('click', () => { keysOpen = !keysOpen; render(); });
-
-      const metaDiv = h('div', 'display-font ok-item-meta', [
-        currentItem.difficulty ? txt('span', 'ok-ochre', currentItem.difficulty) : null,
-        conceptFilter
-          ? txt('span', '', 'Filter \u00b7 ' + (filterConcept ? filterConcept.label : conceptFilter))
-          : txt('span', '', 'Question ' + (currentIdx + 1) + ' of ' + filteredItems.length),
-        keysBtn,
-      ]);
-
-      container.appendChild(h('div', 'ok-item-top', [homeBtn, metaDiv]));
+      const container = h('div', 'ok-q-main fade-up');
+      container.appendChild(h('p', 'ok-q-where', [
+        txt('b', '', 'Question ' + (currentIdx + 1) + ' of ' + filteredItems.length),
+        currentItem.section ? txt('span', '', currentItem.section) : null,
+        currentItem.difficulty ? txt('span', '', currentItem.difficulty) : null,
+      ]));
       if (keysOpen) container.appendChild(renderKeySheet());
 
       if (conceptFilter) {
-        const clearBtn = h('button', 'ok-filter-clear', [X({ size: 14 })]);
-        clearBtn.type = 'button';
-        clearBtn.setAttribute('aria-label', 'Clear filter');
-        clearBtn.addEventListener('click', () => { conceptFilter = null; render(); });
-        const banner = h('div', 'ok-filter-banner fade-up', [
-          h('div', 'ok-row-sm', [
-            Filter({ size: 12 }),
-            txt('span', 'ui-font ok-filter-banner-text', 'Showing ' + filteredItems.length + ' of ' + ITEMS.length + (filterConcept ? ' \u00b7 ' + filterConcept.label : '')),
-          ]),
-          clearBtn,
+        const c = CONCEPTS[conceptFilter];
+        const d = c && DOMAINS[c.domain];
+        const banner = h('div', 'ok-q-filter', [
+          txt('span', '', 'Only ' + (c ? c.label : conceptFilter) + ': ' + filteredItems.length + ' of ' + ITEMS.length),
+          textBtn('', 'Show all', () => { conceptFilter = null; render(); }),
         ]);
-        if (filterDomain) {
-          banner.style.backgroundColor = filterDomain.hex;
-          banner.style.color = filterDomain.color;
-        }
+        if (d) banner.style.borderColor = d.color;
         container.appendChild(banner);
-      }
-
-      if (currentItem.section) container.appendChild(txt('div', 'ui-font ok-item-section', currentItem.section));
-
-      if (currentItem.concepts.length) {
-        const chips = h('div', 'ok-item-chips');
-        currentItem.concepts.forEach((cId) => {
-          const c = CONCEPTS[cId]; if (!c) return;
-          const d = DOMAINS[c.domain]; if (!d) return;
-          const b = txt('button', 'ok-chip', c.label);
-          b.type = 'button';
-          b.style.backgroundColor = d.hex;
-          b.style.color = d.color;
-          b.addEventListener('click', () => handleConceptClick(cId));
-          chips.appendChild(b);
-        });
-        container.appendChild(chips);
       }
 
       // Stem card
       const stemP = h('p', 'display-font ok-stem');
       stemP.appendChild(renderText(currentItem.stem));
-      const stemCard = h('div', 'ok-card ok-stem-card', [stemP]);
+      const stemCard = h('div', 'ok-stem-card', [stemP]);
 
       if (currentItem.image) {
         const img = document.createElement('img');
@@ -860,21 +845,19 @@
 
       if (atGate) {
         const revBtn = h('button', 'ok-btn ok-btn--primary ok-btn--block', [
-          Eye({ size: 15 }),
           txt('span', 'display-font ok-btn-label', 'Reveal answer'),
         ]);
         revBtn.type = 'button';
         revBtn.addEventListener('click', () => { revealed = true; render(); });
 
         const chBtn = h('button', 'ok-btn ok-btn--block', [
-          Layers({ size: 15, className: 'ok-ochre' }),
           txt('span', 'display-font ok-btn-label', 'Show the choices'),
         ]);
         chBtn.type = 'button';
         chBtn.addEventListener('click', showChoices);
 
         stemCard.appendChild(h('div', 'ok-gate fade-up', [
-          txt('p', 'ui-font ok-gate-hint', "Work out your answer from memory first, then reveal it \u2014 or open the choices if you'd rather pick."),
+          txt('p', 'ui-font ok-gate-hint', 'Answer from memory first. Then reveal the answer and grade yourself, or pick from the choices.'),
           revBtn,
           chBtn,
         ]));
@@ -882,7 +865,6 @@
 
       if (isRecall && !revealed && !answered) {
         const revBtn = h('button', 'ok-btn ok-btn--primary ok-btn--block', [
-          Eye({ size: 15 }),
           txt('span', 'display-font ok-btn-label', 'Reveal answer'),
         ]);
         revBtn.type = 'button';
@@ -1023,7 +1005,6 @@
         if (currentItem.detailed) {
           const detBtn = h('button', 'ok-btn ok-btn--block ok-btn--between', [
             h('span', 'ok-row-sm', [
-              Sparkles({ size: 14, className: 'ok-ochre' }),
               txt('span', 'display-font ok-btn-label', showDetailed ? 'Hide detailed explanation' : 'Read detailed explanation'),
             ]),
             ChevronDown({ size: 16, className: 'ok-detail-chev' + (showDetailed ? ' is-open' : '') }),
@@ -1047,127 +1028,26 @@
           }
         }
 
+        /* Concepts name the answer, so they wait until it is given. */
+        const more = h('div', 'ok-q-more');
+        const concepts = currentItem.concepts.filter((cId) => CONCEPTS[cId]);
+        if (concepts.length) {
+          more.appendChild(txt('h2', '', 'More on'));
+          more.appendChild(h('p', '', concepts.map((cId) => textBtn('', CONCEPTS[cId].label + ' (' + ITEMS.filter((q) => q.concepts.includes(cId)).length + ')', () => handleConceptClick(cId)))));
+        }
         const relatedItems = getRelatedItems(currentItem);
         if (relatedItems.length) {
-          const relList = h('div', 'ok-related-list');
+          more.appendChild(txt('h2', '', 'Related questions'));
           relatedItems.forEach((q) => {
-            const isAns = hasOwn.call(answers, q.id);
-            const wc = firstCorrect[q.id];
-            const statusIcon = isAns
-              ? (wc === true ? Check({ size: 11, className: 'ok-correct' }) : wc === null ? h('span', 'ok-partial-dot') : X({ size: 11, className: 'ok-incorrect' }))
-              : null;
-            if (statusIcon && wc === null) statusIcon.setAttribute('aria-label', 'partial');
-            const relBtn = h('button', 'ok-related-item', [
-              h('div', 'ok-related-badge', [
-                txt('div', 'display-font ok-related-id', String(q.id).replace(/^q/i, 'Q')),
-                statusIcon,
-              ]),
-              txt('div', 'ok-related-stem', q.stem),
-              ArrowRight({ size: 14, className: 'ok-related-arrow' }),
-            ]);
-            relBtn.type = 'button';
-            relBtn.addEventListener('click', () => goToItem(q.id));
-            relList.appendChild(relBtn);
+            const b = textBtn('ok-related-item', '', () => goToItem(q.id));
+            b.append(txt('span', '', q.stem), txt('small', '', isOpen(q.id) ? '' : statusOf(q.id)));
+            more.appendChild(b);
           });
-          fbStack.appendChild(h('div', 'ok-card ok-card--pad', [
-            h('div', 'ok-related-head', [
-              Layers({ size: 14, className: 'ok-ochre' }),
-              txt('span', 'display-font ok-related-title', 'Explore Related'),
-            ]),
-            relList,
-          ]));
         }
+        if (more.childNodes.length) fbStack.appendChild(more);
 
         container.appendChild(fbStack);
       }
-
-      // Navigation row
-      const prevBtn = h('button', 'ok-btn ok-btn--flex', [ChevronLeft({ size: 16 }), txt('span', 'display-font ok-btn-label', 'Prev')]);
-      prevBtn.type = 'button';
-      prevBtn.addEventListener('click', handlePrev);
-
-      const randBtn = h('button', 'ok-btn', [Shuffle({ size: 16, className: 'ok-muted' })]);
-      randBtn.type = 'button';
-      randBtn.title = 'Random';
-      randBtn.setAttribute('aria-label', 'Random question');
-      randBtn.addEventListener('click', handleRandom);
-
-      const nextBtn = h('button', 'ok-btn ok-btn--primary ok-btn--flex', [txt('span', 'display-font ok-btn-label', answered ? 'Next' : 'Skip'), ChevronRight({ size: 16 })]);
-      nextBtn.type = 'button';
-      nextBtn.addEventListener('click', handleNext);
-
-      container.appendChild(h('div', 'ok-nav-row', [prevBtn, randBtn, nextBtn]));
-
-      // Next unanswered
-      const openCount = filteredItems.filter((q) => isOpen(q.id)).length;
-      const others = openCount - (answered ? 0 : 1);
-      const openLabel = others > 0 ? 'Next unanswered \u00b7 ' + openCount + ' left' : (openCount ? 'This is the last unanswered' : 'All answered');
-      const nextOpenBtn = h('button', 'ok-btn ok-btn--block ok-next-open', [txt('span', 'display-font ok-next-open-label', openLabel)]);
-      nextOpenBtn.type = 'button';
-      nextOpenBtn.disabled = others < 1;
-      nextOpenBtn.title = 'Next unanswered (u)';
-      nextOpenBtn.addEventListener('click', handleNextOpen);
-      container.appendChild(nextOpenBtn);
-
-      // Jump slider
-      const total = filteredItems.length;
-      if (total > 1) {
-        const previewFor = (idx) => {
-          const q = filteredItems[idx];
-          return q ? 'Q' + (idx + 1) + ' of ' + total + (q.section ? ' \u00b7 ' + q.section : '') + ' \u00b7 ' + statusOf(q.id) : '';
-        };
-        const idx0 = scrub != null ? scrub : Math.max(currentIdx, 0);
-        const initPreview = previewFor(idx0);
-        const previewSpan = txt('span', 'ok-jump-preview', initPreview);
-        const range = document.createElement('input');
-        range.type = 'range';
-        range.className = 'ok-jump-range';
-        range.min = '1';
-        range.max = String(total);
-        range.step = '1';
-        range.value = String(idx0 + 1);
-        range.setAttribute('aria-label', 'Jump to question');
-        range.setAttribute('aria-valuetext', initPreview);
-
-        range.addEventListener('input', () => {
-          scrub = Number(range.value) - 1;
-          const pText = previewFor(scrub);
-          previewSpan.textContent = pText;
-          range.setAttribute('aria-valuetext', pText);
-        });
-        const commitJump = () => {
-          if (scrub != null) {
-            const i = scrub;
-            scrub = null;
-            jumpToIdx(i);
-          }
-        };
-        range.addEventListener('pointerup', commitJump);
-        range.addEventListener('keyup', commitJump);
-        range.addEventListener('touchend', commitJump);
-        range.addEventListener('blur', commitJump);
-
-        container.appendChild(h('div', 'ok-jump', [
-          h('div', 'ok-jump-head', [txt('span', 'display-font', 'Jump to'), previewSpan]),
-          range,
-        ]));
-      }
-
-      // Dot row
-      const dotRow = h('div', 'ok-dotrow');
-      dotRow.setAttribute('aria-hidden', 'true');
-      for (let i = 0; i < total; i++) {
-        const q = filteredItems[i];
-        if (!q) continue;
-        const isCurrent = i === currentIdx;
-        const isAns = hasOwn.call(answers, q.id);
-        const wc = firstCorrect[q.id];
-        let cls = 'ok-dot';
-        if (isAns) cls += wc === true ? ' is-correct' : wc === null ? ' is-partial' : ' is-incorrect';
-        if (isCurrent) cls += ' is-current';
-        dotRow.appendChild(h('div', cls));
-      }
-      container.appendChild(dotRow);
 
       // Feedback hook
       if (window.QuizFeedback && typeof window.QuizFeedback.itemBar === 'function') {
@@ -1183,7 +1063,24 @@
         if (fb) container.appendChild(fb);
       }
 
-      wrapEl.replaceChildren(container);
+      // Stays in reach at the bottom of the screen. Next is the main action once there is an answer.
+      const prevBtn = textBtn('ok-btn', 'Previous', handlePrev);
+      const nextBtn = textBtn('ok-btn' + (answered ? ' ok-btn--primary' : ''), answered ? 'Next' : 'Skip', handleNext);
+      container.appendChild(h('nav', 'ok-q-nav', [prevBtn, nextBtn]));
+      container.lastChild.setAttribute('aria-label', 'Move between questions');
+
+      const was = wrapEl.querySelector('.ok-q-rail');
+      const top = was ? was.scrollTop : 0;
+      const rail = renderRail(filteredItems);
+      wrapEl.className = 'ok-q';
+      wrapEl.replaceChildren(rail, container);
+      /* a long map keeps its place, and the current question stays in view */
+      const cell = rail.querySelector('[aria-current]');
+      rail.scrollTop = top;
+      if (cell) {
+        const y = cell.getBoundingClientRect().top - rail.getBoundingClientRect().top;
+        if (y < 40 || y > rail.clientHeight - 60) rail.scrollTop += y - rail.clientHeight / 2;
+      }
     }
 
     function render() {

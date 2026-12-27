@@ -49,7 +49,7 @@ exactly one domain.
 
 `key → { label, domain }`, 20–50 per module (a guide's companion may have up
 to one per guide section). Keys are kebab-case; `domain` must be a `DOMAINS`
-key. Concepts drive the chip filter, the domain tree and "Explore Related".
+key. Concepts drive the filter, the domain tree and "Related questions", and show only after the answer.
 Multi-question case sequences share a `case-<name>` concept so the filter
 isolates the case as a study unit.
 

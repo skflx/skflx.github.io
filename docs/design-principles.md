@@ -30,9 +30,10 @@ tokens, never raw values, so a retheme is a one-block edit.
    select an option once the choices are open. ←/→ navigate, space/enter advance
    once answered, `u` next unanswered, `r` random, `h`/esc home. On the
    module landing, Enter begins (or continues; space still scrolls) and `r` opens a random
-   question. `?` (or the ? button by the question count) lists every key. The
-   pointer is optional. A jump slider below the item previews any question
-   (number, section, status) and jumps on release.
+   question. `?` (or Keyboard shortcuts in the question map) lists every key. The
+   pointer is optional. The map beside the question holds every question by section,
+   coloured by its first attempt; on phones it opens from "All questions". Previous
+   and Next stay at the bottom of the screen.
 7. **Token-driven theming.** Light and dark (`data-theme`) and font sets
    (`data-font`) are attribute switches on `<html>`; no component knows its theme.
 8. **Degrade gracefully.** The engine tolerates sparse modules (no taxonomy, no
