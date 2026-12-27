@@ -39,9 +39,8 @@ semicircular canal planes.
 
 ## One-pager (`index.html`)
 
-**State:** an index. Name beside a hero that opens its portrait from the "MD"
-word (`docs/decisions.md` §10) with an accessible toggle, guarded text selection,
-and an organic 0.5s decelerating glide curve. Five numbered sections, all folded
+**State:** an index. `skflx.MD` in large type; its dot opens the owner's name and
+"MD" the portrait (`docs/decisions.md` §10). Five numbered sections, all folded
 at load; each opens from its head or from a link into it; with no JavaScript all
 five are open. Sticky section heads on desktop. The residency year is computed
 in `js/onepager.js` and duplicated as a no-JS fallback in the HTML: change both or neither.

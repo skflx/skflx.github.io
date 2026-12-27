@@ -161,9 +161,10 @@ page, as the owner reads them; a page goes from live to vetted without waiting f
 
 ## 10. Settled owner decisions
 
-- **Hero portrait.** The `index.html` hero portrait is hidden by default and opens from the "MD" word
-  in the name (`.egg[data-egg="portrait"]`, `#hero-portrait`). The egg is hidden only under scripting,
-  so a reader without JavaScript sees the portrait. Text selection across the title is guarded in `js/egg.js`.
+- **Hero.** `index.html` leads with `skflx.MD`, not the owner's name (owner, 2026-12-27). The dot opens the
+  name in smaller type (`.egg[data-egg="name"]`, `#hero-realname`); "MD" opens the portrait
+  (`data-egg="portrait"`, `#hero-portrait`). Both are hidden only under scripting, so a reader without
+  JavaScript sees them. Selecting the title opens neither (`js/egg.js`).
 - **Global search hotkey.** `Cmd+K` / `Ctrl+K` in `js/site.js` opens search. Form input elements ignore the
   hotkey, and interactive tool pages opt out via `data-no-hotkey` on `<html>` or `<body>` (`airway-jeopardy`,
   `quiz-study`, `quiz-learn`, `pdf-chapter-splitter`) so in-progress state is never discarded.

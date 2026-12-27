@@ -43,7 +43,7 @@ The tools are written by a practising otolaryngology resident for co-residents a
 
 ## Brand Commitments
 
-- Name and wordmark: `skflx.MD`; owner's name as the hero.
+- Name and wordmark: `skflx.MD`, also the hero; the owner's name opens from its dot.
 - One name per tool: Quiz, Wiki, Airway, Shindo, CPT, PDF (`AGENTS.md`, Names).
 
 ## Evidence on Hand
