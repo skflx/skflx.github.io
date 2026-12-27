@@ -1,0 +1,23 @@
+name: Shared rules
+
+# Called by the other repos' CI, so the check itself exists once. This repo runs it in tools/check-data.mjs.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - uses: actions/checkout@v4
+        with:
+          repository: skflx/skflx.github.io
+          path: site
+          sparse-checkout: tools
+      - run: node site/tools/shared-rules.mjs --check repo

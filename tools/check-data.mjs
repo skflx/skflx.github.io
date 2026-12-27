@@ -31,6 +31,7 @@ import { hashOf, stampHtml, stampPalette, rootPages } from './stamp-assets.mjs';
 import { buildSearchIndexPayload } from './prep.mjs';
 import { loadEngine, bakeAll } from './ascii3d.mjs';
 import { checkAtlas } from './atlas.mjs';
+import { problems as sharedRulesProblems } from './shared-rules.mjs';
 /* Resolve repo root from this file so the checker runs from anywhere. */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rel = (p) => path.join(ROOT, p);
@@ -834,6 +835,8 @@ function checkAgents() {
     const src = fs.existsSync(rel(f)) ? fs.readFileSync(rel(f), 'utf8') : '';
     ok(src.includes('AGENTS.md'), `${f} points to AGENTS.md`, `${f} missing or does not point to AGENTS.md`);
   }
+  const shared = sharedRulesProblems(ROOT);
+  ok(shared.length === 0, 'shared rules block is stamped', `shared rules: ${shared.join('; ')} (here: run node tools/shared-rules.mjs)`);
 }
 
 /* ---- atlas and unlisted pages (docs/atlas.md) ----
