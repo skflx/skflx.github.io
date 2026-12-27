@@ -351,7 +351,7 @@
 .lr-seq-should { flex-basis: 100%; font-size: var(--ok-fs-md); color: var(--ok-text-muted); }
 .lr-seq-status { font-family: var(--ok-font-ui); font-size: var(--ok-fs-xs); color: var(--ok-text-muted); margin: 0; }
 
-.lr-chapter .ok-draft-note { margin: 0 0 1.25rem; }
+.lr-chapter .ok-draft-note { max-width: 46rem; margin: 0 0 1.25rem; }
 
 /* ===== Start page: how-to as a ruled list, a start action, sources at the foot ===== */
 .lr-start { margin: 1.5rem 0 0.25rem; }
