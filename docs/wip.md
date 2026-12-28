@@ -45,7 +45,7 @@ at load; each opens from its head or from a link into it; with no JavaScript all
 five are open. Sticky section heads on desktop. The residency year is computed
 in `js/onepager.js` and duplicated as a no-JS fallback in the HTML: change both or neither.
 
-**CV:** `cv.html` (compact), `cv-timeline.html` and `documents/cv.pdf`, linked from the hero. All three are
+**CV:** `cv.html` (compact) and `documents/cv.pdf`, linked from the hero, and `cv-timeline.html`, an egg on "globe" in About. All three are
 generated from `cv.yaml` in the private `skflx/cv` repo; its `README.md` has the command. The timeline opens with a globe and a month slider (`js/cv-timeline.js`) that move with the chart.
 
 ---

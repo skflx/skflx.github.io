@@ -42,6 +42,7 @@ const PAGES = [
       await p.click(`.egg[data-egg="${egg}"]`);
       if (!(await fig.isVisible())) throw new Error(`hero ${egg} did not open`);
     }
+    if ((await p.getAttribute('.egg[href]', 'href')) !== 'cv-timeline.html') throw new Error('the globe egg does not open the CV timeline');
     await p.click('.egg[data-egg="cochlea"]');       /* eggs start hidden */
     await figureReady(p, 'cochlea');
     await p.click('#research-h .block-toggle');
@@ -58,7 +59,7 @@ const PAGES = [
       return marks.length > 20 && marks.every((a) => document.getElementById(a.hash.slice(1)));
     });
     /* The slider moves the readout, the chart's cursor and the globe together. */
-    const first = await p.$eval('.chart [data-place]', (a) => ({ place: a.dataset.place, month: Math.ceil(a.dataset.from * 12) + 1, lon: +a.dataset.lon }));
+    const first = await p.$$eval('.log [data-place]', (all) => { const d = all[all.length - 1].dataset; return { place: d.place, month: document.querySelector('.trip-range').min, lon: +d.lon }; });
     await p.$eval('.trip-range', (r, m) => { r.value = m; r.dispatchEvent(new Event('input', { bubbles: true })); }, first.month);
     await wait(p, (f) => document.querySelector('.trip-place').textContent === f.place
       && document.querySelector('.chart').classList.contains('is-past')

@@ -872,8 +872,9 @@ function checkAgents() {
 
 /* ---- atlas and unlisted pages (docs/atlas.md) ----
    atlas.html is unlisted: noindex, and nothing links to it. A js/ file may name a page
-   only as a quoted navigation target; js/atlas.js (the atlas's own script) is exempt. */
-const UNLISTED = ['atlas.html'];
+   only as a quoted navigation target; js/atlas.js (the atlas's own script) is exempt.
+   cv-timeline.html is noindex too: it opens from an egg in the home page's About text. */
+const UNLISTED = ['atlas.html', 'cv-timeline.html'];
 function checkAtlasAndUnlisted() {
   const r = checkAtlas();
   ok(r.ok, 'atlas: bake is fresh and the data validates', 'atlas: ' + r.errors.join('; '));

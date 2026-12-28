@@ -2,8 +2,8 @@
    cv-timeline.js — the journey on cv-timeline.html.
    One value, the month, drives everything: the globe (scene
    js/diagrams/globe.js), the readout beside it and the cursor on the
-   chart. Every fact is read from the chart's own marks, which the
-   private cv repo generates; nothing is written here.
+   chart. Every fact is read from the page's own marks and log, which
+   the private cv repo generates; nothing is written here.
    ============================================================= */
 (function () {
     'use strict';
@@ -26,13 +26,16 @@
     var points = [].map.call(chart.querySelectorAll('.pt'), function (a) {
         return { a: a, at: month(a.dataset.at), kind: a.classList.contains('paper') ? 'paper' : a.classList.contains('award') ? 'award' : 'talk', text: a.title };
     });
-    var stops = bars.filter(function (b) { return b.lane === 'Places'; })
-        .map(function (b) {
-            var d = b.a.dataset;
-            return { from: b.from, to: b.to, place: d.place, note: d.note, lat: +d.lat, lon: +d.lon };
-        }).sort(function (a, b) { return a.from - b.from; });
+    /* the places, from the year-by-year log (newest first there) */
+    var stops = [].map.call(document.querySelectorAll('.log [data-place]'), function (li) {
+        var d = li.dataset;
+        return { from: month(d.from), to: month(d.to), years: 'years' in d, place: d.place, note: d.note, lat: +d.lat, lon: +d.lon };
+    }).reverse();
+    /* places without dates come first: each gets a year of slider before the first dated one, and no date is claimed */
+    var early = stops.filter(function (s) { return isNaN(s.from); }).length;
+    for (var e = early - 1; e >= 0 && stops[early]; e--) { stops[e].to = stops[e + 1].from; stops[e].from = stops[e].to - 12; }
     var roles = bars.filter(function (b) { return b.lane !== 'Places'; });
-    if (!stops.length) { trip.hidden = true; return; }
+    if (!stops[early]) { trip.hidden = true; return; }
 
     var y0 = +chart.dataset.y0, y1 = +chart.dataset.y1, last = month(chart.dataset.now);
     var first = Math.min(stops[0].from, y0 * 12);
@@ -92,7 +95,8 @@
         var i = 0;
         while (i + 1 < stops.length && stops[i + 1].from <= m) i++;
         var stop = stops[i], here = m >= stop.from && (m < stop.to || i === stops.length - 1);
-        var when = MONTHS[((m % 12) + 12) % 12] + ' ' + Math.floor(m / 12);
+        var year = Math.floor(m / 12);
+        var when = i < early ? 'Before ' + Math.floor(stops[early].from / 12) : stop.years ? '' + year : MONTHS[((m % 12) + 12) % 12] + ' ' + year;
         range.setAttribute('aria-valuetext', when + (here ? ', ' + stop.place : ''));
         $('trip-date').textContent = when;
         $('trip-place').textContent = here ? stop.place : m < stop.from ? 'Before ' + stop.place.split(',')[0] : 'After ' + stop.place.split(',')[0];
@@ -118,11 +122,11 @@
             p.a.classList.toggle('off', !on);
             if (on) n[p.kind]++;
         });
-        $('trip-sum').textContent = 'So far: ' + [count(n.paper, 'article', 'articles'), count(n.talk, 'abstract or talk', 'abstracts and talks'), count(n.award, 'award', 'awards')].join(', ');
+        $('trip-sum').textContent = !(n.paper + n.talk + n.award) ? '' : 'So far: ' + [count(n.paper, 'article', 'articles'), count(n.talk, 'abstract or talk', 'abstracts and talks'), count(n.award, 'award', 'awards')].join(', ');
 
         chart.classList.toggle('is-past', m < last);
         var left = Math.max(0, (m / 12 - y0) / (y1 - y0) * 100) + '%';
-        cursors.forEach(function (c) { c.style.left = left; c.hidden = m >= last; });
+        cursors.forEach(function (c) { c.style.left = left; c.hidden = m >= last || m < y0 * 12; });
 
         if (i !== shown) {
             shown = i;
@@ -147,7 +151,7 @@
         if (timer) { stopPlay(); return; }
         if (+range.value >= last) show(first);
         play.textContent = 'Pause';
-        timer = setInterval(step, reduced ? 2500 : 110);
+        timer = setInterval(step, reduced ? 2500 : 80);
     });
     range.addEventListener('input', function () { stopPlay(); show(+range.value); });
 

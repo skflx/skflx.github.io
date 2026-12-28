@@ -30,7 +30,7 @@
 
     var PAGES = [
         { title: 'skflx.MD', href: 'index.html', tags: 'home one-pager about research tools' },
-        { title: 'CV', href: 'cv.html', tags: 'cv curriculum vitae resume publications timeline' },
+        { title: 'CV', href: 'cv.html', tags: 'cv curriculum vitae resume publications' },
         { title: 'Quiz', href: 'quiz.html', tags: 'quiz ohns otolaryngology self assessment modules guides questions operate operative' },
         { title: 'Search', href: 'search.html', tags: 'search find modules cpt codes' },
         { title: 'CPT', href: 'cpt-search.html', tags: 'cpt code search codes procedures coding' },
