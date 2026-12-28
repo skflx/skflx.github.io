@@ -1,14 +1,14 @@
-# Quiz brief: Congenital hearing loss (Dr. Kim, quiz 2026-12-28)
+# Quiz brief: Congenital hearing loss (Dr. Kim, quiz 2027-01-04)
 
 Blueprint for `.claude/skills/quiz-prep/SKILL.md`. Issue: #386 (umbrella).
 
-**Status: v3 (built, draft, 2026-12-15).** Guide (start + 5 chapters, 23 sections) and the rebuilt `pediatrics` module (73 items) are on the branch; built in the cloud thread without an executor. Scope settled (§7). Claim table `plans/quiz/claims/congenital-hearing-loss.md`
+**Status: v3 (built 2026-12-15, vetted by the owner 2026-12-28).** Guide (start + 5 chapters, 23 sections) and the rebuilt `pediatrics` module (73 items) are on the branch; built in the cloud thread without an executor. Scope settled (§7). Claim table `plans/quiz/claims/congenital-hearing-loss.md`
 (Cummings Peds Ch 12–14, 17, 19; MK; KIR10; CR6; JCIH19; NAD13) holds every fact the unit may teach. Goal of the unit:
 **OHNS boards and clinical knowledge** (owner, 2026-12-14). Owner (2026-12-15): existing sources suffice.
 
 ## 1. Identity & Mode
 
-- Guide slug `congenital-hearing-loss`; subspecialty `pediatrics`; `draft: true`.
+- Guide slug `congenital-hearing-loss`; subspecialty `pediatrics`.
 - Mode (owner, 2026-12-15): **rebuild the old `pediatrics` module in place** as the
   companion module. It is already "Pediatric Hearing Loss" (40 MCQ, no sources, no `skoto` refs, no recall
   items). Keep the slug: saved progress is keyed to it (`docs/decisions.md` §3) and `tools/test-quiz-engine.mjs`

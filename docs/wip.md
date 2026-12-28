@@ -106,10 +106,10 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   Cohen-atlas chapters plus the owner's update, and to ASCO 2021 where older sources disagree; `practice` blocks reuse
   `facial-reanimation`, `ear-anatomy` and `congenital-neck-masses` items in place; purpose-drawn schematic SVGs in
   `images/quiz/salivary-tumors/`.
-- **Congenital Hearing Loss** (`congenital-hearing-loss`, brief `plans/quiz/2026-12-28-congenital-hearing-loss.md`,
-  claims `plans/quiz/claims/congenital-hearing-loss.md`): guide **Draft**; its companion module is the old `pediatrics`
-  module rebuilt in place (slug kept for saved progress and the engine tests; changed items carry `rev: 2`), also
-  **Draft**; keyed to Dr. Kim's notes for congenital CMV; `practice` blocks reuse `iac-anatomy` and `cholesteatoma`
+- **Congenital Hearing Loss** (`congenital-hearing-loss`, brief `plans/quiz/2027-01-04-congenital-hearing-loss.md`,
+  claims `plans/quiz/claims/congenital-hearing-loss.md`): guide and companion module, both vetted and listed without a Draft notice; the module is the old `pediatrics`
+  module rebuilt in place (slug kept for saved progress and the engine tests; changed items carry `rev: 2`); audited
+  and corrected first (`plans/quiz/2027-01-04-congenital-hearing-loss-audit.md`); keyed to Dr. Kim's notes for congenital CMV; `practice` blocks reuse `iac-anatomy` and `cholesteatoma`
   items in place; purpose-drawn schematic SVGs in `images/quiz/congenital-hearing-loss/`.
 - **Foreign Bodies and Caustic Ingestion** (`foreign-bodies-caustic`, brief `plans/quiz/2027-01-11-foreign-bodies-caustic.md`,
   claims `plans/quiz/claims/foreign-bodies-caustic.md`): guide and companion module, both **Draft**; keyed to the newest guideline,
@@ -130,7 +130,7 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   Keyed to two atlas chapters, with most series and cadaver papers read as abstracts only.
 
 Question module without a guide: **Congenital neck masses** (`congenital-neck-masses`, brief
-`plans/quiz/2026-12-07-congenital-neck-masses.md`), listed as **Draft**.
+`plans/quiz/2026-12-07-congenital-neck-masses.md`), vetted and listed without a Draft notice.
 
 Images under `images/quiz/` are WebP (capped at 1600 px), except the generated CT slices, which stay PNG.
 

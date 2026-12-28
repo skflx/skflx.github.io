@@ -1,7 +1,7 @@
 /* =============================================================
    Detect: screening and diagnosis
    Quiz · Interactive learning · congenital-hearing-loss · chapter 1
-   Guide data (docs/authoring-quiz-guide.md). Draft: the owner verifies.
+   Guide data (docs/authoring-quiz-guide.md). Vetted by the owner 2026-12-28.
    ============================================================= */
 
 window.__QUIZ_CHAPTER = {
@@ -13,8 +13,8 @@ window.__QUIZ_CHAPTER = {
     tldr: [
         'Screen by 1 month, diagnose by 3, intervene by 6; risk-factor screening alone finds at most half.',
         'OAE misses auditory neuropathy, so any NICU stay over 5 days gets AABR.',
-        'Up to 22–30% of children who pass are diagnosed later; a risk indicator means diagnostic audiology by 9 months, or by 3 months after CMV, ECMO or meningitis.',
-        'Effusion after a failed screen does not explain it: 11% still have SNHL.',
+        'About 22–30% of children with permanent hearing loss had passed the screen; a risk indicator means diagnostic audiology by 9 months, or within 3 months of CMV, ECMO or meningitis.',
+        'Effusion after a failed screen does not rule out SNHL underneath (11% in one small study).',
         'Workup: CMV first, then bilateral to genetics and unilateral to MRI.',
     ],
     sections: [
@@ -32,7 +32,7 @@ window.__QUIZ_CHAPTER = {
                     rows: [
                         ['Tests', 'outer hair cells; needs a normal middle ear', 'the pathway to the brainstem (click 30–45 dB HL) [[src|CP12 p. 165]]'],
                         ['Misses', 'auditory neuropathy', 'some mild loss [[src|CP12 p. 165]]'],
-                        ['Referral rate', 'TEOAE 5.8%', '0.8% (two-step 1.6%) [[src|CP12 p. 165]]'],
+                        ['Referral rate', '5.8% in one study; range 5.8–33%', '0.8% in the same study (two-step 1.6%); range 0.8–4% [[src|CP12 p. 165, Table 12.1]]'],
                         ['Use', 'well babies', 'any NICU stay over 5 days [[src|CP12 p. 166]]'],
                     ],
                 },
@@ -56,19 +56,19 @@ window.__QUIZ_CHAPTER = {
             n: '1.2',
             title: 'Passed, then lost',
             blocks: [
-                { t: 'p', x: 'Up to **22 to 30%** of children who passed the newborn screen are later diagnosed with hearing loss: equipment, technique, mild loss, and delayed onset. Even an infant who failed OAE and then passed AABR had hearing loss 24% of the time on later testing. [[src|CP12 p. 166]]' },
-                { t: 'p', x: 'Children with a risk indicator get diagnostic audiology whatever the screen showed, timed by the risk: **by 9 months** for family history, NICU over 5 days, craniofacial anomalies and syndromes; **no later than 3 months** after in utero CMV, ECMO or meningitis. Older sources, Cummings included, give one check at 24 to 30 months (the 2007 rule). [[src|JCIH19]] [[src|CP12 p. 166]]' },
-                { t: 'p', x: 'Risk indicators include caregiver concern, family history, NICU over 5 days, ECMO, ventilation, ototoxic drugs or loop diuretics, TORCH infections, craniofacial anomalies, syndromes, culture-positive postnatal infection, temporal bone fracture and chemotherapy. [[src|CP12 p. 166]] [[src|CR6 p. 115]]' },
+                { t: 'p', x: 'About **22 to 30%** of children found to have permanent hearing loss had passed the newborn screen: equipment, technique, mild loss, and delayed onset. [[src|CP12 p. 166]] [[src|JOH05]] [[src|WEI06]] Failing OAE and then passing AABR is not a clean pass either: hearing loss followed in 22 of 90 such infants at one hospital, and in about 2% in a larger US study. [[src|LEV15]] [[src|JOH05]]' },
+                { t: 'p', x: 'Children with a risk indicator get diagnostic audiology whatever the screen showed, timed by the risk: **by 9 months** for family history, NICU over 5 days, craniofacial anomalies and syndromes; **no later than 3 months after the event** for in utero CMV, ECMO and meningitis. Older sources, Cummings included, give one check at 24 to 30 months (the 2007 rule). [[src|JCIH19]] [[src|CP12 p. 166]]' },
+                { t: 'p', x: 'Risk indicators (2019): family history, NICU over 5 days, ECMO, aminoglycosides over 5 days, exchange transfusion for hyperbilirubinemia, hypoxic-ischemic encephalopathy, in utero infection, craniofacial anomalies, syndromes, culture-positive postnatal infection, temporal bone fracture and chemotherapy. **Caregiver concern means immediate referral.** The 2007 list in Cummings also has ventilation and loop diuretics. [[src|JCIH19]] [[src|CP12 p. 166]]' },
                 {
                     t: 'call',
                     k: 'trap',
                     label: 'The effusion trap',
                     blocks: [
-                        { t: 'p', x: 'Middle ear effusion is present in **55 to 65%** of infants who fail the screen, but **11%** of them still have SNHL underneath. Do the diagnostic ABR with bone conduction; do not blame the fluid. The Cummings authors allow about 3 months for the fluid to clear, then place tubes, earlier in high-risk infants. [[src|CP12 p. 169]]' },
+                        { t: 'p', x: 'Middle ear effusion is present in **55 to 65%** of infants who fail the screen, but some still have SNHL underneath: **11%** in one study of 76 referred infants, none of 64 in another. Do the diagnostic ABR with bone conduction; do not blame the fluid. The Cummings authors allow about 3 months for the fluid to clear, then place tubes. [[src|CP12 p. 169]] [[src|BOO05]]' },
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'A baby with a family history of childhood deafness passed the screen. What follow-up?', a: 'Diagnostic audiology by 9 months regardless of the pass (JCIH 2019); older sources say 24–30 months.' },
-                { t: 'check', id: 'c2', q: 'A referred infant has bilateral effusion. Does that explain the referral?', a: 'No: about 11% of such infants still have SNHL; test with bone conduction.' },
+                { t: 'check', id: 'c2', q: 'A referred infant has bilateral effusion. Does that explain the referral?', a: 'Not by itself: some of these infants have SNHL under the fluid (11% in one small study); test with bone conduction.' },
                 { t: 'practice', title: 'Apply it', refs: ['pediatrics:q42', 'pediatrics:q10'] },
             ],
             drill: [{ m: 'pediatrics', c: ['surveillance'] }],
@@ -94,8 +94,8 @@ window.__QUIZ_CHAPTER = {
                 {
                     t: 'figure',
                     src: 'images/quiz/congenital-hearing-loss/test-sites.svg',
-                    alt: 'Pathway from middle ear to outer hair cells, inner hair cells, synapse, cochlear nerve and brainstem, with OAE covering only the first two and ABR the whole path; an auditory neuropathy panel shows a present emission beside an ABR with no neural waves, and OTOF, GJB2 and cochlear nerve deficiency are placed on the path.',
-                    cap: 'Where each test listens. Original schematic for this guide. [[src|CP12]] [[src|CP17]] [[src|K10]]',
+                    alt: 'Pathway from middle ear to outer hair cells, inner hair cells, synapse, cochlear nerve and brainstem, with OAE covering only the first two and ABR the whole path; auditory neuropathy, OTOF, GJB2 and cochlear nerve deficiency are placed on it.',
+                    cap: 'What OAE and ABR test, and where each lesion is. Original schematic for this guide. [[src|CP12]] [[src|CP17]] [[src|K10]]',
                 },
                 { t: 'check', id: 'c1', q: 'Which behavioral test fits a 9-month-old, and which a 3-year-old?', a: 'VRA at 9 months; conditioned play audiometry at 3 years.' },
                 { t: 'check', id: 'c2', q: 'Present OAEs, absent ABR. Why not fit hearing aids to the ABR?', a: 'In ANSD the ABR does not estimate thresholds; aid conservatively by behavioral response, and consider CI if no progress.' },
@@ -119,7 +119,7 @@ window.__QUIZ_CHAPTER = {
                     k: 'pearl',
                     label: 'MRI is now first',
                     blocks: [
-                        { t: 'p', x: 'MRI shows the cochlear nerve and avoids radiation; CT misses about 57% of inner ear soft tissue abnormalities, and 26% of unilateral SNHL has a hypoplastic nerve. Usually one study, not both. [[src|CP12 pp. 172–173]] [[src|CR6 p. 117]]' },
+                        { t: 'p', x: 'MRI shows the cochlear nerve and avoids radiation; CT misses about 57% of inner ear soft tissue abnormalities, and 26% of unilateral SNHL has a hypoplastic nerve. Usually one study, not both. [[src|CP12 pp. 172–173]] [[src|CR6 p. 117]] Another chapter of the same book notes that many centers still start with CT. [[src|CP13 p. 193]]' },
                     ],
                 },
                 {
@@ -128,7 +128,7 @@ window.__QUIZ_CHAPTER = {
                     alt: 'Flow schematic: screen by 1 month (AABR for NICU over 5 days), diagnostic ABR by 3 months, intervention by 6 months; CMV first, then bilateral loss to genetics and unilateral loss to MRI.',
                     cap: 'From screen to cause. Original schematic for this guide, after Cummings Fig 12.1 and the 2019 joint committee statement. [[src|CP12]] [[src|JCIH19]]',
                 },
-                { t: 'check', id: 'c1', q: 'CMV is negative. A child has bilateral profound loss; another has unilateral loss. Next test for each?', a: 'Bilateral: genetic testing (GJB2 first). Unilateral: MRI.' },
+                { t: 'check', id: 'c1', q: 'CMV is negative. A child has bilateral profound loss; another has unilateral loss. Next test for each?', a: 'Bilateral: genetic testing (GJB2, alone or in a panel). Unilateral: MRI.' },
                 { t: 'check', id: 'c2', q: 'What is the commonest imaging finding in unilateral SNHL?', a: 'A hypoplastic cochlear nerve (EVA is commonest overall).' },
                 { t: 'practice', title: 'Apply it', refs: ['pediatrics:q43', 'pediatrics:q35', 'pediatrics:q44'] },
             ],

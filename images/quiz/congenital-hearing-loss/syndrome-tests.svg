@@ -1,73 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 584" width="1000" height="584" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121418">
-<title>Syndrome, inheritance, clue, gene, test (schematic)</title>
-<desc>Table schematic matching each hearing-loss syndrome to its inheritance, clinical clue, gene and the test that finds the other organ: Jervell and Lange-Nielsen: recessive; profound SNHL, syncope; KCNQ1, KCNE1; ECG: long QT; Branchio-oto-renal: dominant; pits, neck fistula, mixed loss; EYA1; renal ultrasound; Usher: recessive; SNHL; late walking in type I; MYO7A (type I); electroretinography; Alport: X-linked (80%); boy, progressive high-tone loss; COL4A5; urinalysis; Pendred: recessive; EVA; goiter in the 2nd decade; SLC26A4; imaging, genetics; Stickler: dominant; Robin sequence, high myopia; COL2A1, COL11A1; ophthalmology; Waardenburg: dominant; white forelock, heterochromia; PAX3, MITF; exam: dystopia = type 1; CHARGE: dominant, de novo; coloboma, choanal atresia; CHD7; CT: canals; echo; Treacher Collins: dominant; bilateral malar and jaw hypoplasia; TCOF1; CT: ossicles.</desc>
-<rect width="1000" height="584" fill="#ffffff"/>
-<text x="28" y="26" font-size="10.5" letter-spacing="1.2" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" fill="#941B1B">FIGURE · CONGENITAL HEARING LOSS</text>
-<text x="28" y="50" font-size="21" font-weight="bold">Syndrome, inheritance, clue, gene, test</text>
-<text x="28" y="70" font-size="11.5" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" fill="#5F646E">Cummings Review Ch 6; Kirtane Ch 10; Cummings Pediatric Otolaryngology 2021 Ch 13 and 14.</text>
-<line x1="28" y1="80" x2="972" y2="80" stroke="#121418" stroke-width="1"/>
-<g transform="translate(0,14)">
-<text x="32" y="116" font-size="10.5" text-anchor="start" font-weight="bold" fill="#5F646E" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">SYNDROME</text>
-<text x="240" y="116" font-size="10.5" text-anchor="start" font-weight="bold" fill="#5F646E" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">INHERITANCE</text>
-<text x="380" y="116" font-size="10.5" text-anchor="start" font-weight="bold" fill="#5F646E" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">CLUE</text>
-<text x="636" y="116" font-size="10.5" text-anchor="start" font-weight="bold" fill="#5F646E" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">GENE</text>
-<text x="788" y="116" font-size="10.5" text-anchor="start" font-weight="bold" fill="#941B1B" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">TEST THAT FINDS IT</text>
-<line x1="28" y1="124" x2="972" y2="124" stroke="#121418" stroke-width="1"/>
-<rect x="28" y="128" width="944" height="38" rx="0" fill="#FAFAF7" stroke="none" stroke-width="0" />
-<text x="32" y="152" font-size="13.5" text-anchor="start" font-weight="bold" fill="#121418">Jervell and Lange-Nielsen</text>
-<text x="240" y="152" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">recessive</text>
-<text x="380" y="152" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">profound SNHL, syncope</text>
-<text x="636" y="152" font-size="12" text-anchor="start" font-weight="normal" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">KCNQ1, KCNE1</text>
-<text x="788" y="152" font-size="13" text-anchor="start" font-weight="bold" fill="#941B1B">ECG: long QT</text>
-<text x="32" y="190" font-size="13.5" text-anchor="start" font-weight="bold" fill="#121418">Branchio-oto-renal</text>
-<text x="240" y="190" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">dominant</text>
-<text x="380" y="190" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">pits, neck fistula, mixed loss</text>
-<text x="636" y="190" font-size="12" text-anchor="start" font-weight="normal" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">EYA1</text>
-<text x="788" y="190" font-size="13" text-anchor="start" font-weight="bold" fill="#941B1B">renal ultrasound</text>
-<rect x="28" y="204" width="944" height="38" rx="0" fill="#FAFAF7" stroke="none" stroke-width="0" />
-<text x="32" y="228" font-size="13.5" text-anchor="start" font-weight="bold" fill="#121418">Usher</text>
-<text x="240" y="228" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">recessive</text>
-<text x="380" y="228" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">SNHL; late walking in type I</text>
-<text x="636" y="228" font-size="12" text-anchor="start" font-weight="normal" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">MYO7A (type I)</text>
-<text x="788" y="228" font-size="13" text-anchor="start" font-weight="bold" fill="#941B1B">electroretinography</text>
-<text x="32" y="266" font-size="13.5" text-anchor="start" font-weight="bold" fill="#121418">Alport</text>
-<text x="240" y="266" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">X-linked (80%)</text>
-<text x="380" y="266" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">boy, progressive high-tone loss</text>
-<text x="636" y="266" font-size="12" text-anchor="start" font-weight="normal" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">COL4A5</text>
-<text x="788" y="266" font-size="13" text-anchor="start" font-weight="bold" fill="#941B1B">urinalysis</text>
-<rect x="28" y="280" width="944" height="38" rx="0" fill="#FAFAF7" stroke="none" stroke-width="0" />
-<text x="32" y="304" font-size="13.5" text-anchor="start" font-weight="bold" fill="#121418">Pendred</text>
-<text x="240" y="304" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">recessive</text>
-<text x="380" y="304" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">EVA; goiter in the 2nd decade</text>
-<text x="636" y="304" font-size="12" text-anchor="start" font-weight="normal" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">SLC26A4</text>
-<text x="788" y="304" font-size="13" text-anchor="start" font-weight="bold" fill="#941B1B">imaging, genetics</text>
-<text x="32" y="342" font-size="13.5" text-anchor="start" font-weight="bold" fill="#121418">Stickler</text>
-<text x="240" y="342" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">dominant</text>
-<text x="380" y="342" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">Robin sequence, high myopia</text>
-<text x="636" y="342" font-size="12" text-anchor="start" font-weight="normal" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">COL2A1, COL11A1</text>
-<text x="788" y="342" font-size="13" text-anchor="start" font-weight="bold" fill="#941B1B">ophthalmology</text>
-<rect x="28" y="356" width="944" height="38" rx="0" fill="#FAFAF7" stroke="none" stroke-width="0" />
-<text x="32" y="380" font-size="13.5" text-anchor="start" font-weight="bold" fill="#121418">Waardenburg</text>
-<text x="240" y="380" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">dominant</text>
-<text x="380" y="380" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">white forelock, heterochromia</text>
-<text x="636" y="380" font-size="12" text-anchor="start" font-weight="normal" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">PAX3, MITF</text>
-<text x="788" y="380" font-size="13" text-anchor="start" font-weight="bold" fill="#941B1B">exam: dystopia = type 1</text>
-<text x="32" y="418" font-size="13.5" text-anchor="start" font-weight="bold" fill="#121418">CHARGE</text>
-<text x="240" y="418" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">dominant, de novo</text>
-<text x="380" y="418" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">coloboma, choanal atresia</text>
-<text x="636" y="418" font-size="12" text-anchor="start" font-weight="normal" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">CHD7</text>
-<text x="788" y="418" font-size="13" text-anchor="start" font-weight="bold" fill="#941B1B">CT: canals; echo</text>
-<rect x="28" y="432" width="944" height="38" rx="0" fill="#FAFAF7" stroke="none" stroke-width="0" />
-<text x="32" y="456" font-size="13.5" text-anchor="start" font-weight="bold" fill="#121418">Treacher Collins</text>
-<text x="240" y="456" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">dominant</text>
-<text x="380" y="456" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">bilateral malar and jaw hypoplasia</text>
-<text x="636" y="456" font-size="12" text-anchor="start" font-weight="normal" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">TCOF1</text>
-<text x="788" y="456" font-size="13" text-anchor="start" font-weight="bold" fill="#941B1B">CT: ossicles</text>
-<line x1="28" y1="470" x2="972" y2="470" stroke="#D6D7D0" stroke-width="1"/>
-<text x="32" y="500" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">Bilateral severe-to-profound SNHL: ECG for everyone, because long QT can kill and is treatable.</text>
-</g>
-<rect x="28" y="544" width="944" height="30" rx="2" fill="#FAFAF7" stroke="#D6D7D0" stroke-width="1" />
-<rect x="28" y="544" width="3" height="30" fill="#941B1B"/>
-<text x="42" y="564" font-size="10.5" text-anchor="start" font-weight="bold" fill="#941B1B" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">TAKE-HOME</text>
-<text x="130" y="564" font-size="13" text-anchor="start" font-weight="normal" fill="#121418">Every syndrome has a second organ: find it with one test (ECG, renal ultrasound, ERG, urinalysis).</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 724" width="640" height="724" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#121418">
+<title>Syndromes with hearing loss: which other organ to test (schematic)</title>
+<desc>Outline of a child with nine syndromes linked to the other organ involved, each with its inheritance, clue, gene and the test that finds it. Hair and iris: Waardenburg. Eye: Usher and Stickler. Cheek and jaw: Treacher Collins. Semicircular canals: CHARGE. Thyroid: Pendred. Heart: Jervell and Lange-Nielsen. Kidney: branchio-oto-renal and Alport.</desc>
+<rect width="640" height="724" fill="#ffffff"/>
+<text x="24" y="36" font-size="21" text-anchor="start" font-weight="bold" fill="#121418">Syndromes with hearing loss: which other organ to test</text>
+<text x="24" y="58" font-size="13.5" text-anchor="start" fill="#4A4F57">Schematic. Cummings Review Ch 6; Kirtane Ch 10; Cummings Pediatric 2021 Ch 13, 14.</text>
+<path d="M296 262 L296 286 C262 292 236 304 230 340 L222 520 L246 522 L256 380 L256 604 Q256 640 288 640 L352 640 Q384 640 384 604 L384 380 L394 522 L418 520 L410 340 C404 304 378 292 344 286 L344 262" fill="#FAFAF7" stroke="#C9C8C0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M320 104 C366 104 388 140 386 182 C384 226 352 268 320 268 C288 268 256 226 254 182 C252 140 274 104 320 104 Z" fill="#FAFAF7" stroke="#C9C8C0" stroke-width="2" />
+<path d="M254 172 C240 166 238 200 256 206" fill="#FAFAF7" stroke="#C9C8C0" stroke-width="2" />
+<path d="M386 172 C400 166 402 200 384 206" fill="#FAFAF7" stroke="#C9C8C0" stroke-width="2" />
+<path d="M304 105 C308 124 330 126 336 105 Z" fill="#ffffff" stroke="#121418" stroke-width="1.6" />
+<path d="M282 180 Q296 168 310 180 Q296 192 282 180 Z" fill="#fff" stroke="#121418" stroke-width="1.5" />
+<circle cx="296" cy="180" r="5" fill="#2445B0" stroke="none" stroke-width="1.5"/>
+<path d="M330 180 Q344 168 358 180 Q344 192 330 180 Z" fill="#fff" stroke="#121418" stroke-width="1.5" />
+<circle cx="344" cy="180" r="5" fill="#2445B0" stroke="none" stroke-width="1.5"/>
+<path d="M302 236 Q320 246 338 236" fill="none" stroke="#4A4F57" stroke-width="1.6" />
+<path d="M306 282 C300 292 308 302 318 294 L322 294 C332 302 340 292 334 282 C330 288 324 290 320 290 C316 290 310 288 306 282 Z" fill="#F7EEEE" stroke="#941B1B" stroke-width="1.6" />
+<path d="M338 376 C326 362 312 372 318 386 C322 396 332 402 340 410 C348 400 360 392 360 380 C360 366 344 364 338 376 Z" fill="#F7EEEE" stroke="#941B1B" stroke-width="1.6" />
+<path d="M290 478 C272 478 268 512 284 526 C296 532 300 516 294 506 C290 498 300 484 290 478 Z" fill="#F7EEEE" stroke="#941B1B" stroke-width="1.6" />
+<path d="M350 478 C368 478 372 512 356 526 C344 532 340 516 346 506 C350 498 340 484 350 478 Z" fill="#F7EEEE" stroke="#941B1B" stroke-width="1.6" />
+<text x="20" y="112" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Waardenburg</text>
+<text x="20" y="131" font-size="13.5" text-anchor="start" fill="#2445B0">dominant; PAX3, MITF</text>
+<text x="20" y="150" font-size="14" text-anchor="start" fill="#4A4F57">white forelock,</text>
+<text x="20" y="168" font-size="14" text-anchor="start" fill="#4A4F57">two iris colors</text>
+<text x="20" y="186" font-size="15" text-anchor="start" font-weight="bold" fill="#941B1B">type 1: dystopia canthorum</text>
+<line x1="135" y1="107" x2="311" y2="112" stroke="#941B1B" stroke-width="1.3"/>
+<circle cx="311" cy="112" r="3.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<text x="20" y="244" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Stickler</text>
+<text x="20" y="263" font-size="13.5" text-anchor="start" fill="#2445B0">dominant; COL2A1, COL11A1</text>
+<text x="20" y="282" font-size="14" text-anchor="start" fill="#4A4F57">Robin sequence,</text>
+<text x="20" y="300" font-size="14" text-anchor="start" fill="#4A4F57">high myopia</text>
+<text x="20" y="318" font-size="15" text-anchor="start" font-weight="bold" fill="#941B1B">ophthalmology</text>
+<line x1="106" y1="239" x2="284" y2="182" stroke="#941B1B" stroke-width="1.3"/>
+<circle cx="284" cy="182" r="3.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<text x="20" y="376" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Treacher Collins</text>
+<text x="20" y="395" font-size="13.5" text-anchor="start" fill="#2445B0">dominant; TCOF1</text>
+<text x="20" y="414" font-size="14" text-anchor="start" fill="#4A4F57">bilateral malar and</text>
+<text x="20" y="432" font-size="14" text-anchor="start" fill="#4A4F57">jaw hypoplasia</text>
+<text x="20" y="450" font-size="15" text-anchor="start" font-weight="bold" fill="#941B1B">CT: ossicles</text>
+<line x1="183" y1="371" x2="278" y2="226" stroke="#941B1B" stroke-width="1.3"/>
+<circle cx="278" cy="226" r="3.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<text x="20" y="508" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Branchio-oto-renal</text>
+<text x="20" y="527" font-size="13.5" text-anchor="start" fill="#2445B0">dominant; EYA1</text>
+<text x="20" y="546" font-size="14" text-anchor="start" fill="#4A4F57">pits, neck fistula,</text>
+<text x="20" y="564" font-size="14" text-anchor="start" fill="#4A4F57">mixed loss</text>
+<text x="20" y="582" font-size="15" text-anchor="start" font-weight="bold" fill="#941B1B">renal ultrasound</text>
+<line x1="202" y1="503" x2="277" y2="500" stroke="#941B1B" stroke-width="1.3"/>
+<circle cx="277" cy="500" r="3.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<text x="432" y="112" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Usher</text>
+<text x="432" y="131" font-size="13.5" text-anchor="start" fill="#2445B0">recessive; MYO7A (type I)</text>
+<text x="432" y="150" font-size="14" text-anchor="start" fill="#4A4F57">late walking (type I)</text>
+<text x="432" y="168" font-size="15" text-anchor="start" font-weight="bold" fill="#941B1B">electroretinography</text>
+<line x1="426" y1="107" x2="352" y2="178" stroke="#941B1B" stroke-width="1.3"/>
+<circle cx="352" cy="178" r="3.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<text x="432" y="222" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">CHARGE</text>
+<text x="432" y="241" font-size="13.5" text-anchor="start" fill="#2445B0">CHD7</text>
+<text x="432" y="260" font-size="14" text-anchor="start" fill="#4A4F57">coloboma, choanal atresia</text>
+<text x="432" y="278" font-size="15" text-anchor="start" font-weight="bold" fill="#941B1B">CT: canals; echo</text>
+<line x1="426" y1="217" x2="392" y2="190" stroke="#941B1B" stroke-width="1.3"/>
+<circle cx="392" cy="190" r="3.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<text x="432" y="332" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Pendred</text>
+<text x="432" y="351" font-size="13.5" text-anchor="start" fill="#2445B0">recessive; SLC26A4</text>
+<text x="432" y="370" font-size="14" text-anchor="start" fill="#4A4F57">EVA; goiter later</text>
+<text x="432" y="388" font-size="15" text-anchor="start" font-weight="bold" fill="#941B1B">imaging, genes, thyroid</text>
+<line x1="426" y1="327" x2="336" y2="291" stroke="#941B1B" stroke-width="1.3"/>
+<circle cx="336" cy="291" r="3.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<text x="432" y="442" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Jervell, Lange-Nielsen</text>
+<text x="432" y="461" font-size="13.5" text-anchor="start" fill="#2445B0">recessive; KCNQ1, KCNE1</text>
+<text x="432" y="480" font-size="14" text-anchor="start" fill="#4A4F57">profound loss, syncope</text>
+<text x="432" y="498" font-size="15" text-anchor="start" font-weight="bold" fill="#941B1B">ECG: long QT</text>
+<line x1="426" y1="437" x2="356" y2="384" stroke="#941B1B" stroke-width="1.3"/>
+<circle cx="356" cy="384" r="3.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<text x="432" y="552" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Alport</text>
+<text x="432" y="571" font-size="13.5" text-anchor="start" fill="#2445B0">X-linked 80%; COL4A5</text>
+<text x="432" y="590" font-size="14" text-anchor="start" fill="#4A4F57">boy, progressive high-tone</text>
+<text x="432" y="608" font-size="15" text-anchor="start" font-weight="bold" fill="#941B1B">urinalysis</text>
+<line x1="426" y1="547" x2="362" y2="506" stroke="#941B1B" stroke-width="1.3"/>
+<circle cx="362" cy="506" r="3.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<rect x="20" y="660" width="600" height="44" rx="6" fill="#F7EEEE" stroke="#941B1B" stroke-width="1.5"/>
+<text x="320" y="688" font-size="16" text-anchor="middle" font-weight="bold" fill="#941B1B">Severe-to-profound at birth: ECG for every child (long QT is treatable).</text>
 </svg>

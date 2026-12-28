@@ -1,90 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" width="1000" height="670" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121418">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" width="640" height="560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#121418">
 <title>Microtia and atresia: what happens at which age (schematic)</title>
-<desc>Timeline schematic, ages not to scale, birth to 12 years, in four tracks. Hearing: ABR with air and bone conduction in the first 2 to 3 months; a bone conduction device on a soft band from infancy for bilateral atresia (optional in unilateral); an osseointegrated implant from age 5, single stage when the skull is 3 mm or thicker. Imaging: CT at 4 to 5 years in canal stenosis because of cholesteatoma risk, otherwise only when surgery is considered. Auricle: porous polyethylene (Medpor) framework from 3 to 5 years; rib cartilage from 6 to 10 years. Canal: atresiaplasty not before 6 to 10 years, after a rib reconstruction but before a Medpor framework. A decision box: Jahrsdoerfer 7 or more gives 89 percent a speech reception threshold of 30 dB or better, 6 or less 45 percent, so a device is favoured; any inner ear anomaly excludes atresiaplasty; the stapes is worth 2 points.</desc>
-<rect width="1000" height="670" fill="#ffffff"/>
-<text x="28" y="26" font-size="10.5" letter-spacing="1.2" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" fill="#941B1B">FIGURE · CONGENITAL HEARING LOSS</text>
-<text x="28" y="50" font-size="21" font-weight="bold">Microtia and atresia: what happens at which age</text>
-<text x="28" y="70" font-size="11.5" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" fill="#5F646E">Schematic, ages not to scale. Cummings Pediatric Otolaryngology 2021 Ch 18 and 19; Nadaraja 2013.</text>
-<line x1="28" y1="80" x2="972" y2="80" stroke="#121418" stroke-width="1"/>
-<g transform="translate(0,14)">
-<line x1="190" y1="110" x2="190" y2="420" stroke="#D6D7D0" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="190" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#121418">birth</text>
-<line x1="300" y1="110" x2="300" y2="420" stroke="#D6D7D0" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="300" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#121418">3 mo</text>
-<line x1="410" y1="110" x2="410" y2="420" stroke="#D6D7D0" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="410" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#121418">1 y</text>
-<line x1="520" y1="110" x2="520" y2="420" stroke="#D6D7D0" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="520" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#121418">3 y</text>
-<line x1="630" y1="110" x2="630" y2="420" stroke="#D6D7D0" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="630" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#121418">5 y</text>
-<line x1="740" y1="110" x2="740" y2="420" stroke="#D6D7D0" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="740" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#121418">6 y</text>
-<line x1="850" y1="110" x2="850" y2="420" stroke="#D6D7D0" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="850" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#121418">10 y</text>
-<line x1="960" y1="110" x2="960" y2="420" stroke="#D6D7D0" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="960" y="104" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#121418">12 y</text>
-<text x="28" y="155" font-size="14.5" text-anchor="start" font-weight="bold" fill="#121418">Hearing</text>
-<text x="28" y="230" font-size="14.5" text-anchor="start" font-weight="bold" fill="#121418">Imaging</text>
-<text x="28" y="305" font-size="14.5" text-anchor="start" font-weight="bold" fill="#121418">Auricle</text>
-<text x="28" y="380" font-size="14.5" text-anchor="start" font-weight="bold" fill="#121418">Canal</text>
-<rect x="190" y="134" width="110" height="32" rx="2" fill="#12141822" stroke="#121418" stroke-width="1.4" />
-<text x="245.0" y="155" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#121418">ABR air + bone</text>
-<rect x="300" y="134" width="330" height="32" rx="2" fill="#2445B022" stroke="#2445B0" stroke-width="1.4" />
-<text x="465.0" y="155" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#2445B0">softband bone conduction</text>
-<text x="465.0" y="182" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">bilateral: early; unilateral: optional</text>
-<rect x="630" y="134" width="330" height="32" rx="2" fill="#2445B022" stroke="#2445B0" stroke-width="1.4" />
-<text x="795.0" y="155" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#2445B0">osseointegrated implant ≥ 5 y</text>
-<text x="795.0" y="182" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">single stage if skull ≥ 3 mm</text>
-<rect x="586.0" y="209" width="88.0" height="32" rx="2" fill="#941B1B22" stroke="#941B1B" stroke-width="1.4" />
-<text x="630.0" y="230" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#941B1B">CT 4–5 y</text>
-<text x="630.0" y="257" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">stenosis: cholesteatoma risk</text>
-<text x="806.0" y="230" font-size="12" text-anchor="middle" font-weight="normal" fill="#4A4F57">atresia: CT only when surgery is planned</text>
-<rect x="520" y="284" width="110" height="32" rx="2" fill="#12141822" stroke="#121418" stroke-width="1.4" />
-<text x="575.0" y="305" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#121418">Medpor 3–5 y</text>
-<rect x="740" y="284" width="110" height="32" rx="2" fill="#12141822" stroke="#121418" stroke-width="1.4" />
-<text x="795.0" y="305" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#121418">rib graft 6–10 y</text>
-<rect x="740" y="359" width="220" height="32" rx="2" fill="#941B1B22" stroke="#941B1B" stroke-width="1.4" />
-<text x="850.0" y="380" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#941B1B">atresiaplasty from 6–10 y</text>
-<text x="850.0" y="407" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">after a rib graft; before a Medpor frame</text>
-<rect x="28" y="440" width="944" height="150" rx="2" fill="#FAFAF7" stroke="#D6D7D0" stroke-width="1" />
-<rect x="28" y="440" width="3" height="150" fill="#941B1B"/>
-<text x="46" y="462" font-size="10.5" text-anchor="start" font-weight="bold" fill="#941B1B" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">JAHRSDOERFER SCORE (10 POINTS, FROM CT + EXAM)</text>
-<rect x="46" y="472" width="26" height="18" rx="2" fill="#941B1B" stroke="#941B1B" stroke-width="1" />
-<text x="59" y="485" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#ffffff" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">2</text>
-<text x="80" y="486" font-size="12.5" text-anchor="start" font-weight="normal" fill="#121418">stapes</text>
-<rect x="216" y="472" width="26" height="18" rx="2" fill="#ffffff" stroke="#B4B6AE" stroke-width="1" />
-<text x="229" y="485" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
-<text x="250" y="486" font-size="12.5" text-anchor="start" font-weight="normal" fill="#121418">oval window</text>
-<rect x="386" y="472" width="26" height="18" rx="2" fill="#ffffff" stroke="#B4B6AE" stroke-width="1" />
-<text x="399" y="485" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
-<text x="420" y="486" font-size="12.5" text-anchor="start" font-weight="normal" fill="#121418">middle ear space</text>
-<rect x="46" y="496" width="26" height="18" rx="2" fill="#ffffff" stroke="#B4B6AE" stroke-width="1" />
-<text x="59" y="509" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
-<text x="80" y="510" font-size="12.5" text-anchor="start" font-weight="normal" fill="#121418">facial nerve</text>
-<rect x="216" y="496" width="26" height="18" rx="2" fill="#ffffff" stroke="#B4B6AE" stroke-width="1" />
-<text x="229" y="509" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
-<text x="250" y="510" font-size="12.5" text-anchor="start" font-weight="normal" fill="#121418">malleus–incus</text>
-<rect x="386" y="496" width="26" height="18" rx="2" fill="#ffffff" stroke="#B4B6AE" stroke-width="1" />
-<text x="399" y="509" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
-<text x="420" y="510" font-size="12.5" text-anchor="start" font-weight="normal" fill="#121418">incus–stapes</text>
-<rect x="46" y="520" width="26" height="18" rx="2" fill="#ffffff" stroke="#B4B6AE" stroke-width="1" />
-<text x="59" y="533" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
-<text x="80" y="534" font-size="12.5" text-anchor="start" font-weight="normal" fill="#121418">mastoid air</text>
-<rect x="216" y="520" width="26" height="18" rx="2" fill="#ffffff" stroke="#B4B6AE" stroke-width="1" />
-<text x="229" y="533" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
-<text x="250" y="534" font-size="12.5" text-anchor="start" font-weight="normal" fill="#121418">round window</text>
-<rect x="386" y="520" width="26" height="18" rx="2" fill="#ffffff" stroke="#B4B6AE" stroke-width="1" />
-<text x="399" y="533" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#121418" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
-<text x="420" y="534" font-size="12.5" text-anchor="start" font-weight="normal" fill="#121418">external ear</text>
-<line x1="560" y1="452" x2="560" y2="578" stroke="#D6D7D0" stroke-width="1"/>
-<text x="578" y="470" font-size="13.5" text-anchor="start" font-weight="bold" fill="#121418">≥ 7: 89% reach a speech threshold ≤ 30 dB</text>
-<text x="578" y="492" font-size="13.5" text-anchor="start" font-weight="bold" fill="#941B1B">≤ 6: 45%, so a device is favoured</text>
-<text x="578" y="516" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">Any inner ear anomaly excludes surgery.</text>
-<text x="578" y="536" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">Devices out-gain surgery (38 vs 24 dB), no decay.</text>
-<text x="578" y="556" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">The auricle repair does not restore hearing.</text>
-</g>
-<rect x="28" y="630" width="944" height="30" rx="2" fill="#FAFAF7" stroke="#D6D7D0" stroke-width="1" />
-<rect x="28" y="630" width="3" height="30" fill="#941B1B"/>
-<text x="42" y="650" font-size="10.5" text-anchor="start" font-weight="bold" fill="#941B1B" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">TAKE-HOME</text>
-<text x="130" y="650" font-size="13" text-anchor="start" font-weight="normal" fill="#121418">Hearing now is a device question; the canal is a school-age question, and only with a good score.</text>
+<desc>Age timeline from birth to 12 years. Hearing: ABR by air and bone in the first months, softband bone conduction, then an osseointegrated device from 5 years. Imaging: CT at about 4 to 5 years if surgery is planned, strongly considered for a stenotic canal. Auricle: Medpor at 3 to 5 years or rib graft at 6 to 10 years. Canal: atresiaplasty usually at 6 to 10 years, after a rib graft but before Medpor. Below, mean hearing gain of 38 decibels with osseointegrated devices and 24 with atresiaplasty in pooled uncontrolled series.</desc>
+<rect width="640" height="560" fill="#ffffff"/>
+<text x="24" y="36" font-size="21" text-anchor="start" font-weight="bold" fill="#121418">Microtia and atresia: what happens at which age</text>
+<text x="24" y="58" font-size="13.5" text-anchor="start" fill="#4A4F57">Schematic, not to scale. Cummings Pediatric 2021 Ch 18, 19; Nadaraja 2013.</text>
+<text x="104" y="92" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#121418">birth</text>
+<line x1="104" y1="100" x2="104" y2="402" stroke="#ddd6c8" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="166" y="92" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#121418">3 mo</text>
+<line x1="166" y1="100" x2="166" y2="402" stroke="#ddd6c8" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="222" y="92" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#121418">1 y</text>
+<line x1="222" y1="100" x2="222" y2="402" stroke="#ddd6c8" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="290" y="92" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#121418">3 y</text>
+<line x1="290" y1="100" x2="290" y2="402" stroke="#ddd6c8" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="384" y="92" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#121418">5 y</text>
+<line x1="384" y1="100" x2="384" y2="402" stroke="#ddd6c8" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="432" y="92" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#121418">6 y</text>
+<line x1="432" y1="100" x2="432" y2="402" stroke="#ddd6c8" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="548" y="92" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#121418">10 y</text>
+<line x1="548" y1="100" x2="548" y2="402" stroke="#ddd6c8" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="612" y="92" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#121418">12 y</text>
+<line x1="612" y1="100" x2="612" y2="402" stroke="#ddd6c8" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="20" y="133" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Hearing</text>
+<text x="20" y="207" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Imaging</text>
+<text x="20" y="281" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Auricle</text>
+<text x="20" y="355" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">Canal</text>
+<rect x="104" y="110" width="62" height="34" rx="6" fill="#FAFAF7" stroke="#121418" stroke-width="1.8"/>
+<text x="135.0" y="133" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">ABR</text>
+<rect x="166" y="110" width="218" height="34" rx="6" fill="#E3E8F6" stroke="#2445B0" stroke-width="1.8"/>
+<text x="275.0" y="133" font-size="15" text-anchor="middle" font-weight="bold" fill="#2445B0">softband device</text>
+<rect x="384" y="110" width="228" height="34" rx="6" fill="#E3E8F6" stroke="#2445B0" stroke-width="1.8"/>
+<text x="498.0" y="133" font-size="15" text-anchor="middle" font-weight="bold" fill="#2445B0">osseointegrated device</text>
+<rect x="162" y="150" width="270.2" height="19" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="166" y="164" font-size="14" text-anchor="start" fill="#4A4F57">bilateral: early; unilateral: optional</text>
+<rect x="337" y="184" width="47" height="34" rx="6" fill="#F7EEEE" stroke="#941B1B" stroke-width="1.8"/>
+<text x="360.5" y="207" font-size="15" text-anchor="middle" font-weight="bold" fill="#941B1B">CT</text>
+<rect x="390" y="185" width="194.3" height="19" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="394" y="199" font-size="14" text-anchor="start" fill="#4A4F57">only if surgery is planned;</text>
+<rect x="390" y="203" width="235.70000000000002" height="19" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="394" y="217" font-size="14" text-anchor="start" fill="#4A4F57">stenotic canal: strongly consider</text>
+<rect x="290" y="258" width="94" height="34" rx="6" fill="#FAFAF7" stroke="#121418" stroke-width="1.8"/>
+<text x="337.0" y="281" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">Medpor</text>
+<rect x="432" y="258" width="116" height="34" rx="6" fill="#FAFAF7" stroke="#121418" stroke-width="1.8"/>
+<text x="490.0" y="281" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">rib graft</text>
+<text x="408" y="281" font-size="15" text-anchor="middle" fill="#4A4F57">or</text>
+<rect x="432" y="332" width="116" height="34" rx="6" fill="#F7EEEE" stroke="#941B1B" stroke-width="1.8"/>
+<text x="490.0" y="355" font-size="15" text-anchor="middle" font-weight="bold" fill="#941B1B">atresiaplasty</text>
+<rect x="208" y="332" width="132.2" height="19" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="212" y="346" font-size="14" text-anchor="start" fill="#4A4F57">after a rib graft,</text>
+<rect x="208" y="350" width="125.30000000000001" height="19" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="212" y="364" font-size="14" text-anchor="start" fill="#4A4F57">but before Medpor</text>
+<line x1="344" y1="352" x2="422.0" y2="350.1" stroke="#941B1B" stroke-width="1.6"/>
+<polygon points="428.0,350.0 419.7,346.5 419.9,353.9" fill="#941B1B"/>
+<rect x="432" y="372" width="104.60000000000001" height="19" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="436" y="386" font-size="14" text-anchor="start" fill="#4A4F57">usually 6–10 y</text>
+<rect x="20" y="418" width="600" height="124" rx="6" fill="#FAFAF7" stroke="#C9C8C0" stroke-width="1.5"/>
+<text x="36" y="444" font-size="15.5" text-anchor="start" font-weight="bold" fill="#121418">Mean hearing gain (pooled, uncontrolled series)</text>
+<text x="168" y="475" font-size="15" text-anchor="end" fill="#121418">osseointegrated</text>
+<rect x="180" y="458" width="323.0" height="24" rx="2" fill="#2445B0" stroke="none" stroke-width="0"/>
+<text x="513.0" y="476" font-size="16" text-anchor="start" font-weight="bold" fill="#2445B0">38 dB</text>
+<text x="168" y="507" font-size="15" text-anchor="end" fill="#121418">atresiaplasty</text>
+<rect x="180" y="490" width="204.85000000000002" height="24" rx="2" fill="#941B1B" stroke="none" stroke-width="0"/>
+<text x="394.85" y="508" font-size="16" text-anchor="start" font-weight="bold" fill="#941B1B">24 dB</text>
+<text x="36" y="533" font-size="14" text-anchor="start" fill="#4A4F57">Surgical gain declines with time. Rebuilding the auricle does not restore hearing.</text>
 </svg>

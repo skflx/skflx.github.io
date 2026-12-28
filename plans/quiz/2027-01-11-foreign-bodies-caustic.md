@@ -1,6 +1,6 @@
 # Quiz brief: Airway and upper GI foreign bodies, caustic ingestion (Dr. Su-Velez, quiz 2027-01-11)
 
-Blueprint for `.claude/skills/quiz-prep/SKILL.md`. Issue: #386 (umbrella; date and faculty from its list. It has Dr. Kim's quiz on 1/4, while that brief says 12/28: owner to confirm).
+Blueprint for `.claude/skills/quiz-prep/SKILL.md`. Issue: #386 (umbrella; date and faculty from its list).
 
 **Status: v2, built as Draft (2026-12-28).** Guide, module, five SVGs and the claim table
 (`plans/quiz/claims/foreign-bodies-caustic.md`) exist; the owner has not vetted them. Where this brief and the claim table

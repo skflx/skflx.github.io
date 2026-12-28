@@ -102,7 +102,7 @@ const FX_SECTIONS = [
   ])] },
   { id: 'dg-s', n: '10', title: 'A degraded figure does not block Ready to mark done', blocks: [
     { t: 'check', id: 'dc1', q: 'Predict the answer.', a: 'The answer.' },
-    hs('dg1', [{ src: 'images/quiz/fx-anat/absent.svg', cap: 'Gone', regions: [{ g: 'antrum' }, { g: 'tegmen' }, { g: 'aditus' }] }]),
+    hs('dg1', [{ src: 'images/quiz/fx-anat/absent.svg', cap: 'Gone. [[src|Fixture source]]', regions: [{ g: 'antrum' }, { g: 'tegmen' }, { g: 'aditus' }] }]),
   ] },
 ];
 const FX_CHAPTER = { id: 'anat', kicker: 'Fixture', title: 'Anatomy blocks fixture', lede: 'Served by route interception.', sections: FX_SECTIONS };
@@ -678,6 +678,7 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
 
         /* T13: a figure that fails to load is not counted, so the section can reach Ready to mark done */
         await page.waitForSelector('#dg-s .lr-figure img', { state: 'attached', timeout: 12000 });
+        check('10-T13c: a caption renders its source chip, not the markup', await page.$eval('#dg-s figcaption', (c) => !c.textContent.includes('[[') && c.children.length === 1));
         check('10-T13a: a degraded hotspot leaves the count at 0 of 1', /^0 of 1 prompts graded$/.test(await page.textContent('#dg-s .lr-hint')), await page.textContent('#dg-s .lr-hint'));
         await page.click('#dg-s .lr-q .lr-reveal');
         await page.keyboard.press('3');

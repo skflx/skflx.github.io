@@ -257,7 +257,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
 
     /* ---- Case 5p: progress saved before partial existed reads back as partial ---- */
     async (check) => {
-      const seed = `try{localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'partial',q2:'cold'},firstCorrect:{q1:true,q2:true},modes:{q1:'recall',q2:'recall'}}));}catch(e){}`;
+      const seed = `try{localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'partial',q4:'cold'},firstCorrect:{q1:true,q4:true},modes:{q1:'recall',q4:'recall'}}));}catch(e){}`;
       const { context, page } = await openStudy(browser, base, seed);
       try {
         await page.waitForTimeout(600);
@@ -268,7 +268,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
 
     /* ---- Case 7: navigation (Continue, next unanswered, question map) ---- */
     async (check) => {
-      const seed = `try{localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'b',q2:'a',q4:'a'},firstCorrect:{q1:true,q2:false,q4:false},modes:{q1:'mcq',q2:'mcq',q4:'mcq'}}));}catch(e){}`;
+      const seed = `try{localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'b',q3:'b',q5:'b'},firstCorrect:{q1:true,q3:false,q5:false},modes:{q1:'mcq',q3:'mcq',q5:'mcq'},revs:{q3:2,q5:2}}));}catch(e){}`;
       const { context, page } = await openStudy(browser, base, seed);
       try {
         const qnum = () => page.evaluate(() => { const m = document.body.innerText.match(/Question (\d+) of/i); return m ? +m[1] : null; });
@@ -414,6 +414,32 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
       } finally { await context.close(); }
     },
 
+    /* ---- Case 15: a failed save is announced once, in the module and in a guide ---- */
+    async (check) => {
+      const block = `const set = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (k, v) { if (/^quiz:(progress|learn):/.test(k)) throw new Error('full'); return set.call(this, k, v); };`;
+      const { context, page } = await openStudy(browser, base, block);
+      const lines = () => page.$$eval('.ok-unsaved', (e) => e.filter((x) => !x.hidden).length);
+      try {
+        const before = await lines();
+        await begin(page);
+        for (let i = 0; i < 2; i++) {
+          await openChoices(page);
+          await (await page.$$(optionButtons))[0].click();
+          await page.waitForTimeout(LOCK_WAIT);
+          await page.keyboard.press('ArrowRight');
+          await page.waitForTimeout(300);
+        }
+        const after = await lines();
+        check('15a: failed saves show one line, however many', before === 0 && after === 1, `before=${before} after=${after}`);
+        await page.click('.ok-unsaved button');
+        check('15b: the line can be dismissed', await lines() === 0, 'still there');
+        await page.goto(base + '/quiz-learn.html?g=cholesteatoma', { waitUntil: 'domcontentloaded' });
+        const shown = await page.waitForSelector('.ok-unsaved', { timeout: 12000 }).then(() => true, () => false);
+        check('15c: a guide shows it too', shown, 'no line');
+      } finally { await context.close(); }
+    },
+
     /* ---- Case 14: rev bump clears stale progress on load ---- */
     async (check) => {
       const patchPediatricsRev = async (page) => {
@@ -426,12 +452,12 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
           });
         });
       };
-      // Subcase A: legacy progress without `revs` for q1 (rev 2) and q2 (rev 1)
+      // Subcase A: legacy progress without `revs` for q1 (rev 2) and q4 (rev 1)
       {
         const context = await browser.newContext();
         try {
           await context.addInitScript(`try{if(!sessionStorage.getItem('s14a')){sessionStorage.setItem('s14a','1');localStorage.setItem('quiz:reviewer','${REVIEWER}');` +
-            `localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'a',q2:'b'},firstCorrect:{q1:false,q2:true},modes:{q1:'mcq',q2:'mcq'}}));}}catch(e){}`);
+            `localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'a',q4:'b'},firstCorrect:{q1:false,q4:true},modes:{q1:'mcq',q4:'mcq'}}));}}catch(e){}`);
           const page = await context.newPage();
           await patchPediatricsRev(page);
           await page.goto(base + `/quiz-study.html?m=${SLUG}`, { waitUntil: 'domcontentloaded' });
@@ -439,16 +465,16 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
           await page.waitForTimeout(400);
           const prog = await ls(page, PROGRESS);
           check('14a: item with rev:2 clears legacy progress without revs while keeping rev:1 item',
-            prog && !prog.answers.q1 && !('q1' in (prog.firstCorrect || {})) && !('q1' in (prog.modes || {})) && prog.answers.q2 === 'b',
+            prog && !prog.answers.q1 && !('q1' in (prog.firstCorrect || {})) && !('q1' in (prog.modes || {})) && prog.answers.q4 === 'b',
             JSON.stringify(prog));
         } finally { await context.close(); }
       }
-      // Subcase B: stored revs:{q1:1,q2:1} -> q1 cleared, answering q1 stores revs:{q1:2}, reload keeps it
+      // Subcase B: stored revs:{q1:1,q4:1} -> q1 cleared, answering q1 stores revs:{q1:2}, reload keeps it
       {
         const context = await browser.newContext();
         try {
           await context.addInitScript(`try{if(!sessionStorage.getItem('s14b')){sessionStorage.setItem('s14b','1');localStorage.setItem('quiz:reviewer','${REVIEWER}');` +
-            `localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'a',q2:'b'},firstCorrect:{q1:false,q2:true},modes:{q1:'mcq',q2:'mcq'},revs:{q1:1,q2:1}}));}}catch(e){}`);
+            `localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'a',q4:'b'},firstCorrect:{q1:false,q4:true},modes:{q1:'mcq',q4:'mcq'},revs:{q1:1,q4:1}}));}}catch(e){}`);
           const page = await context.newPage();
           await patchPediatricsRev(page);
           await page.goto(base + `/quiz-study.html?m=${SLUG}`, { waitUntil: 'domcontentloaded' });
@@ -456,7 +482,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
           await page.waitForTimeout(400);
           const progBefore = await ls(page, PROGRESS);
           check('14c: item with rev:2 clears progress with revs:{q1:1}',
-            progBefore && !progBefore.answers.q1 && (!progBefore.revs || !progBefore.revs.q1) && progBefore.answers.q2 === 'b' && progBefore.revs.q2 === 1,
+            progBefore && !progBefore.answers.q1 && (!progBefore.revs || !progBefore.revs.q1) && progBefore.answers.q4 === 'b' && progBefore.revs.q4 === 1,
             JSON.stringify(progBefore));
           // Now answer q1 (Continue opens Q1 since Q1 was cleared!)
           await begin(page);

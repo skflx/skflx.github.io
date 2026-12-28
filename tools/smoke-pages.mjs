@@ -71,7 +71,7 @@ const PAGES = [
     && document.querySelectorAll('.hub-act[data-kind="guide"]').length > 0) },
   /* The old addresses forward to the same page under its new name, query and hash kept. */
   { path: 'oksat.html#g-trauma', ready: async (p) => { await p.waitForURL(/\/quiz\.html#g-trauma$/); return wait(p, () => document.querySelector('.hub-nav a[aria-current]').hash === '#g-trauma'); } },
-  { path: 'oksat-study.html?m=pediatrics&q=q2', ready: async (p) => { await p.waitForURL(/\/quiz-study\.html\?m=pediatrics&q=q2$/); return wait(p, () => !document.querySelector('.ok-notice') && document.title.startsWith('Congenital')); } },
+  { path: 'oksat-study.html?m=pediatrics&q=q3', ready: async (p) => { await p.waitForURL(/\/quiz-study\.html\?m=pediatrics&q=q3$/); return wait(p, () => !document.querySelector('.ok-notice') && document.title.startsWith('Congenital')); } },
   { path: 'oksat-learn.html?g=ar-crs-aerd&c=aerd#ae-3', ready: async (p) => { await p.waitForURL(/\/quiz-learn\.html\?g=ar-crs-aerd&c=aerd#ae-3$/); return wait(p, () => document.querySelectorAll('.lr-chapter .lr-sec').length === 6); } },
   { path: 'quiz-study.html?m=pediatrics', ready: quizStudyReady },
   { path: 'quiz-study.html?m=congenital-neck-masses', ready: quizStudyReady },

@@ -239,6 +239,9 @@ list of distinct cited notes in first-cited order with their citing section numb
   `images/quiz/<guide slug>/` (`docs/authoring-quiz.md`). Draw one only where a
   picture carries what prose cannot: a mechanism or loop, a time course, a spatial
   relation, a threshold. Place it after the teaching it illustrates.
+  Draw it 640 units wide with text of 14 or more: a phone shows it 34rem wide,
+  so a 1000-unit drawing has unreadable labels. Show it after the answer too
+  (`explanationImage`) on each question it explains.
 - **Synonyms**: when a term has several names (CD number, eponym, abbreviation),
   give both at first use, figures included, and add the term to `terms.js`. A
   Start-chapter glossary table is for synonym sets worth reading as a list, not

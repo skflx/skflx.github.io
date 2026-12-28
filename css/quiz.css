@@ -184,6 +184,11 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .ok-notice p { color: var(--ok-text-muted); margin-bottom: 1.5rem; }
 .ok-notice a { color: var(--ok-accent); }
 
+/* Progress could not be saved (QuizStore.warnUnsaved) */
+.ok-unsaved { position: sticky; top: 52px; z-index: 40; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.6rem var(--gutter); background: var(--ok-bg); border-bottom: 1px solid var(--ok-border); font-size: var(--ok-fs-sm); color: var(--ok-text); }
+.ok-unsaved[hidden] { display: none; }
+.ok-unsaved button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
 
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
@@ -520,7 +525,9 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .ok-detail-chev { color: var(--ok-text-muted); transition: transform 0.2s; }
 .ok-detail-chev.is-open { transform: rotate(180deg); }
 .ok-detail-body { line-height: 1.6; color: var(--ok-text); font-size: var(--ok-fs-body); }
-.ok-detail-img-wrap { margin-top: 0.75rem; }
+.ok-detail-img-wrap { margin-top: 0.75rem; overflow-x: auto; }
+/* A drawn figure keeps readable text on a phone and scrolls sideways, as in the guides. */
+@media (max-width: 719px) { .ok-detail-img-wrap img[src$=".svg"] { min-width: 34rem; } }
 
 
 

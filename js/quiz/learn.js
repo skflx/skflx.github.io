@@ -241,7 +241,7 @@
     /* ---------- state ---------- */
     let guide = null, rec = null, view = null, current = null;
     const stepIdx = {};
-    function persist() { QuizStore.saveLearn(guide.slug, reviewer, rec); }
+    function persist() { if (!QuizStore.saveLearn(guide.slug, reviewer, rec)) QuizStore.warnUnsaved(); }
     const secKey = (ch, sec) => ch.id + '/' + sec.id;
     const checkKey = (ch, sec, b) => secKey(ch, sec) + ':' + b.id;
     function doneCount(entry) {
@@ -328,7 +328,7 @@
                 ol.appendChild(li);
             });
             wrap.appendChild(ol);
-            if (b.cap) wrap.appendChild(tx('p', 'lr-cap', b.cap));
+            if (b.cap) wrap.appendChild(h('p', 'lr-cap', [inline(b.cap)]));
             return wrap;
         },
         figure: (b) => {
@@ -337,7 +337,7 @@
             const img = h('img');
             img.src = b.src; img.alt = b.alt || ''; img.loading = 'lazy';
             f.appendChild(h('div', 'lr-figure-img', [img]));
-            if (b.cap) f.appendChild(tx('figcaption', 'lr-cap', b.cap));
+            if (b.cap) f.appendChild(h('figcaption', 'lr-cap', [inline(b.cap)]));
             return f;
         },
         tool: toolBlock,
@@ -1033,7 +1033,7 @@
             box.appendChild(row);
         }
         box.appendChild(now);
-        if (b.cap) box.appendChild(tx('p', 'lr-cap', b.cap));
+        if (b.cap) box.appendChild(h('p', 'lr-cap', [inline(b.cap)]));
         paint();
         return box;
     }
