@@ -61,11 +61,11 @@ a:hover .ext { color: var(--signal); transform: translate(2px, -2px); }
 }
 /* the dot opens the name, MD the portrait; only the dot is red */
 .hn-egg {
-  position: relative; display: inline-block; cursor: pointer;
+  position: relative; display: inline-block;
   user-select: none; -webkit-user-select: none; border-radius: 2px;
 }
 .hn-egg[data-egg="name"]::after { content: ''; position: absolute; inset: 0 -0.04em; min-width: 24px; }
-.hn-egg[data-egg="name"], .hn-egg:hover { color: var(--signal); }
+.hn-egg[data-egg="name"] { color: var(--signal); }
 .hn-egg:focus-visible { outline: 1.5px solid var(--signal); outline-offset: 3px; }
 .hero-realname {
   margin: 0.75rem 0 0; font-size: var(--step-2); font-weight: 560; letter-spacing: -0.015em; line-height: 1.2;

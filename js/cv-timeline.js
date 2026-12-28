@@ -24,7 +24,7 @@
         return { a: a, lane: a.dataset.lane, from: month(a.dataset.from), to: month(a.dataset.to), text: a.title, name: a.textContent.trim() };
     });
     var points = [].map.call(chart.querySelectorAll('.pt'), function (a) {
-        return { a: a, at: month(a.dataset.at), kind: a.classList.contains('paper') ? 'paper' : a.classList.contains('award') ? 'award' : 'talk', text: a.title };
+        return { a: a, at: month(a.dataset.at), text: a.title };
     });
     /* the places, from the year-by-year log (newest first there) */
     var stops = [].map.call(document.querySelectorAll('.log [data-place]'), function (li) {
@@ -86,8 +86,6 @@
         c.className = 'cursor'; g.appendChild(c); cursors.push(c);
     });
 
-    function count(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
-
     function show(m) {
         m = Math.max(first, Math.min(last, m));
         range.value = m;
@@ -116,14 +114,9 @@
         });
         bars.forEach(function (b) { if (b.lane === 'Places') b.a.classList.toggle('off', !(b.from <= m && m < b.to)); });
 
-        var n = { paper: 0, talk: 0, award: 0 };
         points.forEach(function (p) {
-            var on = p.at <= m;
-            p.a.classList.toggle('off', !on);
-            if (on) n[p.kind]++;
+            p.a.classList.toggle('off', p.at > m);
         });
-        $('trip-sum').textContent = !(n.paper + n.talk + n.award) ? '' : 'So far: ' + [count(n.paper, 'article', 'articles'), count(n.talk, 'abstract or talk', 'abstracts and talks'), count(n.award, 'award', 'awards')].join(', ');
-
         chart.classList.toggle('is-past', m < last);
         var left = Math.max(0, (m / 12 - y0) / (y1 - y0) * 100) + '%';
         cursors.forEach(function (c) { c.style.left = left; c.hidden = m >= last || m < y0 * 12; });

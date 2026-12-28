@@ -165,6 +165,8 @@ page, as the owner reads them; a page goes from live to vetted without waiting f
   name in smaller type (`.egg[data-egg="name"]`, `#hero-realname`); "MD" opens the portrait
   (`data-egg="portrait"`, `#hero-portrait`). Both are hidden only under scripting, so a reader without
   JavaScript sees them. Selecting the title opens neither (`js/egg.js`).
+- **Eggs stay well hidden** (owner, 2026-12-28). No underline, hover colour, pointer cursor, label or hint in the page,
+  search or `README.md`; only the keyboard focus ring shows. The CV timeline is one: `noindex`, opened from "globe" in About.
 - **Global search hotkey.** `Cmd+K` / `Ctrl+K` in `js/site.js` opens search. Form input elements ignore the
   hotkey, and interactive tool pages opt out via `data-no-hotkey` on `<html>` or `<body>` (`airway-jeopardy`,
   `quiz-study`, `quiz-learn`, `pdf-chapter-splitter`) so in-progress state is never discarded.
