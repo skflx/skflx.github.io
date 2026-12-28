@@ -35,7 +35,11 @@ window.__QUIZ_CHAPTER = {
                     head: ['Site', 'Share', 'What to expect'],
                     rows: [
                         ['Bronchus', '80 to 90%', 'focal wheeze, asymmetric air entry; right side favored [[src|CP34 pp. 484, 488]]'],
-                        ['Larynx or trachea', 'the rest', 'stridor or biphasic noise; can obstruct completely; fastest route to the room'],
+                        [
+                            'Larynx or trachea',
+                            'the rest',
+                            'larynx: inspiratory or biphasic stridor; thoracic trachea: expiratory noise [[src|CP27 pp. 382–385]]; can obstruct completely, so fastest route to the room',
+                        ],
                     ],
                 },
                 { t: 'p', x: 'The **right main bronchus** is wider and runs more vertically. [[src|CP34 pp. 484, 488]]' },
@@ -44,7 +48,7 @@ window.__QUIZ_CHAPTER = {
                     k: 'pearl',
                     label: 'Keep this',
                     blocks: [
-                        { t: 'p', x: 'Asthma wheezes on both sides. One-sided wheeze in a toddler is an object until you have looked.' },
+                        { t: 'p', x: 'Asthma usually causes wheeze on both sides. Treat one-sided wheeze in a toddler as a foreign body until you have looked.' },
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'Which single piece of history changes your plan most?', a: 'A witnessed choking or aspiration event.' },
@@ -77,7 +81,15 @@ window.__QUIZ_CHAPTER = {
                     k: 'trap',
                     label: 'Previous practice',
                     blocks: [
-                        { t: 'p', x: 'Expiratory and decubitus films were the classic next step [[src|CR6 p. 137]]. The 2026 ACR criteria rate decubitus films and fluoroscopy **usually not appropriate** after negative films [[src|ACR26]]; Cummings had already noted that decubitus views add false positives. [[src|CP34 p. 487]] You still need to read an expiratory film, because exams show them.' },
+                        { t: 'p', x: 'Expiratory and decubitus films were the classic next step [[src|CR6 p. 136]]. The 2026 ACR criteria rate decubitus films and fluoroscopy **usually not appropriate** after negative films [[src|ACR26]]; Cummings had already noted that decubitus views add false positives. [[src|CP34 p. 487]] You still need to read an expiratory film, because exams show them.' },
+                    ],
+                },
+                {
+                    t: 'call',
+                    k: 'trap',
+                    label: 'Source conflict',
+                    blocks: [
+                        { t: 'p', x: 'K.J. Lee keeps CT for symptoms that persist after a negative bronchoscopy, because CT may need its own anesthetic. [[src|KJL]] ACR 2026 and Cummings Pediatric put it earlier, for the doubtful case with normal films. [[src|ACR26]] [[src|CP34 p. 487]]' },
                     ],
                 },
                 {
@@ -113,7 +125,7 @@ window.__QUIZ_CHAPTER = {
                             'no pressure to push the object distally; breathing continues if it is dropped; airway widens on inspiration',
                             'steady depth, less movement and bucking',
                         ],
-                        ['Against', 'too deep gives apnea, too light gives movement and spasm', 'may push the object distally'],
+                        ['Against', 'too deep gives apnea, too light gives movement and possible bronchial injury', 'may push the object distally'],
                         ['Pooled data', 'more laryngospasm', 'OR 0.27 for laryngospasm; about 9 minutes shorter [[src|LIU14]]'],
                     ],
                 },
@@ -123,7 +135,7 @@ window.__QUIZ_CHAPTER = {
                     k: 'trap',
                     label: 'Source conflict',
                     blocks: [
-                        { t: 'p', x: 'Some notes, the owner\'s included, ban paralysis and positive pressure outright. The textbook calls the choice debated and the pooled data favor neither. Learn the rationale, not a rule. [[src|CP34 p. 489]] [[src|LIU14]] [[src|sk.oto]]' },
+                        { t: 'p', x: 'Some notes, the owner\'s included, ban paralysis and positive pressure outright. Cummings calls the choice debated, says spontaneous breathing is usually desirable but hard to sustain, and the pooled data favor neither. Learn the reasons for each. [[src|CP34 p. 489]] [[src|CP2 p. 29]] [[src|LIU14]] [[src|sk.oto]]' },
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'Give two reasons surgeons like spontaneous ventilation here.', a: 'No positive pressure to drive the object distally, and gas exchange continues if the object is dropped.' },

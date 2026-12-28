@@ -16,7 +16,7 @@ window.__QUIZ_CHAPTER = {
         'No emesis, charcoal, neutralizing or blind nasogastric tube.',
         'A clean mouth does not clear the esophagus.',
         'Symptomatic: flexible endoscopy at 12 to 24 hours. After 48 hours, stay out.',
-        'Circumferential means IIb, and IIb means stricture risk.',
+        'A circumferential burn is grade IIb, the grade with a real stricture risk.',
         'Contrast study at about 3 weeks; long-term cancer surveillance after a stricture.',
     ],
     sections: [
@@ -51,7 +51,7 @@ window.__QUIZ_CHAPTER = {
                     k: 'trap',
                     label: 'Bleach',
                     blocks: [
-                        { t: 'p', x: 'A small sip of household bleach is usually a minor irritant. [[src|CP34 p. 493]] Large volumes or industrial strength can be corrosive. [[src|UKHSA]] Ignore the chapter\'s "pH 7" and its listing among acids.' },
+                        { t: 'p', x: 'A small sip of household bleach is usually a minor irritant. [[src|CP34 p. 493]] Large volumes or industrial strength can be corrosive. [[src|UKHSA]] Household bleach is alkaline: ignore the "pH 7" printed in both Cummings books, and the listing among acids. [[src|CP34 p. 491]] [[src|CR6 p. 137]]' },
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'Why does alkali penetrate deeper than acid?', a: 'Liquefaction dissolves tissue and leaves no barrier; acid forms a coagulum that slows it.' },
@@ -75,18 +75,18 @@ window.__QUIZ_CHAPTER = {
                     rows: [
                         ['Induce vomiting', 'it burns the esophagus and larynx again'],
                         ['Give charcoal', 'it does not adsorb caustics'],
-                        ['Neutralize', 'exothermic, and it provokes vomiting [[src|BET09]]'],
+                        ['Neutralize', 'the exothermic reaction can worsen the burn [[src|BET09]]'],
                         ['Pass a tube blindly', 'it can perforate'],
-                        ['Give sucralfate', 'no shown benefit, and it hides the mucosa'],
+                        ['Give sucralfate or acid suppression before the scope', 'no shown benefit, and any agent can hide the mucosa'],
                     ],
                 },
-                { t: 'p', x: 'All but neutralization from Cummings. [[src|CP34 p. 493]]' },
+                { t: 'p', x: 'All but neutralization from Cummings. [[src|CP34 p. 493]] **Dilution** with water or milk is listed as treatment in Cummings Review; Cummings Pediatric calls it unproven in humans. Both cap it at 15 mL/kg. [[src|CR6 p. 137]] [[src|CP34 p. 493]]' },
                 {
                     t: 'call',
                     k: 'trap',
                     label: 'Previous practice',
                     blocks: [
-                        { t: 'p', x: 'Cummings Review lists a large-bore nasogastric tube, antacids, broad-spectrum antibiotics and steroids for all caustic esophageal injury. [[src|CR7 p. 168]] The current answer is selective: a tube only under vision, antibiotics and steroids by grade. [[src|CR6 p. 137]] [[src|CP34 p. 494]]' },
+                        { t: 'p', x: 'Cummings Review lists a large-bore nasogastric tube, antacids, broad-spectrum antibiotics and steroids for all caustic esophageal injury. [[src|CR7 p. 168]] The current answer is selective: a tube only under vision, antibiotics and steroids by grade. [[src|CR6 p. 136]] [[src|CP34 p. 494]]' },
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'Sucralfate: yes for which ingestion, no for which, and why?', a: 'Yes for a recent esophageal battery, which is still generating hydroxide. No after a caustic liquid: the contact is over and it obscures endoscopy.' },
@@ -104,7 +104,7 @@ window.__QUIZ_CHAPTER = {
             title: 'Whom to scope, and when',
             blocks: [
                 { t: 'figure', src: 'images/quiz/foreign-bodies-caustic/caustic-timeline.svg', alt: 'Timeline after caustic ingestion: airway first, endoscopy at 12 to 24 hours, no endoscopy from 48 hours to about 2 weeks, then stricture and a contrast study at 3 weeks.', cap: 'When to look and when to stay out. Original schematic; curve illustrative. From Cummings Ch 34, pp. 492, 494; ESGE/ESPGHAN 2017.' },
-                { t: 'p', x: '**Who.** Anyone with symptoms or signs: oral lesions, vomiting, drooling, dysphagia, hematemesis, dyspnea or pain. Endoscopy may be withheld in a truly asymptomatic child with assured follow-up; that is a weak recommendation. [[src|ESGE17]]' },
+                { t: 'p', x: '**Who.** Anyone with symptoms or signs: oral lesions, vomiting, drooling, dysphagia, hematemesis, dyspnea or pain. Endoscopy may be withheld in a truly asymptomatic child with assured follow-up; that is a weak recommendation. [[src|ESGE17]] A 2026 prospective study of 283 children found no severe lesion in any child without symptoms, but does not extend this to those under 18 months or with developmental delay. [[src|GRA26]]' },
                 {
                     t: 'call',
                     k: 'trap',
@@ -143,12 +143,12 @@ window.__QUIZ_CHAPTER = {
                         ['0', 'normal', 'feed'],
                         ['I', 'edema, hyperemia', 'does well whatever you do'],
                         ['IIa', 'superficial, **not** circumferential', 'supportive care'],
-                        ['IIb', 'deep or **circumferential** ulcers', 'stricture risk; consider steroid; plan nutrition and imaging'],
+                        ['IIb', 'deep, **circumferential** ulcers', 'stricture risk; consider steroid; plan nutrition and imaging'],
                         ['IIIa, IIIb', 'scattered, then extensive necrosis', 'antibiotics; perforation risk; surgery aware'],
                         ['IV', 'perforation', 'surgery'],
                     ],
                 },
-                { t: 'p', x: 'Grades from Table 34.3; the plan column combines Cummings and ESGE. [[src|CP34 pp. 492, 494]] [[src|ESGE17]]' },
+                { t: 'p', x: 'The table does not say where a deep ulcer on one wall belongs; this guide counts it as IIb. That reading is waiting for the site owner. Grades from Table 34.3; the plan column combines Cummings and ESGE. [[src|CP34 pp. 492, 494]] [[src|ESGE17]]' },
                 {
                     t: 'call',
                     k: 'trap',
@@ -160,7 +160,7 @@ window.__QUIZ_CHAPTER = {
                     ],
                 },
                 { t: 'p', x: '**Antibiotics** for grade III or perforation. The Italian guideline is reported to start at grade II. [[src|CP34 p. 494]] [[src|SIG20]]' },
-                { t: 'check', id: 'c1', q: 'What one word separates IIa from IIb?', a: 'Circumferential (or deep).' },
+                { t: 'check', id: 'c1', q: 'What one word separates IIa from IIb?', a: 'Circumferential.' },
                 { t: 'check', id: 'c2', q: 'For which grade is there a positive steroid trial, and what are its limits?', a: 'IIb. One trial, 83 children, no blinding mentioned in the abstract, and the guideline names a different drug.' },
                 { t: 'practice', title: 'Apply it', refs: ['foreign-bodies-caustic:q60', 'foreign-bodies-caustic:q61', 'foreign-bodies-caustic:q62'] },
             ],
@@ -188,7 +188,7 @@ window.__QUIZ_CHAPTER = {
                         },
                         {
                             n: '3',
-                            x: '**Refractory:** keeps closing despite repeated dilation. Consider topical mitomycin C or a temporary stent. [[src|ESGE17]]',
+                            x: '**Refractory:** keeps closing despite repeated dilation. Consider topical mitomycin C or a temporary stent. [[src|ESGE17]] In a trial of 38 children, mitomycin C outlasted injected triamcinolone in strictures over 3 cm. [[src|ZAK26]]',
                         },
                         {
                             n: '4',

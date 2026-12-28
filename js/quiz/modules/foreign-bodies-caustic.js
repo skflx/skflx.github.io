@@ -21,7 +21,12 @@ const meta = {
   kicker: 'Pediatric Otolaryngology',
   sources: [
     'Schoem SR, Rosbe KW, Lee ER. Aerodigestive Foreign Bodies and Caustic Ingestions. In: Cummings Pediatric Otolaryngology. Elsevier; 2021, Ch 34, pp. 483-495 [CP34]',
-    'Cummings Review of Otolaryngology (2017), Ch 6, p. 137, and Ch 7, pp. 167-168 [CR6, CR7]',
+    'Anesthesia in Pediatric Otolaryngology. In: Cummings Pediatric Otolaryngology. Elsevier; 2021, Ch 2, p. 29 [CP2]',
+    'Sidell DR, Messner AH. Evaluation and Management of the Pediatric Airway. In: Cummings Pediatric Otolaryngology. Elsevier; 2021, Ch 27, pp. 382-385 [CP27]',
+    'Cummings Pediatric Otolaryngology. Elsevier; 2021, Ch 35 (pediatric swallowing, laryngopharyngeal and gastroesophageal reflux), pp. 500-501 [CP35]',
+    'Cummings Review of Otolaryngology (2017), Ch 6, pp. 136-138, and Ch 7, pp. 167-168 [CR6, CR7]',
+    'K.J. Lee\'s Essential Otolaryngology, 11th ed., Ch 47, airway foreign bodies (excerpt read; the caustic pages were not available) [KJL]',
+    'Headmirror ENT survival guide, esophageal foreign body and button battery sections (study guide, not a primary source) [HM]',
     'Part 6: Pediatric Basic Life Support: 2025 AHA/AAP Guidelines. Circulation 2025;152(16 suppl 2):S424-S447. doi 10.1161/CIR.0000000000001370 [AHA25]',
     'Expert Panel on Pediatric Imaging. ACR Appropriateness Criteria: Ingested or Aspirated Foreign Body-Child. J Am Coll Radiol 2026;23(1):143-158. doi 10.1016/j.jacr.2025.10.028 (abstract read, not the full paper) [ACR26]',
     'National Capital Poison Center. Button Battery Ingestion Triage and Treatment Guideline. poison.org/battery/guideline, accessed December 2026 [NCPC]',
@@ -32,9 +37,13 @@ const meta = {
     'Waltzman ML, et al. A randomized clinical trial of the management of esophageal coins in children. Pediatrics 2005;116:614-619. doi 10.1542/peds.2004-2555 (abstract read, not the full paper) [WALTZ05]',
     'Usta M, et al. High doses of methylprednisolone in the management of caustic esophageal burns. Pediatrics 2014;133:E1518-E1524. doi 10.1542/peds.2013-3331 (abstract read, not the full paper) [USTA14]',
     'Liu Y, Chen L, Li S. Controlled ventilation or spontaneous respiration in anesthesia for tracheobronchial foreign body removal: a meta-analysis. Paediatr Anaesth 2014;24:1023-1030. doi 10.1111/pan.12469 (abstract read, not the full paper) [LIU14]',
-    'Azzi JL, et al. Computed tomography in the diagnosis of pediatric foreign body aspiration: a systematic review and meta-analysis. Int J Pediatr Otorhinolaryngol 2023;165:111429. doi 10.1016/j.ijporl.2022.111429 (abstract read, not the full paper) [AZZI23]',
+    'Azzi JL, et al. A systematic review and meta-analysis of computed tomography in the diagnosis of pediatric foreign body aspiration. Int J Pediatr Otorhinolaryngol 2023;165:111429. doi 10.1016/j.ijporl.2022.111429 (abstract read, not the full paper) [AZZI23]',
     'Foreign Body Ingestion in Children: A Narrative Review of Time-Critical Risk Stratification and Contemporary Management. Children 2026;13(8):1049. doi 10.3390/children13081049 [FBI26]',
     'Betalli P, et al. Update on management of caustic and foreign body ingestion in children. Diagn Ther Endosc 2009;2009:969868. doi 10.1155/2009/969868 [BET09]',
+    'Schmidt YM, et al. The use of honey in button battery ingestions: a systematic review. Front Pediatr 2023;11:1259780. doi 10.3389/fped.2023.1259780 [HON23]',
+    'Philteos J, et al. Airway complications resulting from pediatric esophageal button battery impaction: a systematic review. JAMA Otolaryngol Head Neck Surg 2022;148:677-683. doi 10.1001/jamaoto.2022.0848 (abstract read, not the full paper) [PHIL22]',
+    'Gragnaniello P, et al. Caustic ingestion in children: a prospective analysis of poor outcome key predictors useful for clinical management optimization. J Pediatr Gastroenterol Nutr 2026. doi 10.1002/jpn3.70623 (abstract read, not the full paper) [GRA26]',
+    'Zaki RAM, et al. Topical mitomycin C application versus intralesional corticosteroid injection in the management of caustic esophageal strictures in pediatrics: a randomized controlled trial. J Pediatr Surg 2026;61(3):162884. doi 10.1016/j.jpedsurg.2025.162884 (abstract read, not the full paper) [ZAK26]',
     'UK Health Security Agency. Sodium hypochlorite: toxicological overview. gov.uk, accessed December 2026 [UKHSA]',
   ],
 };
@@ -105,7 +114,7 @@ const ITEMS = [
       '• They put objects in the mouth and cannot tell food from non-food\n• Molars are incomplete, so nuts and hard food are not ground\n• Swallowing is immature, and they run and play while eating',
     brief: 'Mouthing, missing molars and an immature swallow; boys more than girls.',
     detailed:
-      'Aerodigestive foreign bodies occur mostly in boys under 3 [CP34 p. 484]. The commonest airway objects are peanuts, seeds and vegetable matter; the commonest esophageal objects are coins and pins [CP34 p. 483].\nPearl: Organic goes down the airway, metal goes down the esophagus. The rule fails often enough that the film still decides.',
+      'Aerodigestive foreign bodies occur mostly in boys under 3 [CP34 p. 484]. The commonest airway objects are peanuts, seeds and vegetable matter; the commonest esophageal objects are coins and pins [CP34 p. 483].\nPearl: Nuts and seeds usually end up in the airway, coins and pins in the esophagus, but not reliably enough to skip the film.',
     concepts: ['epidemiology'],
     skoto: [SK.tb],
   },
@@ -123,7 +132,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Esophageal foreign bodies are about twice as common as bronchial ones, and most pass.',
     detailed:
-      'Of esophageal objects that reach medical care, 10 to 20% need endoscopic removal and fewer than 1% an open operation [CP34 p. 484]. Bronchial objects are rarer but are never left to pass [CP34 p. 488].\nPearl: Ingestion asks whether to intervene. Aspiration only asks how soon.',
+      'Of esophageal objects that reach medical care, 10 to 20% need endoscopic removal and fewer than 1% an open operation [CP34 p. 484]. Bronchial objects are rarer but are never left to pass [CP34 p. 488].\nPearl: Some esophageal objects may be left to pass. A bronchial object always has to come out, so only the timing is in question.',
     concepts: ['epidemiology'],
   },
   {
@@ -135,7 +144,7 @@ const ITEMS = [
       '• Impaction: choking, gagging, coughing\n• Asymptomatic interval: the object settles and the reflexes tire, for hours to weeks\n• Complications: obstruction, infection, perforation',
     brief: 'Impaction, quiet interval, complications.',
     detailed:
-      'The second phase is where the diagnosis is missed, because the child looks well [CP34 p. 486].\nPearl: Resolution of choking means the object moved or the reflex tired. It does not mean the object left.',
+      'The second phase is where the diagnosis is missed, because the child looks well [CP34 p. 486].\nPearl: When the choking stops, the object has been expelled or the airway reflexes have tired. The exam cannot tell you which.',
     concepts: ['phases'],
   },
   {
@@ -170,7 +179,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Infant with severe obstruction: 5 back blows, 5 chest thrusts, repeated.',
     detailed:
-      'Chest thrusts use the heel of one hand. Abdominal thrusts are not recommended in infants because of abdominal organ injury [AHA25]. If she becomes unresponsive, start CPR with compressions and look for a visible object each time you open the airway [AHA25].\nPearl: Under 1 year, the thrust goes to the chest.',
+      'Chest thrusts use the heel of one hand. Abdominal thrusts are not recommended in infants because of abdominal organ injury [AHA25]. If she becomes unresponsive, start CPR with compressions and look for a visible object each time you open the airway [AHA25].\nPearl: Under 1 year the thrust goes to the chest, not the abdomen.',
     concepts: ['choking-bls'],
   },
   {
@@ -187,7 +196,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'In a child, back blows now come first, alternating with abdominal thrusts.',
     detailed:
-      'The 2025 guideline changed the sequence from abdominal thrusts first to cycles of 5 back blows and 5 abdominal thrusts. Observational data suggested back blows clear objects better, and one sequence is easier to teach [AHA25].\n**Previous practice:** abdominal thrusts alone, still in older question banks.\nPearl: Back blows open every cycle at every age. Only the thrust changes.',
+      'The 2025 guideline changed the sequence from abdominal thrusts first to cycles of 5 back blows and 5 abdominal thrusts. Observational data suggested back blows clear objects better, and one sequence is easier to teach [AHA25].\n**Previous practice:** abdominal thrusts alone, still in older question banks.\nPearl: Back blows come first at every age. Only the thrust changes: chest in infants, abdominal in children.',
     concepts: ['choking-bls'],
   },
   {
@@ -204,7 +213,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'An effective cough is the best clearing maneuver; watch for severe obstruction.',
     detailed:
-      'With mild obstruction the child coughs and makes sounds, and should be allowed to clear it [AHA25]. A blind finger sweep is a Class 3 (harm) maneuver [AHA25]: it can drive the object into the larynx or esophagus. Chest physiotherapy and bronchodilators can turn a partial obstruction into a complete one [CP34 p. 490].\nPearl: Sound means air. Do not trade a partial obstruction for a complete one.',
+      'With mild obstruction the child coughs and makes sounds, and should be allowed to clear it [AHA25]. A blind finger sweep is a Class 3 (harm) maneuver [AHA25]: it can drive the object into the larynx or esophagus. Chest physiotherapy and bronchodilators can turn a partial obstruction into a complete one [CP34 p. 490].\nPearl: A child who can make sound is still moving air. Let the cough work, and act when sound or air movement stops.',
     concepts: ['choking-bls'],
   },
 
@@ -224,7 +233,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Focal wheeze that ignores asthma treatment is a foreign body.',
     detailed:
-      'Asthma that does not respond to bronchodilators or steroids, and pneumonia that returns, both keep a foreign body on the list [CP34 p. 486]. Asymmetric breath sounds point to a bronchial object [CP34 p. 486].\nPearl: Asthma wheezes on both sides.',
+      'Asthma that does not respond to bronchodilators or steroids, and pneumonia that returns, both keep a foreign body on the list [CP34 p. 486]. Asymmetric breath sounds point to a bronchial object [CP34 p. 486].\nPearl: Asthma usually causes wheeze on both sides. Wheeze on one side should make you look for a foreign body.',
     concepts: ['airway-dx'],
     skoto: [SK.tb, SK.stridor],
   },
@@ -242,7 +251,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Wider and more vertical.',
     detailed:
-      'The wider lumen and steeper path favor the right side [CP34 p. 484].\nCaveat: the bronchial angles quoted for toddlers differ between references, so the angle itself is not tested here.\nPearl: Right is likelier, not certain. The exam and film pick the side; the scope inspects both.',
+      'The wider lumen and steeper path favor the right side [CP34 p. 484].\nCaveat: the bronchial angles quoted for toddlers differ between references, so the angle itself is not tested here.\nPearl: The right side is likelier, not certain. Inspect both sides with the bronchoscope every time.',
     concepts: ['airway-dx'],
     skoto: [SK.tb],
   },
@@ -260,7 +269,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'A tracheal object threatens complete obstruction.',
     detailed:
-      'From 80 to 90% of airway objects are bronchial; laryngeal and tracheal ones are uncommon but more likely to obstruct completely [CP34 p. 488].\nPearl: Common is bronchial. Dangerous is tracheal.',
+      'From 80 to 90% of airway objects are bronchial; laryngeal and tracheal ones are uncommon but more likely to obstruct completely [CP34 p. 488]. Noisy breathing helps with the level: inspiratory stridor suggests the supraglottis or glottis, biphasic the glottis, subglottis or cervical trachea, and expiratory the thoracic trachea or a main bronchus [CP27 pp. 382-385].\nPearl: Most airway objects are bronchial, but a tracheal object is the one most likely to obstruct completely.',
     concepts: ['airway-dx'],
   },
   {
@@ -272,7 +281,7 @@ const ITEMS = [
       '• Witnessed choking or aspiration (most important)\n• Cough\n• Unilateral or asymmetric reduced breath sounds\n• Wheeze or prolonged expiration, often focal\n• "Asthma" that does not respond, or recurrent pneumonia',
     brief: 'The witnessed event outweighs the exam and the film.',
     detailed:
-      'Cough, decreased breath sounds and wheeze are the most reliable signs, but any of them may be absent [CP34 p. 486]. A reliable history is the most important diagnostic factor [CP34 p. 483].\nPearl: No single sign excludes it.',
+      'Cough, decreased breath sounds and wheeze are the most reliable signs, but any of them may be absent [CP34 p. 486]. A reliable history is the most important diagnostic factor [CP34 p. 483].\nPearl: No single sign, and no normal exam, excludes a bronchial object.',
     concepts: ['airway-dx'],
     skoto: [SK.tb],
   },
@@ -285,7 +294,7 @@ const ITEMS = [
       '• The bronchus widens on inspiration, so air passes the object\n• It narrows on expiration, so air is trapped beyond it\n• Expiratory film: the affected lung stays inflated and lucent, and the mediastinum shifts to the other side',
     brief: 'Air gets in and not out; the obstructed side stays big when the other empties.',
     detailed:
-      'Localized hyperinflation or atelectasis may be the only radiographic evidence, because only about 11% of airway objects are radiopaque [CP34 pp. 486–487].\nPearl: Complete obstruction gives collapse, and then the mediastinum moves toward the object instead.',
+      'Localized hyperinflation or atelectasis may be the only radiographic evidence, because only about 11% of airway objects are radiopaque [CP34 pp. 486–487].\nPearl: When the bronchus is completely blocked, the lung collapses and the mediastinum moves toward the object instead of away from it.',
     explanationImage: 'images/quiz/foreign-bodies-caustic/ball-valve.svg',
     explanationImageAlt: 'Schematic of the chest in inspiration and expiration with an object in the right main bronchus: the right lung stays inflated on expiration and the mediastinum shifts to the left.',
     concepts: ['airway-imaging'],
@@ -305,7 +314,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'A convincing history with signs goes to bronchoscopy whatever the film shows.',
     detailed:
-      'As many as 25% of children with a proven airway object have normal radiographs [CP34 p. 487]. A witnessed aspiration justifies rigid endoscopy with normal imaging [CP34 p. 487].\nPearl: A film can rule in. It cannot rule out.',
+      'As many as 25% of children with a proven airway object have normal radiographs [CP34 p. 487]. A witnessed aspiration justifies rigid endoscopy with normal imaging [CP34 p. 487].\nPearl: An abnormal film supports the diagnosis. A normal film does not exclude it.',
     concepts: ['airway-imaging'],
     skoto: [SK.tb],
   },
@@ -323,7 +332,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'After negative films in a doubtful case, noncontrast chest CT is the next study.',
     detailed:
-      'The 2026 ACR criteria rate noncontrast chest CT usually appropriate after negative films, and decubitus films and fluoroscopy usually not appropriate [ACR26]. A meta-analysis of 16 studies found sensitivity 98.8% and specificity 96.6% [AZZI23].\n**Previous practice:** expiratory or decubitus films [CR6 p. 137].\nCaveat: those accuracy figures come from children already suspected of aspiration, and about 70% were sedated, so CT is not a free test.\nPearl: CT is for doubt. It should not delay a child with a convincing story.',
+      'The 2026 ACR criteria rate noncontrast chest CT usually appropriate after negative films, and decubitus films and fluoroscopy usually not appropriate [ACR26]. A meta-analysis of 16 studies found sensitivity 98.8% and specificity 96.6% [AZZI23].\n**Previous practice:** expiratory or decubitus films [CR6 p. 136].\n**Discrepancy:** one board review reserves CT for symptoms that persist after a negative bronchoscopy, because CT may need its own anesthetic [KJL]. ACR 2026 is newer and is keyed here.\nCaveat: those accuracy figures come from children already suspected of aspiration, and about 70% were sedated, so CT is not a free test.\nPearl: Use CT when the history is doubtful. Do not let it delay bronchoscopy when the history is convincing.',
     concepts: ['airway-imaging'],
   },
   {
@@ -340,7 +349,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Negative-pressure breathing avoids distal migration and buys time if the grip fails.',
     detailed:
-      'Inspiration also widens the airway [CP34 p. 489]. The cost is depth: too deep brings apnea, too light brings movement and laryngospasm [CP34 p. 489].\nPearl: Agree the plan and the backup with anesthesia before the child is in the room.',
+      'Inspiration also widens the airway [CP34 p. 489]. The cost is depth: too deep brings apnea, too light brings movement and possible injury to the bronchial tree [CP34 p. 489]. The anesthesia chapter agrees that spontaneous ventilation is usually desirable but hard to sustain, and it puts clearing the airway ahead of fasting time [CP2 p. 29].\nPearl: Agree the ventilation plan and the backup with anesthesia before the child is in the room.',
     concepts: ['airway-anesthesia'],
     skoto: [SK.rb],
   },
@@ -358,7 +367,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Laryngospasm was less common and the operation shorter; desaturation did not differ.',
     detailed:
-      'Odds ratio 0.27 (95% CI 0.10–0.76) for laryngospasm and 0.70 (0.30–1.63) for desaturation; the operation was about 9 minutes shorter [LIU14]. The authors conclude that the evidence does not favor either method.\n**Discrepancy:** some teaching notes forbid paralysis and positive pressure outright. Cummings treats the choice as debated [CP34 p. 489], and so does this module.\nPearl: The wide interval for desaturation means "not shown", not "shown equal".',
+      'Odds ratio 0.27 (95% CI 0.10–0.76) for laryngospasm and 0.70 (0.30–1.63) for desaturation; the operation was about 9 minutes shorter [LIU14]. The authors conclude that the evidence does not favor either method.\n**Discrepancy:** some teaching notes forbid paralysis and positive pressure outright. Both Cummings chapters treat the choice as unsettled [CP34 p. 489] [CP2 p. 29], and so does this module.\nPearl: The wide interval for desaturation means a difference was not shown. It does not mean the two methods were shown to be equal.',
     concepts: ['airway-anesthesia'],
     skoto: [SK.rb],
   },
@@ -371,7 +380,7 @@ const ITEMS = [
       '• Lay out and test age-appropriate scopes, telescopes and forceps before induction; agree the plan with anesthesia\n• Mask induction, then topical lidocaine to the cords, dosed by weight\n• Direct laryngoscopy: search the oropharynx, hypopharynx and larynx\n• Pass the bronchoscope, connect ventilation, examine trachea and both bronchi\n• Grasp under vision; withdraw object, forceps and scope as one unit\n• Repeat bronchoscopy for a second object or fragment',
     brief: 'Prepare, topicalize, look on the way down, remove as one unit, look again.',
     detailed:
-      'A repeat bronchoscopy confirms that nothing else remains [CP34 p. 489].\nPearl: The operation is decided on the back table. Test the forceps on a similar object before the child is asleep.',
+      'A repeat bronchoscopy confirms that nothing else remains [CP34 p. 489].\nPearl: Test the forceps on a similar object before the child is asleep, so equipment problems are found while the airway is still safe.',
     concepts: ['rigid-bronch'],
     skoto: [SK.rb, SK.rot],
   },
@@ -389,7 +398,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Most objects do not fit through the sheath; as a unit the grip is not lost at the glottis.',
     detailed:
-      'Premature release can obstruct the airway [CP34 p. 489]. A sharp object is the exception in detail: grasp the sharp end and keep it inside the tip of the scope [CP34 p. 490]. That most objects are larger than the sheath is from the owner\'s note [sk.oto].\nPearl: The glottis is where grips fail. Slow down there.',
+      'Premature release can obstruct the airway [CP34 p. 489]. A sharp object is the exception in detail: grasp the sharp end and keep it inside the tip of the scope [CP34 p. 490]. That most objects are larger than the sheath is from the owner\'s note [sk.oto].\nPearl: The grip is most easily lost at the glottis, so withdraw slowly there.',
     concepts: ['rigid-bronch'],
     skoto: [SK.tb, SK.rb],
   },
@@ -407,7 +416,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Convert a tracheal obstruction into a bronchial one.',
     detailed:
-      'If the object cannot be retrieved and obstruction is complete or nearly so, pushing it farther down temporarily relieves the obstruction [CP34 p. 490]. Rarely, tracheotomy or thoracotomy is needed [CP34 p. 490].\nPearl: One lung is enough to live on while you regroup.',
+      'If the object cannot be retrieved and obstruction is complete or nearly so, pushing it farther down temporarily relieves the obstruction [CP34 p. 490]. Rarely, tracheotomy or thoracotomy is needed [CP34 p. 490].\nPearl: Ventilating one lung keeps the child alive while you plan the next attempt.',
     concepts: ['rigid-bronch'],
     skoto: [SK.rb],
   },
@@ -425,7 +434,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'No protected airway and no ventilating channel if control is lost.',
     detailed:
-      'One series reported removal in 91.3% by flexible bronchoscopy, so it can work [CP34 p. 490]. Its clearest role is the distal airway, where a rigid scope will not fit [CP34 p. 490].\nPearl: Rigid ventilates while you work. That is why it stays first.',
+      'One series reported removal in 91.3% by flexible bronchoscopy, so it can work [CP34 p. 490]. Its clearest role is the distal airway, where a rigid scope will not fit [CP34 p. 490].\nPearl: A rigid bronchoscope ventilates the child while you work, which is why it remains the first choice.',
     concepts: ['rigid-bronch'],
   },
   {
@@ -442,7 +451,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Organic matter causes a chemical bronchitis, and it swells.',
     detailed:
-      'Nut oils and proteins inflame, organic matter absorbs fluid and swells, and organic objects carry higher complication rates [CP34 pp. 488, 490–491].\nPearl: Dwell time and organic material predict a difficult case. Expect granulation and bleeding.',
+      'Nut oils and proteins inflame, organic matter absorbs fluid and swells, and organic objects carry higher complication rates [CP34 pp. 488, 490–491].\nPearl: A long dwell time and organic material predict a difficult case, with granulation tissue and bleeding.',
     concepts: ['airway-post'],
   },
   {
@@ -454,7 +463,7 @@ const ITEMS = [
       '• Failure to remove the object\n• Laryngeal edema\n• Pneumothorax, pneumomediastinum, subcutaneous emphysema\n• Not routine: antibiotics or steroids, unless there is significant airway injury or edema',
     brief: 'Edema and air leak; no routine antibiotics or steroids.',
     detailed:
-      'Aerodigestive endoscopy has a reported complication rate of 1 to 8%, rising with dwell time [CP34 p. 490]. Dexamethasone 0.5 to 1.0 mg/kg may be given for significant edema, but steroids have not been shown to lower complication rates [CP34 p. 490].\nPearl: New stridor in recovery is edema or a second object until you have looked.',
+      'Aerodigestive endoscopy has a reported complication rate of 1 to 8%, rising with dwell time [CP34 p. 490]. Dexamethasone 0.5 to 1.0 mg/kg may be given for significant edema, but steroids have not been shown to lower complication rates [CP34 p. 490].\nPearl: Treat new stridor in recovery as laryngeal edema or a second object until you have looked.',
     concepts: ['airway-post'],
   },
 
@@ -469,7 +478,7 @@ const ITEMS = [
       '• Upper esophageal sphincter (cricopharyngeus)\n• Aortic arch\n• Left main bronchus\n• Lower esophageal sphincter',
     brief: 'Cricopharyngeus, arch, left main bronchus, lower sphincter.',
     detailed:
-      'These are the four routine sites [CR6 p. 137] [CP34 p. 488]. The owner\'s notes count three by merging the arch and the bronchus [sk.oto].\nPearl: The same sites hold a caustic longest, so strictures form there too [CP34 p. 494].',
+      'These are the four routine sites [CR6 p. 136] [CP34 p. 488]. The owner\'s notes count three by merging the arch and the bronchus [sk.oto].\nPearl: A swallowed caustic lingers at the same four sites, so strictures tend to form there too [CP34 p. 494].',
     explanationImage: 'images/quiz/foreign-bodies-caustic/narrowings.svg',
     explanationImageAlt: 'Schematic of the esophagus from the front with four narrowings marked: cricopharyngeus, aortic arch, left main bronchus and lower esophageal sphincter, each with the structure beside it.',
     concepts: ['eso-sites'],
@@ -489,7 +498,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Just below the cricopharyngeus, at the thoracic inlet.',
     detailed:
-      'Objects lodge there unless there is a congenital or acquired stenosis [CP34 p. 488].\nPearl: An object stuck anywhere else, or a food bolus at any age, should make you ask what is wrong with the esophagus.',
+      'Objects lodge there unless there is a congenital or acquired stenosis [CP34 p. 488].\nPearl: If the object has stopped at another level, or the object is food, look for a stricture or another esophageal disease.',
     concepts: ['eso-sites'],
     skoto: [SK.sites],
   },
@@ -507,7 +516,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Coronal suggests esophagus; the lateral film settles it.',
     detailed:
-      'The teaching that coronal discs are esophageal and sagittal ones tracheal is not universally true: esophageal objects can lie either way [CP34 p. 487]. The lateral shows whether the disc is behind the airway [CP34 p. 487].\nPearl: Two views, always. The lateral also shows the battery\'s step.',
+      'The teaching that coronal discs are esophageal and sagittal ones tracheal is not universally true: esophageal objects can lie either way [CP34 p. 487]. Some board cards state it as a fixed rule. The lateral shows whether the disc is behind the airway [CP34 p. 487].\nPearl: Always get a frontal and a lateral view. The lateral also shows the step of a battery.',
     concepts: ['eso-film'],
     skoto: [SK.sites],
   },
@@ -542,7 +551,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Short observation is fine if the plan still ends inside 24 hours.',
     detailed:
-      'In a randomized trial of 60 asymptomatic children, 23% and 30% of coins passed on their own; distal coins and older children did better [WALTZ05]. European guidance removes esophageal coins within 24 hours even without symptoms, and within 2 hours with symptoms [ESGE17]. The two fit together if observation ends inside that window.\nCaveat: the trial was too small to show that waiting is as safe.\nPearl: Observe only a confirmed coin. A battery is never observed in the esophagus.',
+      'In a randomized trial of 60 asymptomatic children, 23% and 30% of coins passed on their own; distal coins and older children did better [WALTZ05]. European guidance removes esophageal coins within 24 hours even without symptoms, and within 2 hours with symptoms [ESGE17]. The two fit together if observation ends inside that window.\nCaveat: the trial was too small to show that waiting is as safe.\nPearl: Observe only an object you have confirmed is a coin. A battery in the esophagus is never observed.',
     concepts: ['eso-timing'],
     skoto: [SK.sites],
   },
@@ -560,7 +569,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Symptoms move any esophageal object to the emergent column.',
     detailed:
-      'A symptomatic blunt object or food bolus is removed within 2 hours [ESGE17]. Symptoms, sharp or caustic objects, young age and more than 24 hours of dwell all rule out observation [CP34 p. 488].\nPearl: Drooling means the esophagus is shut and the airway is next.',
+      'A symptomatic blunt object or food bolus is removed within 2 hours [ESGE17]. Symptoms, sharp or caustic objects, young age and more than 24 hours of dwell all rule out observation [CP34 p. 488].\nPearl: Drooling means saliva is not getting past the object, so the child can aspirate it. Removal cannot wait.',
     explanationImage: 'images/quiz/foreign-bodies-caustic/removal-clock.svg',
     explanationImageAlt: 'Four columns, now, under 2 hours, under 24 hours and observe, with the objects that belong in each.',
     concepts: ['eso-timing'],
@@ -579,7 +588,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Two magnets, or a magnet with metal, trap bowel between them.',
     detailed:
-      'Pressure necrosis leads to fistula, perforation, volvulus and sepsis [CP34 p. 484] [FBI26]. Magnets within endoscopic reach are removed within 24 hours [ESGE17]. A single magnet usually passes [CP34 p. 484].\nPearl: Stacked magnets can look like one on a film. Get two views and count again [FBI26].',
+      'Pressure necrosis leads to fistula, perforation, volvulus and sepsis [CP34 p. 484] [FBI26]. Magnets within endoscopic reach are removed within 24 hours [ESGE17]. A single magnet often passes [CP34 p. 484].\nPearl: Two magnets stuck together can look like one on a film. Get two views and count again [FBI26].',
     concepts: ['eso-timing'],
   },
   {
@@ -596,7 +605,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Food impaction in a child is a sign of esophageal disease.',
     detailed:
-      'Food bolus is uncommon in children and points to eosinophilic esophagitis, or to a stricture after esophageal atresia repair or fundoplication [CP34 p. 484]. ESGE advises looking for underlying pathology in every case [ESGE17].\nPearl: The bolus is the symptom. The biopsy is the diagnosis.',
+      'Food bolus is uncommon in children and points to eosinophilic esophagitis, or to a stricture after esophageal atresia repair or fundoplication [CP34 p. 484]. In one cohort, 40% of children with eosinophilic esophagitis went on to food impaction and 49% to dysphagia [CP35 p. 500]. ESGE advises looking for underlying pathology in every case [ESGE17].\nPearl: Clearing the food treats the impaction. The biopsy finds the reason it happened.',
     concepts: ['eso-timing'],
   },
   {
@@ -613,7 +622,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Superabsorbent polymers are invisible on film and grow after ingestion.',
     detailed:
-      'They can obstruct the small bowel late [FBI26]. Abdominal ultrasound may help when water bead ingestion is known [ACR26].\nCaveat: the evidence is mostly case reports, so management is individualized [FBI26].\nPearl: Radiolucent and expanding: think water beads, wood and food.',
+      'They can obstruct the small bowel late [FBI26]. Abdominal ultrasound may help when water bead ingestion is known [ACR26].\nCaveat: the evidence is mostly case reports, so management is individualized [FBI26].\nPearl: Water beads, wood and most food do not show on plain films, so a normal film does not exclude them.',
     concepts: ['eso-timing'],
   },
   {
@@ -630,7 +639,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Intubation guards against aspiration of the object and tracheal compression by the scope.',
     detailed:
-      'High esophageal objects are the likeliest to fall into the airway [CP34 p. 488].\nPearl: The object passes the larynx on the way out. Treat every esophagoscopy as an airway case.',
+      'High esophageal objects are the likeliest to fall into the airway [CP34 p. 488].\nPearl: The object passes the larynx on its way out and can be dropped into the airway. Prepare for every esophagoscopy as an airway case.',
     concepts: ['esophagoscopy'],
     skoto: [SK.sites],
   },
@@ -648,7 +657,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Fever, tachycardia and tachypnea after esophagoscopy mean perforation until excluded.',
     detailed:
-      'Those are the signs to monitor for [CP34 p. 490]. Stop oral intake, get a chest film for mediastinal air, then a water-soluble contrast study [CP34 pp. 490, 494].\nPearl: Never advance a rigid scope blindly past an injured segment.',
+      'Those are the signs to monitor for [CP34 p. 490]. Stop oral intake, get a chest film for mediastinal air, then a water-soluble contrast study [CP34 pp. 490, 494].\nPearl: Do not advance a rigid scope past an injured segment that you cannot see through.',
     concepts: ['esophagoscopy'],
   },
   {
@@ -657,10 +666,10 @@ const ITEMS = [
     type: 'recall',
     stem: 'Which treatments are contraindicated in a child with an airway or esophageal foreign body?',
     answer:
-      '• Blind finger sweep\n• Chest physiotherapy and bronchodilators for an airway object\n• Meat tenderizer (proteolytic enzyme) for a food bolus\n• Blind passage of a rigid scope beyond an area of injury',
+      '• Blind finger sweep\n• Chest physiotherapy and bronchodilators for an airway object\n• Meat-dissolving (proteolytic) enzyme for a food bolus\n• Blind passage of a rigid scope beyond an area of injury',
     brief: 'No sweep, no physiotherapy, no enzyme, no blind scope.',
     detailed:
-      'Meat-dissolving agents can cause esophageal necrosis and mediastinitis [CP34 p. 490].\nPearl: Each of them turns a stable problem into an unstable one.',
+      'Meat-dissolving agents can cause esophageal necrosis and mediastinitis [CP34 p. 490].\nPearl: Each of these can turn a partial obstruction or a stable impaction into a complete obstruction or a perforation.',
     concepts: ['esophagoscopy'],
   },
 
@@ -680,7 +689,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Electrolysis makes hydroxide; tissue pH reaches 12 to 13 and liquefies.',
     detailed:
-      'The tissue completes the circuit between the poles [SET21]. Leakage, pressure and lithium toxicity are no longer thought to matter much [SET21] [CP34 p. 485].\nPearl: It is an alkali burn made on site, and it goes on being made until the battery is out.',
+      'The tissue completes the circuit between the poles [SET21]. Leakage, pressure and lithium toxicity are no longer thought to matter much [SET21] [CP34 p. 485].\n**Discrepancy:** the Headmirror survival guide still lists pressure, leakage and mercury as causes, and in one section calls the injury coagulative necrosis [HM]. The alkaline injury at the negative pole is liquefactive [SET21].\nPearl: The battery makes alkali at the tissue surface, and goes on making it until it is removed.',
     concepts: ['battery-mechanism'],
     skoto: [SK.bb],
   },
@@ -698,7 +707,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'A dead battery is still an emergency.',
     detailed:
-      'A residual 1.2 V is enough to injure tissue. New cells are about 3 times likelier to cause a significant injury, so the risk is lower but real [SET21].\nPearl: "Dead" describes the key fob, not the battery.',
+      'A residual 1.2 V is enough to injure tissue. New cells are about 3 times likelier to cause a significant injury, so the risk is lower but real [SET21].\nPearl: A cell too weak to run a key fob can still have enough voltage to burn tissue.',
     concepts: ['battery-mechanism'],
     skoto: [SK.bb],
   },
@@ -729,7 +738,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Double ring or halo means battery: emergency removal.',
     detailed:
-      'A coin has a single rim [CP34 p. 483]. Fasting status does not delay an esophageal battery [SET21]. Balloon catheters and magnets are not used, because the mucosa must be seen [SET21] [NCPC].\nPearl: Zoom in on every "coin". Slim batteries may show no halo, so the history still counts [ESP21].',
+      'A coin has a single rim [CP34 p. 483]. Fasting status does not delay an esophageal battery [SET21]. Balloon catheters and magnets are not used, because the mucosa must be seen [SET21] [NCPC].\nPearl: Enlarge the image of every reported coin and look for a second ring. Slim batteries may show none, so the history still counts [ESP21].',
     explanationImage: 'images/quiz/foreign-bodies-caustic/coin-vs-battery.svg',
     explanationImageAlt: 'Schematic pairs of frontal and lateral views. The coin has one rim and a flat edge; the battery has a double ring from the front and a step on its narrow, negative side.',
     concepts: ['battery-film'],
@@ -749,7 +758,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Narrow is negative, and here it faces the trachea.',
     detailed:
-      'Negative, Narrow, Necrotic: the narrow side is the negative pole and burns deepest [SET21]. Anterior injury threatens the trachea, vessels and recurrent nerves; posterior injury threatens the spine [ESP21]. Add laryngoscopy and bronchoscopy when the negative pole faces forward [SET21].\n**Discrepancy:** the owner\'s note calls the larger side the dangerous one [sk.oto]; the ENT review and ESPGHAN both place the negative pole on the step-off side.\nPearl: Read the step before you scrub. It tells you which wall to inspect.',
+      'Negative, Narrow, Necrotic: the narrow side is the negative pole and burns deepest [SET21]. Anterior injury threatens the trachea, vessels and recurrent nerves; posterior injury threatens the spine [ESP21]. Add laryngoscopy and bronchoscopy when the negative pole faces forward [SET21].\n**Discrepancy:** the owner\'s note calls the larger side the dangerous one [sk.oto]; the ENT review and ESPGHAN both place the negative pole on the step-off side.\nPearl: Read the lateral film before the case. The narrow side tells you which wall to inspect first.',
     explanationImage: 'images/quiz/foreign-bodies-caustic/coin-vs-battery.svg',
     explanationImageAlt: 'Schematic pairs of frontal and lateral views. The coin has one rim and a flat edge; the battery has a double ring from the front and a step on its narrow, negative side.',
     concepts: ['battery-film'],
@@ -764,7 +773,7 @@ const ITEMS = [
       '• Negative, Narrow, Necrotic\n• The narrower side on the lateral view is the negative pole, where hydroxide forms\n• Predict the injury from the tissue it faces: anterior is trachea and vessels, posterior is spine',
     brief: 'Negative pole = narrow side = worst burn.',
     detailed:
-      'The step is best seen on a true lateral. Some slim cells show no step, and the frontal view is the more reliable for spotting a battery [SET21].\nPearl: Anterior: scope the airway. Posterior: remember the neck stiffness that shows up weeks later.',
+      'The step is best seen on a true lateral. Some slim cells show no step, and the frontal view is the more reliable for spotting a battery [SET21].\nPearl: If the narrow side faces forward, examine the airway too. If it faces backward, watch for neck stiffness in the following weeks.',
     concepts: ['battery-film'],
     skoto: [SK.bb],
   },
@@ -782,7 +791,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Honey coats and weakly acidifies, but only while you are already moving.',
     detailed:
-      'Criteria: at least 12 months old, able to swallow, and within 12 hours of ingestion; up to 6 doses [NCPC]. In hospital, sucralfate 10 mL every 10 minutes for up to 3 doses until sedation [NCPC].\nCaveat: the benefit was shown in piglets; there are no human efficacy data [ESP21].\nPearl: Honey is for the drive. Removal is the treatment.',
+      'Criteria: at least 12 months old, able to swallow, and within 12 hours of ingestion; up to 6 doses [NCPC]. In hospital, sucralfate 10 mL every 10 minutes for up to 3 doses until sedation [NCPC].\nCaveat: the benefit was shown in piglets [ESP21]. A 2023 systematic review found one human series, of 8 children, and only 2 of them had been given honey [HON23].\nPearl: Give honey only while the family is already on the way. It may limit the burn, but removal is the treatment.',
     concepts: ['battery-removal'],
     skoto: [SK.bb],
   },
@@ -800,7 +809,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Under 12 months, honey carries a risk of infant botulism.',
     detailed:
-      'Other reasons to withhold: more than 12 hours since ingestion, inability to swallow, suspected perforation or sepsis [NCPC] [ESP21]. A recent meal is not a reason, and lack of symptoms is not either.\nPearl: Two twelves: over 12 months, under 12 hours.',
+      'Other reasons to withhold: more than 12 hours since ingestion, inability to swallow, suspected perforation or sepsis [NCPC] [ESP21]. A recent meal is not a reason, and lack of symptoms is not either.\nPearl: Two limits to remember for honey: older than 12 months, and less than 12 hours since ingestion.',
     concepts: ['battery-removal'],
   },
   {
@@ -817,7 +826,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'After 12 hours, moving the battery can unroof a vessel; image first.',
     detailed:
-      'With diagnosis or removal beyond 12 hours, CT and surgical consultation come before removal [ESP21]. MRI is never done with the battery in place [ESP21].\nCaveat: this is an expert position paper. The NCPC guideline does not list this step. A bleeding child goes to the operating room with cardiothoracic surgery, not to the scanner first.\nPearl: Under 12 hours, speed. Over 12 hours, speed with a map.',
+      'With diagnosis or removal beyond 12 hours, CT and surgical consultation come before removal [ESP21]. MRI is never done with the battery in place [ESP21].\nCaveat: this is an expert position paper. The NCPC guideline does not list this step. A bleeding child goes to the operating room with cardiothoracic surgery, not to the scanner first.\nPearl: Under 12 hours, go straight to removal. Over 12 hours, get CT and a surgical opinion first, then remove it without further delay.',
     concepts: ['battery-removal'],
     skoto: [SK.bb],
   },
@@ -835,7 +844,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Dilute sterile acetic acid neutralizes the residual alkali.',
     detailed:
-      'Used only when no perforation is seen [NCPC] [ESP21]. The clinical evidence is a series of 6 children, all of whom healed without perforation or stricture [SET21].\nCaveat: this contradicts the "never neutralize" rule for swallowed caustics. The setting differs: small volume, direct vision, suction running.\nPearl: Ask for the acetic acid when you book the room, not when the battery is out.',
+      'Used only when no perforation is seen [NCPC] [ESP21]. The clinical evidence is a series of 6 children, all of whom healed without perforation or stricture [SET21].\nCaveat: this contradicts the "never neutralize" rule for swallowed caustics. The setting differs: small volume, direct vision, suction running.\nPearl: Ask for the sterile acetic acid when you book the room, so it is there when the battery comes out.',
     concepts: ['battery-removal'],
     skoto: [SK.bb],
   },
@@ -853,7 +862,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Any hematemesis after a battery is an aortoesophageal fistula until excluded.',
     detailed:
-      'Most battery deaths follow a vascular fistula, often after an unimpressive burn at removal [SET21]. Fistulas have appeared up to 27 days later [NCPC].\nPearl: The first bleed is the warning. Resuscitate, call cardiothoracic surgery and image. Do not reassure.',
+      'Most battery deaths follow a vascular fistula, often after an unimpressive burn at removal [SET21]. Fistulas have appeared up to 27 days later [NCPC].\nPearl: A small first bleed can come before a fatal one. Resuscitate, call cardiothoracic surgery and image, even if the child looks well.',
     concepts: ['battery-late'],
     skoto: [SK.bb],
   },
@@ -871,7 +880,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Think recurrent laryngeal nerve injury and look at the cords.',
     detailed:
-      'Vocal fold paralysis, sometimes bilateral, is a recognized late complication [CP34 p. 486]. New voice change, stridor or aspiration calls for awake flexible laryngoscopy [SET21]. A tracheoesophageal fistula also causes coughing with feeds, so it is next on the list.\nPearl: The nerves run in the groove between trachea and esophagus, next to the commonest site of impaction.',
+      'Vocal fold paralysis, sometimes bilateral, is a recognized late complication [CP34 p. 486]. A systematic review of 195 children with airway injury after a battery counted 39 with cord paralysis, 23 of them bilateral, and 155 with a tracheoesophageal fistula [PHIL22]. New voice change, stridor or aspiration calls for awake flexible laryngoscopy [SET21]. A tracheoesophageal fistula also causes coughing with feeds, so it is next on the list.\nPearl: The nerves run in the groove between trachea and esophagus, next to the commonest site of impaction.',
     concepts: ['battery-late'],
   },
   {
@@ -883,7 +892,7 @@ const ITEMS = [
       '• Anterior: tracheoesophageal fistula, vocal fold paralysis, fistula to a great vessel\n• Posterior: spondylodiscitis (neck stiffness or pain)\n• Any wall: perforation, mediastinitis, stricture',
     brief: 'Airway, nerve and vessel in front; spine behind; stricture anywhere.',
     detailed:
-      'Injury progresses after removal. Perforation was found by 48 days in most cases and fistulas up to 27 days [NCPC]; strictures and spondylodiscitis can take weeks to months [ESP21].\nPearl: Match the follow-up to the burned wall, and tell the family that any bleeding means the emergency department.',
+      'Injury progresses after removal. Perforation was found by 48 days in most cases and fistulas up to 27 days [NCPC]; strictures and spondylodiscitis can take weeks to months [ESP21].\nPearl: Base the follow-up on the wall that was burned, and tell the family that any bleeding means the emergency department.',
     concepts: ['battery-late'],
     skoto: [SK.bb],
   },
@@ -901,7 +910,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Symptoms and magnet co-ingestion are agreed; the timing of the repeat film is not.',
     detailed:
-      'NCPC removes a battery of 15 mm or more in a child under 6 if it is still in the stomach at 4 days [NCPC]. ESGE re-images one over 20 mm at 48 hours [ESGE17]. ESPGHAN waits 7 to 14 days if diagnosis was early and the child is well [ESP21].\nCaveat: a gastric battery does not prove the esophagus is unharmed. Consider endoscopy when the ingestion was unwitnessed or late [ESP21].\nPearl: Learn the principle and look up the number.',
+      'NCPC removes a battery of 15 mm or more in a child under 6 if it is still in the stomach at 4 days [NCPC]. ESGE re-images one over 20 mm at 48 hours [ESGE17]. ESPGHAN waits 7 to 14 days if diagnosis was early and the child is well [ESP21].\nCaveat: a gastric battery does not prove the esophagus is unharmed. Consider endoscopy when the ingestion was unwitnessed or late [ESP21].\nPearl: Learn the two agreed reasons for removal, and look up the timing of the repeat film.',
     concepts: ['battery-late'],
   },
 
@@ -921,7 +930,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Alkali liquefies and goes deep; acid coagulates and is held up by its own eschar.',
     detailed:
-      'Alkali saponifies fat, thromboses vessels and penetrates; acid forms a coagulum that limits depth in the esophagus [CP34 pp. 491–492].\nCaveat: this is a tendency. Acid and alkali deserve the same suspicion, and both cause strictures [ESGE17].\nPearl: Alkali: esophagus. Acid: stomach. Then check the other one.',
+      'Alkali saponifies fat, thromboses vessels and penetrates; acid forms a coagulum that limits depth in the esophagus [CP34 pp. 491–492].\nCaveat: this is a tendency. Acid and alkali deserve the same suspicion, and both cause strictures [ESGE17].\nPearl: Alkali tends to injure the esophagus and acid the stomach, but either agent can injure both.',
     concepts: ['caustic-mechanism'],
     skoto: [SK.ca],
   },
@@ -939,7 +948,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Acid pools in the stomach and scars the outlet.',
     detailed:
-      'Toilet bowl cleaners are acids, and acid injury favors the stomach: pyloric stenosis, outlet obstruction or perforation [CP34 pp. 491, 493].\nPearl: Dysphagia is an esophageal stricture. Late vomiting of food is the pylorus.',
+      'Toilet bowl cleaners are acids, and acid injury favors the stomach: pyloric stenosis, outlet obstruction or perforation [CP34 pp. 491, 493].\nPearl: After a caustic, dysphagia suggests an esophageal stricture. Late vomiting of food suggests scarring at the pylorus.',
     concepts: ['caustic-mechanism'],
     skoto: [SK.ca],
   },
@@ -957,7 +966,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Watch the airway and the level of consciousness.',
     detailed:
-      'Pods are concentrated liquid. Reported effects include lethargy, seizures, coma, respiratory distress and upper airway edema, with intubation in some children [CP34 pp. 491, 493]. Respiratory distress or CNS depression means intensive care [CP34 p. 493].\nCaveat: esophageal stricture had not been reported when the chapter was written; one case of grade IV subglottic stenosis had [CP34 p. 493].\nPearl: With a pod, the larynx worries you more than the esophagus.',
+      'Pods are concentrated liquid. Reported effects include lethargy, seizures, coma, respiratory distress and upper airway edema, with intubation in some children [CP34 pp. 491, 493]. Respiratory distress or CNS depression means intensive care [CP34 p. 493].\nCaveat: esophageal stricture had not been reported when the chapter was written; one case of grade IV subglottic stenosis had [CP34 p. 493].\nPearl: After a pod, airway swelling and a falling level of consciousness are bigger dangers than an esophageal burn.',
     concepts: ['caustic-mechanism'],
   },
   {
@@ -974,7 +983,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Household bleach is dilute, and a small accidental sip rarely injures deeply.',
     detailed:
-      'At worst it usually produces superficial ulceration [CP34 p. 493]. Large volumes or industrial strength can cause true corrosive injury [UKHSA].\n**Discrepancy:** Cummings gives bleach a pH of 7 and lists it among acids [CP34 p. 491]. Treat both as errors and do not learn them.\nPearl: Read the label. Concentration, volume and intent predict injury better than the product name.',
+      'At worst it usually produces superficial ulceration [CP34 p. 493]. Large volumes or industrial strength can cause true corrosive injury [UKHSA].\n**Discrepancy:** Cummings gives bleach a pH of 7 and lists it among acids [CP34 p. 491]. The board review also gives a pH near 7 [CR6 p. 137]. Household bleach is alkaline, so do not learn either statement [UKHSA].\nPearl: Read the label. Concentration, volume and intent predict injury better than the product name.',
     concepts: ['caustic-mechanism'],
   },
   {
@@ -983,10 +992,10 @@ const ITEMS = [
     type: 'recall',
     stem: 'What should not be done in the first hour after a caustic ingestion, and why?',
     answer:
-      '• Induce vomiting: re-exposes the esophagus and larynx\n• Activated charcoal: does not adsorb caustics and hides the mucosa\n• Neutralize with acid or base: exothermic, and provokes vomiting\n• Pass a nasogastric tube blindly: can perforate\n• Sucralfate: no shown benefit and obscures endoscopy',
+      '• Induce vomiting: re-exposes the esophagus and larynx\n• Activated charcoal: does not adsorb caustics\n• Neutralize with acid or base: the exothermic reaction can worsen the burn\n• Pass a nasogastric tube blindly: can perforate\n• Sucralfate, H2 blocker or proton pump inhibitor before endoscopy: no shown benefit, and any agent can obscure the view',
     brief: 'No emesis, charcoal, neutralizing or blind tube.',
     detailed:
-      'Emesis, charcoal, blind tubes and sucralfate are from Cummings [CP34 p. 493]; neutralization from a review [BET09].\n**Previous practice:** an older review lists a large-bore nasogastric tube, antacids, broad-spectrum antibiotics and steroids for all [CR7 p. 168]. If a tube is needed, place it under direct vision [CR6 p. 137].\nPearl: The first hour is for the airway, not the esophagus.',
+      'Emesis, charcoal, blind tubes and early acid suppression or sucralfate are from Cummings [CP34 p. 493]; neutralization from a review [BET09].\n**Discrepancy:** the board review lists dilution with water or milk as treatment [CR6 p. 137]. Cummings says the benefit is unproven in humans, and both cap the volume at 15 mL/kg because more provokes vomiting [CP34 p. 493].\n**Previous practice:** an older review lists a large-bore nasogastric tube, antacids, broad-spectrum antibiotics and steroids for all [CR7 p. 168]. If a tube is needed, place it under direct vision [CR6 p. 136].\nPearl: Assess and secure the airway before you plan for the esophagus.',
     concepts: ['caustic-first'],
     skoto: [SK.ca],
   },
@@ -1004,7 +1013,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Airway before esophagus.',
     detailed:
-      'Hoarseness, stridor and retractions mean laryngeal injury. Flexible laryngoscopy by a senior endoscopist makes the diagnosis, and flexible intubation may avoid an emergency surgical airway [CP34 p. 493].\nCaveat: for established caustic laryngeal injury one review prefers tracheostomy to an endotracheal tube, because of the stenosis rate [CR7 p. 167].\nPearl: Edema worsens over hours. The first look is the best one.',
+      'Hoarseness, stridor and retractions mean laryngeal injury. Flexible laryngoscopy by a senior endoscopist makes the diagnosis, and flexible intubation may avoid an emergency surgical airway [CP34 p. 493].\nCaveat: for established caustic laryngeal injury one review prefers tracheostomy to an endotracheal tube, because of the stenosis rate [CR7 p. 167].\nPearl: Laryngeal edema worsens over hours, so examine the larynx early.',
     concepts: ['caustic-first'],
     skoto: [SK.ca],
   },
@@ -1022,7 +1031,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'It buffers an active battery; after lye the burn is done and the coating hides it.',
     detailed:
-      'A lodged battery keeps generating hydroxide, so a weak acid barrier has something to do [SET21]. After a liquid caustic the contact is over; sucralfate has shown no benefit and obscures endoscopy [CP34 p. 493].\nPearl: Ask whether alkali is still being made. If not, keep the mucosa clean for the scope.',
+      'A lodged battery keeps generating hydroxide, so a weak acid barrier has something to do [SET21]. After a liquid caustic the contact is over; sucralfate has shown no benefit and obscures endoscopy [CP34 p. 493].\nPearl: Sucralfate has a role only while alkali is still being produced, as with a lodged battery. After a swallowed liquid it just coats the mucosa you need to see.',
     concepts: ['caustic-first'],
   },
   {
@@ -1039,7 +1048,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Absence of oral burns does not exclude esophageal injury.',
     detailed:
-      'In one series of 473 children, 61% of those without oral lesions had esophageal injury [CP34 p. 494]. Drooling or any other symptom is an indication for endoscopy within 24 hours [ESGE17].\nPearl: Symptoms choose who is scoped. The mouth does not choose who is spared.',
+      'In one series of 473 children, 61% of those without oral lesions had esophageal injury [CP34 p. 494]. Drooling or any other symptom is an indication for endoscopy within 24 hours [ESGE17].\nPearl: Decide on endoscopy from the symptoms and the agent. A normal mouth does not rule out an esophageal burn.',
     concepts: ['caustic-endoscopy'],
     skoto: [SK.ca],
   },
@@ -1057,7 +1066,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Truly asymptomatic with assured follow-up can be observed.',
     detailed:
-      'This is a weak recommendation [ESGE17].\n**Discrepancy:** in one review of 378 children, 12% of asymptomatic patients had severe injury [CP34 p. 494]; another group found that accidental ingestion without symptoms rarely caused significant injury [CP34 p. 494].\nPearl: Strong agent, unclear story or shaky follow-up: scope anyway.',
+      'This is a weak recommendation [ESGE17].\nA 2026 prospective study of 283 children supports it: no child without symptoms had a severe lesion. The authors do not extend this to children under 18 months or with developmental delay, who cannot report symptoms [GRA26].\n**Discrepancy:** in an older review of 378 children, 12% of asymptomatic patients had severe injury [CP34 p. 494].\nPearl: Scope anyway if the agent was strong, the story is unclear or follow-up is not assured.',
     concepts: ['caustic-endoscopy'],
   },
   {
@@ -1074,7 +1083,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'After 48 hours most endoscopists stay out.',
     detailed:
-      'Necrotic tissue sloughs over several days and the wall weakens [CP34 p. 494]. Look for free air on plain films, and use water-soluble contrast if a swallow study is needed [CP34 p. 494].\n**Discrepancy:** Cummings prefers 12 to 48 hours, because earlier may under-grade [CP34 p. 494]; ESGE says within 24 hours [ESGE17]. A scope at 12 to 24 hours satisfies both.\nPearl: Early enough to be safe, late enough to be true: aim for 12 to 24 hours.',
+      'Necrotic tissue sloughs over several days and the wall weakens [CP34 p. 494]. Look for free air on plain films, and use water-soluble contrast if a swallow study is needed [CP34 p. 494].\n**Discrepancy:** Cummings prefers 12 to 48 hours, because earlier may under-grade [CP34 p. 494]; ESGE says within 24 hours [ESGE17]. A scope at 12 to 24 hours satisfies both.\nPearl: Aim for 12 to 24 hours. Earlier can under-grade the burn, and after 48 hours the scope can perforate it.',
     explanationImage: 'images/quiz/foreign-bodies-caustic/caustic-timeline.svg',
     explanationImageAlt: 'Timeline after caustic ingestion: endoscopy window in the first 24 hours, no scope after 48 hours, granulation in week 2, and stricture from week 3.',
     concepts: ['caustic-endoscopy'],
@@ -1086,10 +1095,10 @@ const ITEMS = [
     type: 'recall',
     stem: 'Give the Zargar grades of caustic esophageal injury.',
     answer:
-      '• 0: normal\n• I: edema and hyperemia\n• IIa: superficial, noncircumferential ulcers, exudate, friability\n• IIb: deep or circumferential ulcers\n• IIIa: small, scattered necrosis\n• IIIb: extensive necrosis\n• IV: perforation (added in the modified scheme)',
+      '• 0: normal\n• I: edema and hyperemia\n• IIa: superficial, noncircumferential ulcers, exudate, friability\n• IIb: deep, circumferential ulcers\n• IIIa: small, scattered necrosis\n• IIIb: extensive necrosis\n• IV: perforation (added in the modified scheme)',
     brief: 'Circumferential separates IIa from IIb; necrosis makes III.',
     detailed:
-      'From Table 34.3 [CP34 p. 492].\n**Discrepancy:** Cummings Review grades from first to fourth degree, where third is circumferential exudate and fourth is perforation [CR7 p. 168]. The chapter\'s own algorithm prints "Stage V" where the table has IV.\nPearl: A ring scars into a ring. That is why IIb matters.',
+      'From Table 34.3 [CP34 p. 492]; the board review prints the same grades [CR6 p. 137].\nCaveat: both print IIb as deep and circumferential together, and IIa as superficial and not circumferential. Neither says where a deep ulcer on one wall belongs. This unit counts it as IIb. [[vet|owner to confirm]]\n**Discrepancy:** another chapter of that review grades from first to fourth degree, where third is circumferential exudate and fourth is perforation [CR7 p. 168]. The chapter\'s own algorithm prints "Stage V" where the table has IV.\nPearl: A burn around the whole circumference heals as a narrowed ring, which is why grade IIb carries the stricture risk.',
     concepts: ['caustic-grade'],
     skoto: [SK.ca],
   },
@@ -1125,7 +1134,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'IIb only; no benefit has been shown for I, IIa or III.',
     detailed:
-      'The recommendation rests on one randomized trial of 83 children: strictures on barium in 14.3% with high-dose **methylprednisolone** and 45.0% without [USTA14].\n**Discrepancy:** ESGE/ESPGHAN prints the trial\'s dose, 1 g/1.73 m² per day, as **dexamethasone** [ESGE17]. Dexamethasone is roughly five times as potent, so the two are not interchangeable. Confirm the drug and dose with pharmacy. [[vet|owner to rule on the drug name]]\nCummings, citing a pooled analysis of 572 patients, calls steroids unproven in grade II [CP34 pp. 483, 494].\nPearl: One small trial moved a guideline. Know the grade it studied and the drug it used.',
+      'The recommendation rests on one randomized trial of 83 children: strictures on barium in 14.3% with high-dose **methylprednisolone** and 45.0% without [USTA14].\n**Discrepancy:** ESGE/ESPGHAN prints the trial\'s dose, 1 g/1.73 m² per day, as **dexamethasone** [ESGE17]. Dexamethasone is roughly five times as potent, so the two are not interchangeable. Confirm the drug and dose with pharmacy. [[vet|owner to rule on the drug name]]\nCummings, citing a pooled analysis of 572 patients, calls steroids unproven in grade II [CP34 pp. 483, 494].\nPearl: The guideline rests on one small trial, which studied only grade IIb and used methylprednisolone.',
     concepts: ['caustic-grade'],
   },
   {
@@ -1159,7 +1168,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Stricture is the commonest complication and declares itself after about 3 weeks.',
     detailed:
-      'Fibroblasts appear by day 4, granulation dominates by the end of week 2, and contraction follows [CP34 p. 492]. The usual algorithm repeats an esophagram at 3 weeks [CP34 p. 492]. Dilate symptomatic strictures; for refractory ones consider topical mitomycin C or a temporary stent [ESGE17].\nPearl: Going home on a full diet at one week proves nothing. Book the 3-week study at discharge.',
+      'Fibroblasts appear by day 4, granulation dominates by the end of week 2, and contraction follows [CP34 p. 492]. The usual algorithm repeats an esophagram at 3 weeks [CP34 p. 492]. Dilate symptomatic strictures; for refractory ones consider topical mitomycin C or a temporary stent [ESGE17]. In a 2026 trial of 38 children, mitomycin C lengthened the interval between dilations more than injected triamcinolone in strictures over 3 cm; the difference in short ones was not significant [ZAK26].\nPearl: A child eating normally at one week can still form a stricture. Book the 3-week study at discharge.',
     explanationImage: 'images/quiz/foreign-bodies-caustic/caustic-timeline.svg',
     explanationImageAlt: 'Timeline after caustic ingestion: endoscopy window in the first 24 hours, no scope after 48 hours, granulation in week 2, and stricture from week 3.',
     concepts: ['caustic-late'],
@@ -1195,7 +1204,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Normal films are found in up to a quarter of proven cases.',
     detailed:
-      'Interpretation: a choking event, focal signs and treatment failure make the pretest probability high. Only about 11% of airway objects are radiopaque [CP34 p. 486], and up to 25% of children with a proven object have normal films [CP34 p. 487].\nPearl: Decide what the film could change before you order it.',
+      'Interpretation: a choking event, focal signs and treatment failure make the pretest probability high. Only about 11% of airway objects are radiopaque [CP34 p. 486], and up to 25% of children with a proven object have normal films [CP34 p. 487].\nPearl: Before you order a film, decide whether either result would change the plan.',
     concepts: ['case-asthma', 'airway-dx'],
     skoto: [SK.tb],
   },
@@ -1230,7 +1239,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Half a peanut means there is another half.',
     detailed:
-      'A repeat bronchoscopy looks for fragments and a second object [CP34 p. 489]. Weeks of an organic object leave edema and granulation, so watch for stridor afterwards [CP34 pp. 490–491].\nPearl: Reassemble the object on the back table. If it does not fit together, go back.',
+      'A repeat bronchoscopy looks for fragments and a second object [CP34 p. 489]. Weeks of an organic object leave edema and granulation, so watch for stridor afterwards [CP34 pp. 490–491].\nPearl: Fit the pieces of the object together on the table. If part is missing, look again.',
     concepts: ['case-asthma', 'rigid-bronch'],
     skoto: [SK.rb],
   },
@@ -1248,7 +1257,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'The tempting coin answer is wrong: a double ring is a battery.',
     detailed:
-      'The naive answer applies the coin rule, and even that rule excludes young children [CP34 p. 488]. The halo changes the object, and the object sets the clock: under 2 hours [ESGE17] [ESP21]. Lack of symptoms does not lower the risk [SET21].\nPearl: Look at the image yourself. "Coin" in a report is a shape, not a diagnosis.',
+      'The naive answer applies the coin rule, and even that rule excludes young children [CP34 p. 488]. The halo changes the object, and the object sets the clock: under 2 hours [ESGE17] [ESP21]. Lack of symptoms does not lower the risk [SET21].\nPearl: Look at the image yourself. A report of a coin describes a round metal shape, and a battery has the same shape.',
     explanationImage: 'images/quiz/foreign-bodies-caustic/coin-vs-battery.svg',
     explanationImageAlt: 'Schematic pairs of frontal and lateral views. The coin has one rim and a flat edge; the battery has a double ring from the front and a step on its narrow, negative side.',
     concepts: ['case-coin', 'battery-film'],
@@ -1268,7 +1277,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Mitigate while you wait, but never wait in order to mitigate.',
     detailed:
-      'Sucralfate, up to 3 doses until sedation, is the in-hospital step within 12 hours [NCPC]. Fasting does not delay the case [SET21]. CT before removal is for ingestion over 12 hours or signs of vascular injury [ESP21], and MRI is never done with the battery in place [ESP21].\nPearl: Book it as the next case in any room. Minutes are mucosa.',
+      'Sucralfate, up to 3 doses until sedation, is the in-hospital step within 12 hours [NCPC]. Fasting does not delay the case [SET21]. CT before removal is for ingestion over 12 hours or signs of vascular injury [ESP21], and MRI is never done with the battery in place [ESP21].\nPearl: Book it as the next case in any available room, because the burn deepens for as long as the battery stays in.',
     concepts: ['case-coin', 'battery-removal'],
     skoto: [SK.bb],
   },
@@ -1286,7 +1295,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Anterior negative pole: inspect the airway side of the wall.',
     detailed:
-      'Bronchoscopy is advised particularly when the negative pole faces forward [SET21]. Then admit, get an esophagram at 1 to 2 days before feeding, and plan follow-up for fistula, cord paralysis and stricture [NCPC] [ESP21].\nPearl: Dictate the direction of the negative pole. It is the follow-up plan.',
+      'Bronchoscopy is advised particularly when the negative pole faces forward [SET21]. Then admit, get an esophagram at 1 to 2 days before feeding, and plan follow-up for fistula, cord paralysis and stricture [NCPC] [ESP21].\nPearl: Dictate which way the negative pole faced, because that decides which complications to look for afterwards.',
     concepts: ['case-coin', 'battery-late'],
     skoto: [SK.bb],
   },
@@ -1304,7 +1313,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Late, at the arch, large: image the vessels, then remove without further delay.',
     detailed:
-      'Beyond 12 hours ESPGHAN places CT and surgical consultation before removal [ESP21]. Honey and sucralfate are avoided after 12 hours, because perforation is more likely [NCPC] [SET21]. Mid-esophageal injury carries the greatest risk of aortoesophageal fistula [ESP21].\nPearl: Late does not mean finished. The battery is still working.',
+      'Beyond 12 hours ESPGHAN places CT and surgical consultation before removal [ESP21]. Honey and sucralfate are avoided after 12 hours, because perforation is more likely [NCPC] [SET21]. Mid-esophageal injury carries the greatest risk of aortoesophageal fistula [ESP21].\nPearl: A battery that has been in place for 18 hours is still producing alkali, so remove it promptly once the vessels are imaged.',
     concepts: ['case-late-battery', 'battery-removal'],
     skoto: [SK.bb],
   },
@@ -1322,7 +1331,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'The tempting answer is wrong: small bleeds precede fatal ones.',
     detailed:
-      'Hematemesis is the key presenting symptom of aortoesophageal fistula, which is nearly always fatal: only six survivors after a battery had been reported by 2021 [SET21]. The day fits, since fistulas appear up to about 4 weeks out [NCPC] [ESP21]. A clean early CT does not exclude a fistula that forms later.\nPearl: Blood after a battery goes to a room with a cardiothoracic surgeon.',
+      'Hematemesis is the key presenting symptom of aortoesophageal fistula, which is nearly always fatal: only six survivors after a battery had been reported by 2021 [SET21]. The day fits, since fistulas appear up to about 4 weeks out [NCPC] [ESP21]. A clean early CT does not exclude a fistula that forms later.\nPearl: A child who bleeds after a battery needs a hospital with cardiothoracic surgery.',
     concepts: ['case-late-battery', 'battery-late'],
     skoto: [SK.bb],
   },
@@ -1358,7 +1367,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'IIb is the one grade with a positive trial.',
     detailed:
-      'Strictures on barium fell from 45.0% to 14.3% with 3 days of high-dose methylprednisolone in one trial of 83 children [USTA14], and ESGE/ESPGHAN recommends a 3-day course for IIb alone [ESGE17].\nCaveat: Cummings (2021) came after both and still calls steroids unproven [CP34 p. 483]. The trial\'s abstract does not mention blinding, and the guideline names a different drug.\nPearl: Offer it knowing the evidence is one trial deep, and write the drug name in full.',
+      'Strictures on barium fell from 45.0% to 14.3% with 3 days of high-dose methylprednisolone in one trial of 83 children [USTA14], and ESGE/ESPGHAN recommends a 3-day course for IIb alone [ESGE17].\nCaveat: Cummings (2021) came after both and still calls steroids unproven [CP34 p. 483]. The trial\'s abstract does not mention blinding, and the guideline names a different drug.\nPearl: If you give steroids, say that the evidence is one trial, and write the drug name in full.',
     concepts: ['case-lye', 'caustic-grade'],
     skoto: [SK.ca],
   },
@@ -1376,7 +1385,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Strictures form after the child looks better.',
     detailed:
-      'Contraction begins after week 2 [CP34 p. 492], and the algorithm images at 3 weeks [CP34 p. 492]. Early bougienage may raise the perforation risk without fewer strictures [CP34 p. 494]; ESGE dilates only when symptoms occur [ESGE17].\nPearl: Send her home with a date for the study, not an instruction to call if there is trouble.',
+      'Contraction begins after week 2 [CP34 p. 492], and the algorithm images at 3 weeks [CP34 p. 492]. Early bougienage may raise the perforation risk without fewer strictures [CP34 p. 494]; ESGE dilates only when symptoms occur [ESGE17].\nPearl: Give the family a date for the study. Do not rely on them to call when symptoms start.',
     explanationImage: 'images/quiz/foreign-bodies-caustic/caustic-timeline.svg',
     explanationImageAlt: 'Timeline after caustic ingestion: endoscopy window in the first 24 hours, no scope after 48 hours, granulation in week 2, and stricture from week 3.',
     concepts: ['case-lye', 'caustic-late'],

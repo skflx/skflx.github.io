@@ -41,7 +41,7 @@ window.__QUIZ_CHAPTER = {
                     k: 'pearl',
                     label: 'Keep this',
                     blocks: [
-                        { t: 'p', x: 'With an airway object the only question is how soon. With an esophageal object you first ask whether to remove it.' },
+                        { t: 'p', x: 'An airway object always has to come out, so you decide only how soon. An esophageal object may pass on its own, so you first decide whether to remove it.' },
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'Why are nuts the classic aspirated object at age 2?', a: 'No molars to grind them, an immature swallow, and eating while moving.' },

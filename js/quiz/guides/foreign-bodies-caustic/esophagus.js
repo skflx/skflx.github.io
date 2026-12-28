@@ -9,7 +9,7 @@ window.__QUIZ_CHAPTER = {
     id: 'esophagus',
     title: 'Esophageal Foreign Body',
     kicker: '3 · Esophageal foreign body',
-    lede: 'Find the level, name the object, and let the two together set the clock.',
+    lede: 'Identify the level and the object; together they decide how soon it has to come out.',
     src: 'CP34 · ESGE17 · WALTZ05 · FBI26',
     tldr: [
         'Four narrowings; the object usually sits just beyond the cricopharyngeus.',
@@ -33,7 +33,7 @@ window.__QUIZ_CHAPTER = {
                 {
                     t: 'call',
                     k: 'hook',
-                    label: 'One list, two uses',
+                    label: 'The same sites matter for caustics',
                     blocks: [
                         { t: 'p', x: 'Caustics linger at the same narrowings, so strictures form at the cricopharyngeus, arch and lower sphincter. [[src|CP34 p. 494]]' },
                     ],
@@ -90,7 +90,7 @@ window.__QUIZ_CHAPTER = {
                         { t: 'p', x: 'ESGE removes esophageal coins within 24 hours even without symptoms [[src|ESGE17]]; Cummings allows observation [[src|CP34 p. 488]]. They fit together if observation ends inside the 24 hours. The coin trial had only 60 children, with 23% and 30% passing spontaneously, so it cannot show that waiting is as safe. [[src|WALTZ05]]' },
                     ],
                 },
-                { t: 'ul', items: ['**Magnets.** Two or more, or one plus metal, trap bowel between them: perforation, fistula, volvulus. Remove what the scope can reach within 24 hours; involve surgery for the rest. [[src|CP34 p. 484]] [[src|ESGE17]]', '**Food bolus.** Look for eosinophilic esophagitis or a stricture in every case. [[src|CP34 p. 484]] [[src|ESGE17]]', '**Water beads.** Radiolucent, and they swell in the bowel. Ultrasound may help. [[src|FBI26]] [[src|ACR26]]'] },
+                { t: 'ul', items: ['**Magnets.** Two or more, or one plus metal, trap bowel between them: perforation, fistula, volvulus. Remove what the scope can reach within 24 hours; involve surgery for the rest. [[src|CP34 p. 484]] [[src|ESGE17]]', '**Food bolus.** Look for eosinophilic esophagitis or a stricture in every case. [[src|CP34 p. 484]] [[src|ESGE17]] In one cohort 40% of children with eosinophilic esophagitis had food impaction. [[src|CP35 p. 500]]', '**Water beads.** Radiolucent, and they swell in the bowel. Ultrasound may help. [[src|FBI26]] [[src|ACR26]]'] },
                 { t: 'sequence', id: 's1', q: 'Put these in order, most urgent first.', items: ['Silent, cyanotic toddler', 'Button battery in the esophagus, swallowed 1 hour ago', 'Coin in the distal esophagus, no symptoms', 'Single small magnet in the stomach, no symptoms'] },
                 { t: 'check', id: 'c1', q: 'What moves any esophageal object into the 2-hour column?', a: 'Symptoms: drooling, inability to swallow saliva, respiratory distress.' },
                 { t: 'check', id: 'c2', q: 'Why are two magnets worse than one?', a: 'They attract across bowel loops and necrose the walls between them.' },

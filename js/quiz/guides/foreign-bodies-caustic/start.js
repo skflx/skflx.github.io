@@ -28,15 +28,15 @@ window.__QUIZ_CHAPTER = {
                     ],
                 },
                 {
-                    h: 'Trials and pooled analyses, 2005 to 2023',
+                    h: 'Trials and pooled analyses, 2005 to 2026',
                     blocks: [
-                        { t: 'p', x: 'Coins, steroids for grade IIb burns, ventilation during bronchoscopy, and CT accuracy. These were read as abstracts. [[src|WALTZ05]] [[src|USTA14]] [[src|LIU14]] [[src|AZZI23]]' },
+                        { t: 'p', x: 'Coins, steroids for grade IIb burns, ventilation during bronchoscopy, CT accuracy, airway injury from batteries, scoping after a caustic, and mitomycin C for strictures. These were read as abstracts. [[src|WALTZ05]] [[src|USTA14]] [[src|LIU14]] [[src|AZZI23]] [[src|PHIL22]] [[src|GRA26]] [[src|ZAK26]] The honey review was read in full. [[src|HON23]]' },
                     ],
                 },
                 {
                     h: 'Reviews and board text, 2017 to 2026',
                     blocks: [
-                        { t: 'p', x: 'Button battery review from the pediatric ENT group at Ohio State (2021); foreign body ingestion review (2026); Cummings Review, Ch 6 and 7. [[src|SET21]] [[src|FBI26]] [[src|CR6]] [[src|CR7]]' },
+                        { t: 'p', x: 'Button battery review from the pediatric ENT group at Ohio State (2021); foreign body ingestion review (2026); Cummings Review, Ch 6 and 7; three other chapters of Cummings Pediatric (2, 27, 35). [[src|SET21]] [[src|FBI26]] [[src|CR6]] [[src|CR7]] [[src|CP2]] [[src|CP27]] [[src|CP35]] K.J. Lee and the Headmirror guide were compared against these, and are cited where they disagree. [[src|KJL]] [[src|HM]]' },
                     ],
                 },
             ],

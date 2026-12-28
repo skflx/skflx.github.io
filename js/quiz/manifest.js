@@ -95,7 +95,7 @@ window.QUIZ_MANIFEST = [
     draft: true,
     desc: 'Choking, airway and esophageal foreign bodies, button batteries and caustic burns in children, sorted by how fast each has to be treated, with four synthesis cases.',
     data: 'js/quiz/modules/foreign-bodies-caustic.js',
-    v: '0fd683cc',
+    v: 'b3d24c29',
   },
   {
     slug: 'salivary-tumors',
@@ -492,12 +492,12 @@ window.QUIZ_GUIDES = [
     draft: true,
     desc: 'How long do you have? The choking child, rigid bronchoscopy, the esophageal clock, the button battery, and when to scope a caustic burn.',
     chapters: [
-      { id: 'start', short: 'Start here', data: 'js/quiz/guides/foreign-bodies-caustic/start.js', v: '1f50397f' },
-      { id: 'child', k: 1, short: 'The choking child', min: 10, sections: 3, data: 'js/quiz/guides/foreign-bodies-caustic/child.js', v: '0e5ec372' },
-      { id: 'airway', k: 2, short: 'Airway foreign body', min: 18, sections: 5, data: 'js/quiz/guides/foreign-bodies-caustic/airway.js', v: '1f220d77' },
-      { id: 'esophagus', k: 3, short: 'Esophageal foreign body', min: 15, sections: 4, data: 'js/quiz/guides/foreign-bodies-caustic/esophagus.js', v: '5b4161b3' },
-      { id: 'battery', k: 4, short: 'Button battery', min: 18, sections: 4, data: 'js/quiz/guides/foreign-bodies-caustic/battery.js', v: '5633beab' },
-      { id: 'caustic', k: 5, short: 'Caustic ingestion', min: 20, sections: 5, data: 'js/quiz/guides/foreign-bodies-caustic/caustic.js', v: 'c60e0d0f' },
+      { id: 'start', short: 'Start here', data: 'js/quiz/guides/foreign-bodies-caustic/start.js', v: '2e13adbb' },
+      { id: 'child', k: 1, short: 'The choking child', min: 10, sections: 3, data: 'js/quiz/guides/foreign-bodies-caustic/child.js', v: '51655700' },
+      { id: 'airway', k: 2, short: 'Airway foreign body', min: 18, sections: 5, data: 'js/quiz/guides/foreign-bodies-caustic/airway.js', v: 'e2b0df3e' },
+      { id: 'esophagus', k: 3, short: 'Esophageal foreign body', min: 15, sections: 4, data: 'js/quiz/guides/foreign-bodies-caustic/esophagus.js', v: '1caba4ce' },
+      { id: 'battery', k: 4, short: 'Button battery', min: 18, sections: 4, data: 'js/quiz/guides/foreign-bodies-caustic/battery.js', v: '3b3e9340' },
+      { id: 'caustic', k: 5, short: 'Caustic ingestion', min: 20, sections: 5, data: 'js/quiz/guides/foreign-bodies-caustic/caustic.js', v: '141c31d4' },
     ],
   },
   {

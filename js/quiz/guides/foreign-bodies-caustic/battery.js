@@ -37,6 +37,14 @@ window.__QUIZ_CHAPTER = {
                     ],
                 },
                 { t: 'p', x: 'Visible injury has been seen in the laboratory at 15 minutes; serious injury can occur within **2 hours**. Leakage, pressure and lithium absorption are not important causes. [[src|SET21]] [[src|CP34 p. 485]]' },
+                {
+                    t: 'call',
+                    k: 'trap',
+                    label: 'Source conflict',
+                    blocks: [
+                        { t: 'p', x: 'The Headmirror survival guide lists pressure, leakage and mercury as causes, calls the necrosis coagulative in one section, and puts perforation at 6 hours. [[src|HM]] The battery review calls the injury at the negative pole liquefactive and puts the earliest acute perforations at 11 to 17 hours. [[src|SET21]] Treat 2 hours as the limit either way.' },
+                    ],
+                },
                 { t: 'p', x: 'The **20 mm, 3 V lithium cell** does most of the harm: wide enough to lodge, strong enough to burn. Among children under 6 who swallowed one, 12.6% had a major complication. A "dead" cell still holds enough voltage. [[src|SET21]]' },
                 { t: 'check', id: 'c1', q: 'Explain in two sentences why a battery that never leaks still causes a deep alkaline burn.', a: 'Tissue completes the circuit between the poles. Electrolysis at the negative pole generates hydroxide, which liquefies tissue.' },
                 { t: 'check', id: 'c2', q: 'Does "it was dead" lower the urgency?', a: 'No. A residual 1.2 V is enough to injure.' },
@@ -120,14 +128,14 @@ window.__QUIZ_CHAPTER = {
                     k: 'mech',
                     label: 'Why neutralize here but never a swallowed lye?',
                     blocks: [
-                        { t: 'p', x: 'After removal you are rinsing a known burn with a small volume, under vision, with suction running. In animal work the tissue warmed by no more than 3 °C. Making a child drink an acid adds volume and provokes vomiting. [[src|SET21]] [[src|BET09]]' },
+                        { t: 'p', x: 'After removal you are rinsing a known burn with a small volume, under vision, with suction running. In animal work the tissue warmed by no more than 3 °C. A swallowed neutralizer is unmeasured and unseen, and its heat can worsen the burn. [[src|SET21]] [[src|BET09]]' },
                     ],
                 },
                 {
                     t: 'deep',
                     title: 'How strong is the evidence?',
                     blocks: [
-                        { t: 'p', x: 'Honey and sucralfate: piglet and laboratory work, with no human efficacy data. Acetic acid: the same models plus a series of 6 children. [[src|ESP21]] [[src|SET21]]' },
+                        { t: 'p', x: 'Honey and sucralfate: piglet and laboratory work. [[src|ESP21]] [[src|SET21]] A 2023 systematic review found one human series, of 8 children, only 2 of whom had honey, and both also had acetic acid. [[src|HON23]] Acetic acid: the same models plus a series of 6 children. [[src|SET21]]' },
                         { t: 'p', x: 'Both are cheap and low-risk, which is why guidelines adopted them early. Neither has been shown to change outcomes in children, so neither may cost time.' },
                     ],
                 },
@@ -161,6 +169,7 @@ window.__QUIZ_CHAPTER = {
                         ['Stricture', 'dysphagia', 'weeks to months'],
                     ],
                 },
+                { t: 'p', x: 'In a review of 195 children with airway injury, cord paralysis followed shorter exposure than in the group as a whole (mean 17.8 against 138.7 hours). A battery removed the same day can still injure the nerves. [[src|PHIL22]]' },
                 { t: 'p', x: 'Timing from the poison center and ESPGHAN; clues from the ENT review. [[src|NCPC]] [[src|ESP21]] [[src|SET21]]' },
                 {
                     t: 'call',
