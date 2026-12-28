@@ -414,6 +414,32 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
       } finally { await context.close(); }
     },
 
+    /* ---- Case 15: a failed save is announced once, in the module and in a guide ---- */
+    async (check) => {
+      const block = `const set = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (k, v) { if (/^quiz:(progress|learn):/.test(k)) throw new Error('full'); return set.call(this, k, v); };`;
+      const { context, page } = await openStudy(browser, base, block);
+      const lines = () => page.$$eval('.ok-unsaved', (e) => e.filter((x) => !x.hidden).length);
+      try {
+        const before = await lines();
+        await begin(page);
+        for (let i = 0; i < 2; i++) {
+          await openChoices(page);
+          await (await page.$$(optionButtons))[0].click();
+          await page.waitForTimeout(LOCK_WAIT);
+          await page.keyboard.press('ArrowRight');
+          await page.waitForTimeout(300);
+        }
+        const after = await lines();
+        check('15a: failed saves show one line, however many', before === 0 && after === 1, `before=${before} after=${after}`);
+        await page.click('.ok-unsaved button');
+        check('15b: the line can be dismissed', await lines() === 0, 'still there');
+        await page.goto(base + '/quiz-learn.html?g=cholesteatoma', { waitUntil: 'domcontentloaded' });
+        const shown = await page.waitForSelector('.ok-unsaved', { timeout: 12000 }).then(() => true, () => false);
+        check('15c: a guide shows it too', shown, 'no line');
+      } finally { await context.close(); }
+    },
+
     /* ---- Case 14: rev bump clears stale progress on load ---- */
     async (check) => {
       const patchPediatricsRev = async (page) => {

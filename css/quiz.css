@@ -184,6 +184,11 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .ok-notice p { color: var(--ok-text-muted); margin-bottom: 1.5rem; }
 .ok-notice a { color: var(--ok-accent); }
 
+/* Progress could not be saved (QuizStore.warnUnsaved) */
+.ok-unsaved { position: sticky; top: 52px; z-index: 40; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.6rem var(--gutter); background: var(--ok-bg); border-bottom: 1px solid var(--ok-border); font-size: var(--ok-fs-sm); color: var(--ok-text); }
+.ok-unsaved[hidden] { display: none; }
+.ok-unsaved button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
 
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
