@@ -1,65 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 700" width="640" height="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 700" width="640" height="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#121418">
 <title>From newborn screen to cause (schematic)</title>
 <desc>Flow schematic. Screen by 1 month with OAE or AABR, AABR for NICU stays over 5 days; diagnose by 3 months with tone-burst ABR by air and bone; intervene by 6 months. A child who passed but has a risk factor has audiology by 9 months, or within 3 months of CMV, ECMO or meningitis. For cause, test CMV first within 21 days whatever the laterality; if negative, bilateral loss goes to genetic testing (GJB2, alone or in a panel) and unilateral or asymmetric loss to MRI. Other tests follow the phenotype.</desc>
 <rect width="640" height="700" fill="#ffffff"/>
-<text x="24" y="36" font-size="21" text-anchor="start" font-weight="bold" fill="#1d1d1b">From newborn screen to cause</text>
-<text x="24" y="58" font-size="13.5" text-anchor="start" fill="#5f5a52">Schematic. Cummings Pediatric 2021 Ch 12 (Fig 12.1); JCIH 2019; Miller and Kim notes.</text>
-<rect x="24" y="78" width="184" height="132" rx="6" fill="#F7F5F0" stroke="#CFC6B5" stroke-width="1.5"/>
-<text x="38" y="124" font-size="46" text-anchor="start" font-weight="bold" fill="#2F5D8A">1</text>
-<text x="70" y="124" font-size="16" text-anchor="start" fill="#2F5D8A">month</text>
-<text x="38" y="154" font-size="17" text-anchor="start" font-weight="bold" fill="#1d1d1b">Screen</text>
-<text x="38" y="176" font-size="15" text-anchor="start" fill="#5f5a52">OAE or AABR</text>
-<text x="38" y="196" font-size="15" text-anchor="start" fill="#5f5a52">NICU &gt; 5 days: AABR</text>
-<rect x="228" y="78" width="184" height="132" rx="6" fill="#F7F5F0" stroke="#CFC6B5" stroke-width="1.5"/>
-<text x="242" y="124" font-size="46" text-anchor="start" font-weight="bold" fill="#2F5D8A">3</text>
-<text x="274" y="124" font-size="16" text-anchor="start" fill="#2F5D8A">months</text>
-<text x="242" y="154" font-size="17" text-anchor="start" font-weight="bold" fill="#1d1d1b">Diagnose</text>
-<text x="242" y="176" font-size="15" text-anchor="start" fill="#5f5a52">ABR, air and bone</text>
-<text x="242" y="196" font-size="15" text-anchor="start" fill="#5f5a52">effusion? still test</text>
-<rect x="432" y="78" width="184" height="132" rx="6" fill="#F7F5F0" stroke="#CFC6B5" stroke-width="1.5"/>
-<text x="446" y="124" font-size="46" text-anchor="start" font-weight="bold" fill="#2F5D8A">6</text>
-<text x="478" y="124" font-size="16" text-anchor="start" fill="#2F5D8A">months</text>
-<text x="446" y="154" font-size="17" text-anchor="start" font-weight="bold" fill="#1d1d1b">Intervene</text>
-<text x="446" y="176" font-size="15" text-anchor="start" fill="#5f5a52">amplification,</text>
-<text x="446" y="196" font-size="15" text-anchor="start" fill="#5f5a52">early intervention</text>
-<line x1="208" y1="144" x2="221.0" y2="144.0" stroke="#5f5a52" stroke-width="1.6"/>
-<polygon points="227.0,144.0 218.8,140.3 218.8,147.7" fill="#5f5a52"/>
-<line x1="412" y1="144" x2="425.0" y2="144.0" stroke="#5f5a52" stroke-width="1.6"/>
-<polygon points="431.0,144.0 422.8,140.3 422.8,147.7" fill="#5f5a52"/>
-<rect x="24" y="226" width="592" height="52" rx="6" fill="#fff" stroke="#2F5D8A" stroke-width="1.5"/>
-<text x="320" y="248" font-size="16" text-anchor="middle" font-weight="bold" fill="#2F5D8A">Passed, but has a risk factor: audiology by 9 months</text>
-<text x="320" y="268" font-size="14.5" text-anchor="middle" fill="#5f5a52">within 3 months of CMV, ECMO or meningitis</text>
-<text x="24" y="320" font-size="18" text-anchor="start" font-weight="bold" fill="#1d1d1b">Then find the cause</text>
-<rect x="150" y="336" width="340" height="82" rx="6" fill="#FBEFED" stroke="#B03A2E" stroke-width="2.2"/>
-<text x="320" y="362" font-size="18" text-anchor="middle" font-weight="bold" fill="#B03A2E">CMV first, either ear or both</text>
-<text x="320" y="384" font-size="15" text-anchor="middle" fill="#1d1d1b">saliva PCR, urine to confirm</text>
-<text x="320" y="404" font-size="15" text-anchor="middle" fill="#B03A2E">the window closes at 21 days</text>
-<line x1="236" y1="418" x2="166.9" y2="466.6" stroke="#5f5a52" stroke-width="1.6"/>
-<polygon points="162.0,470.0 170.8,468.3 166.6,462.3" fill="#5f5a52"/>
-<line x1="404" y1="418" x2="473.1" y2="466.6" stroke="#5f5a52" stroke-width="1.6"/>
-<polygon points="478.0,470.0 473.4,462.3 469.2,468.3" fill="#5f5a52"/>
-<text x="320" y="448" font-size="15" text-anchor="middle" fill="#5f5a52">CMV negative</text>
-<rect x="24" y="474" width="284" height="120" rx="6" fill="#F7F5F0" stroke="#CFC6B5" stroke-width="1.5"/>
-<rect x="332" y="474" width="284" height="120" rx="6" fill="#F7F5F0" stroke="#CFC6B5" stroke-width="1.5"/>
-<text x="166" y="500" font-size="17" text-anchor="middle" font-weight="bold" fill="#1d1d1b">Both ears: genetic testing</text>
-<text x="166" y="524" font-size="15" text-anchor="middle" fill="#1d1d1b">GJB2, alone or in a panel</text>
-<text x="166" y="546" font-size="15" text-anchor="middle" fill="#5f5a52">recessive: prelingual,</text>
-<text x="166" y="566" font-size="15" text-anchor="middle" fill="#5f5a52">severe to profound</text>
-<text x="474" y="500" font-size="17" text-anchor="middle" font-weight="bold" fill="#1d1d1b">One ear, or asymmetric: MRI</text>
-<text x="474" y="524" font-size="15" text-anchor="middle" fill="#1d1d1b">commonest: small cochlear nerve</text>
-<text x="474" y="546" font-size="15" text-anchor="middle" fill="#5f5a52">EVA is the commonest</text>
-<text x="474" y="566" font-size="15" text-anchor="middle" fill="#5f5a52">anomaly overall</text>
-<text x="24" y="626" font-size="15.5" text-anchor="start" font-weight="bold" fill="#1d1d1b">Alongside, by phenotype</text>
-<rect x="24" y="638" width="142" height="46" rx="6" fill="#fff" stroke="#CFC6B5" stroke-width="1.5"/>
-<text x="95" y="658" font-size="15" text-anchor="middle" font-weight="bold" fill="#B03A2E">ECG</text>
-<text x="95" y="676" font-size="14" text-anchor="middle" fill="#5f5a52">JLN</text>
-<rect x="174" y="638" width="142" height="46" rx="6" fill="#fff" stroke="#CFC6B5" stroke-width="1.5"/>
-<text x="245" y="658" font-size="15" text-anchor="middle" font-weight="bold" fill="#B03A2E">renal ultrasound</text>
-<text x="245" y="676" font-size="14" text-anchor="middle" fill="#5f5a52">BOR</text>
-<rect x="324" y="638" width="142" height="46" rx="6" fill="#fff" stroke="#CFC6B5" stroke-width="1.5"/>
-<text x="395" y="658" font-size="15" text-anchor="middle" font-weight="bold" fill="#B03A2E">eye exam</text>
-<text x="395" y="676" font-size="14" text-anchor="middle" fill="#5f5a52">Usher, CHARGE</text>
-<rect x="474" y="638" width="142" height="46" rx="6" fill="#fff" stroke="#CFC6B5" stroke-width="1.5"/>
-<text x="545" y="658" font-size="15" text-anchor="middle" font-weight="bold" fill="#B03A2E">thyroid</text>
-<text x="545" y="676" font-size="14" text-anchor="middle" fill="#5f5a52">Pendred</text>
+<text x="24" y="36" font-size="21" text-anchor="start" font-weight="bold" fill="#121418">From newborn screen to cause</text>
+<text x="24" y="58" font-size="13.5" text-anchor="start" fill="#4A4F57">Schematic. Cummings Pediatric 2021 Ch 12 (Fig 12.1); JCIH 2019; Miller and Kim notes.</text>
+<rect x="24" y="78" width="184" height="132" rx="6" fill="#FAFAF7" stroke="#C9C8C0" stroke-width="1.5"/>
+<text x="38" y="124" font-size="46" text-anchor="start" font-weight="bold" fill="#2445B0">1</text>
+<text x="70" y="124" font-size="16" text-anchor="start" fill="#2445B0">month</text>
+<text x="38" y="154" font-size="17" text-anchor="start" font-weight="bold" fill="#121418">Screen</text>
+<text x="38" y="176" font-size="15" text-anchor="start" fill="#4A4F57">OAE or AABR</text>
+<text x="38" y="196" font-size="15" text-anchor="start" fill="#4A4F57">NICU &gt; 5 days: AABR</text>
+<rect x="228" y="78" width="184" height="132" rx="6" fill="#FAFAF7" stroke="#C9C8C0" stroke-width="1.5"/>
+<text x="242" y="124" font-size="46" text-anchor="start" font-weight="bold" fill="#2445B0">3</text>
+<text x="274" y="124" font-size="16" text-anchor="start" fill="#2445B0">months</text>
+<text x="242" y="154" font-size="17" text-anchor="start" font-weight="bold" fill="#121418">Diagnose</text>
+<text x="242" y="176" font-size="15" text-anchor="start" fill="#4A4F57">ABR, air and bone</text>
+<text x="242" y="196" font-size="15" text-anchor="start" fill="#4A4F57">effusion? still test</text>
+<rect x="432" y="78" width="184" height="132" rx="6" fill="#FAFAF7" stroke="#C9C8C0" stroke-width="1.5"/>
+<text x="446" y="124" font-size="46" text-anchor="start" font-weight="bold" fill="#2445B0">6</text>
+<text x="478" y="124" font-size="16" text-anchor="start" fill="#2445B0">months</text>
+<text x="446" y="154" font-size="17" text-anchor="start" font-weight="bold" fill="#121418">Intervene</text>
+<text x="446" y="176" font-size="15" text-anchor="start" fill="#4A4F57">amplification,</text>
+<text x="446" y="196" font-size="15" text-anchor="start" fill="#4A4F57">early intervention</text>
+<line x1="208" y1="144" x2="221.0" y2="144.0" stroke="#4A4F57" stroke-width="1.6"/>
+<polygon points="227.0,144.0 218.8,140.3 218.8,147.7" fill="#4A4F57"/>
+<line x1="412" y1="144" x2="425.0" y2="144.0" stroke="#4A4F57" stroke-width="1.6"/>
+<polygon points="431.0,144.0 422.8,140.3 422.8,147.7" fill="#4A4F57"/>
+<rect x="24" y="226" width="592" height="52" rx="6" fill="#fff" stroke="#2445B0" stroke-width="1.5"/>
+<text x="320" y="248" font-size="16" text-anchor="middle" font-weight="bold" fill="#2445B0">Passed, but has a risk factor: audiology by 9 months</text>
+<text x="320" y="268" font-size="14.5" text-anchor="middle" fill="#4A4F57">within 3 months of CMV, ECMO or meningitis</text>
+<text x="24" y="320" font-size="18" text-anchor="start" font-weight="bold" fill="#121418">Then find the cause</text>
+<rect x="150" y="336" width="340" height="82" rx="6" fill="#F7EEEE" stroke="#941B1B" stroke-width="2.2"/>
+<text x="320" y="362" font-size="18" text-anchor="middle" font-weight="bold" fill="#941B1B">CMV first, either ear or both</text>
+<text x="320" y="384" font-size="15" text-anchor="middle" fill="#121418">saliva PCR, urine to confirm</text>
+<text x="320" y="404" font-size="15" text-anchor="middle" fill="#941B1B">the window closes at 21 days</text>
+<line x1="236" y1="418" x2="166.9" y2="466.6" stroke="#4A4F57" stroke-width="1.6"/>
+<polygon points="162.0,470.0 170.8,468.3 166.6,462.3" fill="#4A4F57"/>
+<line x1="404" y1="418" x2="473.1" y2="466.6" stroke="#4A4F57" stroke-width="1.6"/>
+<polygon points="478.0,470.0 473.4,462.3 469.2,468.3" fill="#4A4F57"/>
+<text x="320" y="448" font-size="15" text-anchor="middle" fill="#4A4F57">CMV negative</text>
+<rect x="24" y="474" width="284" height="120" rx="6" fill="#FAFAF7" stroke="#C9C8C0" stroke-width="1.5"/>
+<rect x="332" y="474" width="284" height="120" rx="6" fill="#FAFAF7" stroke="#C9C8C0" stroke-width="1.5"/>
+<text x="166" y="500" font-size="17" text-anchor="middle" font-weight="bold" fill="#121418">Both ears: genetic testing</text>
+<text x="166" y="524" font-size="15" text-anchor="middle" fill="#121418">GJB2, alone or in a panel</text>
+<text x="166" y="546" font-size="15" text-anchor="middle" fill="#4A4F57">recessive: prelingual,</text>
+<text x="166" y="566" font-size="15" text-anchor="middle" fill="#4A4F57">severe to profound</text>
+<text x="474" y="500" font-size="17" text-anchor="middle" font-weight="bold" fill="#121418">One ear, or asymmetric: MRI</text>
+<text x="474" y="524" font-size="15" text-anchor="middle" fill="#121418">commonest: small cochlear nerve</text>
+<text x="474" y="546" font-size="15" text-anchor="middle" fill="#4A4F57">EVA is the commonest</text>
+<text x="474" y="566" font-size="15" text-anchor="middle" fill="#4A4F57">anomaly overall</text>
+<text x="24" y="626" font-size="15.5" text-anchor="start" font-weight="bold" fill="#121418">Alongside, by phenotype</text>
+<rect x="24" y="638" width="142" height="46" rx="6" fill="#fff" stroke="#C9C8C0" stroke-width="1.5"/>
+<text x="95" y="658" font-size="15" text-anchor="middle" font-weight="bold" fill="#941B1B">ECG</text>
+<text x="95" y="676" font-size="14" text-anchor="middle" fill="#4A4F57">JLN</text>
+<rect x="174" y="638" width="142" height="46" rx="6" fill="#fff" stroke="#C9C8C0" stroke-width="1.5"/>
+<text x="245" y="658" font-size="15" text-anchor="middle" font-weight="bold" fill="#941B1B">renal ultrasound</text>
+<text x="245" y="676" font-size="14" text-anchor="middle" fill="#4A4F57">BOR</text>
+<rect x="324" y="638" width="142" height="46" rx="6" fill="#fff" stroke="#C9C8C0" stroke-width="1.5"/>
+<text x="395" y="658" font-size="15" text-anchor="middle" font-weight="bold" fill="#941B1B">eye exam</text>
+<text x="395" y="676" font-size="14" text-anchor="middle" fill="#4A4F57">Usher, CHARGE</text>
+<rect x="474" y="638" width="142" height="46" rx="6" fill="#fff" stroke="#C9C8C0" stroke-width="1.5"/>
+<text x="545" y="658" font-size="15" text-anchor="middle" font-weight="bold" fill="#941B1B">thyroid</text>
+<text x="545" y="676" font-size="14" text-anchor="middle" fill="#4A4F57">Pendred</text>
 </svg>

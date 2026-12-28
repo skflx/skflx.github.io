@@ -1,62 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#121418">
 <title>Congenital CMV: when to test, treat and check hearing (schematic)</title>
 <desc>Timeline of congenital CMV from birth to 6 years. The testing window closes at 21 days: saliva PCR at least 90 minutes after a feed, confirmed by urine; the Oregon target is 14 days. After that only the stored blood spot can show it: a positive is diagnostic, a negative does not exclude. Symptomatic infants start valganciclovir within the first month and take it for 6 months. Hearing checks: diagnostic ABR by 3 months, every 3 to 6 months in year 1, every 6 months to age 3, then yearly to age 6.</desc>
 <rect width="640" height="480" fill="#ffffff"/>
-<text x="24" y="36" font-size="21" text-anchor="start" font-weight="bold" fill="#1d1d1b">Congenital CMV: when to test, treat and check hearing</text>
-<text x="24" y="58" font-size="13.5" text-anchor="start" fill="#5f5a52">Schematic, not to scale. Dr. Kim&#x27;s notes; Oregon HB 2685; Cummings Pediatric 2021.</text>
-<text x="24" y="98" font-size="17" text-anchor="start" font-weight="bold" fill="#B03A2E">1  Test</text>
-<rect x="44" y="110" width="120" height="76" rx="6" fill="#FBEFED" stroke="#B03A2E" stroke-width="2"/>
-<text x="104" y="133" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">saliva PCR*,</text>
-<text x="104" y="153" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">then urine</text>
-<text x="104" y="174" font-size="14.5" text-anchor="middle" fill="#B03A2E">by day 21</text>
-<path d="M164 148 H606" fill="none" stroke="#5f5a52" stroke-width="1.6" stroke-dasharray="4 5"/>
-<rect x="196" y="118" width="398" height="60" rx="6" fill="#fff" stroke="#CFC6B5" stroke-width="1.5"/>
-<text x="395" y="142" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">After 21 days, only the dried blood spot can show it</text>
-<text x="395" y="164" font-size="15" text-anchor="middle" fill="#5f5a52">positive proves cCMV, negative does not exclude it</text>
-<line x1="30" y1="222" x2="618" y2="222" stroke="#1d1d1b" stroke-width="2.4"/>
-<line x1="44" y1="214" x2="44" y2="230" stroke="#1d1d1b" stroke-width="2"/>
-<text x="44" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">birth</text>
-<line x1="108" y1="214" x2="108" y2="230" stroke="#1d1d1b" stroke-width="2"/>
-<text x="108" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">14 d</text>
-<line x1="164" y1="214" x2="164" y2="230" stroke="#1d1d1b" stroke-width="2"/>
-<text x="164" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#B03A2E">21 d</text>
-<line x1="222" y1="214" x2="222" y2="230" stroke="#1d1d1b" stroke-width="2"/>
-<text x="222" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#B03A2E">1 mo</text>
-<line x1="292" y1="214" x2="292" y2="230" stroke="#1d1d1b" stroke-width="2"/>
-<text x="292" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">3 mo</text>
-<line x1="360" y1="214" x2="360" y2="230" stroke="#1d1d1b" stroke-width="2"/>
-<text x="360" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">6 mo</text>
-<line x1="430" y1="214" x2="430" y2="230" stroke="#1d1d1b" stroke-width="2"/>
-<text x="430" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">1 y</text>
-<line x1="520" y1="214" x2="520" y2="230" stroke="#1d1d1b" stroke-width="2"/>
-<text x="520" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">3 y</text>
-<line x1="606" y1="214" x2="606" y2="230" stroke="#1d1d1b" stroke-width="2"/>
-<text x="606" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">6 y</text>
-<line x1="108" y1="186" x2="108" y2="214" stroke="#B03A2E" stroke-width="1.4" stroke-dasharray="3 3"/>
-<text x="114" y="206" font-size="13.5" text-anchor="start" fill="#B03A2E">Oregon target</text>
-<text x="24" y="286" font-size="17" text-anchor="start" font-weight="bold" fill="#B03A2E">2  Treat</text>
-<text x="100" y="286" font-size="14.5" text-anchor="start" fill="#5f5a52">symptomatic infants</text>
-<rect x="44" y="298" width="178" height="40" rx="0" fill="#B03A2E" stroke="#B03A2E" stroke-width="0"/>
+<text x="24" y="36" font-size="21" text-anchor="start" font-weight="bold" fill="#121418">Congenital CMV: when to test, treat and check hearing</text>
+<text x="24" y="58" font-size="13.5" text-anchor="start" fill="#4A4F57">Schematic, not to scale. Dr. Kim&#x27;s notes; Oregon HB 2685; Cummings Pediatric 2021.</text>
+<text x="24" y="98" font-size="17" text-anchor="start" font-weight="bold" fill="#941B1B">1  Test</text>
+<rect x="44" y="110" width="120" height="76" rx="6" fill="#F7EEEE" stroke="#941B1B" stroke-width="2"/>
+<text x="104" y="133" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">saliva PCR*,</text>
+<text x="104" y="153" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">then urine</text>
+<text x="104" y="174" font-size="14.5" text-anchor="middle" fill="#941B1B">by day 21</text>
+<path d="M164 148 H606" fill="none" stroke="#4A4F57" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="196" y="118" width="398" height="60" rx="6" fill="#fff" stroke="#C9C8C0" stroke-width="1.5"/>
+<text x="395" y="142" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">After 21 days, only the dried blood spot can show it</text>
+<text x="395" y="164" font-size="15" text-anchor="middle" fill="#4A4F57">positive proves cCMV, negative does not exclude it</text>
+<line x1="30" y1="222" x2="618" y2="222" stroke="#121418" stroke-width="2.4"/>
+<line x1="44" y1="214" x2="44" y2="230" stroke="#121418" stroke-width="2"/>
+<text x="44" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">birth</text>
+<line x1="108" y1="214" x2="108" y2="230" stroke="#121418" stroke-width="2"/>
+<text x="108" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">14 d</text>
+<line x1="164" y1="214" x2="164" y2="230" stroke="#121418" stroke-width="2"/>
+<text x="164" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#941B1B">21 d</text>
+<line x1="222" y1="214" x2="222" y2="230" stroke="#121418" stroke-width="2"/>
+<text x="222" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#941B1B">1 mo</text>
+<line x1="292" y1="214" x2="292" y2="230" stroke="#121418" stroke-width="2"/>
+<text x="292" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">3 mo</text>
+<line x1="360" y1="214" x2="360" y2="230" stroke="#121418" stroke-width="2"/>
+<text x="360" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">6 mo</text>
+<line x1="430" y1="214" x2="430" y2="230" stroke="#121418" stroke-width="2"/>
+<text x="430" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">1 y</text>
+<line x1="520" y1="214" x2="520" y2="230" stroke="#121418" stroke-width="2"/>
+<text x="520" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">3 y</text>
+<line x1="606" y1="214" x2="606" y2="230" stroke="#121418" stroke-width="2"/>
+<text x="606" y="248" font-size="15" text-anchor="middle" font-weight="bold" fill="#121418">6 y</text>
+<line x1="108" y1="186" x2="108" y2="214" stroke="#941B1B" stroke-width="1.4" stroke-dasharray="3 3"/>
+<text x="114" y="206" font-size="13.5" text-anchor="start" fill="#941B1B">Oregon target</text>
+<text x="24" y="286" font-size="17" text-anchor="start" font-weight="bold" fill="#941B1B">2  Treat</text>
+<text x="100" y="286" font-size="14.5" text-anchor="start" fill="#4A4F57">symptomatic infants</text>
+<rect x="44" y="298" width="178" height="40" rx="0" fill="#941B1B" stroke="#941B1B" stroke-width="0"/>
 <text x="133" y="323" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff">start by 1 month</text>
-<rect x="222" y="298" width="152" height="40" rx="0" fill="#E6EDF4" stroke="#2F5D8A" stroke-width="1.5"/>
-<text x="298" y="323" font-size="15.5" text-anchor="middle" font-weight="bold" fill="#2F5D8A">to 6 months</text>
-<text x="388" y="314" font-size="15" text-anchor="start" font-weight="bold" fill="#1d1d1b">valganciclovir;</text>
-<text x="388" y="333" font-size="14.5" text-anchor="start" fill="#5f5a52">watch neutrophils</text>
-<text x="24" y="374" font-size="17" text-anchor="start" font-weight="bold" fill="#B03A2E">3  Check hearing</text>
-<text x="172" y="374" font-size="14.5" text-anchor="start" fill="#5f5a52">even after a passed screen</text>
-<line x1="292" y1="398" x2="606" y2="398" stroke="#B03A2E" stroke-width="2"/>
-<circle cx="292" cy="398" r="9" fill="#B03A2E" stroke="none" stroke-width="1.5"/>
-<circle cx="326" cy="398" r="6.5" fill="#B03A2E" stroke="none" stroke-width="1.5"/>
-<circle cx="360" cy="398" r="6.5" fill="#B03A2E" stroke="none" stroke-width="1.5"/>
-<circle cx="395" cy="398" r="6.5" fill="#B03A2E" stroke="none" stroke-width="1.5"/>
-<circle cx="430" cy="398" r="6.5" fill="#B03A2E" stroke="none" stroke-width="1.5"/>
-<circle cx="475" cy="398" r="6.5" fill="#B03A2E" stroke="none" stroke-width="1.5"/>
-<circle cx="520" cy="398" r="6.5" fill="#B03A2E" stroke="none" stroke-width="1.5"/>
-<circle cx="563" cy="398" r="6.5" fill="#B03A2E" stroke="none" stroke-width="1.5"/>
-<circle cx="606" cy="398" r="6.5" fill="#B03A2E" stroke="none" stroke-width="1.5"/>
-<text x="280" y="403" font-size="14.5" text-anchor="end" font-weight="bold" fill="#1d1d1b">diagnostic ABR by 3 mo</text>
-<text x="361" y="424" font-size="14.5" text-anchor="middle" fill="#1d1d1b">every 3–6 mo</text>
-<text x="475" y="424" font-size="14.5" text-anchor="middle" fill="#1d1d1b">every 6 mo</text>
-<text x="566" y="424" font-size="14.5" text-anchor="middle" fill="#1d1d1b">yearly</text>
-<text x="24" y="458" font-size="14" text-anchor="start" fill="#5f5a52">* 90 minutes or more after a feed. Over 40% of infected infants pass the screen.</text>
+<rect x="222" y="298" width="152" height="40" rx="0" fill="#E3E8F6" stroke="#2445B0" stroke-width="1.5"/>
+<text x="298" y="323" font-size="15.5" text-anchor="middle" font-weight="bold" fill="#2445B0">to 6 months</text>
+<text x="388" y="314" font-size="15" text-anchor="start" font-weight="bold" fill="#121418">valganciclovir;</text>
+<text x="388" y="333" font-size="14.5" text-anchor="start" fill="#4A4F57">watch neutrophils</text>
+<text x="24" y="374" font-size="17" text-anchor="start" font-weight="bold" fill="#941B1B">3  Check hearing</text>
+<text x="172" y="374" font-size="14.5" text-anchor="start" fill="#4A4F57">even after a passed screen</text>
+<line x1="292" y1="398" x2="606" y2="398" stroke="#941B1B" stroke-width="2"/>
+<circle cx="292" cy="398" r="9" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<circle cx="326" cy="398" r="6.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<circle cx="360" cy="398" r="6.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<circle cx="395" cy="398" r="6.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<circle cx="430" cy="398" r="6.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<circle cx="475" cy="398" r="6.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<circle cx="520" cy="398" r="6.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<circle cx="563" cy="398" r="6.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<circle cx="606" cy="398" r="6.5" fill="#941B1B" stroke="none" stroke-width="1.5"/>
+<text x="280" y="403" font-size="14.5" text-anchor="end" font-weight="bold" fill="#121418">diagnostic ABR by 3 mo</text>
+<text x="361" y="424" font-size="14.5" text-anchor="middle" fill="#121418">every 3–6 mo</text>
+<text x="475" y="424" font-size="14.5" text-anchor="middle" fill="#121418">every 6 mo</text>
+<text x="566" y="424" font-size="14.5" text-anchor="middle" fill="#121418">yearly</text>
+<text x="24" y="458" font-size="14" text-anchor="start" fill="#4A4F57">* 90 minutes or more after a feed. Over 40% of infected infants pass the screen.</text>
 </svg>

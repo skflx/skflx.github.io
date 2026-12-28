@@ -1,50 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 620" width="640" height="620" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 620" width="640" height="620" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#121418">
 <title>Cochlear malformations by week of arrest (schematic)</title>
 <desc>Ladder of the Jackler classification from earliest arrest to normal, with the share of cochlear malformations as bars. Before week 4 labyrinthine aplasia (Michel) 1 percent; week 4 common cavity 26 percent; week 5 cochlear aplasia 3 percent; week 6 hypoplasia 15 percent; week 7 incomplete partition with 1.5 turns 55 percent; week 8 normal 2.5 turns.</desc>
 <rect width="640" height="620" fill="#ffffff"/>
-<text x="24" y="36" font-size="21" text-anchor="start" font-weight="bold" fill="#1d1d1b">Cochlear malformations by week of arrest</text>
-<text x="24" y="58" font-size="13.5" text-anchor="start" fill="#5f5a52">Schematic outlines, not anatomy. Cummings Pediatric 2021 Ch 13 (Jackler; Table 13.1), Ch 14.</text>
-<text x="24" y="92" font-size="14.5" text-anchor="start" font-weight="bold" fill="#5f5a52">Week</text>
-<text x="400" y="92" font-size="14.5" text-anchor="start" font-weight="bold" fill="#5f5a52">Share of malformations</text>
-<text x="44" y="147" font-size="26" text-anchor="middle" font-weight="bold" fill="#2F5D8A">&lt; 4</text>
-<circle cx="116" cy="138" r="24" fill="none" stroke="#5f5a52" stroke-width="1.5" stroke-dasharray="4 4"/>
-<text x="168" y="137" font-size="17" text-anchor="start" font-weight="bold" fill="#1d1d1b">Michel</text>
-<text x="168" y="158" font-size="14.5" text-anchor="start" fill="#5f5a52">no labyrinth</text>
-<rect x="400" y="127" width="3" height="22" rx="2" fill="#2F5D8A" stroke="none" stroke-width="0"/>
-<text x="411" y="144" font-size="16" text-anchor="start" font-weight="bold" fill="#1d1d1b">1%</text>
+<text x="24" y="36" font-size="21" text-anchor="start" font-weight="bold" fill="#121418">Cochlear malformations by week of arrest</text>
+<text x="24" y="58" font-size="13.5" text-anchor="start" fill="#4A4F57">Schematic outlines, not anatomy. Cummings Pediatric 2021 Ch 13 (Jackler; Table 13.1), Ch 14.</text>
+<text x="24" y="92" font-size="14.5" text-anchor="start" font-weight="bold" fill="#4A4F57">Week</text>
+<text x="400" y="92" font-size="14.5" text-anchor="start" font-weight="bold" fill="#4A4F57">Share of malformations</text>
+<text x="44" y="147" font-size="26" text-anchor="middle" font-weight="bold" fill="#2445B0">&lt; 4</text>
+<circle cx="116" cy="138" r="24" fill="none" stroke="#4A4F57" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="168" y="137" font-size="17" text-anchor="start" font-weight="bold" fill="#121418">Michel</text>
+<text x="168" y="158" font-size="14.5" text-anchor="start" fill="#4A4F57">no labyrinth</text>
+<rect x="400" y="127" width="3" height="22" rx="2" fill="#2445B0" stroke="none" stroke-width="0"/>
+<text x="411" y="144" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">1%</text>
 <line x1="24" y1="177" x2="616" y2="177" stroke="#e9e4da" stroke-width="1"/>
-<text x="44" y="225" font-size="26" text-anchor="middle" font-weight="bold" fill="#2F5D8A">4</text>
-<ellipse cx="116" cy="216" rx="33" ry="25" fill="#E6EDF4" stroke="#2F5D8A" stroke-width="2.4"/>
-<text x="168" y="215" font-size="17" text-anchor="start" font-weight="bold" fill="#1d1d1b">Common cavity</text>
-<text x="168" y="236" font-size="14.5" text-anchor="start" fill="#5f5a52">one cystic space</text>
-<rect x="400" y="205" width="78" height="22" rx="2" fill="#2F5D8A" stroke="none" stroke-width="0"/>
-<text x="486" y="222" font-size="16" text-anchor="start" font-weight="bold" fill="#1d1d1b">26%</text>
+<text x="44" y="225" font-size="26" text-anchor="middle" font-weight="bold" fill="#2445B0">4</text>
+<ellipse cx="116" cy="216" rx="33" ry="25" fill="#E3E8F6" stroke="#2445B0" stroke-width="2.4"/>
+<text x="168" y="215" font-size="17" text-anchor="start" font-weight="bold" fill="#121418">Common cavity</text>
+<text x="168" y="236" font-size="14.5" text-anchor="start" fill="#4A4F57">one cystic space</text>
+<rect x="400" y="205" width="78" height="22" rx="2" fill="#2445B0" stroke="none" stroke-width="0"/>
+<text x="486" y="222" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">26%</text>
 <line x1="24" y1="255" x2="616" y2="255" stroke="#e9e4da" stroke-width="1"/>
-<text x="44" y="303" font-size="26" text-anchor="middle" font-weight="bold" fill="#2F5D8A">5</text>
-<ellipse cx="116" cy="294" rx="16" ry="13" fill="#E6EDF4" stroke="#2F5D8A" stroke-width="2.4"/>
-<text x="168" y="293" font-size="17" text-anchor="start" font-weight="bold" fill="#1d1d1b">Cochlear aplasia</text>
-<text x="168" y="314" font-size="14.5" text-anchor="start" fill="#5f5a52">vestibule, no cochlea</text>
-<rect x="400" y="283" width="9" height="22" rx="2" fill="#2F5D8A" stroke="none" stroke-width="0"/>
-<text x="417" y="300" font-size="16" text-anchor="start" font-weight="bold" fill="#1d1d1b">3%</text>
+<text x="44" y="303" font-size="26" text-anchor="middle" font-weight="bold" fill="#2445B0">5</text>
+<ellipse cx="116" cy="294" rx="16" ry="13" fill="#E3E8F6" stroke="#2445B0" stroke-width="2.4"/>
+<text x="168" y="293" font-size="17" text-anchor="start" font-weight="bold" fill="#121418">Cochlear aplasia</text>
+<text x="168" y="314" font-size="14.5" text-anchor="start" fill="#4A4F57">vestibule, no cochlea</text>
+<rect x="400" y="283" width="9" height="22" rx="2" fill="#2445B0" stroke="none" stroke-width="0"/>
+<text x="417" y="300" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">3%</text>
 <line x1="24" y1="333" x2="616" y2="333" stroke="#e9e4da" stroke-width="1"/>
-<text x="44" y="381" font-size="26" text-anchor="middle" font-weight="bold" fill="#2F5D8A">6</text>
-<path d="M141.0 372.0 L139.7 365.1 L136.7 358.9 L132.3 353.7 L126.7 349.9 L120.5 347.8 L114.0 347.3 L107.7 348.5 L102.0 351.3 L97.3 355.3 L93.9 360.4 L92.0 366.1 L91.6 372.0 L92.7 377.7 L95.3 382.8 L99.0 387.0 L103.6 390.1 L108.7 391.8 L114.0 392.1 L119.1 391.0 L123.7 388.7" fill="none" stroke="#2F5D8A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="168" y="371" font-size="17" text-anchor="start" font-weight="bold" fill="#1d1d1b">Hypoplasia</text>
-<text x="168" y="392" font-size="14.5" text-anchor="start" fill="#5f5a52">1 turn or less</text>
-<rect x="400" y="361" width="45" height="22" rx="2" fill="#2F5D8A" stroke="none" stroke-width="0"/>
-<text x="453" y="378" font-size="16" text-anchor="start" font-weight="bold" fill="#1d1d1b">15%</text>
-<rect x="16" y="414" width="608" height="72" rx="6" fill="#FBEFED" stroke="none" stroke-width="0"/>
-<text x="44" y="459" font-size="26" text-anchor="middle" font-weight="bold" fill="#B03A2E">7</text>
-<circle cx="114" cy="450" r="12" fill="#E6EDF4" stroke="#2F5D8A" stroke-width="1.5"/>
-<path d="M141.0 450.0 L139.7 443.1 L136.7 436.9 L132.3 431.7 L126.7 427.9 L120.5 425.8 L114.0 425.3 L107.7 426.5 L102.0 429.3 L97.3 433.3 L93.9 438.4 L92.0 444.1 L91.6 450.0 L92.7 455.7 L95.3 460.8 L99.0 465.0 L103.6 468.1 L108.7 469.8 L114.0 470.1 L119.1 469.0 L123.7 466.7 L127.4 463.4 L130.1 459.3 L131.6 454.7 L131.8 450.0 L130.8 445.5 L128.8 441.5 L125.8 438.2 L122.1 435.9 L118.1 434.7 L114.0 434.5 L110.1 435.4 L106.6 437.2 L103.9 439.9 L101.9 443.0 L100.9 446.5 L100.8 450.0" fill="none" stroke="#B03A2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="168" y="449" font-size="17" text-anchor="start" font-weight="bold" fill="#B03A2E">Incomplete partition</text>
-<text x="168" y="470" font-size="14.5" text-anchor="start" fill="#5f5a52">1.5 turns, cystic apex (Mondini)</text>
-<rect x="400" y="439" width="165" height="22" rx="2" fill="#B03A2E" stroke="none" stroke-width="0"/>
-<text x="573" y="456" font-size="16" text-anchor="start" font-weight="bold" fill="#B03A2E">55%</text>
-<text x="44" y="537" font-size="26" text-anchor="middle" font-weight="bold" fill="#2F5D8A">8</text>
-<path d="M141.0 528.0 L139.7 521.1 L136.7 514.9 L132.3 509.7 L126.7 505.9 L120.5 503.8 L114.0 503.3 L107.7 504.5 L102.0 507.3 L97.3 511.3 L93.9 516.4 L92.0 522.1 L91.6 528.0 L92.7 533.7 L95.3 538.8 L99.0 543.0 L103.6 546.1 L108.7 547.8 L114.0 548.1 L119.1 547.0 L123.7 544.7 L127.4 541.4 L130.1 537.3 L131.6 532.7 L131.8 528.0 L130.8 523.5 L128.8 519.5 L125.8 516.2 L122.1 513.9 L118.1 512.7 L114.0 512.5 L110.1 513.4 L106.6 515.2 L103.9 517.9 L101.9 521.0 L100.9 524.5 L100.8 528.0 L101.6 531.3 L103.2 534.2 L105.5 536.5 L108.2 538.1 L111.1 538.9 L114.0 538.9 L116.7 538.2 L119.1 536.8 L120.9 534.9 L122.1 532.7 L122.7 530.3 L122.6 528.0 L121.9 525.9 L120.8 524.1 L119.3 522.7 L117.5 521.9 L115.7 521.5 L114.0 521.7 L112.5 522.3 L111.2 523.2 L110.4 524.4 L109.9 525.6 L109.8 526.9 L110.0 528.0" fill="none" stroke="#2F5D8A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="168" y="527" font-size="17" text-anchor="start" font-weight="bold" fill="#1d1d1b">Normal</text>
-<text x="168" y="548" font-size="14.5" text-anchor="start" fill="#5f5a52">2.5 turns</text>
-<text x="24" y="592" font-size="14.5" text-anchor="start" fill="#1d1d1b">Commoner still, and invisible on imaging: membranous-only malformations (Scheibe).</text>
-<text x="24" y="611" font-size="14.5" text-anchor="start" fill="#5f5a52">EVA, the commonest visible anomaly, is not a simple arrest.</text>
+<text x="44" y="381" font-size="26" text-anchor="middle" font-weight="bold" fill="#2445B0">6</text>
+<path d="M141.0 372.0 L139.7 365.1 L136.7 358.9 L132.3 353.7 L126.7 349.9 L120.5 347.8 L114.0 347.3 L107.7 348.5 L102.0 351.3 L97.3 355.3 L93.9 360.4 L92.0 366.1 L91.6 372.0 L92.7 377.7 L95.3 382.8 L99.0 387.0 L103.6 390.1 L108.7 391.8 L114.0 392.1 L119.1 391.0 L123.7 388.7" fill="none" stroke="#2445B0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="168" y="371" font-size="17" text-anchor="start" font-weight="bold" fill="#121418">Hypoplasia</text>
+<text x="168" y="392" font-size="14.5" text-anchor="start" fill="#4A4F57">1 turn or less</text>
+<rect x="400" y="361" width="45" height="22" rx="2" fill="#2445B0" stroke="none" stroke-width="0"/>
+<text x="453" y="378" font-size="16" text-anchor="start" font-weight="bold" fill="#121418">15%</text>
+<rect x="16" y="414" width="608" height="72" rx="6" fill="#F7EEEE" stroke="none" stroke-width="0"/>
+<text x="44" y="459" font-size="26" text-anchor="middle" font-weight="bold" fill="#941B1B">7</text>
+<circle cx="114" cy="450" r="12" fill="#E3E8F6" stroke="#2445B0" stroke-width="1.5"/>
+<path d="M141.0 450.0 L139.7 443.1 L136.7 436.9 L132.3 431.7 L126.7 427.9 L120.5 425.8 L114.0 425.3 L107.7 426.5 L102.0 429.3 L97.3 433.3 L93.9 438.4 L92.0 444.1 L91.6 450.0 L92.7 455.7 L95.3 460.8 L99.0 465.0 L103.6 468.1 L108.7 469.8 L114.0 470.1 L119.1 469.0 L123.7 466.7 L127.4 463.4 L130.1 459.3 L131.6 454.7 L131.8 450.0 L130.8 445.5 L128.8 441.5 L125.8 438.2 L122.1 435.9 L118.1 434.7 L114.0 434.5 L110.1 435.4 L106.6 437.2 L103.9 439.9 L101.9 443.0 L100.9 446.5 L100.8 450.0" fill="none" stroke="#941B1B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="168" y="449" font-size="17" text-anchor="start" font-weight="bold" fill="#941B1B">Incomplete partition</text>
+<text x="168" y="470" font-size="14.5" text-anchor="start" fill="#4A4F57">1.5 turns, cystic apex (Mondini)</text>
+<rect x="400" y="439" width="165" height="22" rx="2" fill="#941B1B" stroke="none" stroke-width="0"/>
+<text x="573" y="456" font-size="16" text-anchor="start" font-weight="bold" fill="#941B1B">55%</text>
+<text x="44" y="537" font-size="26" text-anchor="middle" font-weight="bold" fill="#2445B0">8</text>
+<path d="M141.0 528.0 L139.7 521.1 L136.7 514.9 L132.3 509.7 L126.7 505.9 L120.5 503.8 L114.0 503.3 L107.7 504.5 L102.0 507.3 L97.3 511.3 L93.9 516.4 L92.0 522.1 L91.6 528.0 L92.7 533.7 L95.3 538.8 L99.0 543.0 L103.6 546.1 L108.7 547.8 L114.0 548.1 L119.1 547.0 L123.7 544.7 L127.4 541.4 L130.1 537.3 L131.6 532.7 L131.8 528.0 L130.8 523.5 L128.8 519.5 L125.8 516.2 L122.1 513.9 L118.1 512.7 L114.0 512.5 L110.1 513.4 L106.6 515.2 L103.9 517.9 L101.9 521.0 L100.9 524.5 L100.8 528.0 L101.6 531.3 L103.2 534.2 L105.5 536.5 L108.2 538.1 L111.1 538.9 L114.0 538.9 L116.7 538.2 L119.1 536.8 L120.9 534.9 L122.1 532.7 L122.7 530.3 L122.6 528.0 L121.9 525.9 L120.8 524.1 L119.3 522.7 L117.5 521.9 L115.7 521.5 L114.0 521.7 L112.5 522.3 L111.2 523.2 L110.4 524.4 L109.9 525.6 L109.8 526.9 L110.0 528.0" fill="none" stroke="#2445B0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="168" y="527" font-size="17" text-anchor="start" font-weight="bold" fill="#121418">Normal</text>
+<text x="168" y="548" font-size="14.5" text-anchor="start" fill="#4A4F57">2.5 turns</text>
+<text x="24" y="592" font-size="14.5" text-anchor="start" fill="#121418">Commoner still, and invisible on imaging: membranous-only malformations (Scheibe).</text>
+<text x="24" y="611" font-size="14.5" text-anchor="start" fill="#4A4F57">EVA, the commonest visible anomaly, is not a simple arrest.</text>
 </svg>

@@ -72,7 +72,7 @@ window.__QUIZ_CHAPTER = {
                 {
                     t: 'figure',
                     src: 'images/quiz/congenital-hearing-loss/partition-types.svg',
-                    alt: 'Simplified sections of a normal cochlea and incomplete partition types I, II and III, then Michel aplasia beside labyrinthitis ossificans, separated by the otic capsule bone in front of the canal.',
+                    alt: 'Mid-modiolar sections of a normal cochlea and incomplete partition types I, II and III, then axial sketches of Michel aplasia beside labyrinthitis ossificans, told apart by the otic capsule bone in front of the canal.',
                     cap: 'Partition defects and the empty labyrinth. Original schematic for this guide, after the Sennaroglu classification. [[src|CP13]] [[src|K10]]',
                 },
                 { t: 'check', id: 'c1', q: 'Normal basal turn, cystic apex, big vestibule, big aqueduct. Name it.', a: 'IP-II, Mondini dysplasia.' },
@@ -123,7 +123,7 @@ window.__QUIZ_CHAPTER = {
                 {
                     t: 'figure',
                     src: 'images/quiz/congenital-hearing-loss/eva-third-window.svg',
-                    alt: 'Axial sketch of the vestibular aqueduct with its midpoint and operculum marked and the Valvassori and Cincinnati cutoffs, beside a third-window diagram and an audiogram with a low-frequency air-bone gap.',
+                    alt: 'Axial sketch of a right temporal bone with the vestibular aqueduct running from the common crus to its operculum on the posterior surface, midpoint and operculum marked and the Valvassori and Cincinnati cutoffs, beside a third-window diagram and an audiogram with a low-frequency air-bone gap.',
                     cap: 'Measure the aqueduct, then explain the gap. Original schematic for this guide. [[src|CP14]] [[src|CR6 p. 115]]',
                 },
                 { t: 'check', id: 'c1', q: 'Give the Cincinnati EVA cutoffs.', a: '1.0 mm or more at the midpoint, or 2.0 mm or more at the operculum.' },

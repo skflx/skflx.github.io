@@ -241,7 +241,7 @@
     /* ---------- state ---------- */
     let guide = null, rec = null, view = null, current = null;
     const stepIdx = {};
-    function persist() { QuizStore.saveLearn(guide.slug, reviewer, rec); }
+    function persist() { if (!QuizStore.saveLearn(guide.slug, reviewer, rec)) QuizStore.warnUnsaved(); }
     const secKey = (ch, sec) => ch.id + '/' + sec.id;
     const checkKey = (ch, sec, b) => secKey(ch, sec) + ':' + b.id;
     function doneCount(entry) {

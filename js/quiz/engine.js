@@ -449,7 +449,7 @@
       latest.firstCorrect[qId] = correct;
       if (mode) latest.modes[qId] = mode;
       latest.revs[qId] = (it && it.rev) || 1;
-      save(PROGRESS_KEY, {
+      const saved = save(PROGRESS_KEY, {
         v: 1,
         answers: latest.answers,
         firstCorrect: latest.firstCorrect,
@@ -457,6 +457,7 @@
         revs: latest.revs,
         updated: new Date().toISOString(),
       });
+      if (!saved) QuizStore.warnUnsaved();
       answers = latest.answers;
       firstCorrect = latest.firstCorrect;
       modes = latest.modes;
