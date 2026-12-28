@@ -70,9 +70,13 @@ One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `s
 `cheek-reconstruction`, `spa-ligation`. What differs from a topic guide:
 
 - **`group: 'operate'`** on the guide and its module lists both under the hub's Operate section.
-- **Three chapters after Start, always the same**: *Why operate* (the indication and the choice it forces),
+- **The same three chapters after Start**: *Why operate* (the indication and the choice it forces),
   *Critical steps* (in operative order, each with the structure at risk), *Backup plan* (what to do when a
   step fails, in the room and afterwards).
+  A related operation can follow as extra chapters in the same guide (`nasal-valve-repair` adds rhinoplasty); keep
+  existing chapter, section and check ids, because progress is stored under them.
+- **Reread the paper for each causal claim after drafting.** Numbers survive note-taking better than reasons do: a
+  draft gave the wrong reason for starting a septal flap on the concave side until the paper was searched again.
 - **Figures are practice sheets**: a blank drawing as a `layers` block, answers (labels, incisions, planes,
   grafts) switched on one at a time. Drawn for the purpose and labelled schematic; never traced from a book.
   List the labels layer last so it stays on top, then switch **every** layer on at once and look: labels collide there.

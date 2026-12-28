@@ -24,7 +24,11 @@ A record of every point on which the sources for the three operative guides cont
 | Position | Source | Read |
 |---|---|---|
 | At least 15 mm, dorsal and caudal | Lupa 2019 (atlas chapter) | full text |
+| At least 15 mm | Kim 2006, Johnson 1995 | full text |
+| 10 to 15 mm, 15 preferred at the keystone; the caudal limb needs 10 mm **over the nasal spine** | Most 2017 | full text |
+| At least 10 mm | Kridel 1999, Lam 2002 | full text |
 | At least 10 mm; many keep 15 | study outline | – |
+| No universal width; weak cartilage needs more | Davis 2017 | full text |
 | Shape matters as well: a curved inner corner lowers peak stress 44% | Menapace 2021 (computer model) | abstract |
 | Struts break at the bony junction | Mau 2007 (cadavers) | abstract |
 
@@ -46,8 +50,10 @@ Ji does not recommend ear for the **articulated** rim graft. **Meanwhile:** sept
 |---|---|---|
 | Standard for lateral wall collapse | Ji 2022, Gunter 2006 | full text |
 | Limited, no medial support; prefer a lateral crural strut | Samra 2018 | full text |
+| Lateral crural strut for the upper side wall (zone 1), rim graft for the ala (zone 2); NOSE 69 to 25, 44 patients | Vaezeafshar 2018 | full text |
+| Battens: self-rated breathing 2.7 to 6.3 of 10, 34 patients; 16% unwanted widening | Schlosser 1999 | full text |
 
-Samra's senior author consulted for an implant maker. **Meanwhile:** strut when the crus is weak, batten when the wall beyond it is weak.
+Samra's senior author consulted for an implant maker. Neither series compared the two grafts. **Meanwhile:** strut when the crus is weak, batten when the wall beyond it is weak.
 
 ### N4. Does cadaver rib resorb more?
 
@@ -62,6 +68,82 @@ Cautions: one series supplied most of the resorbed grafts in Liyanage and counte
 ### N5. Poiseuille or Bernoulli?
 
 sk.oto and the study outline cite Poiseuille for valve resistance; Ji 2022 cites Bernoulli for collapse. They answer different questions (resistance against wall suction). **Meanwhile:** the guide uses neither name.
+
+### N6. One spreader graft or two for a deviated dorsal septum?
+
+| Position | Source | Read |
+|---|---|---|
+| One, on the concave side | Dobratz 2009, Kim 2016 | full text |
+| Generally avoid a single graft: it may follow the curve without correcting it | Kim 2006 | full text |
+
+No comparative data. **Meanwhile:** two of different thickness if the septum still bends after release; one, concave side, if it is straight and only that side is narrow.
+
+### N7. Score the caudal septum?
+
+| Position | Source | Read |
+|---|---|---|
+| Cross-hatch the concave side, then splint | Kim 2006 | full text |
+| Do not score if the septum will be flipped over the spine | Pastorek 2000 | full text |
+
+**Meanwhile:** score only cartilage that will also be splinted.
+
+### N8. Antibiotics while splints are in?
+
+| Position | Source | Read |
+|---|---|---|
+| Cover *Staphylococcus aureus* until the splints are out | Lupa 2019 | full text |
+| Not routinely beyond 24 hours; exceptions include revision, extensive grafts, implants, packing | Ishii 2017 (guideline) | statements and text |
+
+**Meanwhile:** 24 hours by default, longer with a stated reason.
+
+### N9. Rebuild the middle vault after every hump reduction?
+
+| Position | Source | Read |
+|---|---|---|
+| Nearly always | Davis 2017 | full text |
+| Especially with short bones, weak cartilage, thin skin | Kim 2016 | full text |
+| No significant NOSE difference between graft, flap and neither (−27, −27, −20; I² 99%, mostly uncontrolled) | Buba 2022 | full text, tables not legible |
+
+**Meanwhile:** rebuild by default, and do not quote symptom scores as proof.
+
+### N10. Who suits dorsal preservation?
+
+| Position | Source | Read |
+|---|---|---|
+| Primary nose, normal radix, small cartilaginous hump, straight narrow bridge; conventional surgery for severe deviation | Toriumi 2021, Patel 2020 | full text |
+| No contraindication if the upper lateral cartilages are intact, with some features corrected; a crooked nose is a strength | Ferreira 2023 | full text |
+
+Ferreira developed one of the techniques. No trial against component reduction was found. **Meanwhile:** the narrower list.
+
+### N11. How to fix the base of the tip?
+
+| Position | Source | Read |
+|---|---|---|
+| Columellar strut first | Ghavami 2008 | full text |
+| Caudal septal extension graft preferred | Toriumi 2020 | full text |
+| Tongue-in-groove | Kridel 1999 | full text |
+
+No comparison. **Meanwhile:** the caudal septum decides (long: tongue-in-groove; short or weak: extension graft; adequate with weak medial crura: strut). That rule is the guide's own synthesis.
+
+### N12. Cephalic trim of the lateral crura
+
+| Position | Source | Read |
+|---|---|---|
+| Trim, keep at least 6 mm | Ghavami 2008 | full text |
+| Keep at least 5 mm | Foda 1999 | full text |
+| Keep 7 to 9 mm | Abdelwahab 2020 | full text |
+| Largely avoid the classic trim | Toriumi 2020, Foulad 2017 | full text |
+
+The `facial-analysis` module and the Wiki teach at least 6 mm. **Meanwhile:** trim only true excess, keep at least 6 mm.
+
+### N13. Do the medial crura attach to the caudal septum?
+
+| Position | Source | Read |
+|---|---|---|
+| Yes, a major tip support | Lam 2002 | full text |
+| They overlap; no direct ligament found | Daniel 1988 (cadavers) | full text |
+
+**Meanwhile:** both are taught; either way, separating them loses projection, so suture them back.
 
 ## 3. Scalp
 

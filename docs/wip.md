@@ -117,7 +117,8 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   `images/quiz/brow-lift/`. Listed under Operate.
 - **Operative guides** (`nasal-valve-repair`, `scalp-reconstruction`, `cheek-reconstruction`; source conflicts
   `plans/2026-12-23-operative-guides-source-conflicts.md`, decisions #472): guides and companion modules, all **Draft**,
-  listed under Operate. Same three chapters each: why operate, critical steps, backup plan. Figures are blank drawings
+  listed under Operate. Same three chapters each: why operate, critical steps, backup plan. `nasal-valve-repair` adds three
+  on rhinoplasty (plan the shape, the dorsum, the tip), sourced from the owner's facial plastics curriculum papers. Figures are blank drawings
   with switch-on answers (`layers` blocks), in `images/quiz/<slug>/`. Steps that rest only on the owner's machine-drafted
   outline are tagged `Study doc`; steps no source states are tagged `Reasoning`.
 - **Sphenopalatine artery ligation** (`spa-ligation`, source conflicts `plans/2026-12-23-spa-ligation-source-conflicts.md`,
