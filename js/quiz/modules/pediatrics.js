@@ -5,7 +5,7 @@
 // Companion module to the guide js/quiz/guides/congenital-hearing-loss/,
 // built for Dr. Kim's quiz (2026-12-28). The slug stays 'pediatrics' so saved
 // progress and the engine tests keep working; old ids q1–q40 keep their place
-// (items whose answer changed carry rev: 2), new items start at q41.
+// (items whose answer changed carry rev: 2; q2 was removed), new items start at q41.
 // Brief: plans/quiz/2026-12-28-congenital-hearing-loss.md. Every fact is a row
 // of plans/quiz/claims/congenital-hearing-loss.md; tags in [brackets] name its
 // source. Faculty source: Miller and Kim teaching notes [MK] (cCMV and Oregon
@@ -29,19 +29,32 @@ const meta = {
     'Francis HW et al. Pediatric cochlear implantation. Cummings Pediatric Otolaryngology (2021), Ch 17 [CP17]',
     'Zopf DA, Knecht E, Kim J. Microtia reconstruction. Cummings Pediatric Otolaryngology (2021), Ch 18 [CP18]',
     'Kesser BW, Chang KW. Congenital aural atresia. Cummings Pediatric Otolaryngology (2021), Ch 19 [CP19]',
-    'Congenital cholesteatoma, Cummings Pediatric Otolaryngology (2021), Ch 16, as keyed in the cholesteatoma unit [CP16]',
+    'Sanna M, et al. Color Atlas of Endo-Otoscopy. Thieme, 2017, Ch 9, congenital cholesteatoma [E9]',
     'Kirtane MV, de Souza CE, Sanna M. Otology and Neurotology (2013), Ch 10, molecular genetics of hearing loss [K10]',
     'Cummings Review of Otolaryngology (2017), Ch 6, pediatric otolaryngology [CR6]',
     'Joint Committee on Infant Hearing. Year 2019 position statement. J Early Hear Detect Interv 2019;4(2):1-44 [JCIH19]',
     'Nadaraja GS, Gurgel RK, Kim J, Chang KW. Hearing outcomes of atresia surgery versus osseointegrated bone conduction device in patients with congenital aural atresia: a systematic review. Otol Neurotol 2013;34:1394-9 [NAD13]',
-    'Selvasingh, Shinn. OTOF gene therapy. Otolaryngol Head Neck Surg 2026;175:1165-8 (PMID 42470357) [OTOF26]',
+    'Selvasingh JA, Shinn JR. Restoration, not bypass: otoferlin gene therapy and a new era in hearing loss treatment (commentary). Otolaryngol Head Neck Surg 2026;175:1165-8 (PMID 42470357; abstract read) [OTOF26]',
     'Tesini BL, Caserta MT, Park AH, et al; AAP Committee on Infectious Diseases, Section on Otolaryngology-Head and Neck Surgery. Care of the infant with congenital cytomegalovirus infection: clinical report. Pediatrics 2026;158(4):e2026078595 (PMID 42764165) [AAP26]',
-    'Leruez-Ville M, et al. Consensus recommendation for prenatal, neonatal and postnatal management of congenital cytomegalovirus infection from the European congenital infection initiative. Lancet Reg Health Eur 2024;40:100892 (PMID 38590940) [ECCI24]',
+    'Leruez-Ville M, et al. Consensus recommendation for prenatal, neonatal and postnatal management of congenital cytomegalovirus infection from the European congenital cytomegalovirus initiative (title per corrigendum). Lancet Reg Health Eur 2024;40:100892 (PMID 38590940) [ECCI24]',
     'Chung PK, Schornagel FAJ, Soede W, et al. Valganciclovir in infants with hearing loss and clinically inapparent congenital cytomegalovirus infection: a nonrandomized controlled trial. J Pediatr 2024;268:113945 [CHU24]',
     'CDC. Pneumococcal vaccination for people with cochlear implants. cdc.gov/pneumococcal/vaccines/cochlear-implants.html, reviewed 25 Feb 2026 [CDC26]',
     'Oregon Health Authority. Congenital cytomegalovirus (cCMV) screening under House Bill 2685 (2025). oregon.gov/oha, hearing screening pages, accessed Dec 2026 [OHA26]',
     'FDA PMA P000025/S134: MED-EL cochlear implant indication expanded to bilateral SNHL from 7 months, December 2025 [FDA25]',
-    'FDA accelerated approval of lunsotogene parvec (Otarmeni) for biallelic OTOF hearing loss, April 2026, as reported by the American Society of Gene and Cell Therapy [FDA26]',
+    'FDA. Press announcement and approval letter, Otarmeni (lunsotogene parvec) for OTOF-related hearing loss, accelerated approval, April 23, 2026 [FDA26]',
+    'Kimberlin DW, et al. Valganciclovir for symptomatic congenital cytomegalovirus disease. N Engl J Med 2015;372:933-43 (PMID 25738669) [KIM15]',
+    'Kimberlin DW, et al. Oral valganciclovir initiated beyond 1 month of age for hearing loss from congenital CMV: a randomized clinical trial. J Pediatr 2024;268:113934 (PMID 38309519) [KIM24]',
+    'Goderis J, et al. Hearing loss and congenital CMV infection: a systematic review. Pediatrics 2014;134:972-82 (PMID 25349318; abstract read) [GOD14]',
+    'Dollard SC, et al. Sensitivity of dried blood spot testing for detection of congenital cytomegalovirus infection. JAMA Pediatr 2021;175:e205441 (PMID 33523119; abstract read) [DOL21]',
+    'Gantt S, et al. Cost-effectiveness of universal and targeted newborn screening for congenital cytomegalovirus infection. JAMA Pediatr 2016;170:1173-80 (PMID 27723885; abstract read) [GAN16]',
+    'Johnson JL, et al. How many infants with permanent hearing loss pass a two-stage OAE/automated ABR newborn screening protocol. Pediatrics 2005;116:663-72 (PMID 16140706; abstract read) [JOH05]',
+    'Weichbold V, et al. Universal newborn hearing screening and postnatal hearing loss. Pediatrics 2006;117:e631-6 (PMID 16585279; abstract read) [WEI06]',
+    'Levit Y, et al. Sensitivity of the automated auditory brainstem response in neonatal hearing screening. Pediatrics 2015;136:e641-7 (PMID 26324873; abstract read) [LEV15]',
+    'Boone RT, et al. Failed newborn hearing screens as presentation for otitis media with effusion. Int J Pediatr Otorhinolaryngol 2005;69:393-7 (PMID 15733600; abstract read) [BOO05]',
+    'Kikuchi T, et al. Potassium ion recycling pathway via gap junction systems in the mammalian cochlea. Med Electron Microsc 2000;33:51-6 (PMID 11810458; abstract read) [KIK00]',
+    'Valayannopoulos V, et al. DB-OTO gene therapy for inherited deafness. N Engl J Med 2026;394:1074-83, online October 2025 (PMID 41085057; abstract read) [DBO25]',
+    'CDC. Laboratory testing for CMV and congenital CMV. cdc.gov/cytomegalovirus/php/laboratories, April 15, 2024 [CDC24]',
+    'FDA PMA P970051/S205: Cochlear Nucleus 24 indication expanded to single-sided deafness from age 5, January 2022 [FDA22]',
   ],
 };
 
@@ -151,24 +164,6 @@ const ITEMS = [
     brief: 'The auricle begins in the fifth week as six mesenchymal buds, the hillocks of His.',
     detailed:
       'The auricle begins to form in the fifth week of gestation as six mesenchymal buds on the first and second arches [CP18 p. 249]. The traditional view gives the first-arch hillocks the tragus and part of the helical root and the second-arch hillocks the bulk of the pinna; newer work credits a free ear fold behind the second-arch hillocks with the helix and scapha [CP18 p. 249]. The whole complex starts low in the neck and rises as the mandible grows, during weeks 8 to 12 [CP18 p. 249].\nPearl: That migration is why a small mandible and a low, malformed ear travel together in first-arch syndromes.',
-    concepts: ['ear-development'],
-    skoto: [SK.hillocks],
-  },
-  {
-    id: 'q2',
-    section: 'Foundations',
-    type: 'mcq',
-    stem: 'In the board numbering of the hillocks of His, which structure comes from hillock 3?',
-    options: [
-      { id: 'a', text: 'Tragus' },
-      { id: 'b', text: 'Antihelix' },
-      { id: 'c', text: 'Helix' },
-      { id: 'd', text: 'Lobule' },
-    ],
-    correct: 'c',
-    brief: 'Board numbering: hillocks 1–3 (first arch) tragus, helical crus, helix; 4–6 (second arch) antihelix, antitragus, lobule.',
-    detailed:
-      'Board review numbering: 1 tragus, 2 helical crus, 3 helix from the first arch; 4 antihelix, 5 antitragus, 6 lobule from the second arch. Cummings Ch 18 gives the first arch only the tragus and part of the helical root and the second arch the bulk of the pinna [CP18 p. 249].\nDiscrepancy: the hillock-to-structure map is contested; the Normal Ear Anatomy module states the same split. Commit to the board numbering on a written test.\nPearl: The lobule is the least vulnerable part: some lobule is almost always present even in severe microtia [CP18 p. 249].',
     concepts: ['ear-development'],
     skoto: [SK.hillocks],
   },
@@ -340,7 +335,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'NICU over 5 days: AABR, because OAE-only screening misses ANSD.',
     detailed:
-      'OAE-only screening misses auditory neuropathy, so infants in the NICU more than 5 days are screened by AABR [CP12 pp. 164, 166]. AABR uses a click at 30 to 45 dB HL, has lower referral and false-positive rates, is less affected by the middle ear, but may miss mild loss and costs more [CP12 p. 165, Table 12.1]. Referral rates: TEOAE 5.8%, two-step TEOAE then AABR 1.6%, AABR 0.8% [CP12 p. 165].\nPearl: Screen at least 12 hours after birth, ideally near discharge [CP12 p. 166].',
+      'OAE-only screening misses auditory neuropathy, so infants in the NICU more than 5 days are screened by AABR [CP12 pp. 164, 166]. AABR uses a click at 30 to 45 dB HL, has lower referral and false-positive rates, is less affected by the middle ear, but may miss mild loss and costs more [CP12 p. 165, Table 12.1]. Referral rates in one study: TEOAE 5.8%, two-step TEOAE then AABR 1.6%, AABR 0.8%; across studies OAE runs 5.8 to 33% and AABR 0.8 to 4% [CP12 p. 165, Table 12.1].\nPearl: Screen at least 12 hours after birth, ideally near discharge [CP12 p. 166].',
     concepts: ['screening'],
     skoto: [SK.ehdi, SK.oae],
   },
@@ -358,7 +353,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'A passed screen does not close the case: family history means diagnostic audiology by 9 months (JCIH 2019).',
     detailed:
-      'Up to 22 to 30% of children who passed the newborn screen are later diagnosed with hearing loss, from equipment, technique, mild loss and delayed onset [CP12 p. 166]. JCIH 2019 times the follow-up by the risk indicator: by 9 months for family history, NICU over 5 days, craniofacial anomalies and syndromes; no later than 3 months after in utero CMV, ECMO or meningitis [JCIH19].\nRationale: the higher-risk indicators carry earlier or progressive loss, so one late check would miss the window for intervention by 6 months.\nPrevious practice: one diagnostic evaluation at 24 to 30 months for every risk indicator, the JCIH 2007 rule that Cummings (2021) still gives [CP12 p. 166 · CR6 p. 115].\nPearl: A child who failed OAE and then passed AABR still had hearing loss on testing 24% of the time [CP12 p. 166].',
+      'About 22 to 30% of children found to have permanent hearing loss had passed the newborn screen, from equipment, technique, mild loss and delayed onset [CP12 p. 166 · JOH05 · WEI06]. JCIH 2019 times the follow-up by the risk indicator: by 9 months for family history, NICU over 5 days, craniofacial anomalies and syndromes; no later than 3 months after the event for in utero CMV, ECMO and meningitis [JCIH19].\nRationale: the higher-risk indicators carry earlier or progressive loss, so one late check would miss the window for intervention by 6 months.\nPrevious practice: one diagnostic evaluation at 24 to 30 months for every risk indicator, the JCIH 2007 rule that Cummings (2021) still gives [CP12 p. 166 · CR6 p. 115].\nPearl: Failing OAE and then passing AABR is not a clean pass: hearing loss followed in 22 of 90 such infants at one hospital, and in about 2% in a larger US study [LEV15 · JOH05].',
     concepts: ['surveillance'],
     skoto: [SK.ehdi],
   },
@@ -375,9 +370,9 @@ const ITEMS = [
       { id: 'd', text: 'Place tympanostomy tubes in every referred infant before any further diagnostic hearing testing is attempted' },
     ],
     correct: 'a',
-    brief: 'OME is present in 55–65% of infants who fail the screen, yet 11% still have SNHL underneath.',
+    brief: 'OME is present in 55–65% of infants who fail the screen, yet some still have SNHL underneath (11% in one small study).',
     detailed:
-      'Middle ear effusion is found in 55 to 65% of infants who fail the newborn screen, and an underlying SNHL is still found in about 11%, so effusion does not explain a failed screen [CP12 p. 169]. Tone-burst ABR with air and bone conduction is the diagnostic standard [CP12 p. 167]. The chapter authors allow about 3 months for the effusion to clear, then place tubes, earlier in high-risk infants such as Down syndrome or NICU graduates [CP12 p. 169].\nCorrection: an earlier version claimed "90–95% of pediatric loss is conductive"; no held source supports that figure.\nPearl: Bone conduction separates the two problems on the same day.',
+      'Middle ear effusion is found in 55 to 65% of infants who fail the newborn screen, but it does not rule out SNHL underneath: 11% in one study of 76 referred infants, none of 64 in another [CP12 p. 169 · BOO05]. Tone-burst ABR with air and bone conduction is the diagnostic standard [CP12 p. 167]. The chapter authors allow about 3 months for the effusion to clear, then place tubes, high-risk infants such as Down syndrome or NICU graduates included [CP12 p. 169].\nCorrection: an earlier version claimed "90–95% of pediatric loss is conductive"; no held source supports that figure.\nPearl: Bone conduction separates the two problems on the same day.',
     concepts: ['diagnostic-audiology'],
     skoto: [SK.ehdi],
   },
@@ -427,7 +422,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'MRI: no radiation, sees the cochlear nerve and soft tissue that CT misses.',
     detailed:
-      'MRI is now the modality of choice: it measures the cochlear nerve and avoids radiation [CP12 pp. 172–173]. CT misses about 57% of inner ear soft tissue abnormalities, and 26% of children with unilateral SNHL have a hypoplastic cochlear nerve [CP12 p. 172]. Usually CT or MRI is done, not both; their concordance is 70 to 80% [CR6 p. 117]. CT keeps its place for bony detail: atresia planning, ossification, a widened IAC before stapes surgery [CP19 p. 261 · CP13 p. 191].\nPearl: An absent cochlear nerve is a relative contraindication to CI, and only MRI shows it [CP12 p. 173].',
+      'MRI is now the modality of choice: it measures the cochlear nerve and avoids radiation [CP12 pp. 172–173]. CT misses about 57% of inner ear soft tissue abnormalities, and 26% of children with unilateral SNHL have a hypoplastic cochlear nerve [CP12 p. 172]. Usually CT or MRI is done, not both; their concordance is 70 to 80% [CR6 p. 117]. Another chapter of the same book notes that many centers still start with CT [CP13 p. 193]. CT keeps its place for bony detail: atresia planning, ossification, a widened IAC before stapes surgery [CP19 p. 261 · CP13 p. 191].\nPearl: An absent cochlear nerve is a relative contraindication to CI, and only MRI shows it [CP12 p. 173].',
     concepts: ['etiologic-workup'],
     skoto: [SK.malform],
   },
@@ -484,7 +479,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'cCMV: the commonest congenital infection and the leading non-genetic cause of childhood hearing loss.',
     detailed:
-      'Congenital CMV is the commonest congenital infection and the leading non-genetic cause of pediatric hearing loss [MK · CP12 p. 169]. It affects about 1 in 200 US births, 0.5 to 1.7% of newborns [MK · CP12 p. 169]. Only 10 to 15% are symptomatic at birth [MK]. Hearing loss occurs in up to 75% of symptomatic and 10 to 15% of asymptomatic infants [CP12 p. 169]. The virus targets the stria vascularis, and inflammation follows [MK].\nPearl: Because asymptomatic infants outnumber symptomatic ones about 9 to 1, most cCMV hearing loss arises in babies who looked well.',
+      'Congenital CMV is the commonest congenital infection and the leading non-genetic cause of pediatric hearing loss [MK · CP12 p. 169]. It affects about 1 in 200 US births, 0.5 to 1.7% of newborns [MK · CP12 p. 169]. Only 10 to 15% are symptomatic at birth [MK]. Hearing loss occurs in up to 75% of symptomatic and 10 to 15% of asymptomatic infants [CP12 p. 169]; a 2014 systematic review found about 1 in 3 and 1 in 10 [GOD14]. The virus targets the stria vascularis, and inflammation follows [MK].\nPearl: Because asymptomatic infants outnumber symptomatic ones about 9 to 1, most cCMV hearing loss arises in babies who looked well.',
     explanationImage: IMG_CMV,
     explanationImageAlt: ALT_CMV,
     concepts: ['cmv-burden'],
@@ -522,7 +517,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'A positive saliva or urine PCR within the first 21 days (3 weeks) defines congenital infection.',
     detailed:
-      'Saliva or urine collected within the first 21 days separates congenital from postnatal infection [MK · CP12 p. 169]. After 3 weeks the only route is the stored newborn dried blood spot, whose sensitivity is only 34% (specificity 99.9%): a positive spot is diagnostic, a negative one does not exclude cCMV [CP12 p. 169].\nCorrection: an earlier version gave the blood spot a 70–80% sensitivity; Cummings gives 34%.\nPearl: Oregon keeps the blood spot for 1 year, and retrieving it needs parental release [MK].',
+      'Saliva or urine collected within the first 21 days separates congenital from postnatal infection [MK · CP12 p. 169]. After 3 weeks the only route is the stored newborn dried blood spot, whose sensitivity depends on the assay (34% in the 2010 study that Cummings cites, about 73 to 86% with newer methods; specificity over 99%): a positive spot is diagnostic, a negative one does not exclude cCMV [CP12 p. 169 · DOL21].\nPearl: Oregon keeps the blood spot for 1 year, and retrieving it needs parental release [MK].',
     explanationImage: IMG_CMV,
     explanationImageAlt: ALT_CMV,
     concepts: ['cmv-diagnosis'],
@@ -542,7 +537,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Saliva first (at least 90 minutes after a feed), confirm a positive with urine.',
     detailed:
-      'Saliva PCR is the screen; collect it at least 90 minutes after breastfeeding, because CMV in breast milk gives false positives, and confirm a positive with urine, all within 21 days [MK · CP12 p. 169].\nPearl: A repeat at 6 weeks is useless: after 3 weeks a positive no longer proves congenital infection [CP12 p. 169].',
+      'Saliva PCR is the screen; collect it at least 90 minutes after breastfeeding (the CDC says more than 1 hour), because CMV in breast milk gives false positives [CP12 p. 169 · CDC24]. Confirm a positive with urine, all within 21 days [MK · CP12 p. 169].\nPearl: A repeat at 6 weeks is useless: after 3 weeks a positive no longer proves congenital infection [CP12 p. 169].',
     concepts: ['cmv-diagnosis'],
     skoto: [SK.cmv],
   },
@@ -578,7 +573,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Valganciclovir for 6 months, started within the first month, for symptomatic infants (Kimberlin 2015).',
     detailed:
-      'Valganciclovir, the oral prodrug of ganciclovir, given for 6 months and started within the first month improved hearing and neurodevelopment over 6 weeks in symptomatic infants (Kimberlin 2015) [CP12 p. 171 · MK]. The earlier trial of 6 weeks of IV ganciclovir in infants under 30 days with CNS disease found no hearing deterioration at 6 months versus 41% untreated [CP12 p. 171]. The main toxicity is neutropenia, so blood counts are followed [CP12 p. 171].\nDiscrepancy: an owner note gives a 6-week start window; Dr. Kim\'s notes and Cummings say the first month, which is keyed. The European consensus (2024) still says start before 1 month, and allows a start at 1 to 3 months case by case [ECCI24].\nPearl: Symptomatic and under a month: treat. Isolated SNHL: see the next item.',
+      'Valganciclovir, the oral prodrug of ganciclovir, given for 6 months and started within the first month gave symptomatic infants modestly better hearing at 12 and 24 months and better development than 6 weeks; hearing at 6 months, the primary endpoint, did not differ [KIM15 · CP12 p. 171]. The earlier trial of 6 weeks of IV ganciclovir in infants under 30 days with CNS disease found no hearing deterioration at 6 months versus 41% untreated [CP12 p. 171]. The main toxicity is neutropenia, so blood counts are followed [CP12 p. 171].\nDiscrepancy: an owner note gives a 6-week start window; Dr. Kim\'s notes and Cummings say the first month, which is keyed. The European consensus (2024) still says start before 1 month; it says a start at 1 to 3 months may help and leaves later starts case by case [ECCI24]. So newer sources accept up to about 3 months, on weaker evidence.\nPearl: Symptomatic and under a month: treat. Isolated SNHL: see the next item.',
     explanationImage: IMG_CMV,
     explanationImageAlt: ALT_CMV,
     concepts: ['cmv-treatment'],
@@ -598,7 +593,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Isolated SNHL: 6 weeks of valganciclovir may be offered case by case (AAP 2026); Cummings (2021) said not to treat.',
     detailed:
-      'Current US guidance: a 6-week course of valganciclovir may be offered case by case after consulting pediatric infectious disease; infants with cCMV, normal hearing and no disease are not treated [AAP26]. The European consensus goes further and treats isolated hearing loss for 6 months, as a weak recommendation [ECCI24]. Maternal hyperimmune globulin failed in a phase III trial [CP12 p. 172].\nRationale: CMV hearing loss is often delayed and progressive, so treatment aims to protect the hearing that remains. In a Dutch nonrandomized trial, 6 weeks of valganciclovir started in the first 13 weeks meant less hearing deterioration at 18 to 22 months than no treatment [CHU24]. No randomized trial has reported yet, and neutropenia is the main toxicity, which is why it is offered rather than standard [AAP26 · CP12 p. 171].\nPrevious practice: Cummings (2021) said consensus statements did not recommend treatment pending a trial (option a) [CP12 p. 171]. That answer is now outdated.\nPearl: Every cCMV infant still gets a diagnostic ABR regardless of the screen result [CP12 p. 173].',
+      'Current US guidance: a 6-week course of valganciclovir may be offered case by case after consulting pediatric infectious disease; infants with cCMV, normal hearing and no disease are not treated [AAP26]. The European consensus goes further and recommends treating isolated hearing loss, as a weak recommendation; its main text gives no duration for this group [ECCI24]. Maternal hyperimmune globulin failed in a phase III trial [CP12 p. 172].\nRationale: CMV hearing loss is often delayed and progressive, so treatment aims to protect the hearing that remains. In a small Dutch nonrandomized trial (37 infants, parents chose), 6 weeks of valganciclovir started in the first 13 weeks meant less hearing deterioration at 18 to 22 months than no treatment [CHU24]. One small randomized trial, started at 1 month to 3 years of age, found no hearing benefit [KIM24]; no randomized trial of an early start for isolated loss was found. Neutropenia is the main toxicity. That is why treatment is offered rather than standard [AAP26 · CP12 p. 171].\nPrevious practice: Cummings (2021) said consensus statements did not recommend treatment pending a trial (option a) [CP12 p. 171]. That answer is now outdated.\nPearl: Every cCMV infant still gets a diagnostic ABR regardless of the screen result [CP12 p. 173].',
     concepts: ['cmv-treatment'],
     skoto: [SK.cmv],
   },
@@ -649,9 +644,9 @@ const ITEMS = [
       { id: 'd', text: 'It produces too many false positives to be useful in a busy nursery' },
     ],
     correct: 'c',
-    brief: 'Targeted testing found 57% of CMV-related SNHL at birth, missing 43% and all late-onset loss; universal costs more per case.',
+    brief: 'Targeted testing found 57% of CMV-related SNHL at birth, missing 43% and all late-onset loss.',
     detailed:
-      'Testing only failed-screen infants found 57% of CMV-related SNHL at birth and missed 43% plus all late-onset cases (Fowler 2017) [CP12 pp. 171–172]. Utah was the first state with hearing-targeted CMV testing, in 2013 [CP12 p. 170]. Universal screening finds more but cost about 5 times as much per cCMV case and 28 times per hearing-loss case (Gantt) [CP12 p. 172]. Universal screening exists only in Minnesota and Connecticut (since July 2025); targeted testing is the default [MK]. The 2026 AAP report recommends hearing-targeted plus expanded testing, adding infants with other clinical indications [AAP26].\nPearl: Targeted testing is cheap per case and blind to the infants who will lose hearing later.',
+      'Testing only failed-screen infants found 57% of CMV-related SNHL at birth and missed 43% plus all late-onset cases (Fowler 2017) [CP12 pp. 171–172]. Utah was the first state with hearing-targeted CMV testing, in 2013 [CP12 p. 170]. Universal screening finds more but cost about 5 times as much per cCMV case and 28 times per hearing-loss case in one model [CP12 p. 172]; the same model found both strategies cost-effective, with larger net savings from universal screening [GAN16]. Universal screening exists only in Minnesota and Connecticut; targeted testing is the default [MK]. The 2026 AAP report recommends hearing-targeted plus expanded testing, adding infants with other clinical indications [AAP26].\nPearl: Targeted testing is cheap per case and blind to the infants who will lose hearing later.',
     concepts: ['cmv-policy'],
     skoto: [SK.cmv, SK.ehdi],
   },
@@ -690,7 +685,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Recessive: prelingual, severe to profound. Dominant: later onset, milder.',
     detailed:
-      'About half of congenital loss is genetic; of hereditary loss about 70% is nonsyndromic and 15 to 30% syndromic [CP12 p. 172 · K10, chapter intro]. Recessive loss is typically prelingual and severe to profound; dominant loss starts later and is milder [K10, chapter intro].\nPearl: A deaf child of hearing parents is the recessive picture; test GJB2 first [K10, Connexin 26 section].',
+      'About half of congenital loss is genetic; of hereditary loss about 70% is nonsyndromic and 15 to 30% syndromic [CP12 p. 172 · K10, chapter intro]. Recessive loss is typically prelingual and severe to profound; dominant loss starts later and is milder [K10, chapter intro].\nPearl: A deaf child of hearing parents is the recessive picture; GJB2 is the likeliest gene [K10, Connexin 26 section].',
     concepts: ['nonsyndromic'],
     skoto: [SK.gjb2],
   },
@@ -708,7 +703,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Connexons link supporting cells and the stria into potassium recycling networks; GJB2 breaks them.',
     detailed:
-      'Connexins assemble into hexamers (connexons) that link the supporting cells of the organ of Corti and the cells of the stria vascularis, the networks that recycle potassium [K10, Connexin 26 section]. GJB2 (13q12, DFNB1) is the commonest cause of autosomal recessive nonsyndromic SNHL: 30 to 60% of recessive isolated deafness (Kirtane), 30 to 50% of recessive deafness (Cummings Review); 35delG makes up to 85% of mutant alleles in Europeans; the loss ranges mild to profound and is usually not progressive [K10, Connexin 26 section · CR6 p. 117].\nCorrection: an earlier version gave 15–50%.\nPearl: Option b is Waardenburg; option d is otoferlin.',
+      'Connexins assemble into hexamers (connexons) that link the supporting cells of the organ of Corti and the cells of the stria vascularis [K10, Connexin 26 section]. These networks are the likely route that returns potassium from the hair cells to the endolymph [KIK00]. GJB2 (13q12, DFNB1) is the commonest cause of autosomal recessive nonsyndromic SNHL: 30 to 60% of recessive isolated deafness (Kirtane), 30 to 50% of recessive deafness (Cummings Review); 35delG makes up to 85% of mutant alleles in Europeans; the loss ranges mild to profound and is usually not progressive [K10, Connexin 26 section · CR6 p. 117].\nCorrection: an earlier version gave 15–50%.\nPearl: Option b is Waardenburg; option d is otoferlin.',
     concepts: ['nonsyndromic'],
     skoto: [SK.gjb2],
   },
@@ -744,7 +739,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'ECG for Jervell and Lange-Nielsen (long QT) in severe-to-profound congenital SNHL.',
     detailed:
-      'Jervell and Lange-Nielsen is autosomal recessive (KCNQ1/KVLQT1, KCNE1): severe-to-profound congenital SNHL with a long QT interval, syncope and sudden death; get an ECG in infants with severe-to-profound loss [CR6 p. 119 · K10, JLN section]. Beta-blockers lower the risk but do not remove it [K10, JLN section].\nPearl: The same potassium channel serves cardiac repolarization and strial potassium secretion, which is why one gene hits heart and ear.',
+      'Jervell and Lange-Nielsen is autosomal recessive (KCNQ1/KVLQT1, KCNE1): severe-to-profound congenital SNHL with a long QT interval, syncope and sudden death; get an ECG in infants with severe-to-profound loss [CR6 p. 119 · K10, JLN section]. Beta-blockers lower the risk but do not remove it [K10, JLN section · CR6 p. 119].\nPearl: The same potassium channel serves cardiac repolarization and strial potassium secretion, which is why one gene hits heart and ear.',
     concepts: ['syndrome-screens'],
     skoto: [SK.jln],
   },
@@ -796,9 +791,9 @@ const ITEMS = [
       { id: 'd', text: 'Otoferlin' },
     ],
     correct: 'a',
-    brief: 'Type IV collagen: COL4A5 (X-linked, about 80%) or COL4A3/COL4A4 (recessive).',
+    brief: 'Type IV collagen: COL4A5 (X-linked, about 80%) or COL4A3/COL4A4 (recessive); dominant forms exist.',
     detailed:
-      'Alport is about 80% X-linked (COL4A5), the rest autosomal recessive (COL4A3, COL4A4): progressive high-frequency SNHL in late childhood or adolescence, hematuric nephritis, and anterior lenticonus [K10, Alport section · CR6 p. 120].\nPearl: Type II collagen is Stickler; a boy with progressive high-frequency loss gets a urinalysis.',
+      'Alport is about 80% X-linked (COL4A5), the rest autosomal recessive (COL4A3, COL4A4) or dominant: progressive high-frequency SNHL in late childhood or adolescence, hematuric nephritis, and anterior lenticonus [K10, Alport section · CR6 p. 120].\nPearl: Type II collagen is Stickler; a boy with progressive high-frequency loss gets a urinalysis.',
     concepts: ['syndrome-screens'],
     skoto: [SK.alport],
   },
@@ -806,7 +801,8 @@ const ITEMS = [
     id: 'q30',
     section: 'Genetic & Syndromic Loss',
     type: 'mcq',
-    stem: 'The most common syndromic form of SNHL is:',
+    rev: 2,
+    stem: 'The syndrome most often found with an enlarged vestibular aqueduct is:',
     options: [
       { id: 'a', text: 'Usher syndrome' },
       { id: 'b', text: 'Jervell and Lange-Nielsen syndrome' },
@@ -814,9 +810,9 @@ const ITEMS = [
       { id: 'd', text: 'Alport syndrome' },
     ],
     correct: 'c',
-    brief: 'Pendred (SLC26A4, autosomal recessive) is the most common syndromic SNHL.',
+    brief: 'Pendred (SLC26A4, autosomal recessive): bilateral EVA, with a goiter that usually comes later.',
     detailed:
-      'Pendred syndrome (SLC26A4/PDS, 7q31, autosomal recessive) is the commonest syndromic form of SNHL [CR6 p. 118]. Goiter is incompletely penetrant and usually not before the second decade, so a child presents as nonsyndromic loss; most are euthyroid [CP14 p. 202]. Imaging shows bilateral EVA with or without IP-II [CR6 p. 118]. Diagnose by sequencing; the perchlorate discharge test has been replaced [CP14 p. 202].\nDiscrepancy: Kirtane puts Pendred at 4–10% of syndromal deafness and goiter by about age 8; Cummings says the second decade, which is keyed.\nPearl: In a child, Pendred looks nonsyndromic until the thyroid declares itself.',
+      'Pendred syndrome (SLC26A4/PDS, 7q31, autosomal recessive) is the commonest syndrome found with EVA [CP14 p. 202]. Goiter is incompletely penetrant and usually not before the second decade, so a child presents as nonsyndromic loss; most are euthyroid [CP14 p. 202]. Imaging shows bilateral EVA with or without IP-II [CR6 p. 118]. Diagnose by sequencing; the perchlorate discharge test has been replaced [CP14 p. 202].\nDiscrepancy: Pendred is often taught as the commonest syndromic SNHL [CR6 p. 118]; some sources rank Usher first. Goiter age: Kirtane says by about age 8 [K10], Cummings the second decade, which is keyed.\nPearl: In a child, Pendred looks nonsyndromic until the thyroid declares itself.',
     concepts: ['syndrome-screens', 'eva-pendred'],
     skoto: [SK.pendred],
   },
@@ -834,7 +830,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Usher I: congenital profound loss, vestibular areflexia (late walking), RP in the first decade; ERG diagnoses it.',
     detailed:
-      'Usher type I: congenital profound loss, vestibular areflexia with late sitting or walking, retinitis pigmentosa in the first decade; type II: moderate down-sloping loss, normal vestibular function, the commonest type; type III: progressive loss, variable vestibular function [CR6 p. 119 · K10, Usher section]. Electroretinography makes the diagnosis [CR6 p. 119]. MYO7A (USH1B) is about 75% of type I [K10, Usher section].\nPearl: Usher is half of deaf-blindness [CR6 p. 119]; bilateral implants early matter more because vision will fade.',
+      'Usher type I: congenital profound loss, vestibular areflexia with late sitting or walking, retinitis pigmentosa in the first decade; type II: moderate, down-sloping, often progressive loss, normal vestibular function, the commonest type; type III: progressive loss, variable vestibular function [CR6 p. 119 · K10, Usher section]. Electroretinography makes the diagnosis [CR6 p. 119]. MYO7A (USH1B) is about 75% of type I [K10, Usher section].\nPearl: Usher is half of deaf-blindness [CR6 p. 119]; bilateral implants early matter more because vision will fade.',
     concepts: ['syndrome-eye-pigment'],
     skoto: [SK.usher],
   },
@@ -852,7 +848,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Usher type II: moderate down-sloping loss, normal vestibular function, the commonest type.',
     detailed:
-      'Type II is the commonest Usher type: moderate down-sloping SNHL with normal vestibular function [K10, Usher section · CR6 p. 119]. Usher accounts for 3 to 6% of deaf children [K10, Usher section].\nPearl: I = profound and dizzy, II = moderate and steady (most common), III = progressive.',
+      'Type II is the commonest Usher type: moderate, down-sloping, often progressive SNHL with normal vestibular function [K10, Usher section · CR6 p. 119]. Usher accounts for 3 to 6% of deaf children [K10, Usher section].\nPearl: I = profound and dizzy, II = moderate, down-sloping, normal balance (most common), III = progressive.',
     concepts: ['syndrome-eye-pigment'],
     skoto: [SK.usher],
   },
@@ -870,7 +866,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Type 1 has dystopia canthorum (PAX3); type 2 lacks it (MITF) and has more SNHL.',
     detailed:
-      'Waardenburg is autosomal dominant: type 1 has dystopia canthorum (PAX3); type 2 lacks it (MITF) and SNHL is commoner; type 3 adds limb anomalies (PAX3); type 4 adds Hirschsprung disease (EDNRB, EDN3, SOX10) [CR6 p. 118 · K10, Waardenburg section]. White forelock and heterochromia reflect the melanocyte defect that also affects the stria [K10, Waardenburg section]. Imaging: semicircular canal absence 17%, cochlear hypoplasia 8% [CP13 Table 13.2].\nPearl: Option d is backwards: hearing loss is commoner in type 2.',
+      'Waardenburg is autosomal dominant: type 1 has dystopia canthorum (PAX3); type 2 lacks it (MITF) and SNHL is commoner; type 3 adds limb anomalies (PAX3); type 4 adds Hirschsprung disease (EDNRB, EDN3, SOX10) [CR6 p. 118 · K10, Waardenburg section]. White forelock and heterochromia reflect the melanocyte defect that also affects the stria [CR6 p. 118 · K10, Waardenburg section]. Imaging: semicircular canal absence 17%, cochlear hypoplasia 8% [CP13 p. 188].\nPearl: Option d is backwards: hearing loss is commoner in type 2.',
     concepts: ['syndrome-eye-pigment'],
     skoto: [SK.waardenburg],
   },
@@ -906,7 +902,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'TCOF1 (autosomal dominant): bilateral symmetric mandibular and zygomatic hypoplasia, lower-lid coloboma, microtia and atresia.',
     detailed:
-      'Treacher Collins is autosomal dominant (TCOF1): mandibular and zygomatic hypoplasia, down-slanting palpebral fissures, lower-lid coloboma, microtia and atresia, and conductive loss from ossicular anomalies; its bilateral symmetry separates it from hemifacial microsomia [CR6 p. 118 · K10, TCS section].\nPearl: CHD7 is CHARGE, EYA1 is BOR, PAX3 is Waardenburg 1 and 3.',
+      'Treacher Collins is autosomal dominant (TCOF1 in about 60% [K10, TCS section]): mandibular and zygomatic hypoplasia, down-slanting palpebral fissures, lower-lid coloboma, microtia and atresia, and conductive loss from ossicular anomalies; its bilateral symmetry separates it from hemifacial microsomia [CR6 p. 118 · K10, TCS section].\nPearl: CHD7 is CHARGE, EYA1 is BOR, PAX3 is Waardenburg 1 and 3.',
     concepts: ['syndrome-eye-pigment', 'auricle-canal'],
     skoto: [SK.tcs],
   },
@@ -924,7 +920,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'CHARGE (CHD7): semicircular canal agenesis or hypoplasia is the most specific imaging finding.',
     detailed:
-      'In CHARGE (CHD7) semicircular canal agenesis or hypoplasia is the most specific imaging finding [CP13 pp. 188–189 · CR6 p. 115]. Frequencies: coloboma 75–90%, heart defects 50–85%, choanal atresia 35–65%, ear anomalies or deafness over 90% [CR6 p. 143]. Added: Verloes major criteria are coloboma, choanal atresia and hypoplastic semicircular canals (not in a held source; owner to vet).\nPearl: An infant with choanal atresia and no canals on CT: think CHARGE and look at the eyes and heart.',
+      'In CHARGE (CHD7) semicircular canal agenesis or hypoplasia is the most specific imaging finding [CP13 pp. 188–189 · CR6 p. 115]. Frequencies: coloboma 75–90%, heart defects 50–85%, choanal atresia 35–65%, ear anomalies or deafness over 90% [CR6 p. 143].\nPearl: An infant with choanal atresia and no canals on CT: think CHARGE and look at the eyes and heart.',
     concepts: ['syndrome-eye-pigment'],
     skoto: [SK.charge],
   },
@@ -968,7 +964,7 @@ const ITEMS = [
     id: 'q58',
     section: 'Inner Ear Malformations & EVA',
     type: 'mcq',
-    stem: 'CT of a deaf child shows no visible cochlea or labyrinth. Which feature separates Michel aplasia from labyrinthitis ossificans?',
+    stem: 'CT of a deaf child shows no visible cochlea. Which feature separates aplasia from labyrinthitis ossificans?',
     options: [
       { id: 'a', text: 'Otic capsule bone in front of the IAC: absent in aplasia, dense in ossification' },
       { id: 'b', text: 'Size and course of the internal carotid canal on axial images' },
@@ -978,7 +974,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Look in front of the IAC: no otic capsule bone means aplasia; dense bone means ossification.',
     detailed:
-      'Michel aplasia and labyrinthitis ossificans can look alike; the otic capsule bone anterior to the IAC is absent in aplasia and dense in ossification [CP13 p. 180]. Labyrinthine ossification is typical of early acquired deafness after meningitis, not of a congenital malformation [CP13 p. 177].\nPearl: The difference decides the plan: ossification may still be drilled for a CI; aplasia has no cochlea to implant [CP17 p. 238].',
+      'Cochlear aplasia and labyrinthitis ossificans can look alike; the otic capsule bone anterior to the IAC is absent in aplasia and dense in ossification [CP13 p. 180]. Labyrinthine ossification is typical of early acquired deafness after meningitis, not of a congenital malformation [CP13 p. 177].\nPearl: The difference decides the plan: ossification may still be drilled for a CI; aplasia has no cochlea to implant [CP17 p. 238].',
     concepts: ['cochlear-malformations'],
     skoto: [SK.malform],
   },
@@ -989,14 +985,14 @@ const ITEMS = [
     stem: 'A cochlea with a normal basal turn, a cystic apex, an enlarged vestibule and an enlarged vestibular aqueduct is:',
     options: [
       { id: 'a', text: 'Incomplete partition type I (cystic cochleovestibular)' },
-      { id: 'b', text: 'Incomplete partition type III (X-linked, deficient modiolus)' },
+      { id: 'b', text: 'Incomplete partition type III (X-linked, absent modiolus)' },
       { id: 'c', text: 'Incomplete partition type II (Mondini dysplasia)' },
       { id: 'd', text: 'Cochlear hypoplasia (a small bud of one turn or less)' },
     ],
     correct: 'c',
     brief: 'IP-II (Mondini): 1.5 turns with normal base and cystic apex, plus enlarged vestibule and EVA.',
     detailed:
-      'Sennaroglu: IP-I lacks the whole modiolus and interscalar septa (cystic); IP-II has a normal basal turn with a cystic apex (Mondini); IP-III has a deficient modiolus with partial septation and is the X-linked gusher ear [CP13 p. 182]. Mondini dysplasia is the triad of a 1.5-turn cochlea, an enlarged vestibule and EVA [CP14 p. 201]. Mean three-tone threshold in incomplete partition was 75 dB [CP13 p. 181].\nPearl: Mondini usually comes with EVA, so think Pendred.',
+      'Sennaroglu: IP-I lacks the whole modiolus and interscalar septa (cystic); IP-II has a normal basal turn with a cystic apex (Mondini); IP-III has no modiolus but keeps its septa [K10, DFNX2 section], and is the X-linked gusher ear [CP13 p. 191]. Mondini dysplasia is the triad of a 1.5-turn cochlea, an enlarged vestibule and EVA [CP14 p. 201]. Mean three-tone threshold in incomplete partition was 75 dB [CP13 p. 182].\nPearl: Mondini usually comes with EVA, so think Pendred.',
     concepts: ['cochlear-malformations', 'eva-pendred'],
     skoto: [SK.malform, SK.pendred],
   },
@@ -1014,7 +1010,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'POU3F4: males with mixed loss, a dilated lateral IAC and deficient bone to the basal turn (IP-III).',
     detailed:
-      'DFNX2 (DFN3) is X-linked (POU3F4): affected males have mixed or conductive loss and a dilated lateral IAC with deficient bone between it and the basal turn, so stapes surgery causes a gusher [K10, DFNX2 section]. Sennaroglu calls the ear IP-III [CP13 p. 182].\nDiscrepancy: Cummings Ch 13 doubts true stapes fixation in this syndrome; the air-bone gap may come from altered cochlear mechanics [CP13 p. 191].\nPearl: Get a CT before any stapes surgery for congenital conductive loss [CP13 pp. 187, 191].',
+      'DFNX2 (DFN3) is X-linked (POU3F4): affected males have mixed or conductive loss and a dilated lateral IAC with deficient bone between it and the basal turn, so stapes surgery causes a gusher [K10, DFNX2 section]. In the Sennaroglu system this is the IP-III ear [K10, DFNX2 section].\nDiscrepancy: Cummings Ch 13 doubts true stapes fixation in this syndrome; the air-bone gap may come from altered cochlear mechanics [CP13 p. 191].\nPearl: Get a CT before any stapes surgery for congenital conductive loss [CP13 pp. 187, 191].',
     concepts: ['gusher-meningitis'],
     skoto: [SK.malform],
   },
@@ -1032,7 +1028,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'Recurrent unexplained meningitis: image the inner ear; most such meningitis is pneumococcal, so vaccinate.',
     detailed:
-      'Recurrent meningitis without an obvious cause calls for CT of the inner ear, because a malformed inner ear can leak CSF into the middle ear; most such meningitis is pneumococcal (71%), so pneumococcal vaccine is given [CP13 pp. 191, 193]. Gushers at stapes surgery or CI come mostly from IAC-to-vestibule connections through a modiolar or fundal defect [CP13 pp. 187, 191].\nPearl: Avoid contact sports and scuba diving with inner ear malformations [CP13 p. 193].',
+      'Recurrent meningitis without an obvious cause calls for CT of the inner ear, because a malformed inner ear can leak CSF into the middle ear; most such meningitis is pneumococcal (71% in a review of 24 cases), so pneumococcal vaccine is given [CP13 pp. 191, 193]. Gushers at stapes surgery or CI come mostly from IAC-to-vestibule connections through a modiolar or fundal defect [CP13 pp. 187, 191].\nPearl: Avoid contact sports and scuba diving with inner ear malformations [CP13 p. 193].',
     concepts: ['gusher-meningitis'],
     skoto: [SK.malform, SK.pneumo],
   },
@@ -1086,7 +1082,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'No intervention has been shown to stop EVA progression; sac surgery worsens hearing.',
     detailed:
-      'Endolymphatic sac obliteration or shunting gave poor results and hearing often worsened, about half of ears in a multicenter series [CP14 p. 202 · CP13 p. 193]. No rigorous evidence supports steroids or any intervention to stop progression [CP14 p. 204]. Families are counseled to avoid head trauma and barotrauma (helmets, no scuba or hyperbaric oxygen), though a meta-analysis found that drops after head trauma had little effect on overall progression [CP14 p. 204]. Course: 51% stable, 28% fluctuating, 21% progressive; at least 40% end profound [CP13 pp. 182, 186].\nPearl: CI works as well in EVA as in normal anatomy [CP14 pp. 204–205].',
+      'Endolymphatic sac obliteration or shunting gave poor results and hearing often worsened, about half of ears in a multicenter series [CP14 p. 202 · CP13 p. 193]. No rigorous evidence supports steroids or any intervention to stop progression [CP14 p. 204]; Ch 13 calls steroids after a sudden drop possibly helpful, on limited data [CP13 pp. 186, 193]. Families are counseled to avoid head trauma and barotrauma (helmets, no scuba or hyperbaric oxygen), though a meta-analysis found that drops after head trauma had little effect on overall progression [CP14 p. 204]. Course: 51% stable, 28% fluctuating, 21% progressive; at least 40% end profound [CP13 p. 186].\nPearl: CI works as well in EVA as in normal anatomy [CP14 pp. 204–205].',
     concepts: ['eva-pendred'],
     skoto: [SK.pendred],
   },
@@ -1125,7 +1121,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'A white mass behind an intact drum, classically anterosuperior, with no history of otorrhea or surgery.',
     detailed:
-      'Congenital cholesteatoma is an epidermoid behind an intact TM with no prior otorrhea, perforation or ear surgery, classically in the anterosuperior quadrant; prior otitis media does not exclude it [CP16]. In congenital aural atresia, by contrast, congenital cholesteatoma is extremely rare; canal stenosis is the setting for canal cholesteatoma [CP19 p. 261].\nPearl: Options a and d describe acquired cholesteatoma.',
+      'Congenital cholesteatoma is an epidermoid behind an intact TM with no prior otorrhea, perforation or ear surgery, classically in the anterosuperior quadrant, though that atlas found more posterior lesions in its own series [E9]. In congenital aural atresia, by contrast, congenital cholesteatoma is extremely rare; canal stenosis is the setting for canal cholesteatoma [CP19 p. 261].\nPearl: Options a and d describe acquired cholesteatoma.',
     concepts: ['auricle-canal'],
     skoto: [SK.congChol],
   },
@@ -1144,7 +1140,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Canal stenosis carries a real cholesteatoma risk (about 1 in 5; 50% by age 20 if under 4 mm); CT at 4–5 years.',
     detailed:
-      'Canal cholesteatoma occurs in about 1 in 5 ears with canal stenosis versus very few with complete atresia; with a canal under 4 mm, 50% have it by age 20 (Cole, Jahrsdoerfer) [CP19 pp. 259, 269]. CT is therefore strongly considered at 4 to 5 years in stenosis, while in complete atresia it waits until surgery is considered [CP19 p. 261].\nPearl: The narrower the canal, the more you image; the more complete the atresia, the less you need to.',
+      'Canal cholesteatoma occurs in about 1 in 5 ears with canal stenosis versus very few with complete atresia; with a canal under 4 mm, 50% have it by age 20 (Cole, Jahrsdoerfer), a figure that may be inflated by children lost to follow-up [CP19 pp. 259, 269]. The risk is much greater at 2 mm or less; a canal of 2.5 mm or more, seen every 6 months, will probably be outgrown [CP19 p. 269]. CT is therefore strongly considered at 4 to 5 years in stenosis, while in complete atresia it waits until surgery is considered [CP19 p. 261].\nPearl: The narrower the canal, the more you image; the more complete the atresia, the less you need to.',
     concepts: ['auricle-canal'],
     skoto: [SK.jahrs],
   },
@@ -1171,7 +1167,7 @@ const ITEMS = [
     id: 'q11',
     section: 'Microtia & Aural Atresia',
     type: 'mcq',
-    stem: 'In the Jahrsdoerfer scale for atresiaplasty candidacy, the stapes is worth how many points?',
+    stem: 'In the Jahrsdoerfer scale for atresiaplasty candidacy, a normal stapes is worth how many points?',
     options: [
       { id: 'a', text: '1 point' },
       { id: 'b', text: '2 points' },
@@ -1179,9 +1175,9 @@ const ITEMS = [
       { id: 'd', text: '5 points' },
     ],
     correct: 'b',
-    brief: 'Stapes present = 2 points, the only 2-point item; 8 other items score 1 each, for 10.',
+    brief: 'Normal stapes = 2 points (1 if present but abnormal), the only 2-point item; 8 other items score 1 each, for 10.',
     detailed:
-      'The 10-point Jahrsdoerfer scale gives 2 points for the stapes (0 if absent) and 1 each for the oval window, middle ear space, facial nerve, malleus-incus complex, incus-stapes connection, mastoid pneumatization, round window and external ear appearance [CP19 p. 261, Table 19.1]. A grade of 7 or more gave an 89% chance of a speech reception threshold of 30 dB or better, 6 or less only 45% (Shonka) [CP19 p. 267].\nPearl: Any inner ear anomaly excludes atresiaplasty, whatever the score [CP19 p. 263].',
+      'The 10-point Jahrsdoerfer scale gives 2 points for a normal stapes (1 if present but abnormal, 0 if absent) and 1 each for the oval window, middle ear space, facial nerve, malleus-incus complex, incus-stapes connection, mastoid pneumatization, round window and external ear appearance [CP19 p. 261, Table 19.1]. A grade of 7 or more gave an 89% chance of a speech reception threshold of 30 dB or better, 6 or less only 45% (Shonka) [CP19 p. 267]; a 6 is still a possible candidate [CP19 p. 261].\nPearl: Any inner ear anomaly excludes atresiaplasty, whatever the score [CP19 p. 263].',
     concepts: ['atresia-decisions'],
     skoto: [SK.jahrs],
   },
@@ -1200,7 +1196,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Nadaraja 2013: device gain 38.0 dB vs atresiaplasty 24.1 dB; PTA under 30 dB in 95.9% vs 60.3%.',
     detailed:
-      'A systematic review of 41 studies (Nadaraja 2013) found a mean gain of 38.0 dB with osseointegrated devices versus 24.1 dB after atresiaplasty, a postoperative PTA under 30 dB in 95.9% versus 60.3%, and deterioration of atresiaplasty results over time [NAD13]. Atresiaplasty localizes sound better; osseointegrated devices give little localization benefit [CP19 p. 270].\nCorrection: an earlier version credited this to "Shannon et al." with 34.4 vs 22.4 dB; the review is Nadaraja 2013.\nPearl: Devices win on gain; surgery wins on being hardware-free and on localization in good candidates.',
+      'A systematic review of 41 studies (Nadaraja 2013) found a mean gain of 38.0 dB with osseointegrated devices versus 24.1 dB after atresiaplasty, a postoperative PTA under 30 dB in 95.9% versus 60.3%, and deterioration of atresiaplasty results over time [NAD13]. These are pooled uncontrolled series with few device patients. Atresiaplasty localizes sound better; osseointegrated devices give little localization benefit [CP19 p. 270].\nCorrection: an earlier version credited this to "Shannon et al." with 34.4 vs 22.4 dB; the review is Nadaraja 2013.\nPearl: Devices win on gain; surgery wins on being hardware-free and on localization in good candidates.',
     concepts: ['atresia-decisions'],
     skoto: [SK.bci, SK.atresiaplasty],
   },
@@ -1219,7 +1215,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Bilateral CAA: soft-band bone conduction device early in infancy, once bone thresholds are known to be normal.',
     detailed:
-      'For bilateral CAA a bone conduction device on a soft band is fitted early in infancy once bone thresholds are normal [CP19 pp. 259, 270]. Softband devices can start at 6 to 12 months; the implantable device is FDA approved from age 5 [CR6 p. 140 · CP19 p. 270]. Air-conduction aids need a canal [CP19 p. 270].\nPearl: Unilateral atresia is different: device use is more controversial, and observation, a softband device, or a hearing aid if there is an auricle are all options [CP19 pp. 259, 270].',
+      'For bilateral CAA a bone conduction device on a soft band is fitted early in infancy once bone thresholds are normal [CP19 pp. 259, 270]. Softband devices can start at 6 to 12 months; the implantable device is FDA approved from age 5 [CR6 p. 140 · CP19 p. 270]. A conventional hearing aid is an option only where there is an auricle [CP19 p. 259].\nPearl: Unilateral atresia is different: device use is more controversial, and observation, a softband device, or a hearing aid if there is an auricle are all options [CP19 pp. 259, 270].',
     concepts: ['atresia-decisions'],
     skoto: [SK.bci, SK.baha],
   },
@@ -1237,7 +1233,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Rib graft first (virgin skin), canal after; with Medpor, canal first (exposure risk).',
     detailed:
-      'Atresiaplasty follows autologous rib reconstruction, so the auricle is built in unscarred skin, but precedes a Medpor framework because of implant exposure risk [CP19 p. 259]. Atresiaplasty is generally not done before 6 to 10 years [CP19 pp. 259, 261]. Rib reconstruction waits for enough cartilage, about 6 to 10 years depending on technique; Medpor can be done at 3 to 5 years [CP18 p. 251, Table 18.1].\nPearl: An osseointegrated device is placed after microtia repair to spare the soft tissue, or at the second-stage elevation [CP18 p. 251].',
+      'Atresiaplasty follows autologous rib reconstruction, so the auricle is built in unscarred skin, but precedes a Medpor framework because of implant exposure risk [CP19 p. 259]. Atresiaplasty is usually done at 6 to 10 years [CP19 pp. 259, 261]. Rib reconstruction waits for enough cartilage, about 6 to 10 years depending on technique; Medpor can be done at 3 to 5 years [CP18 p. 251, Table 18.1].\nPearl: An osseointegrated device is placed after microtia repair to spare the soft tissue, or at the second-stage elevation [CP18 p. 251].',
     concepts: ['atresia-decisions'],
     skoto: [SK.microtia, SK.medpor, SK.atresiaplasty],
   },
@@ -1274,9 +1270,9 @@ const ITEMS = [
       { id: 'd', text: 'Age 9 months at the time of surgery' },
     ],
     correct: 'a',
-    brief: 'Only an absent cochlea or ossification that prevents insertion is absolute; cochlear nerve deficiency is not.',
+    brief: 'Only an absent cochlea or ossification that prevents insertion is absolute (Cummings); cochlear nerve deficiency is not.',
     detailed:
-      'The only absolute contraindications are an absent cochlea and ossification that prevents insertion; cochlear nerve deficiency is not absolute, because imaging cannot always separate aplasia from hypoplasia and results vary [CP17 p. 238]. With bilateral nerve deficiency, try CI in one ear before considering an auditory brainstem implant [CP17 p. 238]. FDA labelling now starts at 7 months for one manufacturer (2025) and 9 months for another; Cummings (2021) gives 9 or 12 months [FDA25 · CP17 p. 236]. Implanting before 12 months gives language comparable to hearing peers [CP17 p. 237].\nPearl: A deficient modiolus risks the array entering the IAC, with CSF leak and meningitis [CP17 p. 238].',
+      'The only absolute contraindications are an absent cochlea and ossification that prevents insertion; cochlear nerve deficiency is not absolute, because imaging cannot always separate aplasia from hypoplasia and results vary [CP17 p. 238]. One manufacturer\'s label does list a non-functional auditory nerve as a contraindication [FDA25]. With bilateral nerve deficiency, try CI in one ear before considering an auditory brainstem implant [CP17 p. 238]. FDA labelling now starts at 7 months for one manufacturer (2025) and 9 months for another; Cummings (2021) gives 9 or 12 months [FDA25 · CP17 p. 236]. Implanting before 12 months gives language comparable to hearing peers in observational studies [CP17 p. 237].\nPearl: A deficient modiolus risks the array entering the IAC, with CSF leak and meningitis [CP17 p. 238].',
     concepts: ['cochlear-implants'],
     skoto: [SK.ci, SK.abi],
   },
@@ -1294,7 +1290,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'Meningitic fibrosis then ossification can close the scala tympani; implant promptly, even outside FDA criteria.',
     detailed:
-      'After meningitis, especially pneumococcal, follow with serial audiograms and imaging; early ossification is a reason to implant promptly even outside FDA criteria [CP17 p. 238]. Fibrosis precedes ossification and shows first as loss of perilymph signal on T2 MRI, not on CT [CP17 p. 238].\nPearl: Ossification after meningitis is acquired, not congenital; that is how to tell it from Michel aplasia on CT [CP13 pp. 177, 180].',
+      'After meningitis, especially pneumococcal, follow with serial audiograms and imaging; early ossification is a reason to implant promptly even outside FDA criteria [CP17 p. 238]. Fibrosis precedes ossification and shows first as loss of perilymph signal on T2 MRI, not on CT [CP17 p. 238].\nPearl: Ossification after meningitis is acquired, not congenital; dense bone in front of the IAC tells it from aplasia on CT [CP13 pp. 177, 180].',
     concepts: ['cochlear-implants'],
     skoto: [SK.ci],
   },
@@ -1312,7 +1308,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'Under 2: the routine PCV15 or PCV20 series, up to date before surgery. PCV13 then PPSV23 is the old plan.',
     detailed:
-      'Cochlear implants raise meningitis risk, more so with malformations [CP17 p. 240]. Current CDC advice: under 5, give the same conjugate series as any child that age (PCV15 or PCV20); from 2 to 18, if no dose was PCV20, add one dose of PCV20 or PPSV23 [CDC26]. Bring the series up to date before surgery.\nRationale: PCV13 has been replaced by the higher-valent conjugate vaccines, and PCV20 includes most of the serotypes that PPSV23 was added to cover, so PPSV23 is no longer automatic.\nPrevious practice: Cummings (2021) gives a PCV13 series before the implant, then PPSV23 8 weeks later or at age 2 [CP17 p. 240].\nPearl: PPSV23 is not immunogenic under 2, so it never belongs in an infant plan.',
+      'Cochlear implants raise meningitis risk, more so with malformations [CP17 p. 240]. Current CDC advice: under 5, give the same conjugate series as any child that age (PCV15 or PCV20); from 2 to 18, if no dose was PCV20, add one dose of PCV20 or PPSV23 [CDC26]. Finish all recommended doses at least 2 weeks before surgery [CDC26].\nRationale: PCV13 has been replaced by the higher-valent conjugate vaccines, and PCV20 includes most of the serotypes that PPSV23 was added to cover, so PPSV23 is no longer automatic.\nPrevious practice: Cummings (2021) starts PCV13 before the implant, completes it after, then gives PPSV23 [CP17 p. 240].\nPearl: In the CDC plan PPSV23 appears only from age 2, so it does not belong in an infant plan [CDC26].',
     concepts: ['cochlear-implants'],
     skoto: [SK.pneumo],
   },
@@ -1328,9 +1324,9 @@ const ITEMS = [
       { id: 'd', text: 'SLC26A4' },
     ],
     correct: 'b',
-    brief: 'AAV OTOF replacement is FDA approved for biallelic OTOF loss; 75% met the 24-week hearing endpoint.',
+    brief: 'AAV OTOF replacement is FDA approved for biallelic OTOF loss; 9 of 12 children met the 24-week hearing endpoint in the published trial.',
     detailed:
-      'The FDA approved an AAV OTOF gene therapy for biallelic OTOF loss; in early trials 75% of evaluable children met the 24-week hearing endpoint; CI remains the bypass when restoration is not possible [OTOF26]. It is lunsotogene parvec (Otarmeni), given by intracochlear infusion, with accelerated approval in April 2026, so confirmatory data are still owed [FDA26]. OTOF (DFNB9) causes profound prelingual recessive auditory neuropathy with normal OAEs; otoferlin works at the inner hair cell synapse [K10, Otoferlin section].\nPearl: A child with ANSD and normal nerves now needs OTOF testing before an implant decision.',
+      'The FDA approved an AAV OTOF gene therapy for biallelic OTOF loss; in the published trial 9 of 12 children (75%) met the 24-week hearing endpoint, and 80% of 20 did in the FDA review [DBO25 · FDA26]. The label needs working outer hair cells and no earlier implant in that ear [FDA26]. CI remains the bypass when restoration is not possible [OTOF26]. It is lunsotogene parvec (Otarmeni), given by intracochlear infusion, with accelerated approval in April 2026, so confirmatory data are still owed [FDA26]. OTOF (DFNB9) causes profound prelingual recessive auditory neuropathy with normal OAEs; otoferlin works at the inner hair cell synapse [K10, Otoferlin section].\nPearl: A child with ANSD and normal nerves now needs OTOF testing before an implant decision.',
     concepts: ['gene-therapy'],
     skoto: [SK.oae],
   },
@@ -1351,7 +1347,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Symptomatic picture: test for CMV now, inside 21 days; saliva first, urine to confirm.',
     detailed:
-      'Petechiae, microcephaly and a failed screen are classic symptomatic cCMV [MK]. Test saliva at least 90 minutes after a feed, confirm with urine, all within 21 days [MK · CP12 p. 169]. A genetic panel comes after CMV is negative [CP12 p. 168].\nPearl: Waiting for the 3-month ABR wastes the treatment window: valganciclovir must start within the first month [CP12 p. 171].',
+      'Petechiae, microcephaly and a failed screen are classic symptomatic cCMV [MK]. Test saliva at least 90 minutes after a feed [CP12 p. 169], confirm with urine, all within 21 days [MK · CP12 p. 169]. A genetic panel comes after CMV is negative [CP12 p. 168].\nPearl: Do not wait for the 3-month ABR: valganciclovir should start as early as possible, and the trial that showed benefit started it within the first month [CP12 p. 171 · KIM15].',
     explanationImage: IMG_CMV,
     explanationImageAlt: ALT_CMV,
     concepts: ['case-cmv', 'cmv-diagnosis'],
@@ -1371,7 +1367,7 @@ const ITEMS = [
     correct: 'a',
     brief: 'Symptomatic with CNS findings: valganciclovir for 6 months, started within the first month; watch neutrophils.',
     detailed:
-      'Symptomatic infants started within the first month on 6 months of valganciclovir had better hearing and neurodevelopment than with 6 weeks (Kimberlin 2015); the main toxicity is neutropenia [CP12 p. 171]. Fit amplification and refer to early intervention in parallel; do not wait on one for the other [CP12 pp. 172–173].\nPearl: Option b was the older rule for isolated SNHL and is now outdated (6 weeks may be offered [AAP26]); this infant has CNS disease, so the answer is 6 months either way [CP12 p. 171].',
+      'Symptomatic infants started within the first month on 6 months of valganciclovir had modestly better hearing at 12 and 24 months and better development than with 6 weeks [KIM15]; the main toxicity is neutropenia [CP12 p. 171]. Fit amplification and refer to early intervention in parallel; do not wait on one for the other [CP12 pp. 172–173].\nPearl: Option b was the older rule for isolated SNHL and is now outdated (6 weeks may be offered [AAP26]); this infant has CNS disease, so the answer is 6 months either way [CP12 p. 171].',
     concepts: ['case-cmv', 'cmv-treatment'],
     skoto: [SK.cmv],
   },
@@ -1418,14 +1414,14 @@ const ITEMS = [
     stem: 'A 3-week-old who failed the newborn screen has bilateral profound SNHL, negative CMV testing, and biallelic GJB2 mutations. What course do you expect?',
     options: [
       { id: 'a', text: 'Rapidly progressive loss needing repeated reprogramming of devices' },
-      { id: 'b', text: 'Usually stable loss, normal inner ear anatomy, good implant outcomes' },
+      { id: 'b', text: 'Usually stable, nonsyndromic loss; implant if hearing aids give too little' },
       { id: 'c', text: 'Syndromic features such as goiter or retinitis pigmentosa will emerge later' },
       { id: 'd', text: 'Staged middle ear exploration to correct an associated ossicular fixation' },
     ],
     correct: 'b',
-    brief: 'GJB2: nonsyndromic, usually not progressive, normal anatomy; a textbook implant candidate.',
+    brief: 'GJB2: nonsyndromic and usually not progressive; the hearing aid trial decides the implant question.',
     detailed:
-      'GJB2 loss ranges from mild to profound and is usually not progressive [K10, Connexin 26 section]. Workup order was right: CMV first, then genetics for bilateral loss [CP12 p. 168].\nPearl: Normal anatomy and a normal nerve make imaging optional before testing, but the CI team will image before surgery [CP12 pp. 172–173].',
+      'GJB2 loss ranges from mild to profound and is usually not progressive [K10, Connexin 26 section]. Workup order was right: CMV first, then genetics for bilateral loss [CP12 p. 168]. Implant candidacy rests on limited benefit from a hearing aid trial and missed auditory milestones [CP17 pp. 236–237].\nPearl: Image before surgery: MRI shows the cochlear nerve [CP12 pp. 172–173].',
     concepts: ['case-gjb2', 'nonsyndromic'],
     skoto: [SK.gjb2],
   },
@@ -1435,15 +1431,15 @@ const ITEMS = [
     type: 'mcq',
     stem: '(Same infant.) A hearing aid trial gives no meaningful auditory progress by 8 months. What is the implant plan?',
     options: [
-      { id: 'a', text: 'Implant at 9–12 months, aiming for bilateral access with a short interval' },
+      { id: 'a', text: 'Implant before 12 months, aiming for bilateral access with a short interval' },
       { id: 'b', text: 'Wait until 2 years so the skull is thicker and the anesthetic risk is lower' },
       { id: 'c', text: 'One implant only, at school age, once speech therapy has been tried first' },
       { id: 'd', text: 'Auditory brainstem implant, since GJB2 loss involves the cochlear nerve' },
     ],
     correct: 'a',
-    brief: 'Implant from 9 or 12 months; implantation before 12 months gives language close to hearing peers; bilateral access is better.',
+    brief: 'Implant before 12 months (labelled from 7 months for one manufacturer, 9 for another); language comes close to hearing peers, and bilateral access is better.',
     detailed:
-      'FDA labelling now starts at 7 months for one manufacturer (2025), 9 months for another; Cummings (2021) gives 9 or 12 months [FDA25 · CP17 p. 236]. Candidacy rests on limited benefit from a hearing aid trial and missed auditory milestones [CP17 pp. 236–237]. Children implanted before 12 months reach language comparable to hearing peers [CP17 p. 237]. Bilateral access (bilateral CI or bimodal) gives better speech and language than one implant; keep the interval short in sequential implantation [CP17 pp. 237–238]. Vaccinate before surgery [CP17 p. 240].\nPearl: An ABI is for absent nerves or cochleae, not for GJB2 [CP17 p. 238].',
+      'FDA labelling now starts at 7 months for one manufacturer (2025), 9 months for another; Cummings (2021) gives 9 or 12 months [FDA25 · CP17 p. 236]. Candidacy rests on limited benefit from a hearing aid trial and missed auditory milestones [CP17 pp. 236–237]. Children implanted before 12 months reach language comparable to hearing peers in observational studies [CP17 p. 237]. Bilateral access (bilateral CI or bimodal) gives better speech and language than one implant; keep the interval short in sequential implantation [CP17 pp. 237–238]. Vaccinate before surgery [CP17 p. 240].\nPearl: An ABI is for absent nerves or cochleae, not for GJB2 [CP17 p. 238].',
     concepts: ['case-gjb2', 'cochlear-implants'],
     skoto: [SK.ci, SK.pneumo],
   },
@@ -1461,7 +1457,7 @@ const ITEMS = [
     correct: 'c',
     brief: 'The naive answer, early canal surgery, is wrong: atresiaplasty waits until 6–10 years and follows rib reconstruction.',
     detailed:
-      'Atresiaplasty is generally not done before 6 to 10 years, CT waits until surgery is considered at about 4 to 5 years, and canal surgery follows autologous rib reconstruction [CP19 pp. 259, 261]. For unilateral atresia, a device is more controversial; options are no treatment, a softband bone conduction device, or a hearing aid if an auricle exists [CP19 pp. 259, 270]. Parents often assume ear reconstruction restores hearing; the two problems are separate [CP18 p. 251].\nPearl: Hearing now is a device question; the canal is a school-age question.',
+      'Atresiaplasty is usually done at 6 to 10 years (possible after 4 in some children; the timing is debated), CT waits until surgery is considered at about 4 to 5 years, and canal surgery follows autologous rib reconstruction [CP19 pp. 259, 261]. For unilateral atresia, a device is more controversial; options are no treatment, a softband bone conduction device, or a hearing aid if an auricle exists [CP19 pp. 259, 270]. Parents often assume ear reconstruction restores hearing; the two problems are separate [CP18 p. 251].\nPearl: Hearing now is a device question; the canal is a school-age question.',
     concepts: ['case-atresia', 'atresia-decisions'],
     skoto: [SK.jahrs, SK.microtia],
   },
@@ -1469,7 +1465,7 @@ const ITEMS = [
     id: 'q73',
     section: 'Synthesis Cases',
     type: 'mcq',
-    stem: '(Same child, now 7, after rib reconstruction.) CT shows an absent stapes, a poorly aerated middle ear and an aberrant facial nerve: Jahrsdoerfer 5, normal inner ear. What is the better hearing option?',
+    stem: '(Same child, now 7, after rib reconstruction.) CT shows an absent stapes, a poorly aerated middle ear and an aberrant facial nerve: Jahrsdoerfer 4 at best, normal inner ear. What is the better hearing option?',
     options: [
       { id: 'a', text: 'Atresiaplasty, since the inner ear is normal and the child is old enough' },
       { id: 'b', text: 'Cochlear implant on the atretic side to bypass the middle ear entirely' },
@@ -1479,7 +1475,7 @@ const ITEMS = [
     correct: 'd',
     brief: 'A score of 6 or less gives only a 45% chance of a good result; a device gives more gain.',
     detailed:
-      'With a Jahrsdoerfer score of 6 or less only 45% reach a speech reception threshold of 30 dB or better, versus 89% at 7 or more [CP19 p. 267]. Osseointegrated devices give more gain than atresiaplasty (38.0 vs 24.1 dB) and do not decay with time [NAD13]. They are FDA approved from age 5; skull thickness of 3 mm or more allows a single stage [CP19 pp. 259, 270].\nPearl: The absent stapes costs 2 points by itself [CP19 Table 19.1].',
+      'With a Jahrsdoerfer score of 6 or less only 45% reach a speech reception threshold of 30 dB or better, versus 89% at 7 or more [CP19 p. 267]. Osseointegrated devices give more gain than atresiaplasty (38.0 vs 24.1 dB), and atresiaplasty results decline with time [NAD13]. They are FDA approved from age 5; skull thickness of 3 mm or more allows a single stage [CP19 pp. 259, 270].\nPearl: The absent stapes costs 2 points by itself [CP19 Table 19.1].',
     concepts: ['case-atresia', 'atresia-decisions'],
     skoto: [SK.jahrs, SK.bci],
   },

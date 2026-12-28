@@ -1,5 +1,5 @@
 > Public copy: no verbatim textbook quotes. Each row keeps its source tag and locator (book page numbers).
-> Rows were read against the source text on 2026-12-15. Nothing here is vetted by the owner yet.
+> Rows were read against the source text on 2026-12-15 and corrected after the audit of 2026-12-28 (`plans/quiz/2026-12-28-congenital-hearing-loss-audit.md`). Nothing here is vetted by the owner yet.
 
 # Congenital Hearing Loss — Claim Table
 
@@ -21,7 +21,7 @@ Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a
 - OAEs test outer hair cells and need a normal middle ear; present TEOAEs imply about 20–40 dB HL or better, 500–4000 Hz. | CP12 | p. 165
 - AABR click at 30–45 dB HL; lower referral and false-positive rates, less affected by middle ear, may miss mild loss, costlier. | CP12 | p. 165, Table 12.1
 - Referral rates: TEOAE 5.8%, two-step TEOAE then AABR 1.6%, AABR 0.8% (Lin). | CP12 | p. 165
-- Up to 22–30% of children who passed the NHS are later diagnosed with hearing loss (equipment, technique, mild loss, delayed onset). | CP12 | p. 166
+- About 22–30% of children with permanent hearing loss had passed the NHS (equipment, technique, mild loss, delayed onset). CP12 words it the other way round; the primary studies give this denominator. | CP12; JOH05; WEI06 | p. 166; abstracts
 - Fail OAE then pass AABR: 24% had hearing loss on testing at 10–30 days (Levit). | CP12 | p. 166
 - Previous practice (superseded): high-risk children (Box 12.1) get repeat evaluation at 24–30 months regardless of the NHS (JCIH 2007). | CP12 | p. 166
 - Keyed (checked 2026-12-19): JCIH 2019 times follow-up by indicator: by 9 months for family history, NICU >5 days, craniofacial, syndromes; no later than 3 months after in utero CMV, ECMO, meningitis. Read via a state EHDI summary of the JCIH 2019 table. | JCIH19 | risk indicator table
@@ -32,7 +32,7 @@ Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a
 - VRA: developmentally 6 months to 2 years; CPA: 2 to 5 years; conventional audiometry after about 5 years; under 5 months not ready for behavioral testing. | CP12 | pp. 167–168
 - Table 12.2 birth–6 months: history, tone-burst ABR air and bone, click ABR if no response, OAE, tympanometry with 1000-Hz probe. | CP12 | p. 167
 - OME in 55–65% of infants who fail the NHS; underlying SNHL still found in 11% (Boone), so effusion does not explain a failed screen. | CP12 | p. 169
-- Authors' practice: allow 3 months for OME, then tubes; tubes earlier for high-risk infants (Down syndrome, NICU). | CP12 | p. 169
+- Authors' practice: allow 3 months for OME, then tubes; tubes also for high-risk infants (Down syndrome, NICU). | CP12 | p. 169
 
 ## 2. Etiologic workup and imaging (guide ch 1, 3, 4)
 
@@ -59,16 +59,17 @@ Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a
 - Virus targets the stria vascularis → inflammation → hearing loss. | MK | cCMV table
 - Symptoms: petechiae/blueberry muffin rash, hepatosplenomegaly, microcephaly; periventricular calcifications on imaging. | MK | cCMV table
 - Collect saliva or urine within the first 21 days (3 weeks) to call infection congenital. | MK; CP12 | p. 169
-- Saliva PCR first (wait ≥90 min after breastfeeding: breast milk false positives); confirm a positive with urine. | MK; CP12 | p. 169
-- Dried blood spot after 3 weeks: sensitivity only 34%, specificity 99.9%; a positive DBS is diagnostic, a negative does not exclude. | CP12 | p. 169
+- Saliva PCR first (wait ≥90 min after breastfeeding: breast milk false positives); confirm a positive with urine. The 90 minutes is CP12 only; CDC says more than 1 hour. | MK; CP12; CDC24 | p. 169
+- Dried blood spot after 3 weeks: sensitivity depends on the assay (34% in the 2010 study CP12 cites; 73.2%, 76.8% and 85.7% combined in DOL21), specificity over 99%; a positive DBS is diagnostic, a negative does not exclude. | CP12; DOL21 | p. 169; abstract
 - Oregon keeps DBS 1 year; retrieval needs parental release. | MK | screening section
-- Valganciclovir is the oral prodrug of ganciclovir; 6-month course started within the first month improved hearing and neurodevelopment vs 6 weeks in symptomatic infants (Kimberlin 2015). | CP12; MK | p. 171
+- Valganciclovir is the oral prodrug of ganciclovir; 6-month course started within the first month: modestly better hearing at 12 and 24 months and better development vs 6 weeks in symptomatic infants; primary endpoint (6 months) not significant. | KIM15; CP12 | p. 171
 - IV ganciclovir 6 weeks (CASG, CNS disease, <30 days old): no deterioration at 6 months vs 41% untreated. | CP12 | p. 171
 - Main toxicity: neutropenia. | CP12 | p. 171
 - Previous practice (superseded): isolated SNHL or mild disease, consensus statements did not recommend treatment (evidence lacking; trial underway). | CP12 | p. 171
 - Keyed (checked 2026-12-19): isolated SNHL, a 6-week valganciclovir course may be offered case by case after pediatric ID consultation; cCMV with normal hearing and no disease is not treated. AAP26 = Tesini et al., Pediatrics 2026;158(4):e2026078595 (PMID 42764165); read via abstract and secondary summary, full text not reachable from the cloud. | AAP26 | key action statement
-- European consensus treats isolated hearing loss (6 months, grade C); start before 1 month (grade A), 1–3 months case by case (grade C). ECCI24 = Leruez-Ville et al., Lancet Reg Health Eur 2024;40:100892 (PMID 38590940). | ECCI24 | neonatal treatment recs
-- Rationale: nonrandomized trial, 6 weeks valganciclovir started <13 weeks in isolated cCMV hearing loss, less hearing deterioration at 18–22 months vs controls. CHU24 = Chung et al., J Pediatr 2024;268:113945. No randomized (ValEAR) result yet. | CHU24 | abstract
+- European consensus recommends treating isolated hearing loss (grade C, no duration in the main text); start before 1 month (grade A), 1–3 months may help and after 3 months case by case (grade C). ECCI24 = Leruez-Ville et al., Lancet Reg Health Eur 2024;40:100892 (PMID 38590940). | ECCI24 | neonatal treatment recs
+- Rationale: nonrandomized trial, 6 weeks valganciclovir started <13 weeks in isolated cCMV hearing loss, less hearing deterioration at 18–22 months vs controls. CHU24 = Chung et al., J Pediatr 2024;268:113945. 37 infants. | CHU24 | abstract
+- Randomized trial, 35 children, 6 weeks of valganciclovir started at 1 month to 3 years: no hearing benefit. No randomized trial of an early start for isolated loss was found. | KIM24 | full text
 - Workup after a positive test: CBC with differential, CMP, ophthalmology within 2 weeks, head ultrasound (MRI if abnormal or CNS signs), diagnostic ABR regardless of NHS result, early intervention (Fig 12.5). | CP12 | pp. 172–173
 - Hearing monitoring (AAA): diagnostics by 3 months even if NHS passed; every 3–6 months in year 1; every 6 months ages 1–3; yearly ages 3–6. | MK | monitoring table
 - Hearing-targeted CMV testing (fail NHS, <3 weeks old): Utah first state, 2013; universal screening found more but cost about 5× per cCMV case and 28× per hearing-loss case (Gantt). | CP12 | pp. 170–172
@@ -86,12 +87,12 @@ Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a
 - Membranous-only malformations (bony labyrinth normal) account for >90% of congenital deafness; Scheibe (cochleosaccular) dysplasia is the commonest, invisible on imaging. | CP13 | p. 178
 - Arrest ladder (Jackler): before the otic vesicle → complete labyrinthine aplasia (Michel); week 4 (otic cyst) → common cavity; week 5 → cochlear aplasia; week 6 → cochlear hypoplasia (≤1 turn); week 7 → incomplete partition (1.5 turns, classic Mondini); week 8 → normal. | CP13 | pp. 180–182
 - Relative incidence of cochlear malformations: incomplete partition 55%, common cavity 26%, hypoplasia 15%, cochlear aplasia 3%, Michel 1%. | CP13 | p. 180, Table 13.1
-- Sennaroglu subtypes: IP-I lacks the whole modiolus and interscalar septa (cystic); IP-II normal basal turn with cystic apex (Mondini); IP-III deficient modiolus with partial septation (X-linked, gusher). | CP13 | p. 182
-- Mean three-tone threshold in incomplete partition: 75 dB (41 ears). | CP13 | p. 181
+- Sennaroglu subtypes: IP-I lacks the whole modiolus and interscalar septa (cystic); IP-II normal basal turn with cystic apex (Mondini); IP-III absent modiolus, septa preserved (X-linked, gusher). | CP13; K10 | pp. 182, 191; DFNX2 section
+- Mean three-tone threshold in incomplete partition: 75 dB (41 ears). | CP13 | p. 182
 - About 40% of malformed cochleae have lateral SCC dysplasia. | CP13 | p. 183
-- Michel aplasia vs labyrinthitis ossificans: look at otic capsule bone anterior to the IAC (absent in aplasia, dense in ossification). | CP13 | p. 180
+- Cochlear aplasia vs labyrinthitis ossificans: look at otic capsule bone anterior to the IAC (absent in aplasia, dense in ossification). | CP13 | p. 180
 - Labyrinthine ossification is typical of early acquired deafness after meningitis, not of congenital malformation. | CP13 | p. 177
-- EVA: commonest radiographic anomaly; ≥40% eventually profound; 50% of unilateral EVA have contralateral loss; course 51% stable, 28% fluctuating, 21% progressive; sudden drops after minor head trauma. | CP13 | pp. 186, 182
+- EVA: commonest radiographic anomaly; ≥40% eventually profound; 50% of unilateral EVA have contralateral loss; course 51% stable, 28% fluctuating, 21% progressive; sudden drops after minor head trauma. | CP13 | p. 186
 - Avoid contact sports and scuba diving with inner ear malformations. | CP13 | p. 193
 - Endolymphatic sac surgery for EVA: hearing deteriorated in about 50% (multicenter); nearly 30% in other series. | CP13 | p. 193
 - Gusher at stapes surgery or CI comes mostly from IAC–vestibule connections (modiolar/fundus defects), and can be X-linked; get a CT before stapedectomy for congenital conductive loss. | CP13 | pp. 187, 191
@@ -131,7 +132,7 @@ Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a
 - Osseointegrated devices: FDA approved from age 5; skull ≥3 mm single stage, <3 mm (under ~10 years) two stages; switch from headband usually at 5–7 years. | CP19 | pp. 259, 270
 - Atresiaplasty localizes sound better after surgery; osseointegrated devices give little localization benefit. | CP19 | p. 270
 - Atresiaplasty generally not before 6–10 years; CT not needed until surgery is considered (about 4–5 years, later if after rib reconstruction) unless canal cholesteatoma is suspected. | CP19 | pp. 259, 261
-- Jahrsdoerfer 10-point scale: stapes 2 points (only 2-point item, absent stapes 0); oval window, middle ear space, facial nerve, malleus-incus complex, incus-stapes connection, mastoid pneumatization, round window, external ear appearance 1 each. | CP19 | p. 261, Table 19.1
+- Jahrsdoerfer 10-point scale: normal stapes 2 points (abnormal 1, absent 0; only 2-point item); oval window, middle ear space, facial nerve, malleus-incus complex, incus-stapes connection, mastoid pneumatization, round window, external ear appearance 1 each. | CP19 | p. 261, Table 19.1
 - Grade ≥7: 89% chance of SRT ≤30 dB; ≤6: 45% (Shonka); anterior approach: ≤25 dB in 70% (Jahrsdoerfer). | CP19 | p. 267
 - Any inner ear anomaly excludes atresiaplasty (SNHL risk). | CP19 | p. 263
 - Transient facial palsy after atresiaplasty 6% (mean recovery 16 weeks); complications include canal stenosis, TM lateralization, persistent or recurrent CHL, rarely CN VII injury or SNHL. | CP19 | pp. 259, 266
@@ -150,7 +151,7 @@ Owner notes (`CMVG`, `WPH`) are cross-checks only and never the sole source of a
 - Deficient modiolus (malformations) risks array insertion into the IAC, CSF leak and meningitis. | CP17 | p. 238
 - CI raises meningitis risk (more with malformations). Previous CDC plan: PCV13 series started before CI, then PPSV23 8 weeks later or at age 2. | CP17 | p. 240
 - Keyed: under 5, same PCV15 or PCV20 series as age-matched children; 2–18 years, if no PCV20 dose, one dose of PCV20 or PPSV23; 6–18 never vaccinated, PCV15 (then PPSV23) or PCV20. | CDC26 | CDC CI page, reviewed 2026-02-25
-- CI for single-sided deafness: FDA approved for one manufacturer from age 5. | CP17 | p. 238
+- CI for single-sided deafness: FDA approved from age 5, more than one manufacturer (CP17 lists one). | FDA22; CP17 | p. 238
 - Bilateral access (bilateral CI or bimodal) gives better speech and language than unilateral; shorten the interval in sequential CI. | CP17 | pp. 237–238
 
 ## 8. Genetic hearing loss (guide ch 3)
@@ -160,7 +161,7 @@ CR6 = Cummings Review of Otolaryngology 2017, Ch 6 (Pediatric Otolaryngology). K
 - About 50% of congenital loss is genetic; of hereditary loss, 15–30% syndromic, about 70% nonsyndromic. | CP12; KIR10 | p. 172; chapter intro
 - Recessive hereditary loss: prelingual, severe to profound; dominant: later onset, milder. | KIR10 | chapter intro
 - GJB2 (connexin 26, 13q12, DFNB1): commonest cause of autosomal recessive nonsyndromic SNHL; 30–60% of AR isolated deafness (KIR10), 30–50% of recessive deafness and 50% of nonsyndromic severe-profound SNHL (CR6); 35delG up to 85% of mutant alleles in European populations; loss mild to profound, usually not progressive. | KIR10; CR6 | Connexin 26 section; p. 117
-- Connexons (hexamers of connexins) link supporting cells of the organ of Corti and cells of the stria vascularis (K⁺ recycling networks). | KIR10 | Connexin 26 section
+- Connexons (hexamers of connexins) link supporting cells of the organ of Corti and cells of the stria vascularis (K⁺ recycling networks). | KIR10; KIK00 (recycling) | Connexin 26 section; abstract
 - OTOF (DFNB9): profound prelingual loss, recessive auditory neuropathy (normal OAEs); otoferlin works at the inner hair cell synapse; temperature-sensitive variant. | KIR10 | Otoferlin section
 - Pendred (SLC26A4/PDS, 7q31, AR): commonest syndromic form of SNHL (CR6); 4–10% of syndromal deafness (KIR10); goiter usually by about age 8 (KIR10) or second decade (CP14), mostly euthyroid; imaging shows bilateral EVA ± IP-II; diagnose by sequencing, not the perchlorate test. | CR6; KIR10; CP14 | p. 118; Pendred section; p. 202
 - Usher (AR): SNHL + retinitis pigmentosa; 50% of deaf-blindness (CR6); 3–6% of deaf children (KIR10). Type I congenital profound, vestibular areflexia (late sitting or walking), RP in first decade; type II moderate down-sloping, normal vestibular, commonest type; type III progressive, variable vestibular. Diagnose by electroretinography. USH1B (MYO7A) is about 75% of type I. | CR6; KIR10 | p. 119; Usher section
@@ -168,8 +169,8 @@ CR6 = Cummings Review of Otolaryngology 2017, Ch 6 (Pediatric Otolaryngology). K
 - Waardenburg (AD): dystopia canthorum in type 1 (PAX3), absent in type 2 (MITF; SNHL commoner in type 2), type 3 adds limb anomalies (PAX3), type 4 adds Hirschsprung (EDNRB, EDN3, SOX10); white forelock, heterochromia; melanocyte (stria) defect. | CR6; KIR10 | p. 118; Waardenburg section
 - BOR (AD, EYA1, also SIX1): ear pits about 80%, branchial cysts/fistulas up to 60%, renal dysplasia; conductive, sensorineural or mixed loss; near 100% penetrance. | KIR10; CR6 | BOR section; p. 118
 - Stickler (AD, COL2A1/COL11A1/COL11A2): myopia and retinal detachment, joint disease, Pierre Robin, SNHL/CHL/mixed; COL11A2 type has no eye findings. | CR6; KIR10 | p. 118; Stickler section
-- Treacher Collins (AD, TCOF1): mandibular and zygomatic hypoplasia, down-slanting fissures, lower-lid coloboma, microtia/atresia, CHL from ossicular anomalies; bilateral symmetry distinguishes it from hemifacial microsomia. | CR6; KIR10 | p. 118; TCS section
-- Alport (80% X-linked COL4A5; AR COL4A3/4): progressive high-frequency SNHL in late childhood or adolescence, hematuric nephritis, anterior lenticonus. | KIR10; CR6 | Alport section; p. 120
+- Treacher Collins (AD, TCOF1 in about 60%): mandibular and zygomatic hypoplasia, down-slanting fissures, lower-lid coloboma, microtia/atresia, CHL from ossicular anomalies; bilateral symmetry distinguishes it from hemifacial microsomia. | CR6; KIR10 | p. 118; TCS section
+- Alport (80% X-linked COL4A5; AR COL4A3/4; dominant forms exist): progressive high-frequency SNHL in late childhood or adolescence, hematuric nephritis, anterior lenticonus. | KIR10; CR6 | Alport section; p. 120
 - DFNX2/DFN3 (POU3F4, X-linked): males, mixed or conductive loss, dilated lateral IAC with deficient bone to the basal turn → gusher at stapes surgery. | KIR10 | DFNX2 section
 - MT-RNR1 1555A>G (12S rRNA, maternal transmission): aminoglycoside susceptibility; only 15–20% of carriers given aminoglycosides became deaf (KIR10). | KIR10 | MTRNR1 section
 - CHARGE: coloboma 75–90%, heart 50–85%, choanal atresia 35–65%, ear anomalies/deafness >90%; CHD7; SCC hypoplasia/agenesis the most specific imaging finding. | CR6; CP13 | p. 143; p. 188

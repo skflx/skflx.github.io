@@ -15,7 +15,7 @@ window.__QUIZ_CHAPTER = {
         'About 1 in 200 births; only 10–15% symptomatic; hearing loss in up to 75% of symptomatic and 10–15% of asymptomatic infants.',
         'Over 40% pass the newborn screen; loss can start late and progress.',
         'Saliva PCR (at least 90 minutes after a feed), confirmed by urine, within 21 days.',
-        'Symptomatic: valganciclovir for 6 months, started within the first month; watch neutrophils. Isolated SNHL: 6 weeks may be offered case by case (2026); the old answer was no treatment.',
+        'Symptomatic: valganciclovir for 6 months, started as early as possible and within the first month; watch neutrophils. Isolated SNHL: 6 weeks may be offered case by case (2026); the old answer was no treatment.',
         'Hearing checks every 3–6 months in year 1, every 6 months to age 3, yearly to age 6. Oregon House Bill 2685: risk-screen every newborn, test the flagged ones within 14 days.',
     ],
     sections: [
@@ -31,6 +31,7 @@ window.__QUIZ_CHAPTER = {
                     head: ['', 'Symptomatic (10–15%)', 'Asymptomatic (85–90%)'],
                     rows: [
                         ['Hearing loss', 'up to 75% [[src|CP12 p. 169]]', '10–15% [[src|CP12 p. 169]]'],
+                        ['Same, 2014 systematic review', 'about 1 in 3 [[src|GOD14]]', 'about 1 in 10 [[src|GOD14]]'],
                         ['Clues', 'petechiae or blueberry muffin rash, hepatosplenomegaly, microcephaly, periventricular calcifications [[src|MK]]', 'none; often passes the screen [[src|MK]]'],
                     ],
                 },
@@ -59,9 +60,9 @@ window.__QUIZ_CHAPTER = {
                 {
                     t: 'steps',
                     items: [
-                        '**Saliva PCR** first, collected at least **90 minutes after breastfeeding** (milk virus gives false positives). [[src|MK]] [[src|CP12 p. 169]]',
+                        '**Saliva PCR** first, collected at least **90 minutes after breastfeeding** (milk virus gives false positives); the CDC says more than 1 hour. [[src|CP12 p. 169]] [[src|CDC24]]',
                         '**Urine PCR** to confirm a positive saliva. [[src|MK]] [[src|CP12 p. 169]]',
-                        'Missed the window? The stored **dried blood spot**: sensitivity only 34%, specificity 99.9%, so a positive is diagnostic and a negative does not exclude. Oregon keeps it 1 year; retrieval needs parental release. [[src|CP12 p. 169]] [[src|MK]]',
+                        'Missed the window? The stored **dried blood spot**: sensitivity depends on the assay (34% in the 2010 study that Cummings cites, about 73 to 86% with newer methods), specificity over 99%, so a positive is diagnostic and a negative does not exclude. Oregon keeps it 1 year; retrieval needs parental release. [[src|CP12 p. 169]] [[src|DOL21]] [[src|MK]]',
                     ],
                 },
                 {
@@ -71,7 +72,7 @@ window.__QUIZ_CHAPTER = {
                     cap: 'The congenital CMV clock. Original schematic for this guide, from Dr. Kim\'s notes and Cummings Ch 12. [[src|MK]] [[src|CP12]]',
                 },
                 { t: 'check', id: 'c1', q: 'Positive saliva PCR on day 5 in a breastfed infant. Next step?', a: 'Confirm with urine PCR; saliva can be contaminated by milk.' },
-                { t: 'check', id: 'c2', q: 'A 3-month-old is newly found to have SNHL. How can cCMV still be shown?', a: 'Dried blood spot PCR: a positive proves it; a negative (34% sensitivity) does not exclude it.' },
+                { t: 'check', id: 'c2', q: 'A 3-month-old is newly found to have SNHL. How can cCMV still be shown?', a: 'Dried blood spot PCR: a positive proves it; a negative does not exclude it.' },
                 { t: 'practice', title: 'Apply it', refs: ['pediatrics:q17', 'pediatrics:q47'] },
             ],
             drill: [{ m: 'pediatrics', c: ['cmv-diagnosis'] }],
@@ -82,15 +83,15 @@ window.__QUIZ_CHAPTER = {
             n: '2.3',
             title: 'Who gets valganciclovir',
             blocks: [
-                { t: 'p', x: 'After a positive test: CBC with differential, CMP, ophthalmology within 2 weeks, head ultrasound (MRI if abnormal or CNS signs), a **diagnostic ABR whatever the screen showed**, and early intervention. These results sort the infant into symptomatic or not. [[src|CP12 pp. 172–173]]' },
-                { t: 'p', x: '**Symptomatic** infants: valganciclovir (oral prodrug of ganciclovir) for **6 months**, started **within the first month**, gave better hearing and neurodevelopment than 6 weeks (Kimberlin 2015). The older trial of 6 weeks of IV ganciclovir in infants with CNS disease found no hearing deterioration at 6 months versus 41% untreated. The main toxicity is **neutropenia**. [[src|CP12 p. 171]] [[src|MK]]' },
+                { t: 'p', x: 'After a positive test: CBC with differential, CMP, ophthalmology within 2 weeks, head ultrasound (MRI if abnormal or CNS signs), a **diagnostic ABR whatever the screen showed**, and early intervention. These results sort the infant into symptomatic or not; the 2026 AAP report calls the groups cCMV disease, cCMV infection and isolated SNHL. [[src|CP12 pp. 172–173]] [[src|AAP26]]' },
+                { t: 'p', x: '**Symptomatic** infants: valganciclovir (oral prodrug of ganciclovir) for **6 months**, started **within the first month**. [[src|CP12 p. 171]] Against 6 weeks, 6 months gave modestly better hearing at 12 and 24 months and better development; hearing at 6 months, the primary endpoint, did not differ. [[src|KIM15]] The older trial of 6 weeks of IV ganciclovir in infants with CNS disease found no hearing deterioration at 6 months versus 41% untreated. The main toxicity is **neutropenia**. [[src|CP12 p. 171]]' },
                 {
                     t: 'call',
                     k: 'trap',
                     label: 'Practice changed',
                     blocks: [
-                        { t: 'p', x: '**Isolated SNHL** in an otherwise well infant: the 2026 AAP clinical report says a **6-week** course of valganciclovir **may be offered** case by case, with pediatric infectious disease input; infection with normal hearing and no disease is not treated. The European consensus (2024) treats isolated hearing loss for 6 months. [[src|AAP26]] [[src|ECCI24]]' },
-                        { t: 'p', x: '**Why:** CMV hearing loss is often delayed and progressive, and a Dutch nonrandomized trial found less deterioration at 18 to 22 months after 6 weeks of treatment. No randomized trial has reported, and neutropenia is real, so it is offered, not standard. [[src|CHU24]] [[src|CP12 p. 171]]' },
+                        { t: 'p', x: '**Isolated SNHL** in an otherwise well infant: the 2026 AAP clinical report says a **6-week** course of valganciclovir **may be offered** case by case, with pediatric infectious disease input; infection with normal hearing and no disease is not treated. The European consensus (2024) recommends treating isolated hearing loss (weak recommendation) and gives no duration for it in the main text. [[src|AAP26]] [[src|ECCI24]]' },
+                        { t: 'p', x: '**Why:** CMV hearing loss is often delayed and progressive, and a small Dutch nonrandomized trial (37 infants, parents chose) found less deterioration at 18 to 22 months after 6 weeks of treatment. One small randomized trial (35 children, started at 1 month to 3 years of age) found no hearing benefit from 6 weeks. No randomized trial of an early start for isolated loss was found, and neutropenia is real, so it is offered, not standard. [[src|CHU24]] [[src|KIM24]] [[src|CP12 p. 171]]' },
                         { t: 'p', x: '**Previous practice:** Cummings (2021) said consensus statements do **not** recommend treatment pending a trial. Expect it on older question banks; the current answer is the one above. [[src|CP12 p. 171]]' },
                     ],
                 },
@@ -99,10 +100,10 @@ window.__QUIZ_CHAPTER = {
                     k: 'trap',
                     label: 'Source conflict',
                     blocks: [
-                        { t: 'p', x: 'Start window: an owner note gives 6 weeks; Dr. Kim\'s notes and Cummings say the first month, which is keyed. The European consensus also says before 1 month, and allows 1 to 3 months case by case. [[src|CP12 p. 171]] [[src|MK]] [[src|ECCI24]]' },
+                        { t: 'p', x: 'Start window: an owner note gives 6 weeks; Dr. Kim\'s notes and Cummings say the first month, which is keyed. The European consensus also says before 1 month; it says a start at 1 to 3 months may still help, and leaves later starts to case-by-case decisions. So newer sources accept a later start, up to about 3 months, on weaker evidence. [[src|CP12 p. 171]] [[src|MK]] [[src|ECCI24]]' },
                     ],
                 },
-                { t: 'check', id: 'c1', q: 'Dose length and start deadline for valganciclovir in symptomatic cCMV?', a: '6 months, started within the first month of life.' },
+                { t: 'check', id: 'c1', q: 'Dose length and start deadline for valganciclovir in symptomatic cCMV?', a: '6 months, started as early as possible and within the first month of life.' },
                 { t: 'check', id: 'c2', q: 'What lab do you follow on treatment, and why?', a: 'CBC with differential: neutropenia is the main toxicity.' },
                 { t: 'check', id: 'c3', q: 'A well cCMV infant has isolated unilateral SNHL. Current US answer, and the old one?', a: 'Now: 6 weeks of valganciclovir may be offered case by case (AAP 2026). Old (Cummings 2021): no treatment pending a trial.' },
                 { t: 'practice', title: 'Apply it', refs: ['pediatrics:q18', 'pediatrics:q48', 'pediatrics:q49'] },
@@ -120,10 +121,10 @@ window.__QUIZ_CHAPTER = {
                     head: ['Strategy', 'What it finds', 'What it misses'],
                     rows: [
                         ['Hearing-targeted (fail the screen, under 3 weeks)', '57% of CMV-related SNHL present at birth; Utah first, 2013 [[src|CP12 pp. 170–172]]', '43% plus all late-onset loss (Fowler 2017) [[src|CP12 pp. 171–172]]'],
-                        ['Universal', 'more cases, including late-onset risk', 'about 5× the cost per cCMV case, 28× per hearing-loss case (Gantt) [[src|CP12 p. 172]]'],
+                        ['Universal', 'more cases, including late-onset risk', 'costs about 5× as much per cCMV case and 28× per hearing-loss case, yet the same model found both strategies cost-effective and larger net savings with universal testing [[src|CP12 p. 172]] [[src|GAN16]]'],
                     ],
                 },
-                { t: 'p', x: 'Universal screening runs only in Minnesota and Connecticut (since July 2025); targeted testing is the default, and the 2026 AAP report recommends hearing-targeted plus expanded testing. [[src|MK]] [[src|AAP26]]' },
+                { t: 'p', x: 'Universal screening runs only in Minnesota and Connecticut; targeted testing is the default, and the 2026 AAP report recommends hearing-targeted plus expanded testing. [[src|MK]] [[src|AAP26]]' },
                 { t: 'p', x: '**Oregon House Bill 2685** passed in 2025. From April 2026 every newborn is screened for cCMV risk factors and signs, and those flagged are tested **within 14 days** or before discharge, with diagnosis by 21 days. Dr. Kim\'s notes describe the bill as introduced (to start once CMV joined the blood spot panel); the enacted law is keyed. [[src|OHA26]] [[src|MK]]' },
                 { t: 'p', x: 'Hearing monitoring (AAA): diagnostics by 3 months even after a pass; then every **3 to 6 months** in year 1, every **6 months** from 1 to 3 years, and **yearly** from 3 to 6. [[src|MK]]' },
                 { t: 'check', id: 'c1', q: 'What does hearing-targeted CMV testing miss?', a: 'About 43% of CMV-related loss and every late-onset case.' },
