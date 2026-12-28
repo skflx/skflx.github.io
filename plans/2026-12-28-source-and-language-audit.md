@@ -1,6 +1,6 @@
 # Source and language audit: Quiz and Wiki
 
-- **Status**: proposed; nothing starts until the owner approves the pilot (section 6)
+- **Status**: in progress. The pilot (section 6) is done: a key was wrong and 15% of items were contradicted, so group C gets the full pass
 - **Parent issue**: #524. The Wiki part continues skflx/ohns-wiki-skflx#17.
 - **Goal**: every fact is right and traceable, no important fact is missing, the wording is plain, and the figures are the ones textbook authors chose to draw.
 
