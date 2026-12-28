@@ -8,7 +8,7 @@
 
 ## How each source was read
 
-Every source cited was read in full as text: Baker, *Local Flaps in Facial Reconstruction*, 3rd ed. (2014), chapters 13, 18 and 20, and the papers listed in the module's `meta.sources`. Figures in Baker were not checked, only their legends. Steps that no source states are tagged `[Reasoning]`.
+Every source cited was read in full as text: Baker, *Local Flaps in Facial Reconstruction*, 3rd ed. (2014), chapters 13, 18 and 20, and the papers listed in the module's `meta.sources`. The line drawings of flaps in those three chapters, and a selection of the case photographs, were then checked against the guide. The remaining case photographs were not viewed. Steps that no source states are tagged `[Reasoning]`.
 
 ## Tumor and timing
 

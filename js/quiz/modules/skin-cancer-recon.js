@@ -18,7 +18,7 @@ const meta = {
     kicker: 'Facial Plastics & Recon Module',
     id: 'skin-cancer-recon',
     sources: [
-        // primary source: text read in full, figures not reproduced
+        // primary source: text read in full; line drawings of flaps and a selection of case photographs checked, none reproduced
         'Baker SR. Interpolated paramedian forehead flaps. In: Baker SR, ed. Local Flaps in Facial Reconstruction, 3rd ed. Elsevier, 2014, Ch. 13 [Baker ch. 13]',
         'Baker SR. Reconstruction of the nose. In: Baker SR, ed. Local Flaps in Facial Reconstruction, 3rd ed. Elsevier, 2014, Ch. 18 [Baker ch. 18]',
         'Bhrany AD, Bradley DT, Murakami CS. Reconstruction of the cheek. In: Baker SR, ed. Local Flaps in Facial Reconstruction, 3rd ed. Elsevier, 2014, Ch. 20 [Baker ch. 20]',
@@ -318,6 +318,32 @@ const ITEMS = [
         detailed: 'Complications were 22.9% with delay and 36.4% without; adjusted odds ratio 0.52 [David 2019]. Healthier wounds or patients may have been the ones that waited.\n\nPearl: use this to **reassure**, not to promise a better graft.',
         concepts: ['graft', 'evidence'],
     },
+    {
+        id: 'q45', type: 'recall', section: 'The Nose',
+        stem: 'Three weeks after a forehead flap you divide the pedicle. The inner brow on that side sits low. Describe what you do at the brow.',
+        answer: '**Reopen** the lower forehead scar and undermine between the brows.\n**Trim** the remaining pedicle to a small triangle with the inner brow at its base.\n**Move it up** until the inner brow is 2 mm above the other side.\n**Discard** the rest of the pedicle.',
+        brief: 'Release, small triangle, 2 mm high.',
+        detailed: 'The 2 mm allows for scar contraction and settling. Pedicle skin is not returned above that point [Baker ch. 13].\n\nPearl: division repairs **two places**, the nose and the brow.',
+        explanationImage: IMG + 'fd-2.svg',
+        explanationImageAlt: 'Small triangle of pedicle carrying the inner brow upward (schematic)',
+        concepts: ['forehead'],
+    },
+    {
+        id: 'q46', type: 'mcq', section: 'The Nose',
+        stem: 'A bipedicle vestibular flap has been slid down to line the ala, and a melolabial flap will cover it. What does Baker use to close the raw bed left inside the nose?',
+        options: [
+            { id: 'a', text: 'Mucosal graft from the inferior turbinate' },
+            { id: 'b', text: 'Skin graft from the trimmed cheek cone' },
+            { id: 'c', text: 'Mucosa from the opposite septum' },
+            { id: 'd', text: 'Nothing, since it heals by itself' },
+        ],
+        correct: 'b',
+        brief: 'The cheek skin you trim becomes the lining graft.',
+        detailed: 'The bed takes a thin full-thickness skin graft. Closing the cheek donor site leaves a cone of extra skin, which supplies it [Baker ch. 18].\n\nPearl: do not **discard** the cheek cone before the lining is finished.',
+        explanationImage: IMG + 'fig-mel.svg',
+        explanationImageAlt: 'Melolabial island with the cone of extra cheek skin below it (schematic)',
+        concepts: ['layers', 'ala'],
+    },
     // ------------------------------------------------------------ Malar
     {
         id: 'q22', type: 'recall', section: 'The Malar Cheek',
@@ -460,6 +486,22 @@ const ITEMS = [
         brief: 'Stable cheek first, ala later.',
         detailed: 'Baker says to weigh this against the patient’s wish for fewer operations [Baker ch. 20].\n\nPearl: build the **platform** before you place the ala on it.',
         concepts: ['nose-cheek'],
+    },
+    {
+        id: 'q47', type: 'mcq', section: 'The Malar Cheek',
+        stem: 'You repair a medial cheek defect with a laterally based rotation flap, cut toward the ear. Where will the cone of extra skin form?',
+        options: [
+            { id: 'a', text: 'Below the defect, near the melolabial crease' },
+            { id: 'b', text: 'Above and lateral to it, along the lid-cheek line' },
+            { id: 'c', text: 'In front of the ear, beside the lobule' },
+            { id: 'd', text: 'On the nasal sidewall, above the ala' },
+        ],
+        correct: 'a',
+        brief: 'Cut laterally, extra skin below.',
+        detailed: 'With a pivotal advancement flap cut beside the nose, the cone forms above and lateral instead [Baker ch. 20].\n\nPearl: choose the **incision** by asking which scar you would rather have.',
+        explanationImage: IMG + 'cheek-lat.svg',
+        explanationImageAlt: 'Lateral incision with the cone of extra skin below the defect (schematic)',
+        concepts: ['medial-cheek'],
     },
     // ------------------------------------------------------------ Backup
     {

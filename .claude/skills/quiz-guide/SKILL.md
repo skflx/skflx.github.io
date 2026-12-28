@@ -82,6 +82,9 @@ One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `s
   List the labels layer last so it stays on top, then switch **every** layer on at once and look: labels collide there.
   Generate a set of related drawings from one script with shared outlines, so a face or flap is corrected once. A base
   image that carries its own label needs a look under every step: a later label can cover it.
+- **Look at the book's figures, not only its text and legends, before drawing.** Reading the text alone, a guide drew a
+  flap as if its base were cut, left out where the extra skin forms, and missed the graft a lining flap needs. Extracted
+  book figures may already be in the owner's Drive. Take the idea and the numbers, name the figure, redraw from scratch.
 - **When the operation is a choice among many repairs, use a `chooser` block** and split the steps by region
   (`skin-cancer-recon`: the nose, the malar cheek).
 - **When a source reports two numbers that clash, look for its explanation** before listing them: a review quoted 59%

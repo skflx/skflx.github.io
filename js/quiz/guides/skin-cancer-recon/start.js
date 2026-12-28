@@ -55,7 +55,7 @@ window.__QUIZ_CHAPTER = {
                 {
                     h: 'Primary source, 2014',
                     blocks: [
-                        { t: 'p', x: '**Baker**, Local Flaps in Facial Reconstruction, 3rd ed: chapter 13 (forehead flap), chapter 18 (nose) and chapter 20 (cheek). Text read in full. The steps follow Baker unless a chip says otherwise.' },
+                        { t: 'p', x: '**Baker**, Local Flaps in Facial Reconstruction, 3rd ed: chapter 13 (forehead flap), chapter 18 (nose) and chapter 20 (cheek). Text read in full; the line drawings of flaps, and a selection of the case photographs, were checked. Figures here are new schematics that name the Baker figure they follow. The steps follow Baker unless a chip says otherwise.' },
                     ],
                 },
                 {
