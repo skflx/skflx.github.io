@@ -13,7 +13,7 @@ window.__QUIZ_CHAPTER = {
     src: 'Baker ch. 13, 18, 20 · Menick 2014 · Kwon 2011',
     tldr: [
         'Dusky flap on the table: undo, take out tight sutures, check for a kink or clot. Tension is the first suspect.',
-        'Infection under a nasal flap at 5 to 7 days threatens the cartilage. Lift the flap and clean it out.',
+        'Infection under a nasal flap at 5 to 7 days threatens the cartilage. Unless it is minor and settles fast, lift the flap and clean it out.',
         'Positive margin after a flap: tell the tumor surgeon, keep the map, and do not plan revision until the edge is clear.',
         'Secondary procedures after a forehead flap are common. Tell the patient before the first one.',
         'Most papers here are single-surgeon, retrospective series. They show what is possible, not which repair is best.',

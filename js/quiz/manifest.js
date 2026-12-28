@@ -375,7 +375,7 @@ window.QUIZ_MANIFEST = [
     draft: true,
     desc: 'Melanoma margins before a flap, reading the defect, nasal repair from bilobe to forehead flap, malar and medial cheek flaps, eyelid protection, and what to do when it goes wrong.',
     data: 'js/quiz/modules/skin-cancer-recon.js',
-    v: '1ff8455c',
+    v: 'a4996193',
   },
 ];
 
@@ -627,9 +627,9 @@ window.QUIZ_GUIDES = [
     chapters: [
       { id: 'start', short: 'Start here', data: 'js/quiz/guides/skin-cancer-recon/start.js', v: 'bb418975' },
       { id: 'why', k: 1, short: 'Margins and choice', min: 20, sections: 3, data: 'js/quiz/guides/skin-cancer-recon/why.js', v: 'c77a85aa' },
-      { id: 'nose', k: 2, short: 'The nose', min: 35, sections: 6, data: 'js/quiz/guides/skin-cancer-recon/nose.js', v: 'c7a7be03' },
-      { id: 'malar', k: 3, short: 'The malar cheek', min: 30, sections: 6, data: 'js/quiz/guides/skin-cancer-recon/malar.js', v: '084e003c' },
-      { id: 'backup', k: 4, short: 'Backup plan', min: 15, sections: 3, data: 'js/quiz/guides/skin-cancer-recon/backup.js', v: '2e47c1e1' },
+      { id: 'nose', k: 2, short: 'The nose', min: 35, sections: 6, data: 'js/quiz/guides/skin-cancer-recon/nose.js', v: 'b8d439ce' },
+      { id: 'malar', k: 3, short: 'The malar cheek', min: 30, sections: 6, data: 'js/quiz/guides/skin-cancer-recon/malar.js', v: '0862a155' },
+      { id: 'backup', k: 4, short: 'Backup plan', min: 15, sections: 3, data: 'js/quiz/guides/skin-cancer-recon/backup.js', v: '93ab169b' },
     ],
   },
 ];

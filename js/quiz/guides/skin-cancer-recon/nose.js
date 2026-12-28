@@ -216,7 +216,7 @@ window.__QUIZ_CHAPTER = {
                 {
                     t: 'call', k: 'trap', label: 'Source conflict: two stages or three',
                     blocks: [
-                        { t: 'p', x: 'Baker divides at 3 weeks and finds a middle stage unnecessary in most patients, except perhaps heavy smokers. [[src|Baker ch. 13]] Menick uses three stages for large, deep defects: at 1 month he lifts the whole flap again, thins it and shapes the cartilage, and he divides it at 2 months. [[src|Menick 2014]] Dibelius reports that the senior author also prefers three. [[src|Dibelius 2017]] The papers read here give no controlled comparison.' },
+                        { t: 'p', x: 'Baker divides at 3 weeks and finds a middle stage unnecessary in most patients, except perhaps heavy smokers. [[src|Baker ch. 13]] Menick uses three stages for large, deep defects: at 1 month the whole flap is lifted again and thinned and the cartilage is shaped; at 2 months it is divided. [[src|Menick 2014]] Dibelius reports that the senior author also prefers three. [[src|Dibelius 2017]] The papers read here give no controlled comparison.' },
                     ],
                 },
                 { t: 'check', id: 'c1', q: 'Where is the supratrochlear artery in relation to the midline, and at what level does it become superficial?', a: '1.7 to 2.2 cm from the midline. It enters the subcutaneous fat at about the level of the brow.' },
@@ -285,8 +285,8 @@ window.__QUIZ_CHAPTER = {
                 {
                     t: 'cards', cols: 2,
                     items: [
-                        { h: 'Good site', blocks: [{ t: 'ul', items: ['Thin-skinned zone: upper sidewall, facet, infratip, columella', 'Shallow, smaller than the unit', 'At least 5 mm from the nostril rim, unless cartilage supports the rim', '[[src|Baker ch. 18]]'] }] },
-                        { h: 'Poor site', blocks: [{ t: 'ul', items: ['Deep defect of thick tip or ala skin: the graft leaves a dent', 'Bare cartilage or bone', 'Contaminated or poorly vascular bed', '[[src|Baker ch. 18]] [[src|Reasoning]]'] }] },
+                        { h: 'Good site', blocks: [{ t: 'ul', items: ['Thin-skinned zone: upper sidewall, facet, infratip, columella', 'Shallow, smaller than the unit', 'At least 5 mm from the nostril rim, unless cartilage supports the rim [[src|Baker ch. 18]]'] }] },
+                        { h: 'Poor site', blocks: [{ t: 'ul', items: ['Deep defect of thick tip or ala skin: the graft leaves a dent', 'Bare cartilage or bone', 'Contaminated or poorly vascular bed [[src|Baker ch. 18]] [[src|Reasoning]]'] }] },
                     ],
                 },
                 {

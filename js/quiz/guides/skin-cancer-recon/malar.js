@@ -213,7 +213,7 @@ window.__QUIZ_CHAPTER = {
                 ] },
                 {
                     t: 'call', k: 'trap', label: 'Source conflict: where to put the upper scar',
-                    blocks: [{ t: 'p', x: 'Baker accepts a cut just below the lashes in younger patients, for a finer scar. In older patients with poor lid tone he leaves the lid skin alone and puts the scar at the orbital rim. [[src|Baker ch. 20]] Cass prefers a lower-lid crease to the lash line. [[src|Cass 2019]]' }],
+                    blocks: [{ t: 'p', x: 'Baker accepts a cut just below the lashes in younger patients, for a finer scar. In older patients with poor lid tone, the same chapter leaves the lid skin alone and puts the scar at the orbital rim. [[src|Baker ch. 20]] Cass prefers a lower-lid crease to the lash line. [[src|Cass 2019]]' }],
                 },
                 { t: 'check', id: 'c1', q: 'What do you do before surgery to judge the risk of ectropion, and what are you looking for?', a: 'A snap test. A lid that returns slowly is lax and more likely to be pulled down.' },
                 { t: 'check', id: 'c2', q: 'What can a canthopexy not fix?', a: 'Missing lid skin (a short anterior lamella). That needs added skin.' },

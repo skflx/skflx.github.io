@@ -473,7 +473,7 @@ const ITEMS = [
         ],
         correct: 'd',
         brief: 'Cartilage has no blood supply of its own.',
-        detailed: 'Menick sees infection at 5 to 7 days. Unless it is very minor and settles fast on antibiotics, he lifts the flap and removes cartilage that has not healed in. It is replaced 6 to 8 weeks later [Menick 2014].\n\nPearl: early **drainage** is what saves the rest of the framework.',
+        detailed: 'Menick sees infection at 5 to 7 days. Unless it is very minor and settles fast on antibiotics, the flap is lifted and cartilage that has not healed in is removed. It is replaced 6 to 8 weeks later [Menick 2014].\n\nPearl: early **drainage** is what saves the rest of the framework.',
         concepts: ['trouble', 'forehead'],
     },
     {
