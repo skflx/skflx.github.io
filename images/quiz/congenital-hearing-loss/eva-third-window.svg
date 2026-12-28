@@ -1,68 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" width="1000" height="610" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121418">
 <title>Enlarged vestibular aqueduct: measure, then explain the gap (schematic)</title>
 <desc>Two-panel schematic. Left, an axial sketch of a right temporal bone at the level of the vestibule, anterior up and lateral to the left: the petrous bone with its posterior surface facing the posterior fossa; the internal auditory canal; the cochlea in front of the canal fundus; the vestibule and lateral semicircular canal lateral to the fundus; the posterior semicircular canal behind; and the vestibular aqueduct running from near the common crus posteromedially to its opening (operculum) on the posterior surface. The midpoint is halfway between the common crus and the operculum. Criteria: Valvassori, midpoint over 1.5 mm; Cincinnati, midpoint 1.0 mm or more, or operculum 2.0 mm or more; normal midpoint 0.4 to 1.0 mm. Right, the third-window effect: sound enters at the oval window; the enlarged aqueduct is a third compliant opening that shunts low-frequency air-conducted energy away from the cochlea and boosts bone conduction, so a low-frequency air-bone gap appears with a normal tympanogram. A small audiogram shows air conduction below bone conduction at 250 and 500 Hz, closing by 2000 Hz.</desc>
-<rect width="1000" height="540" fill="#ffffff"/>
-<text x="28" y="36" font-size="20" font-weight="bold">Enlarged vestibular aqueduct: measure, then explain the gap</text>
-<text x="28" y="60" font-size="13.5" fill="#5f5a52">Schematic after axial CT anatomy, not to scale. Cummings Pediatric Otolaryngology 2021 Ch 14; Cummings Review Ch 6.</text>
-<path d="M50,170 C120,140 260,150 470,150 L478,176 C380,210 300,260 236,320 C200,354 160,388 120,404 C90,380 60,320 50,270 Z" fill="#E6DED0" stroke="#5f5a52" stroke-width="1.4" />
-<text x="420" y="300" font-size="12" text-anchor="middle" font-weight="normal" fill="#5f5a52">posterior fossa</text>
-<text x="52" y="120" font-size="11.5" text-anchor="start" font-weight="normal" fill="#5f5a52">anterior ↑   lateral ←</text>
-<path d="M392,206 L286,214 L284,238 L360,240 Z" fill="#cfc3b2" stroke="#5f5a52" stroke-width="1.4" />
-<text x="352" y="200" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">canal</text>
-<path d="M262,186 m-24,0 a24,20 0 1,0 48,0 a24,20 0 1,0 -48,0 M262,186 m-14,0 a14,11 0 1,1 28,0 a9,7 0 1,1 -18,0" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.6" />
-<text x="262" y="160" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">cochlea</text>
-<ellipse cx="222" cy="236" rx="24" ry="16" fill="#ffffff" stroke="#1d1d1b" stroke-width="1.8"/>
-<text x="222" y="240" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">vestibule</text>
-<path d="M200,230 C170,214 134,222 132,240 C130,258 168,264 200,246" fill="none" stroke="#1d1d1b" stroke-width="3" />
-<text x="118" y="272" font-size="11" text-anchor="middle" font-weight="normal" fill="#5f5a52">lateral canal</text>
-<path d="M216,262 C200,292 210,320 236,318 C256,316 262,296 250,276" fill="none" stroke="#1d1d1b" stroke-width="3" />
-<circle cx="248" cy="272" r="4" fill="#1d1d1b" stroke="none"/>
-<text x="150" y="330" font-size="11" text-anchor="middle" font-weight="normal" fill="#5f5a52">posterior canal</text>
-<path d="M246,268 L254,266 L294,266 L262,298 L244,278 Z" fill="#B03A2E40" stroke="#B03A2E" stroke-width="1.8" />
-<line x1="254" y1="288" x2="272" y2="270" stroke="#2F5D8A" stroke-width="2.6"/>
-<text x="176" y="208" font-size="1" text-anchor="start" font-weight="normal" fill="#1d1d1b"></text>
-<line x1="262" y1="298" x2="294" y2="266" stroke="#B03A2E" stroke-width="3.4"/>
-<line x1="258" y1="284" x2="214" y2="372" stroke="#2F5D8A" stroke-width="1"/>
-<text x="214" y="388" font-size="12" text-anchor="middle" font-weight="bold" fill="#2F5D8A">midpoint</text>
-<line x1="284" y1="280" x2="330" y2="330" stroke="#B03A2E" stroke-width="1"/>
-<text x="334" y="342" font-size="12" text-anchor="start" font-weight="bold" fill="#B03A2E">operculum</text>
-<text x="334" y="360" font-size="12" text-anchor="start" font-weight="normal" fill="#B03A2E">(enlarged aqueduct)</text>
-<rect x="40" y="420" width="450" height="82" rx="8" fill="#F7F5F0" stroke="#CFC6B5" stroke-width="1.4" />
-<text x="56" y="442" font-size="13.5" text-anchor="start" font-weight="bold" fill="#1d1d1b">Valvassori: midpoint &gt; 1.5 mm</text>
-<text x="56" y="462" font-size="13.5" text-anchor="start" font-weight="bold" fill="#B03A2E">Cincinnati: midpoint ≥ 1.0 mm or operculum ≥ 2.0 mm</text>
-<text x="56" y="482" font-size="12.5" text-anchor="start" font-weight="normal" fill="#5f5a52">Normal midpoint 0.4–1.0 mm; bigger aqueduct, more progression</text>
-<line x1="510" y1="90" x2="510" y2="520" stroke="#CFC6B5" stroke-width="1.2"/>
-<rect x="570" y="130" width="220" height="110" rx="40" fill="#F7F5F0" stroke="#1d1d1b" stroke-width="2" />
-<text x="680" y="190" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">inner ear fluid</text>
-<circle cx="575" cy="160" r="10" fill="#ffffff" stroke="#1d1d1b"/>
-<text x="560" y="124" font-size="12" text-anchor="start" font-weight="normal" fill="#1d1d1b">oval window (stapes in)</text>
-<circle cx="575" cy="215" r="8" fill="#ffffff" stroke="#1d1d1b"/>
-<text x="556" y="262" font-size="12" text-anchor="start" font-weight="normal" fill="#1d1d1b">round window</text>
-<circle cx="790" cy="185" r="13" fill="#B03A2E33" stroke="#B03A2E"/>
-<text x="810" y="180" font-size="13" text-anchor="start" font-weight="bold" fill="#B03A2E">third window</text>
-<text x="810" y="196" font-size="12.5" text-anchor="start" font-weight="normal" fill="#B03A2E">(EVA)</text>
-<line x1="530" y1="160" x2="563" y2="160" stroke="#1d1d1b" stroke-width="1.8"/>
-<path d="M563,160 L554.7,163.5 L554.7,156.5 z" fill="#1d1d1b"/>
-<line x1="803" y1="185" x2="860" y2="220" stroke="#B03A2E" stroke-width="1.8"/>
-<path d="M860,220 L851.1,218.6 L854.8,212.7 z" fill="#B03A2E"/>
-<text x="864" y="236" font-size="12" text-anchor="start" font-weight="normal" fill="#B03A2E">air conduction</text>
-<text x="864" y="252" font-size="12" text-anchor="start" font-weight="normal" fill="#B03A2E">energy shunted out</text>
-<rect x="600" y="300" width="300" height="150" rx="4" fill="#ffffff" stroke="#CFC6B5" stroke-width="1.2" />
-<text x="630" y="466" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">250</text>
-<text x="690" y="466" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">500</text>
-<text x="750" y="466" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">1k</text>
-<text x="810" y="466" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">2k</text>
-<text x="870" y="466" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5f5a52">4k</text>
-<text x="592" y="312" font-size="11" text-anchor="end" font-weight="normal" fill="#5f5a52">0 dB</text>
-<text x="592" y="450" font-size="11" text-anchor="end" font-weight="normal" fill="#5f5a52">60</text>
-<path d="M630,330 L690,330 L750,330 L810,330 L870,330" fill="none" stroke="#2F5D8A" stroke-width="2" stroke-dasharray="6 4"/>
-<path d="M630,410 L690,390 L750,355 L810,336 L870,333" fill="none" stroke="#B03A2E" stroke-width="2.4" />
-<circle cx="630" cy="410" r="5" fill="#ffffff" stroke="#B03A2E"/>
-<circle cx="690" cy="390" r="5" fill="#ffffff" stroke="#B03A2E"/>
-<circle cx="750" cy="355" r="5" fill="#ffffff" stroke="#B03A2E"/>
-<circle cx="810" cy="336" r="5" fill="#ffffff" stroke="#B03A2E"/>
-<circle cx="870" cy="333" r="5" fill="#ffffff" stroke="#B03A2E"/>
-<text x="908" y="334" font-size="12" text-anchor="start" font-weight="normal" fill="#2F5D8A">bone</text>
-<text x="908" y="350" font-size="12" text-anchor="start" font-weight="normal" fill="#B03A2E">air</text>
-<text x="560" y="500" font-size="12.5" text-anchor="start" font-weight="normal" fill="#5f5a52">Low-frequency gap, normal tympanogram: image, no tubes.</text>
+<rect width="1000" height="610" fill="#ffffff"/>
+<text x="28" y="26" font-size="10.5" letter-spacing="1.2" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" fill="#941B1B">FIGURE · CONGENITAL HEARING LOSS</text>
+<text x="28" y="50" font-size="21" font-weight="bold">Enlarged vestibular aqueduct: measure, then explain the gap</text>
+<text x="28" y="70" font-size="11.5" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" fill="#5F646E">Schematic after axial CT anatomy, not to scale. Cummings Pediatric Otolaryngology 2021 Ch 14; Cummings Review Ch 6.</text>
+<line x1="28" y1="80" x2="972" y2="80" stroke="#121418" stroke-width="1"/>
+<g transform="translate(0,14)">
+<path d="M50,170 C120,140 260,150 470,150 L478,176 C380,210 300,260 236,320 C200,354 160,388 120,404 C90,380 60,320 50,270 Z" fill="#E6DED0" stroke="#4A4F57" stroke-width="1.4" />
+<text x="420" y="300" font-size="12" text-anchor="middle" font-weight="normal" fill="#4A4F57">posterior fossa</text>
+<text x="52" y="120" font-size="11.5" text-anchor="start" font-weight="normal" fill="#4A4F57">axial · anterior ↑ · lateral ←</text>
+<path d="M392,206 L286,214 L284,238 L360,240 Z" fill="#cfc3b2" stroke="#4A4F57" stroke-width="1.4" />
+<text x="352" y="200" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">canal</text>
+<path d="M262,186 m-24,0 a24,20 0 1,0 48,0 a24,20 0 1,0 -48,0 M262,186 m-14,0 a14,11 0 1,1 28,0 a9,7 0 1,1 -18,0" fill="#ffffff" stroke="#121418" stroke-width="1.6" />
+<text x="262" y="160" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">cochlea</text>
+<ellipse cx="222" cy="236" rx="24" ry="16" fill="#ffffff" stroke="#121418" stroke-width="1.8"/>
+<text x="222" y="240" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">vestibule</text>
+<path d="M200,230 C170,214 134,222 132,240 C130,258 168,264 200,246" fill="none" stroke="#121418" stroke-width="3" />
+<text x="118" y="272" font-size="11" text-anchor="middle" font-weight="normal" fill="#4A4F57">lateral canal</text>
+<path d="M216,262 C200,292 210,320 236,318 C256,316 262,296 250,276" fill="none" stroke="#121418" stroke-width="3" />
+<circle cx="248" cy="272" r="4" fill="#121418" stroke="none" stroke-width="1.4"/>
+<text x="150" y="330" font-size="11" text-anchor="middle" font-weight="normal" fill="#4A4F57">posterior canal</text>
+<path d="M246,268 L254,266 L294,266 L262,298 L244,278 Z" fill="#941B1B40" stroke="#941B1B" stroke-width="1.8" />
+<line x1="254" y1="288" x2="272" y2="270" stroke="#2445B0" stroke-width="2.6"/>
+<text x="176" y="208" font-size="1" text-anchor="start" font-weight="normal" fill="#121418"></text>
+<line x1="262" y1="298" x2="294" y2="266" stroke="#941B1B" stroke-width="3.4"/>
+<line x1="258" y1="284" x2="214" y2="372" stroke="#2445B0" stroke-width="1"/>
+<text x="214" y="388" font-size="12" text-anchor="middle" font-weight="bold" fill="#2445B0">midpoint</text>
+<line x1="284" y1="280" x2="330" y2="330" stroke="#941B1B" stroke-width="1"/>
+<text x="334" y="342" font-size="12" text-anchor="start" font-weight="bold" fill="#941B1B">operculum</text>
+<text x="334" y="360" font-size="12" text-anchor="start" font-weight="normal" fill="#941B1B">(enlarged aqueduct)</text>
+<text x="40" y="420" font-size="10.5" text-anchor="start" font-weight="bold" fill="#5F646E" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">AQUEDUCT WIDTH, mm</text>
+<line x1="60" y1="470" x2="470" y2="470" stroke="#121418" stroke-width="1"/>
+<rect x="125.6" y="456" width="98.4" height="14" rx="0" fill="#E7E8E1" stroke="none" stroke-width="0" />
+<text x="174.8" y="451" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#5F646E" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">normal midpoint</text>
+<line x1="60.0" y1="470" x2="60.0" y2="476" stroke="#121418" stroke-width="1"/>
+<text x="60.0" y="490" font-size="11" text-anchor="middle" font-weight="normal" fill="#4A4F57" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+<line x1="142.0" y1="470" x2="142.0" y2="476" stroke="#121418" stroke-width="1"/>
+<text x="142.0" y="490" font-size="11" text-anchor="middle" font-weight="normal" fill="#4A4F57" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">0.5</text>
+<line x1="224.0" y1="470" x2="224.0" y2="476" stroke="#121418" stroke-width="1"/>
+<text x="224.0" y="490" font-size="11" text-anchor="middle" font-weight="normal" fill="#4A4F57" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
+<line x1="306.0" y1="470" x2="306.0" y2="476" stroke="#121418" stroke-width="1"/>
+<text x="306.0" y="490" font-size="11" text-anchor="middle" font-weight="normal" fill="#4A4F57" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">1.5</text>
+<line x1="388.0" y1="470" x2="388.0" y2="476" stroke="#121418" stroke-width="1"/>
+<text x="388.0" y="490" font-size="11" text-anchor="middle" font-weight="normal" fill="#4A4F57" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">2</text>
+<line x1="470.0" y1="470" x2="470.0" y2="476" stroke="#121418" stroke-width="1"/>
+<text x="470.0" y="490" font-size="11" text-anchor="middle" font-weight="normal" fill="#4A4F57" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">2.5</text>
+<line x1="224.0" y1="440" x2="224.0" y2="470" stroke="#941B1B" stroke-width="2"/>
+<text x="228.0" y="438" font-size="11.5" text-anchor="start" font-weight="bold" fill="#941B1B">≥ 1.0 midpoint (Cincinnati)</text>
+<line x1="306.0" y1="458" x2="306.0" y2="470" stroke="#121418" stroke-width="2"/>
+<text x="310.0" y="456" font-size="11.5" text-anchor="start" font-weight="bold" fill="#121418">&gt; 1.5 (Valvassori)</text>
+<line x1="388.0" y1="476" x2="388.0" y2="500" stroke="#941B1B" stroke-width="2"/>
+<text x="384.0" y="512" font-size="11.5" text-anchor="end" font-weight="bold" fill="#941B1B">≥ 2.0 operculum (Cincinnati)</text>
+<line x1="510" y1="90" x2="510" y2="520" stroke="#D6D7D0" stroke-width="1.2"/>
+<rect x="570" y="130" width="220" height="110" rx="40" fill="#FAFAF7" stroke="#121418" stroke-width="2" />
+<text x="680" y="190" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">inner ear fluid</text>
+<circle cx="575" cy="160" r="10" fill="#ffffff" stroke="#121418" stroke-width="1.4"/>
+<text x="560" y="124" font-size="12" text-anchor="start" font-weight="normal" fill="#121418">oval window (stapes in)</text>
+<circle cx="575" cy="215" r="8" fill="#ffffff" stroke="#121418" stroke-width="1.4"/>
+<text x="556" y="262" font-size="12" text-anchor="start" font-weight="normal" fill="#121418">round window</text>
+<circle cx="790" cy="185" r="13" fill="#941B1B33" stroke="#941B1B" stroke-width="1.4"/>
+<text x="810" y="180" font-size="13" text-anchor="start" font-weight="bold" fill="#941B1B">third window</text>
+<text x="810" y="196" font-size="12.5" text-anchor="start" font-weight="normal" fill="#941B1B">(EVA)</text>
+<line x1="530" y1="160" x2="563" y2="160" stroke="#121418" stroke-width="1.4"/>
+<path d="M563,160 L555.6,163.1 L555.6,156.9 z" fill="#121418"/>
+<line x1="803" y1="185" x2="860" y2="220" stroke="#941B1B" stroke-width="1.4"/>
+<path d="M860,220 L852.1,218.8 L855.4,213.5 z" fill="#941B1B"/>
+<text x="864" y="236" font-size="12" text-anchor="start" font-weight="normal" fill="#941B1B">air conduction</text>
+<text x="864" y="252" font-size="12" text-anchor="start" font-weight="normal" fill="#941B1B">energy shunted out</text>
+<rect x="600" y="300" width="300" height="150" rx="2" fill="#ffffff" stroke="#D6D7D0" stroke-width="1.2" />
+<text x="630" y="466" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">250</text>
+<text x="690" y="466" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">500</text>
+<text x="750" y="466" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">1k</text>
+<text x="810" y="466" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">2k</text>
+<text x="870" y="466" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#4A4F57">4k</text>
+<text x="592" y="312" font-size="11" text-anchor="end" font-weight="normal" fill="#4A4F57">0 dB</text>
+<text x="592" y="450" font-size="11" text-anchor="end" font-weight="normal" fill="#4A4F57">60</text>
+<path d="M630,330 L690,330 L750,330 L810,330 L870,330" fill="none" stroke="#2445B0" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M630,410 L690,390 L750,355 L810,336 L870,333" fill="none" stroke="#941B1B" stroke-width="2.4" />
+<circle cx="630" cy="410" r="5" fill="#ffffff" stroke="#941B1B" stroke-width="1.4"/>
+<circle cx="690" cy="390" r="5" fill="#ffffff" stroke="#941B1B" stroke-width="1.4"/>
+<circle cx="750" cy="355" r="5" fill="#ffffff" stroke="#941B1B" stroke-width="1.4"/>
+<circle cx="810" cy="336" r="5" fill="#ffffff" stroke="#941B1B" stroke-width="1.4"/>
+<circle cx="870" cy="333" r="5" fill="#ffffff" stroke="#941B1B" stroke-width="1.4"/>
+<text x="908" y="334" font-size="12" text-anchor="start" font-weight="normal" fill="#2445B0">bone</text>
+<text x="908" y="350" font-size="12" text-anchor="start" font-weight="normal" fill="#941B1B">air</text>
+<text x="560" y="500" font-size="12.5" text-anchor="start" font-weight="normal" fill="#4A4F57">Low-frequency gap, normal tympanogram: image, no tubes.</text>
+</g>
+<rect x="28" y="570" width="944" height="30" rx="2" fill="#FAFAF7" stroke="#D6D7D0" stroke-width="1" />
+<rect x="28" y="570" width="3" height="30" fill="#941B1B"/>
+<text x="42" y="590" font-size="10.5" text-anchor="start" font-weight="bold" fill="#941B1B" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace">TAKE-HOME</text>
+<text x="130" y="590" font-size="13" text-anchor="start" font-weight="normal" fill="#121418">Aqueduct midpoint 1.0 mm or more is enlarged; a low-tone gap with a normal tympanogram means image, not tubes.</text>
 </svg>
