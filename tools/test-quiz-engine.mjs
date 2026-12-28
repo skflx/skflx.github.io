@@ -23,8 +23,8 @@
    leading cell; the button is disabled once answered (first-attempt lock:
    answers/firstCorrect/modes are written once and never overwritten).
    Navigation: "Continue" opens the first open item (unanswered);
-   "Next unanswered" (or `u`) walks open items forward; the jump slider
-   (input.ok-jump-range, 1-based) jumps when released.
+   "Next unanswered" (or `u`) walks open items forward; the question
+   map (.ok-q-cell) shows every first attempt and jumps on a click.
    pediatrics q1: correct='b' (used to pick a deliberate wrong answer).
 
    Usage:  node tools/test-quiz-engine.mjs [--base <url>] [--headed]
@@ -266,7 +266,7 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
       } finally { await context.close(); }
     },
 
-    /* ---- Case 7: navigation (Continue, next unanswered, jump slider) ---- */
+    /* ---- Case 7: navigation (Continue, next unanswered, question map) ---- */
     async (check) => {
       const seed = `try{localStorage.setItem('${PROGRESS}',JSON.stringify({v:1,answers:{q1:'b',q2:'a',q4:'a'},firstCorrect:{q1:true,q2:false,q4:false},modes:{q1:'mcq',q2:'mcq',q4:'mcq'}}));}catch(e){}`;
       const { context, page } = await openStudy(browser, base, seed);
@@ -281,17 +281,11 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
         check('7b: "u" skips answered items to the next unanswered', (await qnum()) === 5, `landed on Q${await qnum()}`);
         const label = await page.evaluate(() => { const b = document.querySelector('.ok-next-open'); return b ? b.textContent : ''; });
         check('7c: next-unanswered button counts what is left', /Next unanswered · \d+ left/.test(label), `label=${label}`);
-        await page.evaluate(() => {
-          const r = document.querySelector('input.ok-jump-range');
-          const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-          set.call(r, '10'); r.dispatchEvent(new Event('input', { bubbles: true }));
-        });
-        await page.waitForTimeout(200);
-        const preview = await page.evaluate(() => document.querySelector('.ok-jump-preview').textContent);
-        check('7d: dragging previews without jumping', (await qnum()) === 5 && /^Q10 of/.test(preview), `at Q${await qnum()}, preview=${preview}`);
-        await page.evaluate(() => document.querySelector('input.ok-jump-range').dispatchEvent(new PointerEvent('pointerup', { bubbles: true })));
+        const cells = await page.evaluate(() => [...document.querySelectorAll('.ok-q-cell')].slice(0, 5).map((c) => c.className.replace('ok-q-cell', '').trim() + (c.hasAttribute('aria-current') ? '*' : '')));
+        check('7d: the question map shows each first attempt and the current question', cells.join() === 'is-correct,is-incorrect,,is-incorrect,*', cells.join());
+        await page.evaluate(() => document.querySelectorAll('.ok-q-cell')[9].click());
         await page.waitForTimeout(400);
-        check('7e: releasing the slider jumps to that question', (await qnum()) === 10, `landed on Q${await qnum()}`);
+        check('7e: the map jumps to a question', (await qnum()) === 10, `landed on Q${await qnum()}`);
       } finally { await context.close(); }
     },
 

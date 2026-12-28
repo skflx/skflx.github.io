@@ -36,6 +36,13 @@ const PAGES = [
       && [...document.querySelectorAll('.block[data-fold]:not(#tools) > .block-body')].every((b) => getComputedStyle(b).display === 'none'));
     await p.click('#about-h .block-toggle');
     await wait(p, () => getComputedStyle(document.getElementById('about-body')).display !== 'none');
+    for (const egg of ['name', 'portrait']) {
+      const fig = await p.$('#hero-' + (egg === 'name' ? 'realname' : 'portrait'));
+      if (await fig.isVisible()) throw new Error(`hero ${egg} shows before its click`);
+      await p.click(`.egg[data-egg="${egg}"]`);
+      if (!(await fig.isVisible())) throw new Error(`hero ${egg} did not open`);
+    }
+    if ((await p.getAttribute('.egg[href]', 'href')) !== 'cv-timeline.html') throw new Error('the globe egg does not open the CV timeline');
     await p.click('.egg[data-egg="cochlea"]');       /* eggs start hidden */
     await figureReady(p, 'cochlea');
     await p.click('#research-h .block-toggle');
@@ -44,11 +51,26 @@ const PAGES = [
     await p.click('.egg[data-egg="fusion"]');
     return figureReady(p, 'fusion', { themeFlip: true });
   } },
+  /* CV: both views render, and every mark in the chart leads to an entry that exists. */
+  { path: 'cv.html', ready: (p) => wait(p, () => document.querySelectorAll('ol.refs > li').length > 10) },
+  { path: 'cv-timeline.html', ready: async (p) => {
+    await wait(p, () => {
+      const marks = [...document.querySelectorAll('.chart a')];
+      return marks.length > 20 && marks.every((a) => document.getElementById(a.hash.slice(1)));
+    });
+    /* The slider moves the readout, the chart's cursor and the globe together. */
+    const first = await p.$$eval('.log [data-place]', (all) => { const d = all[all.length - 1].dataset; return { place: d.place, month: document.querySelector('.trip-range').min, lon: +d.lon }; });
+    await p.$eval('.trip-range', (r, m) => { r.value = m; r.dispatchEvent(new Event('input', { bubbles: true })); }, first.month);
+    await wait(p, (f) => document.querySelector('.trip-place').textContent === f.place
+      && document.querySelector('.chart').classList.contains('is-past')
+      && Math.abs(((document.querySelector('[data-a3d="globe"]').__a3d.v.yaw - f.lon) % 360 + 540) % 360 - 180) < 1, first);
+    return figureReady(p, 'globe', { themeFlip: true });
+  } },
   { path: 'Fusion.html', ready: (p) => wait(p, () => !!document.querySelector('.fusion-qr-svg')) },
   { path: 'quiz.html', ready: (p) => wait(p, () => document.querySelectorAll('.hub-act[data-kind="module"]').length > 0
     && document.querySelectorAll('.hub-act[data-kind="guide"]').length > 0) },
   /* The old addresses forward to the same page under its new name, query and hash kept. */
-  { path: 'oksat.html#g-operate', ready: async (p) => { await p.waitForURL(/\/quiz\.html#g-operate$/); return wait(p, () => !document.getElementById('gb-operate').hidden); } },
+  { path: 'oksat.html#g-trauma', ready: async (p) => { await p.waitForURL(/\/quiz\.html#g-trauma$/); return wait(p, () => document.querySelector('.hub-nav a[aria-current]').hash === '#g-trauma'); } },
   { path: 'oksat-study.html?m=pediatrics&q=q2', ready: async (p) => { await p.waitForURL(/\/quiz-study\.html\?m=pediatrics&q=q2$/); return wait(p, () => !document.querySelector('.ok-notice') && document.title.startsWith('Congenital')); } },
   { path: 'oksat-learn.html?g=ar-crs-aerd&c=aerd#ae-3', ready: async (p) => { await p.waitForURL(/\/quiz-learn\.html\?g=ar-crs-aerd&c=aerd#ae-3$/); return wait(p, () => document.querySelectorAll('.lr-chapter .lr-sec').length === 6); } },
   { path: 'quiz-study.html?m=pediatrics', ready: quizStudyReady },
@@ -89,6 +111,15 @@ const PAGES = [
     await p.fill('#hc-in-pth', '8');
     return wait(p, () => document.querySelectorAll('.hc-step').length >= 4 && document.querySelector('.hc-src-item.is-cited')
       && !document.getElementById('hc-in-amCa').closest('.hc-q').hidden);
+  } },
+  /* Needles: picking one draws it at its true length (in mm), and picking a suture redraws the strength plot. */
+  { path: 'needles.html', ready: async (p) => {
+    await wait(p, () => document.getElementById('nd').dataset.ready === '1' && document.querySelectorAll('.nd-combos li').length > 0);
+    await p.click('.nd-pick[data-id="UR-6"]');
+    await p.click('#nd-pills [data-id="PDS II, 3-0 and larger"]');
+    return wait(p, () => [...document.querySelectorAll('#nd-stage .nd-spine')].some((s) => Math.abs(s.getTotalLength() - 26) < 0.1)
+      && document.querySelectorAll('.nd-pick[aria-pressed="true"]').length === 2
+      && /PDS II/.test(document.querySelector('#nd-plot svg').getAttribute('aria-label')));
   } },
   /* Search: the index is built (Quiz modules loaded in frames, CPT table present); a query yields hits from both. */
   { path: 'search.html', ready: (p) => wait(p, () => document.documentElement.getAttribute('data-search') === 'ready') },

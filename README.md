@@ -5,20 +5,23 @@ self-contained clinical study tools. Live at [skflx.github.io](https://skflx.git
 
 ## The site
 
-`index.html` is one scrollable page set like an index: a large name, five
+`index.html` is one scrollable page set like an index: `skflx.MD` in large type, five
 numbered sections (About, Tools, Clinical projects, Research, Off hours). Tools starts
 open; the others start folded and open on a tap of their heads, and a deep link such as `index.html#research`
-opens its section. The portrait opens from the "MD" in the name. On desktop an open
+opens its section. The dot opens the owner's name and "MD" the portrait. On desktop an open
 section's head stays pinned in a left column; on phones it is one column. The
 residency year computes itself and rolls over every July 1.
 
 Figures are ASCII 3D: real geometry rendered into a character grid by the site's own
-renderer (`js/ascii3d.js`). Each is an easter egg: select or tap its word in the text
-and it unfolds in place. How to make one: `docs/diagrams.md`.
+renderer (`js/ascii3d.js`). How to make one: `docs/diagrams.md`.
 
 Design is one system in `css/site.css`: paper and ink, hairline rules, and two
 audiogram signal colours (red for action, blue for science). Nothing is coloured for
 decoration. A day/night toggle flips `html[data-theme]`, persisted as `sk_theme`.
+
+## The CV
+
+`cv.html` (compact), `cv-timeline.html` and `documents/cv.pdf` are generated from a private repo. Do not edit them here.
 
 ## The tools
 
@@ -28,6 +31,8 @@ decoration. A day/night toggle flips `html[data-theme]`, persisted as `sk_theme`
 - **Shindo** (`hypocalcemia.html`): the Shindo Protocol, the OHSU OTO-HNS postoperative
   hypocalcemia protocol as a step-by-step plan; each step quotes the protocol line it
   comes from, and the full text is on the page.
+- **Needles** (`needles.html`): Ethicon needles drawn to scale, how long each suture holds, and
+  common combinations.
 - **Search** (`search.html`): one box over the Quiz question modules and the CPT table.
 - **PDF** (`pdf-chapter-splitter.html`): splits a PDF into chapters
   entirely in the browser.

@@ -1,11 +1,12 @@
 /* =============================================================
    egg.css — Easter-egg reveals (js/egg.js; contract in docs/diagrams.md, Eggs). The trigger carries no
-   visible mark: only a zoom-in cursor on hover and a hairline
+   visible mark, no hover change and an ordinary text cursor: only a hairline
    focus ring. The figure hides pre-paint only when scripting is
    on, so without JS every egg is visible; it prints in top to
    bottom when opened, and appears at once under reduced motion.
    ============================================================= */
-.egg { cursor: zoom-in; }
+.egg { cursor: text; }   /* like the words around it: an egg gives no hint (owner decision) */
+a.egg { text-decoration: none; }   /* an egg that opens a page: a plain link, no js/egg.js */
 .egg:focus { outline: none; }
 .egg:focus-visible {
   outline: 1px solid var(--ink-faint, var(--ok-text-faint, currentColor));

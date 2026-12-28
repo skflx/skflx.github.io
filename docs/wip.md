@@ -7,7 +7,7 @@ changelog. Detail lives in the owning doc named under each heading. Last reviewe
 
 - **Owner vetting:** parent issue #412, one sub-issue per guide/module (and the Atlas). Live = listed with a
   Draft notice; vetted = claims verified page by page.
-- **CV page (#422).** **Quiz prep** queue: #386.
+- **Quiz prep** queue: #386.
 - **In-page feedback Worker (`QUIZ_FEEDBACK`):** live. A change to `tools/feedback-worker/worker.js` reaches readers only after `npx wrangler deploy --keep-vars` from that folder (owner). The deployed copy predates the rename, so `js/quiz/feedback.js` sends the old surface names (`oksat-study`, `oksat-learn`); after the next deploy, send `quiz-*` again and drop the mapping.
 
 ---
@@ -25,7 +25,7 @@ Airway's stage follows the site theme on `--aw-*` tokens (see `AGENTS.md`).
 ## Figures: ASCII 3D (`js/ascii3d.js`, `js/diagrams/`)
 
 **State:** three scenes, each an egg (`js/egg.js`): **Cochlea** (About, from
-"electrode"), **Fusion** (Research, from "Binaural pitch fusion") and **Larynx**
+"cochlear implant"), **Fusion** (Research, from "Binaural pitch fusion") and **Larynx**
 (Airway, from the "Airway" heading). The cochlea is fitted to the owner's
 CT and implant; turn count, canal width, ganglion radius and contact angles are
 assumed. The fusion curves are schematic. The larynx has schematic adult-male
@@ -39,15 +39,14 @@ semicircular canal planes.
 
 ## One-pager (`index.html`)
 
-**State:** an index. Name beside a hero that opens its portrait from the "MD"
-word (`docs/decisions.md` §10) with an accessible toggle, guarded text selection,
-and an organic 0.5s decelerating glide curve. Five numbered sections, all folded
+**State:** an index. `skflx.MD` in large type; its dot opens the owner's name and
+"MD" the portrait (`docs/decisions.md` §10). Five numbered sections, all folded
 at load; each opens from its head or from a link into it; with no JavaScript all
 five are open. Sticky section heads on desktop. The residency year is computed
 in `js/onepager.js` and duplicated as a no-JS fallback in the HTML: change both or neither.
 
-**Next (owner):** add the CV. The hero link stays removed until `documents/cv.pdf`
-exists; then add a `Curriculum vitae` item to `.hero-links` in `index.html`.
+**CV:** `cv.html` (compact) and `documents/cv.pdf`, linked from the hero, and `cv-timeline.html`, an egg on "globe" in About. All three are
+generated from `cv.yaml` in the private `skflx/cv` repo; its `README.md` has the command. The timeline opens with a globe and a month slider (`js/cv-timeline.js`) that move with the chart.
 
 ---
 
@@ -69,16 +68,17 @@ first press) over site pages, Quiz guides and modules, CPT codes and wiki notes;
 ## Quiz (`quiz.html`, `quiz-study.html`, `quiz-learn.html`)
 
 **State:** a hub, a question viewer and an Interactive learning viewer. The hub
-has one fold per subspecialty, plus two hub-only folds set by an entry's `group`:
-**Operate** (`'operate'`, first: operative guides, one operation prepared for the room)
-and **Trauma** (`'trauma'`), all closed at load (a `#g-<key>` hash opens one), with Open all
-and a filter over every topic. Each row is a topic: a guide and its question
-modules (paired by slug or the guide's `modules`), one link per way in.
+shows every topic on one page, one section per subspecialty, plus two hub-only sections set
+by an entry's `group`: **Operate** (`'operate'`, first: operative guides, one operation
+prepared for the room) and **Trauma** (`'trauma'`). A jump list follows the scroll (a strip
+under the top bar on phones), a filter covers every topic, and `#g-<key>` goes to a section.
+Each row is a topic: its guide and its questions (paired by slug or the guide's `modules`)
+in fixed columns, one link per way in.
 Modules are hand-authored data files in `js/quiz/modules/`, one manifest entry
 each; the engine renders all of them. Progress stays in the browser. Each module
 and guide links to its Wiki map (`QUIZ_SKOTO`, `live: true`). All three pages share
 the site's top bar (wordmark, breadcrumb, Search, Aa, theme); the hub's progress and
-backup dialog opens from the Aa menu, and a Resume row leads to the last unfinished
+backup dialog opens from the Aa menu, and a Continue panel leads to the last unfinished
 module or guide.
 
 Interactive learning guides (`docs/authoring-quiz-guide.md`):
@@ -184,6 +184,18 @@ calcium < 8.5 moves to the PTH < 10 pathway. No input combination is left
 unspecified. No storage.
 
 **Next (owner):** vet the step wording against the quoted lines.
+
+---
+
+## Needles (`needles.html`)
+
+**State:** listed tool (one-pager Tools, hero index, palette), from the owner's handout. Compare two needles
+drawn to scale, what each point does, strength over time for any two sutures, the end of Ethicon gut, and
+common combinations. Where the handout and Ethicon differ, the page follows Ethicon: PS stands for Plastic
+Surgery (handout: "Plastic Skin").
+
+**Next (owner):** check the needle in each combination, then remove the Draft notice. No source found for
+why gut ended beyond the maker's letter. The Wiki and Quiz still recommend chromic and fast gut.
 
 ---
 

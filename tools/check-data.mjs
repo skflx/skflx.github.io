@@ -31,6 +31,7 @@ import { hashOf, stampHtml, stampPalette, rootPages } from './stamp-assets.mjs';
 import { buildSearchIndexPayload } from './prep.mjs';
 import { loadEngine, bakeAll } from './ascii3d.mjs';
 import { checkAtlas } from './atlas.mjs';
+import { problems as sharedRulesProblems } from './shared-rules.mjs';
 /* Resolve repo root from this file so the checker runs from anywhere. */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rel = (p) => path.join(ROOT, p);
@@ -681,6 +682,37 @@ function checkCpt() {
   ok(!problems.length, `CPT_DB: ${db.length} rows, unique codes, ${catOf.size} key indicators`, 'CPT_DB: ' + problems.join('; '));
 }
 
+/* ====================================================   Needles (needles.html)
+   Every combination names a needle that is drawn, a Wiki note in the snapshot
+   or a Quiz item that exists, and a product code.
+   =========================================================== */
+function checkNeedles() {
+  console.log('\nNeedles');
+  let D, notes, man;
+  try {
+    D = loadWindow(rel('js/needles-data.js')).NEEDLES;
+    notes = new Set(JSON.parse(fs.readFileSync(rel('tools/skoto-notes.json'), 'utf8')).notes);
+    man = loadWindow(rel('js/quiz/manifest.js')).QUIZ_MANIFEST;
+  } catch (e) { fail('needles load: ' + e.message); return; }
+  const problems = [];
+  const items = D.FAMILIES.flatMap((f) => f.items);
+  const ids = new Set(items.map((n) => n.id));
+  if (ids.size !== items.length) problems.push('duplicate needle id');
+  items.forEach((n) => { if (!(n.mm > 0) || ![0, 3 / 8, 1 / 2, 5 / 8].includes(n.arc) || !n.of || !n.use) problems.push(`needle ${n.id}: bad or missing field`); });
+  D.SUTURES.forEach((s) => { if (!s.pts.length && !s.note) problems.push(`suture ${s.id}: neither strength points nor a note`); });
+  const rows = D.COMBOS.flatMap((g) => g.rows);
+  rows.forEach((r) => {
+    if (!ids.has(r.needle)) problems.push(`"${r.job}": needle ${r.needle} is not drawn`);
+    if (!r.code) problems.push(`"${r.job}": no product code`);
+    if (r.quiz) {
+      const entry = man.find((m) => m.slug === r.quiz[0]);
+      const mod = entry && loadWindow(rel(entry.data)).QUIZ_MODULES[r.quiz[0]];
+      if (!mod || !mod.ITEMS.some((it) => it.id === r.quiz[1])) problems.push(`"${r.job}": no Quiz item ${r.quiz.join(' ')}`);
+    } else if (!notes.has(r.note)) problems.push(`"${r.job}": Wiki note not in tools/skoto-notes.json: ${r.note}`);
+  });
+  ok(!problems.length, `NEEDLES: ${items.length} needles, ${D.SUTURES.length} sutures, ${rows.length} combinations resolve`, 'NEEDLES: ' + problems.join('; '));
+}
+
 /* ====================================================   3. Security invariants (docs/security.md)
    Static checks over every shipped page, so a regression fails CI
    instead of waiting for someone to notice. Regex, not a parser:
@@ -696,7 +728,7 @@ const VENDOR_SHA384 = {
 };
 
 /* Pages that must make no third-party request at all. */
-const SELF_CONTAINED = new Set(['airway-jeopardy.html', 'index.html', 'cpt-search.html', 'hypocalcemia.html', 'search.html', 'pdf-chapter-splitter.html']);
+const SELF_CONTAINED = new Set(['airway-jeopardy.html', 'index.html', 'cv.html', 'cv-timeline.html', 'cpt-search.html', 'hypocalcemia.html', 'needles.html', 'search.html', 'pdf-chapter-splitter.html']);
 
 /* The one remote origin a self-contained page may name: GoatCounter's count
    endpoint, in connect-src. Every page loads the counter; offline, the count
@@ -834,12 +866,15 @@ function checkAgents() {
     const src = fs.existsSync(rel(f)) ? fs.readFileSync(rel(f), 'utf8') : '';
     ok(src.includes('AGENTS.md'), `${f} points to AGENTS.md`, `${f} missing or does not point to AGENTS.md`);
   }
+  const shared = sharedRulesProblems(ROOT);
+  ok(shared.length === 0, 'shared rules block is stamped', `shared rules: ${shared.join('; ')} (here: run node tools/shared-rules.mjs)`);
 }
 
 /* ---- atlas and unlisted pages (docs/atlas.md) ----
    atlas.html is unlisted: noindex, and nothing links to it. A js/ file may name a page
-   only as a quoted navigation target; js/atlas.js (the atlas's own script) is exempt. */
-const UNLISTED = ['atlas.html'];
+   only as a quoted navigation target; js/atlas.js (the atlas's own script) is exempt.
+   cv-timeline.html is noindex too: it opens from an egg in the home page's About text. */
+const UNLISTED = ['atlas.html', 'cv-timeline.html'];
 function checkAtlasAndUnlisted() {
   const r = checkAtlas();
   ok(r.ok, 'atlas: bake is fresh and the data validates', 'atlas: ' + r.errors.join('; '));
@@ -930,6 +965,7 @@ checkSecurity();
 checkStamps();
 checkFigures();
 checkCpt();
+checkNeedles();
 checkAtlasAndUnlisted();
 checkNoEmails();
 checkRetiredName();

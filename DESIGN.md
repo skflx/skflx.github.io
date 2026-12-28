@@ -94,7 +94,7 @@ The tokens above are the light theme as `css/site.css` defines them; the dark th
 
 The site reads like a calibrated clinical device, not a brochure. Paper and ink, hairline rules, a monospace for anything that is data, and exactly two signal colours borrowed from the audiogram: right-ear red, left-ear blue. Nothing is decoration; every mark either carries content or tells you where you are.
 
-Density is set for a resident on a phone between cases: one column, short labels, tools two taps from the home page. Expression lives in a few precise places: the oversized name in the hero, the numbered section rules on the one-pager, the red `.MD` in the wordmark, and the ASCII 3D figures that open from a word in the text. Everything else is quiet.
+Density is set for a resident on a phone between cases: one column, short labels, tools two taps from the home page. Expression lives in a few precise places: the oversized `skflx.MD` in the hero, the numbered section rules on the one-pager, the red `.MD` in the wordmark, and the ASCII 3D figures that open from a word in the text. Everything else is quiet.
 
 **Key Characteristics:**
 - Warm paper (light) or near-black ink (dark), one theme switch, no other visitor themes.
@@ -139,7 +139,7 @@ A near-monochrome paper-and-ink palette with two audiogram signals that only app
 **Character:** A sturdy grotesque at tight negative tracking for headings, against a typewriter-plain mono in small tracked caps for anything that is metadata. Both are self-hosted; no page asks a third party for a font. Quiz adds an opt-in Atkinson Hyperlegible theme (`data-font="hyperlegible"`).
 
 ### Hierarchy
-- **Display**: the hero name only. Huge, tight leading, staggered rise on load.
+- **Display**: the hero `skflx.MD` only. Huge, tight leading, no motion.
 - **Headline** (`--step-3`): one-pager section heads and tool page titles.
 - **Title** (`--step-2`): dispositions, footer line, sub-heads.
 - **Body** (`--step-0`): prose, held to the measure (about 80 characters).
