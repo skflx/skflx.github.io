@@ -103,6 +103,12 @@ window.__QUIZ_CHAPTER = {
                         { t: 'p', x: 'Start window: an owner note gives 6 weeks; Dr. Kim\'s notes and Cummings say the first month, which is keyed. The European consensus also says before 1 month; it says a start at 1 to 3 months may still help, and leaves later starts to case-by-case decisions. So newer sources accept a later start, up to about 3 months, on weaker evidence. [[src|CP12 p. 171]] [[src|MK]] [[src|ECCI24]]' },
                     ],
                 },
+                {
+                    t: 'figure',
+                    src: 'images/quiz/congenital-hearing-loss/cmv-treatment.svg',
+                    alt: 'Decision schematic for confirmed congenital CMV. Symptomatic disease: valganciclovir for 6 months, started early. Isolated hearing loss: 6 weeks may be offered case by case. Normal hearing and no disease: no antiviral. All three have hearing checks to age 6.',
+                    cap: 'Who gets valganciclovir. Original schematic for this guide. [[src|AAP26]] [[src|CP12]] [[src|KIM15]]',
+                },
                 { t: 'check', id: 'c1', q: 'Dose length and start deadline for valganciclovir in symptomatic cCMV?', a: '6 months, started as early as possible and within the first month of life.' },
                 { t: 'check', id: 'c2', q: 'What lab do you follow on treatment, and why?', a: 'CBC with differential: neutropenia is the main toxicity.' },
                 { t: 'check', id: 'c3', q: 'A well cCMV infant has isolated unilateral SNHL. Current US answer, and the old one?', a: 'Now: 6 weeks of valganciclovir may be offered case by case (AAP 2026). Old (Cummings 2021): no treatment pending a trial.' },

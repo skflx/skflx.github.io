@@ -520,7 +520,9 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .ok-detail-chev { color: var(--ok-text-muted); transition: transform 0.2s; }
 .ok-detail-chev.is-open { transform: rotate(180deg); }
 .ok-detail-body { line-height: 1.6; color: var(--ok-text); font-size: var(--ok-fs-body); }
-.ok-detail-img-wrap { margin-top: 0.75rem; }
+.ok-detail-img-wrap { margin-top: 0.75rem; overflow-x: auto; }
+/* A drawn figure keeps readable text on a phone and scrolls sideways, as in the guides. */
+@media (max-width: 719px) { .ok-detail-img-wrap img[src$=".svg"] { min-width: 34rem; } }
 
 
 
