@@ -42,6 +42,7 @@ const PAGES = [
       await p.click(`.egg[data-egg="${egg}"]`);
       if (!(await fig.isVisible())) throw new Error(`hero ${egg} did not open`);
     }
+    if ((await p.getAttribute('.egg[href]', 'href')) !== 'cv-timeline.html') throw new Error('the globe egg does not open the CV timeline');
     await p.click('.egg[data-egg="cochlea"]');       /* eggs start hidden */
     await figureReady(p, 'cochlea');
     await p.click('#research-h .block-toggle');
@@ -52,10 +53,19 @@ const PAGES = [
   } },
   /* CV: both views render, and every mark in the chart leads to an entry that exists. */
   { path: 'cv.html', ready: (p) => wait(p, () => document.querySelectorAll('ol.refs > li').length > 10) },
-  { path: 'cv-timeline.html', ready: (p) => wait(p, () => {
-    const marks = [...document.querySelectorAll('.chart a')];
-    return marks.length > 20 && marks.every((a) => document.getElementById(a.hash.slice(1)));
-  }) },
+  { path: 'cv-timeline.html', ready: async (p) => {
+    await wait(p, () => {
+      const marks = [...document.querySelectorAll('.chart a')];
+      return marks.length > 20 && marks.every((a) => document.getElementById(a.hash.slice(1)));
+    });
+    /* The slider moves the readout, the chart's cursor and the globe together. */
+    const first = await p.$$eval('.log [data-place]', (all) => { const d = all[all.length - 1].dataset; return { place: d.place, month: document.querySelector('.trip-range').min, lon: +d.lon }; });
+    await p.$eval('.trip-range', (r, m) => { r.value = m; r.dispatchEvent(new Event('input', { bubbles: true })); }, first.month);
+    await wait(p, (f) => document.querySelector('.trip-place').textContent === f.place
+      && document.querySelector('.chart').classList.contains('is-past')
+      && Math.abs(((document.querySelector('[data-a3d="globe"]').__a3d.v.yaw - f.lon) % 360 + 540) % 360 - 180) < 1, first);
+    return figureReady(p, 'globe', { themeFlip: true });
+  } },
   { path: 'Fusion.html', ready: (p) => wait(p, () => !!document.querySelector('.fusion-qr-svg')) },
   { path: 'quiz.html', ready: (p) => wait(p, () => document.querySelectorAll('.hub-act[data-kind="module"]').length > 0
     && document.querySelectorAll('.hub-act[data-kind="guide"]').length > 0) },

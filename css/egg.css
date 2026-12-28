@@ -6,6 +6,7 @@
    bottom when opened, and appears at once under reduced motion.
    ============================================================= */
 .egg { cursor: zoom-in; }
+a.egg { text-decoration: none; }   /* an egg that opens a page: a plain link, no js/egg.js */
 .egg:focus { outline: none; }
 .egg:focus-visible {
   outline: 1px solid var(--ink-faint, var(--ok-text-faint, currentColor));
