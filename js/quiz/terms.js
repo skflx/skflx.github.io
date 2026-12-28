@@ -350,6 +350,7 @@
         /* ---- operative guides ---- */
         'ESMO': 'European Society for Medical Oncology',
         'NCCN': 'National Comprehensive Cancer Network',
+        'NOSE': 'Nasal Obstruction Symptom Evaluation; patient score from 0 to 100, higher is worse',
         'SMAS': 'superficial musculoaponeurotic system',
         'SSO': 'Society of Surgical Oncology',
     };
