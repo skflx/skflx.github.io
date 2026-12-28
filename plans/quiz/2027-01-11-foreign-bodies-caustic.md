@@ -2,14 +2,15 @@
 
 Blueprint for `.claude/skills/quiz-prep/SKILL.md`. Issue: #386 (umbrella; date and faculty from its list. It has Dr. Kim's quiz on 1/4, while that brief says 12/28: owner to confirm).
 
-**Status: v1, scope proposed (2026-12-27).** Sources mapped, conflicts ruled, sections and items blueprinted.
-Nothing is built. Waiting on §7. Next: claim table `plans/quiz/claims/foreign-bodies-caustic.md`, then one build PR.
+**Status: v2, built as Draft (2026-12-28).** Guide, module, five SVGs and the claim table
+(`plans/quiz/claims/foreign-bodies-caustic.md`) exist; the owner has not vetted them. Where this brief and the claim table
+differ, the claim table wins.
 
 ## 1. Identity & Mode
 
 - Mode: `new-unit`. No module or guide covers this topic (searched `js/quiz/` and `js/airway/`), so there are no `practice` refs to reuse.
 - Slug `foreign-bodies-caustic` (guide and module) · subspecialty `pediatrics` · `draft: true`.
-- Size: start + 5 chapters, 21 sections, 70 items (58 below, 13 of them recall, plus 4 cases of 3). Single pass.
+- Size: start + 5 chapters, 21 sections, one module with 4 cases. Single pass.
 - Contrast axis: **how long you have.** Now (complete obstruction), under 2 h (esophageal battery, sharp, or
   symptomatic object), under 24 h (asymptomatic esophageal coin, reachable magnets), observe (most objects past the esophagus).
 - Out of scope unless §7 says otherwise: nasal and ear foreign bodies; adult food bolus beyond one contrast row.
@@ -20,15 +21,15 @@ Rank follows the owner's rule: newest guideline keys the answer; textbook practi
 
 | Tag | Source | Rank | Covers | Read |
 |---|---|---|---|---|
-| AHA25 | AHA/AAP 2025 Pediatric BLS, Circulation 152(16 suppl 2):S424, doi 10.1161/CIR.0000000000001370 | 1 | choking sequence | abstract |
+| AHA25 | AHA/AAP 2025 Pediatric BLS, Circulation 152(16 suppl 2):S424, doi 10.1161/CIR.0000000000001370 | 1 | choking sequence | choking section |
 | ACR26 | ACR Appropriateness Criteria, Ingested or Aspirated Foreign Body-Child, JACR 2026, doi 10.1016/j.jacr.2025.10.028 | 1 | imaging order | abstract |
-| NCPC | National Capital Poison Center battery guideline, poison.org/battery/guideline | 1 | honey, sucralfate, irrigation, follow-up | web summary; re-read before keying |
-| ESP21 | ESPGHAN button battery position paper, JPGN 2021;73:129, doi 10.1097/MPG.0000000000003048 | 1 | >12 h pathway, CT before removal | abstract |
-| ESGE17 | ESGE/ESPGHAN pediatric endoscopy guideline, Endoscopy 2017;49:83, doi 10.1055/s-0042-111002 | 1 | removal timing, caustic endoscopy, steroids | web summary; re-read before keying |
-| SIG20 | SIGENP/AIGO foreign body and caustic guideline, Dig Liver Dis 2020;52:1266 | 2 | caustic antibiotics, PPI, dilation timing | web summary; re-read before keying |
+| NCPC | National Capital Poison Center battery guideline, poison.org/battery/guideline | 1 | honey, sucralfate, irrigation, follow-up | full text |
+| ESP21 | ESPGHAN button battery position paper, JPGN 2021;73:129, doi 10.1097/MPG.0000000000003048 | 1 | >12 h pathway, CT before removal | abstract and full algorithm |
+| ESGE17 | ESGE/ESPGHAN pediatric endoscopy guideline, Endoscopy 2017;49:83, doi 10.1055/s-0042-111002 | 1 | removal timing, caustic endoscopy, steroids | full text of the executive summary |
+| SIG20 | SIGENP/AIGO foreign body and caustic guideline, Dig Liver Dis 2020;52:1266 | 2 | caustic antibiotics, PPI, dilation timing | secondhand summary only; full text not reachable |
 | CP34 | Cummings Pediatric Otolaryngology 2021, Ch 34, pp. 483–495 (Schoem, Rosbe, Lee) | 2 (core text) | whole topic | full text |
 | CR6, CR7 | Cummings Review 2017, Ch 6 (Table 6.3, Fig 6.16) and Ch 7 pp. 167–168 | 3 (board text) | board phrasing | relevant sections |
-| SET21 | Sethia et al., Laryngoscope Investig Otolaryngol 2021, doi 10.1002/lio2.535 | 3 (ENT review) | 3 N's, operative steps | targeted read |
+| SET21 | Sethia et al., Laryngoscope Investig Otolaryngol 2021, doi 10.1002/lio2.535 | 3 (ENT review) | 3 N's, operative steps | full text |
 | WALTZ05 | Waltzman, coin RCT, Pediatrics 2005;116:614, doi 10.1542/peds.2004-2555 | trial | coin observation | abstract |
 | USTA14 | Usta, methylprednisolone RCT, Pediatrics 2014;133:e1518, doi 10.1542/peds.2013-3331 | trial | steroids in IIb | abstract |
 | LIU14 | Liu, ventilation meta-analysis, Paediatr Anaesth 2014;24:1023, doi 10.1111/pan.12469 | meta-analysis | spontaneous vs controlled | abstract |
@@ -48,8 +49,9 @@ No Su-Velez slides or handout found in Drive. Journal citations were checked on 
    spontaneous ventilation as the traditional preference, never as an absolute. The studies pooled are small and mixed in technique.
 3. **Coins.** CP34 and WALTZ05: observe 8–16 h if asymptomatic, <24 h, no esophageal disease. ESGE17: remove within 24 h even if
    asymptomatic. Compatible: observation has to end inside 24 h. WALTZ05 randomized 60 children; 23% vs 30% passed spontaneously.
-4. **Battery mitigation doses.** NCPC: honey 10 mL q10 min up to 6 doses, sucralfate up to 3. SET21 and the wiki: up to 6 for both. Key NCPC.
-   Both only at ≥12 months for honey, ≤12 h from ingestion, able to swallow, and never delaying removal. Evidence is a piglet model.
+4. **Battery mitigation doses.** No conflict once read in full: honey 10 mL q10 min up to 6 doses on the way, sucralfate 10 mL q10 min up to 3
+   doses in hospital (NCPC, ESP21, SET21). Only the wiki gives 6 for both. Honey only at ≥12 months; both only ≤12 h from ingestion, able to
+   swallow, and never delaying removal. Evidence is piglet and laboratory work.
 5. **Battery past the esophagus.** Re-image at 2–4 days (earlier guidelines), 48 h if >20 mm (ESGE17), 4 days if ≥15 mm and
    under 6 y (NCPC), 7–14 days if asymptomatic and diagnosed early (ESP21). Show as a table; do not test a number.
 6. **Caustic endoscopy timing.** CP34 12–48 h; ESGE17 and SIG20 within 24 h; CR7 within 24 h; CR6 24–48 h. Key: within 24 h, and
@@ -147,7 +149,7 @@ Items are `type | scenario → key [tag]`. `ref` note titles are shortened; exac
 - mcq | mechanism → hydroxide from electrolysis · mcq | "dead" battery → still an emergency · recall | why 20 mm lithium
 
 **4.2 Recognition** (`battery-film`)
-- Halo on PA, step-off on lateral. Negative, Narrow, Necrotic: the narrow side points at the tissue at risk (anterior trachea, posterior spine and aorta) [CP34 487, SET21].
+- Halo on PA, step-off on lateral. Negative, Narrow, Necrotic: the narrow side points at the tissue at risk (anterior trachea, posterior spine; great vessels are also anterior, and mid-esophageal burns carry the most aortic risk [ESP21]) [CP34 487, SET21].
 - mcq | "coin" with a double rim → battery, straight to OR · mcq | narrow side faces anteriorly → tracheoesophageal fistula, examine the airway · recall | the 3 N's
 
 **4.3 Before and during removal** (`battery-removal`)
@@ -187,7 +189,7 @@ Items are `type | scenario → key [tag]`. `ref` note titles are shortened; exac
 
 - `case-asthma`: 20-month-old, third course of steroids, right-sided wheeze, normal film. Interpret, integrate (quiet phase), choose bronchoscopy.
 - `case-coin` (**naive answer wrong**): 22-month-old, asymptomatic, "coin" at the thoracic inlet. Naive: observe 8–16 h. The film has a halo.
-- `case-late-battery`: battery removed at 14 h, posterior burn at arch level, day 10 small hematemesis. Naive: discharge as minor bleed.
+- `case-late-battery`: battery in place about 18 h, removed after CT, deep burn at arch level, day 10 small hematemesis. Naive: discharge as minor bleed.
 - `case-lye`: 2-year-old drooling after drain cleaner, no oral burns. Endoscopy, IIb, plan and follow-up.
 
 ## 6. Figures (original SVGs, owner's standing rule; schematic label, claims cited in captions)
@@ -198,7 +200,7 @@ Items are `type | scenario → key [tag]`. `ref` note titles are shortened; exac
 4. `removal-clock`: objects placed on now / 2 h / 24 h / observe.
 5. `caustic-timeline`: hour 0 to week 6: scope window, no-scope window, granulation, stricture, contrast study.
 
-## 7. Open questions for the owner
+## 7. Open questions for the owner (the build used each default)
 
 1. Does Dr. Su-Velez have slides, a handout or assigned papers? Default: build from the sources above.
 2. Nasal and ear foreign bodies: default out; no nasal content is blueprinted above.
@@ -206,7 +208,7 @@ Items are `type | scenario → key [tag]`. `ref` note titles are shortened; exac
 
 ## 8. Vault corrections found (for the wiki repo, not edited here)
 
-- Button battery note: the lateral step-off is described with the anode as the larger side. The negative pole is the **narrow** side [SET21]. Its sucralfate dose is also above NCPC (ruling 4).
+- Button battery note: the lateral step-off is described with the anode as the larger side. The negative pole is the **narrow** side [SET21]. Its sucralfate dose is also above NCPC (ruling 4). Full list: the claim table's Audit section.
 - Tracheobronchial and rigid bronchoscopy notes: absolute ban on paralysis and positive pressure (ruling 2); bronchial angles contradict each other (right 55°, left 40° in one; right 20–30°, left 45–55° in the other).
 - Tracheobronchial note: choking sequence predates AHA25; recommends decubitus films without ACR26.
 - Caustic note: IIb stricture risk of 70–80% has no locator (ruling 11).

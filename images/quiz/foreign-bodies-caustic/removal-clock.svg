@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>How long do you have? (schematic)</title>
+<desc>Four columns of urgency. Now: complete airway obstruction, tracheal object. Under 2 hours: esophageal battery, sharp object in the esophagus, any esophageal object with drooling or distress. Under 24 hours: asymptomatic esophageal coin or food bolus, magnets within reach. Observe: single small blunt object in the stomach, single magnet.</desc>
+<rect width="1000" height="560" fill="#ffffff"/>
+<text x="28" y="38" font-size="21" fill="#1d1d1b" text-anchor="start" font-weight="bold">How long do you have?</text>
+<text x="28" y="62" font-size="14" fill="#5f5a52" text-anchor="start">Schematic. Times from ESGE/ESPGHAN 2017, ESPGHAN 2021 and Cummings Ch 34.</text>
+<rect x="28" y="92" width="224" height="64" rx="6" fill="#B03A2E" stroke="none" stroke-width="1.5" opacity="1" />
+<text x="42" y="120" font-size="20" fill="#ffffff" text-anchor="start" font-weight="bold">Now</text>
+<text x="42" y="143" font-size="15" fill="#ffffff" text-anchor="start">seconds to minutes</text>
+<rect x="28" y="156" width="224" height="310" rx="0" fill="#FAF8F3" stroke="#d8d2c6" stroke-width="1.5" opacity="1" />
+<text x="42" y="188" font-size="16" fill="#1d1d1b" text-anchor="start">Silent, cyanotic child:</text>
+<text x="42" y="216" font-size="16" fill="#1d1d1b" text-anchor="start">back blows and thrusts</text>
+<text x="42" y="244" font-size="16" fill="#1d1d1b" text-anchor="start"></text>
+<text x="42" y="272" font-size="16" fill="#1d1d1b" text-anchor="start">Object in the larynx</text>
+<text x="42" y="300" font-size="16" fill="#1d1d1b" text-anchor="start">or trachea</text>
+<text x="42" y="328" font-size="16" fill="#1d1d1b" text-anchor="start"></text>
+<text x="42" y="356" font-size="16" fill="#1d1d1b" text-anchor="start">Bleeding after a battery</text>
+<text x="42" y="384" font-size="16" fill="#1d1d1b" text-anchor="start"></text>
+<text x="42" y="412" font-size="16" fill="#1d1d1b" text-anchor="start">(A bronchial object: urgent</text>
+<text x="42" y="440" font-size="16" fill="#1d1d1b" text-anchor="start">bronchoscopy)</text>
+<rect x="268" y="92" width="224" height="64" rx="6" fill="#A65A2A" stroke="none" stroke-width="1.5" opacity="1" />
+<text x="282" y="120" font-size="20" fill="#ffffff" text-anchor="start" font-weight="bold">Under 2 hours</text>
+<text x="282" y="143" font-size="15" fill="#ffffff" text-anchor="start">emergent</text>
+<rect x="268" y="156" width="224" height="310" rx="0" fill="#FAF8F3" stroke="#d8d2c6" stroke-width="1.5" opacity="1" />
+<text x="282" y="188" font-size="16" fill="#1d1d1b" text-anchor="start">Button battery in the</text>
+<text x="282" y="216" font-size="16" fill="#1d1d1b" text-anchor="start">esophagus (over 12 h:</text>
+<text x="282" y="244" font-size="16" fill="#1d1d1b" text-anchor="start">CT first)</text>
+<text x="282" y="272" font-size="16" fill="#1d1d1b" text-anchor="start"></text>
+<text x="282" y="300" font-size="16" fill="#1d1d1b" text-anchor="start">Sharp object in the</text>
+<text x="282" y="328" font-size="16" fill="#1d1d1b" text-anchor="start">esophagus</text>
+<text x="282" y="356" font-size="16" fill="#1d1d1b" text-anchor="start"></text>
+<text x="282" y="384" font-size="16" fill="#1d1d1b" text-anchor="start">Any esophageal object</text>
+<text x="282" y="412" font-size="16" fill="#1d1d1b" text-anchor="start">with drooling or distress</text>
+<rect x="508" y="92" width="224" height="64" rx="6" fill="#2F5D8A" stroke="none" stroke-width="1.5" opacity="1" />
+<text x="522" y="120" font-size="20" fill="#ffffff" text-anchor="start" font-weight="bold">Under 24 hours</text>
+<text x="522" y="143" font-size="15" fill="#ffffff" text-anchor="start">urgent</text>
+<rect x="508" y="156" width="224" height="310" rx="0" fill="#FAF8F3" stroke="#d8d2c6" stroke-width="1.5" opacity="1" />
+<text x="522" y="188" font-size="16" fill="#1d1d1b" text-anchor="start">Coin in the esophagus,</text>
+<text x="522" y="216" font-size="16" fill="#1d1d1b" text-anchor="start">no symptoms (8 to 16 h of</text>
+<text x="522" y="244" font-size="16" fill="#1d1d1b" text-anchor="start">observation fits inside)</text>
+<text x="522" y="272" font-size="16" fill="#1d1d1b" text-anchor="start"></text>
+<text x="522" y="300" font-size="16" fill="#1d1d1b" text-anchor="start">Food bolus, no symptoms</text>
+<text x="522" y="328" font-size="16" fill="#1d1d1b" text-anchor="start"></text>
+<text x="522" y="356" font-size="16" fill="#1d1d1b" text-anchor="start">Two or more magnets, or</text>
+<text x="522" y="384" font-size="16" fill="#1d1d1b" text-anchor="start">magnet plus metal, within</text>
+<text x="522" y="412" font-size="16" fill="#1d1d1b" text-anchor="start">reach of the scope</text>
+<rect x="748" y="92" width="224" height="64" rx="6" fill="#5f5a52" stroke="none" stroke-width="1.5" opacity="1" />
+<text x="762" y="120" font-size="20" fill="#ffffff" text-anchor="start" font-weight="bold">Observe</text>
+<text x="762" y="143" font-size="15" fill="#ffffff" text-anchor="start">and re-image</text>
+<rect x="748" y="156" width="224" height="310" rx="0" fill="#FAF8F3" stroke="#d8d2c6" stroke-width="1.5" opacity="1" />
+<text x="762" y="188" font-size="16" fill="#1d1d1b" text-anchor="start">Small blunt object</text>
+<text x="762" y="216" font-size="16" fill="#1d1d1b" text-anchor="start">in the stomach</text>
+<text x="762" y="244" font-size="16" fill="#1d1d1b" text-anchor="start"></text>
+<text x="762" y="272" font-size="16" fill="#1d1d1b" text-anchor="start">Single magnet</text>
+<text x="762" y="300" font-size="16" fill="#1d1d1b" text-anchor="start"></text>
+<text x="762" y="328" font-size="16" fill="#1d1d1b" text-anchor="start">Early gastric battery,</text>
+<text x="762" y="356" font-size="16" fill="#1d1d1b" text-anchor="start">no symptoms, no magnet:</text>
+<text x="762" y="384" font-size="16" fill="#1d1d1b" text-anchor="start">guidelines differ on</text>
+<text x="762" y="412" font-size="16" fill="#1d1d1b" text-anchor="start">when to repeat the film</text>
+<line x1="28" y1="484" x2="964" y2="484" stroke="#1d1d1b" stroke-width="2.5"/>
+<polygon points="967.0,484.0 955.7,489.6 955.7,478.4" fill="#1d1d1b"/>
+<text x="28" y="512" font-size="15" fill="#B03A2E" text-anchor="start" font-weight="bold">less time</text>
+<text x="972" y="512" font-size="15" fill="#5f5a52" text-anchor="end" font-weight="bold">more time</text>
+<text x="500" y="512" font-size="16" fill="#1d1d1b" text-anchor="middle" font-weight="bold">Symptoms move any object one or more columns to the left.</text>
+<text x="500" y="538" font-size="15" fill="#5f5a52" text-anchor="middle">A child who looks well never moves an esophageal battery to the right.</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>Coin or battery: read both views (schematic)</title>
+<desc>Coin and button battery compared on frontal and lateral radiographs. The coin has a single rim and a uniform edge. The battery has a double ring from the front and a step on the lateral view; its narrow side is the negative pole and faces the tissue that burns most.</desc>
+<rect width="1000" height="640" fill="#ffffff"/>
+<text x="28" y="38" font-size="21" fill="#1d1d1b" text-anchor="start" font-weight="bold">Coin or battery: read both views</text>
+<text x="28" y="62" font-size="14" fill="#5f5a52" text-anchor="start">Schematic films. In the lateral views the front of the child is to the left. Sethia 2021; ESPGHAN 2021; Cummings Ch 34.</text>
+<rect x="150" y="84" width="300" height="220" rx="6" fill="#23262b" stroke="none" stroke-width="1.5" opacity="1" />
+<text x="162" y="106" font-size="14" fill="#e8e4dc" text-anchor="start">Frontal</text>
+<rect x="278" y="114" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="141" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="168" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="195" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="222" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="249" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="276" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="287" y="114" width="26" height="62" rx="8" fill="#0f1114" stroke="none" stroke-width="1.5" opacity="0.75" />
+<path d="M170 176 C210 146 255 156 278 168" fill="none" stroke="#a7abb2" stroke-width="9" opacity="0.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M430 176 C390 146 345 156 322 168" fill="none" stroke="#a7abb2" stroke-width="9" opacity="0.75" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="300" cy="206" r="50" fill="#f7f8f9" stroke="none" stroke-width="2" opacity="1"/>
+<rect x="480" y="84" width="300" height="220" rx="6" fill="#23262b" stroke="none" stroke-width="1.5" opacity="1" />
+<text x="492" y="106" font-size="14" fill="#e8e4dc" text-anchor="start">Lateral</text>
+<path d="M572 114 C574 174 584 244 596 304 L626 304 C614 244 602 174 600 114 Z" fill="#0b0c0e" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="670" y="114" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="673" y="141" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="676" y="168" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="679" y="195" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="682" y="222" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="685" y="249" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="688" y="276" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="626" y="156" width="10" height="100" rx="3" fill="#f7f8f9" stroke="none" stroke-width="1.5" opacity="1" />
+<text x="516" y="290" font-size="13" fill="#b9c9d6" text-anchor="start">airway</text>
+<text x="768" y="106" font-size="13" fill="#d9dbdf" text-anchor="end">spine</text>
+<rect x="150" y="336" width="300" height="220" rx="6" fill="#23262b" stroke="none" stroke-width="1.5" opacity="1" />
+<text x="162" y="358" font-size="14" fill="#e8e4dc" text-anchor="start">Frontal</text>
+<rect x="278" y="366" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="393" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="420" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="447" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="474" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="501" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="278" y="528" width="44" height="20" rx="5" fill="#7d8188" stroke="none" stroke-width="1.5" opacity="0.55" />
+<rect x="287" y="366" width="26" height="62" rx="8" fill="#0f1114" stroke="none" stroke-width="1.5" opacity="0.75" />
+<path d="M170 428 C210 398 255 408 278 420" fill="none" stroke="#a7abb2" stroke-width="9" opacity="0.75" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M430 428 C390 398 345 408 322 420" fill="none" stroke="#a7abb2" stroke-width="9" opacity="0.75" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="300" cy="458" r="50" fill="#d9dbdf" stroke="none" stroke-width="2" opacity="1"/>
+<circle cx="300" cy="458" r="42" fill="#f7f8f9" stroke="#8d9198" stroke-width="4" opacity="1"/>
+<rect x="480" y="336" width="300" height="220" rx="6" fill="#23262b" stroke="none" stroke-width="1.5" opacity="1" />
+<text x="492" y="358" font-size="14" fill="#e8e4dc" text-anchor="start">Lateral</text>
+<path d="M572 366 C574 426 584 496 596 556 L626 556 C614 496 602 426 600 366 Z" fill="#0b0c0e" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="670" y="366" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="673" y="393" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="676" y="420" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="679" y="447" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="682" y="474" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="685" y="501" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="688" y="528" width="58" height="21" rx="5" fill="#8a8e95" stroke="none" stroke-width="1.5" opacity="0.8" />
+<rect x="631" y="408" width="15" height="100" rx="4" fill="#f7f8f9" stroke="none" stroke-width="1.5" opacity="1" />
+<rect x="620" y="417" width="12" height="82" rx="3" fill="#f7f8f9" stroke="none" stroke-width="1.5" opacity="1" />
+<text x="516" y="542" font-size="13" fill="#b9c9d6" text-anchor="start">airway</text>
+<text x="768" y="358" font-size="13" fill="#d9dbdf" text-anchor="end">spine</text>
+<text x="28" y="190" font-size="22" fill="#2F5D8A" text-anchor="start" font-weight="bold">Coin</text>
+<text x="28" y="214" font-size="14" fill="#5f5a52" text-anchor="start">can wait</text>
+<text x="28" y="232" font-size="14" fill="#5f5a52" text-anchor="start">8 to 16 h if</text>
+<text x="28" y="250" font-size="14" fill="#5f5a52" text-anchor="start">well and older</text>
+<text x="28" y="440" font-size="22" fill="#B03A2E" text-anchor="start" font-weight="bold">Battery</text>
+<text x="28" y="464" font-size="14" fill="#5f5a52" text-anchor="start">out within</text>
+<text x="28" y="482" font-size="14" fill="#5f5a52" text-anchor="start">2 hours</text>
+<text x="806" y="170" font-size="16" fill="#1d1d1b" text-anchor="start" font-weight="bold">One rim.</text>
+<text x="806" y="192" font-size="15" fill="#5f5a52" text-anchor="start">Flat, even edge.</text>
+<text x="806" y="372" font-size="16" fill="#B03A2E" text-anchor="start" font-weight="bold">Double ring (halo)</text>
+<text x="806" y="394" font-size="15" fill="#5f5a52" text-anchor="start">from the front.</text>
+<text x="806" y="430" font-size="16" fill="#B03A2E" text-anchor="start" font-weight="bold">Step on the side.</text>
+<text x="806" y="460" font-size="16" fill="#B03A2E" text-anchor="start" font-weight="bold">Negative</text>
+<text x="806" y="481" font-size="16" fill="#B03A2E" text-anchor="start" font-weight="bold">Narrow</text>
+<text x="806" y="502" font-size="16" fill="#B03A2E" text-anchor="start" font-weight="bold">Necrotic</text>
+<text x="806" y="528" font-size="14" fill="#5f5a52" text-anchor="start">Slim cells may show</text>
+<text x="806" y="546" font-size="14" fill="#5f5a52" text-anchor="start">neither sign.</text>
+<line x1="585" y1="458" x2="614" y2="458" stroke="#B03A2E" stroke-width="3"/>
+<polygon points="617.0,458.0 605.7,463.6 605.7,452.4" fill="#B03A2E"/>
+<text x="496" y="452" font-size="14" fill="#F2A79E" text-anchor="start" font-weight="bold">negative pole</text>
+<text x="496" y="470" font-size="14" fill="#F2A79E" text-anchor="start">faces airway</text>
+<line x1="222" y1="410" x2="253" y2="430" stroke="#B03A2E" stroke-width="3"/>
+<polygon points="255.5,431.6 243.0,430.2 249.0,420.8" fill="#B03A2E"/>
+<text x="150" y="586" font-size="16" fill="#1d1d1b" text-anchor="start">Narrow side forward: trachea, great vessels and recurrent nerves at risk. Look in the airway.</text>
+<text x="150" y="612" font-size="16" fill="#1d1d1b" text-anchor="start">Narrow side backward: spine at risk. Neck stiffness weeks later suggests spondylodiscitis.</text>
+</svg>

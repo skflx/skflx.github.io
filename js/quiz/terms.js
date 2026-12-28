@@ -294,6 +294,12 @@
         'MK': 'Miller and Kim, OHSU pediatric otolaryngology teaching notes',
         'LAM': 'Dr. Lam, diagnosis of sleep apnea teaching notes',
         'OHSU': 'Oregon Health & Science University',
+        /* ---- foreign body and caustic guide ---- */
+        'AHA': 'American Heart Association',
+        'ACR': 'American College of Radiology',
+        'ESGE': 'European Society of Gastrointestinal Endoscopy',
+        'ESPGHAN': 'European Society for Paediatric Gastroenterology Hepatology and Nutrition',
+        'NCPC': 'National Capital Poison Center (button battery guideline)',
         /* ---- salivary tumors guide ---- */
         'PA': 'pleomorphic adenoma; benign mixed tumor',
         'MEC': 'mucoepidermoid carcinoma',
@@ -378,6 +384,8 @@
         'OTOF', 'GJB2', 'SLC26A4', 'TCOF1', 'PAX3', 'MITF', 'CHD7', 'COL11A2', 'COL11A1', 'COL2A1', 'COL4A5', 'COL4A3', 'DFNB9', 'DFNB1', 'DFNA6', 'DFN3', 'WFS1', 'SIX1', 'MYO7A', 'KCNQ1', 'KCNE1', 'EYA1', 'MT', 'RNR1', '1555A', '35delG', 'QT', 'ECG', 'CBC', 'CMP', 'HL',
         /* brow lift guide: database name */
         'PubMed',
+        /* foreign body and caustic guide: general terms */
+        'CPR', 'pH',
         /* sphenopalatine ligation guide: author names */
         'McClurg', 'McDermott',
     ]);

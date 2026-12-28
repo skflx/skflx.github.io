@@ -111,6 +111,11 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   module rebuilt in place (slug kept for saved progress and the engine tests; changed items carry `rev: 2`), also
   **Draft**; keyed to Dr. Kim's notes for congenital CMV; `practice` blocks reuse `iac-anatomy` and `cholesteatoma`
   items in place; purpose-drawn schematic SVGs in `images/quiz/congenital-hearing-loss/`.
+- **Foreign Bodies and Caustic Ingestion** (`foreign-bodies-caustic`, brief `plans/quiz/2027-01-11-foreign-bodies-caustic.md`,
+  claims `plans/quiz/claims/foreign-bodies-caustic.md`): guide and companion module, both **Draft**; keyed to the newest guideline,
+  with Cummings practice it replaced labelled previous practice; the steroid named for grade IIb burns awaits the owner; several
+  trials and one guideline were read as abstracts or summaries, and each citation says so; purpose-drawn schematic SVGs in
+  `images/quiz/foreign-bodies-caustic/`.
 - **Pretrichial Brow Lift** (`brow-lift`, source conflicts `plans/2026-12-22-brow-lift-source-conflicts.md`, decisions #470):
   guide and companion module, both **Draft**; teaches both sides of each open conflict until the owner decides it; many
   primary papers were read as abstracts only, and each citation says so; purpose-drawn schematic SVGs in
