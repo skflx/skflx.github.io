@@ -52,7 +52,7 @@ const want = process.argv.slice(2);
 let errors = 0;
 
 /* Text blocks whose numbers must sit beside a source chip. */
-const TEXT = new Set(['p', 'why', 'ul', 'ol', 'table']);
+const TEXT = new Set(['p', 'why', 'ul', 'ol', 'table', 'chooser']);
 const CHIP = /\[\[(?:src|A)\|[^\]]*\]\]/;
 /* A number with a unit or %, a range of such, or a ratio a:b. Years and
    citation volume:page pairs (after ';' or ':') are not quantities. */
@@ -90,6 +90,7 @@ const eachBlock = (blocks, fn) => (blocks || []).forEach((b) => {
 const blockStrings = (b) => {
   if (b.t === 'p' || b.t === 'why') return [b.x];
   if (b.t === 'ul' || b.t === 'ol') return (b.items || []).map((it) => (typeof it === 'string' ? it : it.x));
+  if (b.t === 'chooser') return b.rows.flatMap((r) => r.items);
   if (b.t === 'table') return [...(b.head || []), ...(b.rows || []).flat().map((c) => (typeof c === 'string' ? c : c.x))];
   return [];
 };

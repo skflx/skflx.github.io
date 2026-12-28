@@ -364,6 +364,19 @@ window.QUIZ_MANIFEST = [
     data: 'js/quiz/modules/cheek-reconstruction.js',
     v: 'abcdde05',
   },
+  {
+    slug: 'skin-cancer-recon',
+    title: 'Skin Cancer Defects: Nose & Malar Cheek',
+    kicker: 'Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    count: 44,
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Melanoma margins before a flap, reading the defect, nasal repair from bilobe to forehead flap, malar and medial cheek flaps, eyelid protection, and what to do when it goes wrong.',
+    data: 'js/quiz/modules/skin-cancer-recon.js',
+    v: 'a4996193',
+  },
 ];
 
 /* Interactive learning: first-pass study guides (docs/authoring-quiz-guide.md).
@@ -600,6 +613,23 @@ window.QUIZ_GUIDES = [
       { id: 'why', k: 1, short: 'Why operate', min: 15, sections: 3, data: 'js/quiz/guides/cheek-reconstruction/why.js', v: '444f1d5e' },
       { id: 'steps', k: 2, short: 'Critical steps', min: 20, sections: 4, data: 'js/quiz/guides/cheek-reconstruction/steps.js', v: '10214500' },
       { id: 'backup', k: 3, short: 'Backup plan', min: 15, sections: 3, data: 'js/quiz/guides/cheek-reconstruction/backup.js', v: '16d66c20' },
+    ],
+  },
+  {
+    slug: 'skin-cancer-recon',
+    title: 'Skin Cancer Defects: Nose & Malar Cheek',
+    kicker: 'Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Prepare the reconstruction after melanoma or other skin cancer: clear the margins, read the defect, choose by site, size and depth, then follow the steps for the nose and the cheekbone.',
+    chapters: [
+      { id: 'start', short: 'Start here', data: 'js/quiz/guides/skin-cancer-recon/start.js', v: 'bb418975' },
+      { id: 'why', k: 1, short: 'Margins and choice', min: 20, sections: 3, data: 'js/quiz/guides/skin-cancer-recon/why.js', v: 'c77a85aa' },
+      { id: 'nose', k: 2, short: 'The nose', min: 35, sections: 6, data: 'js/quiz/guides/skin-cancer-recon/nose.js', v: 'b8d439ce' },
+      { id: 'malar', k: 3, short: 'The malar cheek', min: 30, sections: 6, data: 'js/quiz/guides/skin-cancer-recon/malar.js', v: '0862a155' },
+      { id: 'backup', k: 4, short: 'Backup plan', min: 15, sections: 3, data: 'js/quiz/guides/skin-cancer-recon/backup.js', v: '93ab169b' },
     ],
   },
 ];

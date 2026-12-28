@@ -138,7 +138,7 @@ const REVERSE_DIR = { sup: 'inf', inf: 'sup', ant: 'post', post: 'ant', med: 'la
 const ATTRIBUTED = ['ear-anatomy', 'jc-whisking-auditory-cortex', 'iac-anatomy', 'salivary-tumors'];
 /* Graded blocks share the check id key space (rule 1) and store a grade. */
 const GRADED_BLOCKS = new Set(['hotspot', 'neighbors', 'sequence']);
-const NEW_BLOCKS = new Set(['hotspot', 'layers', 'neighbors', 'sequence']);
+const NEW_BLOCKS = new Set(['hotspot', 'layers', 'neighbors', 'sequence', 'chooser']);
 const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
 /* Directions in which an id has at least one relation: its own rel plus every reverse. */
@@ -258,11 +258,33 @@ function sequenceProblems(b) {
   return p;
 }
 
+/* A chooser must answer every combination its buttons allow, from axes and values that exist. */
+function chooserProblems(b) {
+  const p = [];
+  const axes = b.axes || [], rows = b.rows || [];
+  if (axes.length < 2) p.push('chooser needs at least 2 axes');
+  if (axes.some((a) => !a.k || !a.label || (a.opts || []).length < 2 || a.opts.some((o) => !o.v || !o.x))) return [...p, 'chooser axis needs k, label and at least 2 opts of {v, x}'];
+  for (const r of rows) {
+    if (!r.h || !Array.isArray(r.items) || !r.items.length || !r.when) { p.push(`chooser row '${r.h}' needs when, h and items`); continue; }
+    for (const [k, vals] of Object.entries(r.when)) {
+      const a = axes.find((x) => x.k === k);
+      if (!a) p.push(`chooser row '${r.h}': unknown axis '${k}'`);
+      else for (const v of vals) if (!a.opts.some((o) => o.v === v)) p.push(`chooser row '${r.h}': unknown value '${k}=${v}'`);
+    }
+  }
+  if (p.length) return p;
+  const combos = axes.reduce((acc, a) => acc.flatMap((c) => a.opts.map((o) => ({ ...c, [a.k]: o.v }))), [{}]);
+  const gap = combos.filter((c) => !rows.some((r) => !r.extra && Object.entries(r.when).every(([k, v]) => v.includes(c[k]))));
+  if (gap.length) p.push(`chooser has no answer for ${gap.length} combination(s), e.g. ${JSON.stringify(gap[0])}`);
+  return p;
+}
+
 function blockProblems(b, env) {
   if (b.t === 'hotspot') return hotspotProblems(b, env);
   if (b.t === 'layers') return layersProblems(b, env);
   if (b.t === 'neighbors') return neighborsProblems(b, env);
   if (b.t === 'sequence') return sequenceProblems(b);
+  if (b.t === 'chooser') return chooserProblems(b);
   return [];
 }
 
@@ -368,11 +390,13 @@ function checkBlockValidators() {
     text: (p) => (hasOwnFile(p) ? files[p] : null),
   };
 
+  const CHOOSE_AXES = [{ k: 'a', label: 'A', opts: [{ v: '1', x: 'One' }, { v: '2', x: 'Two' }] }, { k: 'b', label: 'B', opts: [{ v: '1', x: 'One' }, { v: '2', x: 'Two' }] }];
   const GOOD = [
     ['hotspot, SVG, explore and find', { t: 'hotspot', id: 'tm-hs', alt: 'Right TM', modes: ['explore', 'find'], frames: [{ src: TM, cap: 'Right ear' }] }],
     ['hotspot, raster with a poly', { t: 'hotspot', id: 'ax-hs', alt: 'Axial', frames: [{ src: RASTER, cap: 'Axial', regions: [{ g: 'cochlea', poly: [52, 40, 60, 38, 63, 47, 54, 50] }] }] }],
     ['layers, toggle', { t: 'layers', id: 'au-ly', alt: 'Auricle', base: BASE, mode: 'toggle', layers: [{ id: 'gan', label: 'Great auricular', src: GAN }, { id: 'occ', label: 'Lesser occipital', src: GAN }], on: ['gan'] }],
     ['neighbors, three directions', { t: 'neighbors', id: 'mz-nb', g: 'manubrium', dirs: ['sup', 'inf', 'post'], label: 'Neighbours' }],
+    ['chooser, every combination answered', { t: 'chooser', id: 'c', axes: CHOOSE_AXES, rows: [{ when: { a: ['1'] }, h: 'One', items: ['x'] }, { when: { a: ['2'] }, h: 'Two', items: ['x'] }] }],
     ['sequence, three items', { t: 'sequence', id: 'os-seq', q: 'Order the arc.', items: ['a', 'b', 'c'] }],
   ];
   /* Each bad fixture names the message its rule must emit, so a rule that fires for the wrong reason still fails. */
@@ -384,6 +408,8 @@ function checkBlockValidators() {
     ['layers with one layer', { t: 'layers', id: 'x', alt: 'a', base: BASE, mode: 'toggle', layers: [{ id: 'gan', label: 'Great auricular', src: GAN }] }, 'layers needs at least 2 layers'],
     ['neighbors anchor with one direction', { t: 'neighbors', id: 'x', g: 'lone' }, 'has relations in 1 direction(s)'],
     ['neighbors dirs that the anchor has no relation in', { t: 'neighbors', id: 'x', g: 'manubrium', dirs: ['ant', 'lat'] }, 'do not overlap'],
+    ['chooser with an unanswered combination', { t: 'chooser', id: 'c', axes: CHOOSE_AXES, rows: [{ when: { a: ['1'] }, h: 'One', items: ['x'] }, { when: {}, extra: true, h: 'Always', items: ['x'] }] }, 'no answer for 2 combination(s)'],
+    ['chooser row naming a value no button has', { t: 'chooser', id: 'c', axes: CHOOSE_AXES, rows: [{ when: { a: ['3'] }, h: 'One', items: ['x'] }] }, "unknown value 'a=3'"],
     ['sequence with duplicate items', { t: 'sequence', id: 'x', q: 'Order.', items: ['a', 'a', 'b'] }, 'must be unique'],
     ['SVG containing onload=', { t: 'hotspot', id: 'x', alt: 'a', frames: [{ src: TM_ONLOAD }] }, 'on* event attribute'],
     ['SVG containing a style element', { t: 'hotspot', id: 'x', alt: 'a', frames: [{ src: TM_STYLE }] }, 'SVG contains <style'],
@@ -495,7 +521,7 @@ function checkGuides() {
         for (const k of ['x', 'q', 'a', 'title', 'label']) if (typeof b[k] === 'string') strings.push([at + '.' + k, b[k]]);
         (b.items || []).forEach((it) => { if (typeof it === 'string') strings.push([at, it]); else { if (it.x) strings.push([at, it.x]); if (it.h) strings.push([at, it.h]); } });
         (b.head || []).forEach((h) => strings.push([at, h]));
-        (b.rows || []).forEach((r) => r.forEach((cell) => strings.push([at, typeof cell === 'string' ? cell : cell.x])));
+        if (b.t !== 'chooser') (b.rows || []).forEach((r) => r.forEach((cell) => strings.push([at, typeof cell === 'string' ? cell : cell.x])));
         if (b.t === 'call' && !CALLS.has(b.k)) problems.push(`${at}: call kind '${b.k}'`);
         if (b.t === 'call' || b.t === 'deep') walk(b.blocks, at);
         if (b.t === 'cards') b.items.forEach((it, j) => walk(it.blocks, `${at}.${j}`));
@@ -510,6 +536,7 @@ function checkGuides() {
         const extra = [];
         if (b.t === 'hotspot') (b.frames || []).forEach((f) => extra.push(f && f.cap));
         if (b.t === 'layers') { extra.push(b.cap); (b.layers || []).forEach((l) => extra.push(l && l.label)); }
+        if (b.t === 'chooser') { extra.push(b.title, b.note); (b.axes || []).forEach((a) => { extra.push(a.label); (a.opts || []).forEach((o) => extra.push(o.x)); }); (b.rows || []).forEach((r) => extra.push(r.h, ...(r.items || []))); }
         extra.filter((v) => typeof v === 'string').forEach((v) => strings.push([at, v]));
         if (b.t === 'tool') {
           if (!b.crit.length || !b.rules.length) problems.push(`${at}: tool needs crit and rules`);

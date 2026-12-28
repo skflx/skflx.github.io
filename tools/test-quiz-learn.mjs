@@ -86,6 +86,15 @@ const FX_SECTIONS = [
     { t: 'layers', id: 'lay2', alt: 'Layers base', base: 'images/quiz/fx-anat/base.svg', mode: 'step', cumulative: false, layers: LAYERS },
     { t: 'layers', id: 'lay3', alt: 'Layers base', base: 'images/quiz/fx-anat/base.svg', mode: 'step', cumulative: true, layers: LAYERS },
   ] },
+  { id: 'ch-s', n: '5b', title: 'Chooser', blocks: [
+    { t: 'chooser', id: 'ch1', title: 'Pick a repair', src: 'Fixture',
+      axes: [{ k: 'site', label: 'Site', opts: [{ v: 'tip', x: 'Tip' }, { v: 'ala', x: 'Ala' }] }, { k: 'size', label: 'Size', opts: [{ v: 's', x: 'Small' }, { v: 'l', x: 'Large' }] }],
+      rows: [
+        { when: { site: ['tip'] }, h: 'Tip row', items: ['first'] },
+        { when: { site: ['ala'] }, h: 'Ala row', items: ['second'] },
+        { when: { size: ['l'] }, extra: true, tone: 'no', h: 'Large caution', items: ['third'] },
+      ] },
+  ] },
   { id: 'nb-s', n: '6', title: 'Neighbors', blocks: [{ t: 'neighbors', id: 'nb1', g: 'antrum', label: 'Neighbours of the antrum' }] },
   { id: 'sq-s', n: '7', title: 'Sequence', blocks: [
     { t: 'sequence', id: 'sq1', q: 'Order the stapedial reflex arc.', items: SEQ_ITEMS },
@@ -610,6 +619,13 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
         await lay(2).locator('input[type=range]').focus();
         await page.keyboard.press('ArrowRight');
         check('10-T7e: step at 1 with cumulative shows layers 0 to 1', JSON.stringify(await hidden(2)) === '[false,false]', JSON.stringify(await hidden(2)));
+
+        /* T7f: chooser shows every row that matches the picked values */
+        const rows = () => page.$$eval('#ch-s .lr-choose-row > strong', (e) => e.map((x) => x.textContent));
+        check('10-T7f: a chooser opens on its first values', JSON.stringify(await rows()) === '["Tip row"]', JSON.stringify(await rows()));
+        await page.locator('#ch-s .lr-chipbtn', { hasText: 'Ala' }).click();
+        await page.locator('#ch-s .lr-chipbtn', { hasText: 'Large' }).click();
+        check('10-T7g: a chooser follows both axes and adds the caution row', JSON.stringify(await rows()) === '["Ala row","Large caution"]', JSON.stringify(await rows()));
 
         /* T8: neighbors reveal and grade */
         await page.waitForSelector('#nb-s .lr-nbwrap .lr-reveal', { timeout: 10000 });

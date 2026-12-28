@@ -341,6 +341,7 @@
             return f;
         },
         tool: toolBlock,
+        chooser: chooserBlock,
         practice: practiceBlock,
         hotspot: hotspotBlock,
         layers: layersBlock,
@@ -488,6 +489,37 @@
             out.replaceChildren(terms(rule ? rule.x.replace(/\{(k|n|miss)\}/g, (m0, v) => String(vars[v])) : ''));
         }
         box.appendChild(opts);
+        box.appendChild(out);
+        if (b.note) box.appendChild(tx('p', 'lr-why', b.note));
+        run();
+        return box;
+    }
+
+    /* chooser: one answer per axis (site, size, depth…); shows every row whose `when` allows that answer set. Stores nothing. */
+    function chooserBlock(b) {
+        const box = h('div', 'lr-tool lr-chooser');
+        box.appendChild(h('div', 'lr-tool-head', [tx('strong', '', b.title), txt('span', 'lr-src', b.src)]));
+        const pick = {};
+        const out = h('div', 'lr-choose-out');
+        out.setAttribute('aria-live', 'polite');
+        b.axes.forEach((a) => {
+            pick[a.k] = a.opts[0].v;
+            const row = h('div', 'lr-row');
+            row.setAttribute('role', 'group');
+            row.setAttribute('aria-label', a.label);
+            a.opts.forEach((o) => {
+                const c = btn('lr-chipbtn', o.x, () => { pick[a.k] = o.v; run(); });
+                c.dataset.k = a.k; c.dataset.v = o.v;
+                row.appendChild(c);
+            });
+            box.appendChild(h('div', 'lr-choose-axis', [txt('span', 'lr-label', a.label), row]));
+        });
+        function run() {
+            box.querySelectorAll('.lr-chipbtn').forEach((c) => c.setAttribute('aria-pressed', String(pick[c.dataset.k] === c.dataset.v)));
+            out.replaceChildren(...b.rows
+                .filter((r) => Object.keys(r.when).every((k) => r.when[k].indexOf(pick[k]) !== -1))
+                .map((r) => h('div', 'lr-choose-row' + (r.tone ? ' is-' + r.tone : ''), [tx('strong', '', r.h), list('ul', r)])));
+        }
         box.appendChild(out);
         if (b.note) box.appendChild(tx('p', 'lr-why', b.note));
         run();
