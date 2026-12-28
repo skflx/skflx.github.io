@@ -79,7 +79,7 @@ window.__QUIZ_CHAPTER = {
                 {
                     t: 'figure',
                     src: 'images/quiz/congenital-hearing-loss/syndrome-tests.svg',
-                    alt: 'Table of nine hearing loss syndromes, each with its clinical clue, gene and the test that finds the other organ involved.',
+                    alt: 'Table of nine hearing loss syndromes, each with its inheritance, clinical clue, gene and the test that finds the other organ involved.',
                     cap: 'Syndrome, clue, gene, test. Original schematic summary for this guide. [[src|CR6]] [[src|K10]]',
                 },
                 { t: 'check', id: 'c1', q: 'Which test do you order in every infant with severe-to-profound congenital SNHL, and for what?', a: 'ECG, for Jervell and Lange-Nielsen (long QT).' },
