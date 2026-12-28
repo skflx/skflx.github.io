@@ -1,7 +1,7 @@
 /* =============================================================
    Detect: screening and diagnosis
    Quiz · Interactive learning · congenital-hearing-loss · chapter 1
-   Guide data (docs/authoring-quiz-guide.md). Draft: the owner verifies.
+   Guide data (docs/authoring-quiz-guide.md). Vetted by the owner 2026-12-28.
    ============================================================= */
 
 window.__QUIZ_CHAPTER = {
