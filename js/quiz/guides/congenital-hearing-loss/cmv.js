@@ -69,7 +69,7 @@ window.__QUIZ_CHAPTER = {
                     t: 'figure',
                     src: 'images/quiz/congenital-hearing-loss/cmv-clock.svg',
                     alt: 'Timeline schematic from birth to 6 years: testing window to 21 days, Oregon target 14 days, valganciclovir started within the first month for 6 months, and hearing checks to age 6.',
-                    cap: 'The congenital CMV clock. Original schematic for this guide, from Dr. Kim\'s notes and Cummings Ch 12. [[src|MK]] [[src|CP12]]',
+                    cap: 'When to test, treat and check hearing in congenital CMV. Original schematic for this guide, from Dr. Kim\'s notes and Cummings Ch 12. [[src|MK]] [[src|CP12]]',
                 },
                 { t: 'check', id: 'c1', q: 'Positive saliva PCR on day 5 in a breastfed infant. Next step?', a: 'Confirm with urine PCR; saliva can be contaminated by milk.' },
                 { t: 'check', id: 'c2', q: 'A 3-month-old is newly found to have SNHL. How can cCMV still be shown?', a: 'Dried blood spot PCR: a positive proves it; a negative does not exclude it.' },

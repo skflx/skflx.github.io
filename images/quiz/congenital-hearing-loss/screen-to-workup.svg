@@ -41,7 +41,7 @@
 <text x="320" y="448" font-size="15" text-anchor="middle" fill="#5f5a52">CMV negative</text>
 <rect x="24" y="474" width="284" height="120" rx="6" fill="#F7F5F0" stroke="#CFC6B5" stroke-width="1.5"/>
 <rect x="332" y="474" width="284" height="120" rx="6" fill="#F7F5F0" stroke="#CFC6B5" stroke-width="1.5"/>
-<text x="166" y="500" font-size="17" text-anchor="middle" font-weight="bold" fill="#1d1d1b">Both ears: genes</text>
+<text x="166" y="500" font-size="17" text-anchor="middle" font-weight="bold" fill="#1d1d1b">Both ears: genetic testing</text>
 <text x="166" y="524" font-size="15" text-anchor="middle" fill="#1d1d1b">GJB2, alone or in a panel</text>
 <text x="166" y="546" font-size="15" text-anchor="middle" fill="#5f5a52">recessive: prelingual,</text>
 <text x="166" y="566" font-size="15" text-anchor="middle" fill="#5f5a52">severe to profound</text>

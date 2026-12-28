@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
-<title>The congenital CMV clock (schematic)</title>
+<title>Congenital CMV: when to test, treat and check hearing (schematic)</title>
 <desc>Timeline of congenital CMV from birth to 6 years. The testing window closes at 21 days: saliva PCR at least 90 minutes after a feed, confirmed by urine; the Oregon target is 14 days. After that only the stored blood spot can show it: a positive is diagnostic, a negative does not exclude. Symptomatic infants start valganciclovir within the first month and take it for 6 months. Hearing checks: diagnostic ABR by 3 months, every 3 to 6 months in year 1, every 6 months to age 3, then yearly to age 6.</desc>
 <rect width="640" height="480" fill="#ffffff"/>
-<text x="24" y="36" font-size="21" text-anchor="start" font-weight="bold" fill="#1d1d1b">The congenital CMV clock</text>
+<text x="24" y="36" font-size="21" text-anchor="start" font-weight="bold" fill="#1d1d1b">Congenital CMV: when to test, treat and check hearing</text>
 <text x="24" y="58" font-size="13.5" text-anchor="start" fill="#5f5a52">Schematic, not to scale. Dr. Kim&#x27;s notes; Oregon HB 2685; Cummings Pediatric 2021.</text>
 <text x="24" y="98" font-size="17" text-anchor="start" font-weight="bold" fill="#B03A2E">1  Test</text>
 <rect x="44" y="110" width="120" height="76" rx="6" fill="#FBEFED" stroke="#B03A2E" stroke-width="2"/>
@@ -11,7 +11,7 @@
 <text x="104" y="174" font-size="14.5" text-anchor="middle" fill="#B03A2E">by day 21</text>
 <path d="M164 148 H606" fill="none" stroke="#5f5a52" stroke-width="1.6" stroke-dasharray="4 5"/>
 <rect x="196" y="118" width="398" height="60" rx="6" fill="#fff" stroke="#CFC6B5" stroke-width="1.5"/>
-<text x="395" y="142" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">Too late for swabs: only the dried blood spot is left</text>
+<text x="395" y="142" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d1d1b">After 21 days, only the dried blood spot can show it</text>
 <text x="395" y="164" font-size="15" text-anchor="middle" fill="#5f5a52">positive proves cCMV, negative does not exclude it</text>
 <line x1="30" y1="222" x2="618" y2="222" stroke="#1d1d1b" stroke-width="2.4"/>
 <line x1="44" y1="214" x2="44" y2="230" stroke="#1d1d1b" stroke-width="2"/>
@@ -37,7 +37,7 @@
 <text x="24" y="286" font-size="17" text-anchor="start" font-weight="bold" fill="#B03A2E">2  Treat</text>
 <text x="100" y="286" font-size="14.5" text-anchor="start" fill="#5f5a52">symptomatic infants</text>
 <rect x="44" y="298" width="178" height="40" rx="0" fill="#B03A2E" stroke="#B03A2E" stroke-width="0"/>
-<text x="133" y="323" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff">start here</text>
+<text x="133" y="323" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff">start by 1 month</text>
 <rect x="222" y="298" width="152" height="40" rx="0" fill="#E6EDF4" stroke="#2F5D8A" stroke-width="1.5"/>
 <text x="298" y="323" font-size="15.5" text-anchor="middle" font-weight="bold" fill="#2F5D8A">to 6 months</text>
 <text x="388" y="314" font-size="15" text-anchor="start" font-weight="bold" fill="#1d1d1b">valganciclovir;</text>

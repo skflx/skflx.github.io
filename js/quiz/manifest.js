@@ -514,10 +514,10 @@ window.QUIZ_GUIDES = [
     desc: 'What the newborn screen catches and misses: 1-3-6 and the workup, congenital CMV, genetic and syndromic loss, inner ear malformations and EVA, microtia and aural atresia, and implants.',
     chapters: [
       { id: 'start', short: 'Start here', data: 'js/quiz/guides/congenital-hearing-loss/start.js', v: 'd6054e69' },
-      { id: 'detect', k: 1, short: 'Detect', min: 15, sections: 4, data: 'js/quiz/guides/congenital-hearing-loss/detect.js', v: 'ad8ce478' },
-      { id: 'cmv', k: 2, short: 'Congenital CMV', min: 15, sections: 4, data: 'js/quiz/guides/congenital-hearing-loss/cmv.js', v: 'b9f45775' },
+      { id: 'detect', k: 1, short: 'Detect', min: 15, sections: 4, data: 'js/quiz/guides/congenital-hearing-loss/detect.js', v: '1c542e49' },
+      { id: 'cmv', k: 2, short: 'Congenital CMV', min: 15, sections: 4, data: 'js/quiz/guides/congenital-hearing-loss/cmv.js', v: '79ca57fd' },
       { id: 'genetic', k: 3, short: 'Genetic & syndromic', min: 15, sections: 4, data: 'js/quiz/guides/congenital-hearing-loss/genetic.js', v: '543c2ab4' },
-      { id: 'malformations', k: 4, short: 'Malformations & EVA', min: 18, sections: 5, data: 'js/quiz/guides/congenital-hearing-loss/malformations.js', v: 'cc1e14da' },
+      { id: 'malformations', k: 4, short: 'Malformations & EVA', min: 18, sections: 5, data: 'js/quiz/guides/congenital-hearing-loss/malformations.js', v: '68da10f2' },
       { id: 'outer-ear-implants', k: 5, short: 'Atresia & implants', min: 20, sections: 6, data: 'js/quiz/guides/congenital-hearing-loss/outer-ear-implants.js', v: 'f74a65d8' },
     ],
   },
