@@ -80,7 +80,6 @@ window.QUIZ_MANIFEST = [
     subspecialty: 'pediatrics',
     count: 64,
     accent: '#5E7A4A',
-    draft: true,
     desc: 'Arch and pouch embryology, midline and lateral masses, TGDC and Sistrunk, branchial tracts, vascular and lymphatic malformations, the inflamed node, and four synthesis cases.',
     data: 'js/quiz/modules/congenital-neck-masses.js',
     v: '026bbe73',
