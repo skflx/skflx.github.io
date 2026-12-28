@@ -132,7 +132,8 @@ later stems and in the cases.
 `brief` is the takeaway in 1–2 sentences. `detailed` is **mechanism → application → pearl** (label the
 pearl "Pearl:"). Add **Discrepancy:** or **Caveat:** where sources disagree or a claim rests on one
 source. No exclamation marks, no gamification, no congratulation. State why a wrong option is wrong when
-a likely error exists.
+a likely error exists. Before hand-off, reread every pearl and rewrite any that needs decoding (`AGENTS.md`
+shared rule 9), without changing the fact.
 
 ### Synthesis cases (the last section)
 
