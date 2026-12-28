@@ -94,8 +94,8 @@ window.__QUIZ_CHAPTER = {
                 {
                     t: 'figure',
                     src: 'images/quiz/congenital-hearing-loss/test-sites.svg',
-                    alt: 'Pathway from middle ear to outer hair cells, inner hair cells, synapse, cochlear nerve and brainstem, with OAE covering only the first two and ABR the whole path; an auditory neuropathy panel shows a present emission beside an ABR with no neural waves, and OTOF, GJB2 and cochlear nerve deficiency are placed on the path.',
-                    cap: 'Where each test listens. Original schematic for this guide. [[src|CP12]] [[src|CP17]] [[src|K10]]',
+                    alt: 'Pathway from middle ear to outer hair cells, inner hair cells, synapse, cochlear nerve and brainstem, with OAE covering only the first two and ABR the whole path; auditory neuropathy, OTOF, GJB2 and cochlear nerve deficiency are placed on it.',
+                    cap: 'What OAE and ABR test, and where each lesion is. Original schematic for this guide. [[src|CP12]] [[src|CP17]] [[src|K10]]',
                 },
                 { t: 'check', id: 'c1', q: 'Which behavioral test fits a 9-month-old, and which a 3-year-old?', a: 'VRA at 9 months; conditioned play audiometry at 3 years.' },
                 { t: 'check', id: 'c2', q: 'Present OAEs, absent ABR. Why not fit hearing aids to the ABR?', a: 'In ANSD the ABR does not estimate thresholds; aid conservatively by behavioral response, and consider CI if no progress.' },

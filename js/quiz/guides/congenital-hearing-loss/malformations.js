@@ -29,7 +29,7 @@ window.__QUIZ_CHAPTER = {
                     t: 'figure',
                     src: 'images/quiz/congenital-hearing-loss/malformation-ladder.svg',
                     alt: 'Ladder schematic: before week 4 Michel aplasia, week 4 common cavity, week 5 cochlear aplasia, week 6 hypoplasia, week 7 incomplete partition with 1.5 turns, week 8 normal 2.5 turns, with each share of cochlear malformations.',
-                    cap: 'The arrest ladder. Original schematic for this guide, after Jackler as given in Cummings Ch 13 (Table 13.1). [[src|CP13]]',
+                    cap: 'Cochlear malformations by the week development stopped. Original schematic for this guide, after Jackler as given in Cummings Ch 13 (Table 13.1). [[src|CP13]]',
                 },
                 {
                     t: 'call',

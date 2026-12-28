@@ -69,7 +69,7 @@ window.__QUIZ_CHAPTER = {
                     t: 'figure',
                     src: 'images/quiz/congenital-hearing-loss/cmv-clock.svg',
                     alt: 'Timeline schematic from birth to 6 years: testing window to 21 days, Oregon target 14 days, valganciclovir started within the first month for 6 months, and hearing checks to age 6.',
-                    cap: 'The congenital CMV clock. Original schematic for this guide, from Dr. Kim\'s notes and Cummings Ch 12. [[src|MK]] [[src|CP12]]',
+                    cap: 'When to test, treat and check hearing in congenital CMV. Original schematic for this guide, from Dr. Kim\'s notes and Cummings Ch 12. [[src|MK]] [[src|CP12]]',
                 },
                 { t: 'check', id: 'c1', q: 'Positive saliva PCR on day 5 in a breastfed infant. Next step?', a: 'Confirm with urine PCR; saliva can be contaminated by milk.' },
                 { t: 'check', id: 'c2', q: 'A 3-month-old is newly found to have SNHL. How can cCMV still be shown?', a: 'Dried blood spot PCR: a positive proves it; a negative does not exclude it.' },
@@ -102,6 +102,12 @@ window.__QUIZ_CHAPTER = {
                     blocks: [
                         { t: 'p', x: 'Start window: an owner note gives 6 weeks; Dr. Kim\'s notes and Cummings say the first month, which is keyed. The European consensus also says before 1 month; it says a start at 1 to 3 months may still help, and leaves later starts to case-by-case decisions. So newer sources accept a later start, up to about 3 months, on weaker evidence. [[src|CP12 p. 171]] [[src|MK]] [[src|ECCI24]]' },
                     ],
+                },
+                {
+                    t: 'figure',
+                    src: 'images/quiz/congenital-hearing-loss/cmv-treatment.svg',
+                    alt: 'Decision schematic for confirmed congenital CMV. Symptomatic disease: valganciclovir for 6 months, started early. Isolated hearing loss: 6 weeks may be offered case by case. Normal hearing and no disease: no antiviral. All three have hearing checks to age 6.',
+                    cap: 'Who gets valganciclovir. Original schematic for this guide. [[src|AAP26]] [[src|CP12]] [[src|KIM15]]',
                 },
                 { t: 'check', id: 'c1', q: 'Dose length and start deadline for valganciclovir in symptomatic cCMV?', a: '6 months, started as early as possible and within the first month of life.' },
                 { t: 'check', id: 'c2', q: 'What lab do you follow on treatment, and why?', a: 'CBC with differential: neutropenia is the main toxicity.' },
