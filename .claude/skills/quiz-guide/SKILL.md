@@ -67,7 +67,7 @@ room: predict first, then explain, then check.
 ## 2. Operative guides (Operate)
 
 One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `scalp-reconstruction`,
-`cheek-reconstruction`, `spa-ligation`. What differs from a topic guide:
+`cheek-reconstruction`, `spa-ligation`, `skin-cancer-recon`. What differs from a topic guide:
 
 - **`group: 'operate'`** on the guide and its module lists both under the hub's Operate section.
 - **The same three chapters after Start**: *Why operate* (the indication and the choice it forces),
@@ -80,6 +80,12 @@ One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `s
 - **Figures are practice sheets**: a blank drawing as a `layers` block, answers (labels, incisions, planes,
   grafts) switched on one at a time. Drawn for the purpose and labelled schematic; never traced from a book.
   List the labels layer last so it stays on top, then switch **every** layer on at once and look: labels collide there.
+  Generate a set of related drawings from one script with shared outlines, so a face or flap is corrected once. A base
+  image that carries its own label needs a look under every step: a later label can cover it.
+- **When the operation is a choice among many repairs, use a `chooser` block** and split the steps by region
+  (`skin-cancer-recon`: the nose, the malar cheek).
+- **When a source reports two numbers that clash, look for its explanation** before listing them: a review quoted 59%
+  and 100% sensitivity and said, two lines later, that the samples were chosen differently.
 - **Say what a step rests on.** A step no source states is tagged `[[src|Reasoning]]`; one resting only on
   the owner's unpublished outline, `[[src|Study doc]]`. Declare both in the companion module's `meta.sources`.
 - **Surgeons disagree more than textbooks admit.** With more than a couple of conflicts, record them in
