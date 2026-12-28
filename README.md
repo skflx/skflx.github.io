@@ -13,8 +13,7 @@ section's head stays pinned in a left column; on phones it is one column. The
 residency year computes itself and rolls over every July 1.
 
 Figures are ASCII 3D: real geometry rendered into a character grid by the site's own
-renderer (`js/ascii3d.js`). Each is an easter egg: select or tap its word in the text
-and it unfolds in place. How to make one: `docs/diagrams.md`.
+renderer (`js/ascii3d.js`). How to make one: `docs/diagrams.md`.
 
 Design is one system in `css/site.css`: paper and ink, hairline rules, and two
 audiogram signal colours (red for action, blue for science). Nothing is coloured for
