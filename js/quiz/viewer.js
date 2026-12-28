@@ -46,13 +46,13 @@
         var mod = (window.QUIZ_MODULES && window.QUIZ_MODULES[entry.slug]) || window.__MCQ_MODULE;
         try { delete window.__MCQ_MODULE; } catch (e) { window.__MCQ_MODULE = undefined; }
         if (!mod) { notice('Module failed to load', 'The data for “' + entry.title + '” did not register correctly.'); return; }
-        if (entry.draft === true && root.parentNode) {
+        window.mountQuiz(root, mod, entry, QuizStore.reviewer());
+        if (entry.draft === true) {
             var d = document.createElement('p');
             d.className = 'ok-draft-note';
             d.textContent = 'Draft: this module is still being built and checked. Questions may change and are not yet verified by the owner; not a clinical reference.';
-            root.parentNode.insertBefore(d, root);
+            root.prepend(d);
         }
-        window.mountQuiz(root, mod, entry, QuizStore.reviewer());
     };
     s.onerror = function () { notice('Module failed to load', 'Could not fetch the data file for “' + entry.title + '”.'); };
     document.body.appendChild(s);

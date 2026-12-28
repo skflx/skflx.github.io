@@ -25,15 +25,17 @@
         cpt: 'CPT',
         wiki: 'Wiki',
     };
-    var PAGE_HREF = /^(index|quiz|search|cpt-search|hypocalcemia|pdf-chapter-splitter|airway-jeopardy)\.html(#cpt-\d+)?$/;
+    var PAGE_HREF = /^(index|cv|quiz|search|cpt-search|hypocalcemia|needles|pdf-chapter-splitter|airway-jeopardy)\.html(#cpt-\d+)?$/;
     var QUIZ_HREF = /^quiz-(study|learn)\.html\?[gm]=[A-Za-z0-9._-]+$/;
 
     var PAGES = [
         { title: 'skflx.MD', href: 'index.html', tags: 'home one-pager about research tools' },
+        { title: 'CV', href: 'cv.html', tags: 'cv curriculum vitae resume publications' },
         { title: 'Quiz', href: 'quiz.html', tags: 'quiz ohns otolaryngology self assessment modules guides questions operate operative' },
         { title: 'Search', href: 'search.html', tags: 'search find modules cpt codes' },
         { title: 'CPT', href: 'cpt-search.html', tags: 'cpt code search codes procedures coding' },
         { title: 'Shindo', href: 'hypocalcemia.html', tags: 'shindo protocol postop postoperative hypocalcemia calcium pth thyroidectomy parathyroidectomy calcitriol tums ohsu protocol' },
+        { title: 'Needles', href: 'needles.html', tags: 'needles needle suture sutures ethicon vicryl rapide monocryl pds prolene nylon silk gut chromic express gut taper reverse cutting' },
         { title: 'PDF', href: 'pdf-chapter-splitter.html', tags: 'pdf chapter splitter chapters split textbook zip' },
         { title: 'Airway', href: 'airway-jeopardy.html', tags: 'airway quiz jeopardy game larynx rounds' },
     ];

@@ -39,16 +39,16 @@ The tools are written by a practising otolaryngology resident for co-residents a
 - **Works offline at the bedside** is a commitment for the clinical tools. Today only Airway is built to run with no network; extending offline use to the other tools is an open item.
 - Progress and settings stay in the visitor's browser; nothing is uploaded.
 - Only the owner makes anatomy and clinical calls and vets medical content.
-- Open: the CV lives in the separate `skflx/cv` repo and is not on this site yet; where it will appear is undecided.
+- The CV (`cv.html`, `cv-timeline.html`, `documents/cv.pdf`) is generated from the private `skflx/cv` repo, which stays private.
 
 ## Brand Commitments
 
-- Name and wordmark: `skflx.MD`; owner's name as the hero.
+- Name and wordmark: `skflx.MD`, also the hero; the owner's name opens from its dot.
 - One name per tool: Quiz, Wiki, Airway, Shindo, CPT, PDF (`AGENTS.md`, Names).
 
 ## Evidence on Hand
 
-- Real tools and content in this repo: Quiz modules and guides, CPT table, hypocalcemia protocol, Airway question bank, PDF splitter.
+- Real tools and content in this repo: Quiz modules and guides, CPT table, hypocalcemia protocol, needle and suture reference, Airway question bank, PDF splitter.
 - The owner's research (bimodal hearing, binaural pitch fusion; 2026 CORE Grant Resident Research Award) and publications via PubMed.
 - No testimonials, usage numbers or endorsements exist; do not invent them.
 
