@@ -125,7 +125,7 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   Keyed to two atlas chapters, with most series and cadaver papers read as abstracts only.
 
 Question module without a guide: **Congenital neck masses** (`congenital-neck-masses`, brief
-`plans/quiz/2026-12-07-congenital-neck-masses.md`), listed as **Draft**.
+`plans/quiz/2026-12-07-congenital-neck-masses.md`), vetted and listed without a Draft notice.
 
 Images under `images/quiz/` are WebP (capped at 1600 px), except the generated CT slices, which stay PNG.
 
