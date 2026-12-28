@@ -59,7 +59,8 @@ room: predict first, then explain, then check.
    Then read the chapters in both themes and at phone width (`tools/smoke-lib.mjs`; screenshots are the
    only proof the page teaches rather than merely loads).
 10. **Content review** before hand-off: traceability (every claim to a named source), pearls (every
-    item's `detailed` ends on one), distractors (from neighbouring lists, not absurdities).
+    item's `detailed` ends on one; reread each and rewrite any that needs decoding, `AGENTS.md` shared rule 9,
+    without changing the fact), distractors (from neighbouring lists, not absurdities).
 11. **Docs pass** per `AGENTS.md` (Documentation second pass): `README.md`, `docs/wip.md`, the owning
     spec. No counts that rot.
 
