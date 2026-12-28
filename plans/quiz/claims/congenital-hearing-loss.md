@@ -1,5 +1,5 @@
 > Public copy: no verbatim textbook quotes. Each row keeps its source tag and locator (book page numbers).
-> Rows were read against the source text on 2026-12-15 and corrected after the audit of 2026-12-28 (`plans/quiz/2026-12-28-congenital-hearing-loss-audit.md`). Nothing here is vetted by the owner yet.
+> Rows were read against the source text on 2026-12-15 and corrected after the audit of 2026-12-28 (`plans/quiz/2026-12-28-congenital-hearing-loss-audit.md`). The owner vetted the unit on 2026-12-28.
 
 # Congenital Hearing Loss — Claim Table
 

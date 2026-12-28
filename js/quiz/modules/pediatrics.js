@@ -10,13 +10,12 @@
 // of plans/quiz/claims/congenital-hearing-loss.md; tags in [brackets] name its
 // source. Faculty source: Miller and Kim teaching notes [MK] (cCMV and Oregon
 // House Bill 2685). Figures: purpose-drawn schematic SVGs in
-// images/quiz/congenital-hearing-loss/. Draft: nothing here is clinically vetted.
+// images/quiz/congenital-hearing-loss/. Vetted by the owner 2026-12-28.
 // Schema: { meta, DOMAINS, CONCEPTS, ITEMS }
 // ─────────────────────────────────────────────────────────────────────
 
 const meta = {
   id: 'pediatrics',
-  draft: true,
   title: 'Congenital &\nPediatric Hearing Loss',
   subtitle:
     'What the newborn screen catches and what it misses: screening and diagnosis, congenital CMV, genetic and syndromic loss, inner ear malformations and EVA, microtia and aural atresia, implants, and four synthesis cases.',

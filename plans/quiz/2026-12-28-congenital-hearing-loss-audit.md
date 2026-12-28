@@ -21,7 +21,7 @@ The unit is mostly faithful to Cummings Pediatric Otolaryngology (2021). Its wea
 
 Source priority used: Cummings Pediatric first, then the other sources the unit names, then newer guidelines and trials. Where a newer source differs from Cummings Pediatric, both are shown with dates.
 
-**Status (2026-12-28):** the owner approved every change below, with the unit's current position kept for each conflict in section 3 unless the text now names both sides. All were applied in PR #509; the "Now" and "Unit now" text describes the unit before that. q2 was deleted. The potassium-recycling claim now cites Kikuchi 2000 (PMID 11810458, abstract). Two things stay open: `partition-types.svg` still labels the empty labyrinth Michel aplasia (that figure is redrawn in PR #478), and the unit stays Draft until the owner vets it.
+**Status (2026-12-28):** the owner approved every change below, with the unit's current position kept for each conflict in section 3 unless the text now names both sides. All were applied in PR #509; the "Now" and "Unit now" text describes the unit before that. q2 was deleted. The potassium-recycling claim now cites Kikuchi 2000 (PMID 11810458, abstract). The owner vetted the unit on 2026-12-28. Still open: `partition-types.svg` labels the empty labyrinth Michel aplasia, and the AAP 2026 key action statements were read only as an abstract.
 
 ## 2. Fix before the quiz
 
