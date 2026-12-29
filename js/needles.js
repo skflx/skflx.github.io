@@ -84,8 +84,9 @@
         return svg('path', { 'class': 'nd-thread', d: 'M' + a.map(r3).join(' ') + 'q' + [dx * k, dy * k, dx * k + 4, dy * k * 1.15 - 1].map(r3).join(' ') });
     }
     function describe(n) { return n.id + ': ' + n.kind.toLowerCase() + ', ' + ARC[n.arc] + ', ' + n.mm + ' mm'; }
-    function mini(n, px) {
-        var g = needle(n), S = g.box, p = wire(n);
+    /* Every small needle is drawn at one scale; KS is too long for it. */
+    function mini(n) {
+        var g = needle(n), S = g.box, p = wire(n), px = n.id === 'KS' ? 1.1 : 3.2;
         var s = draw([-S.w / 2 - p, -S.h - p, S.w + 2 * p, S.h + 2 * p], describe(n), [g]);
         s.style.width = r3((S.w + 2 * p) * px) + 'px';
         s.style.maxWidth = '100%';
@@ -109,13 +110,17 @@
         });
         show(-1);
     }
-    function facts(host, cols) {
-        host.replaceChildren.apply(host, cols.map(function (c) {
-            var dl = el('dl');
-            c.rows.forEach(function (r) { dl.append(el('dt', '', r[0]), el('dd', '', r[1])); });
-            return el('div', 'nd-fact', [el('h3', c.cls || '', c.title), dl]);
-        }));
+    /* The two picks as one table, so each label appears once. */
+    function facts(host, heads, rows) {
+        var cell = function (tag, scope, cls, text) { var c = el(tag, cls, text); if (scope) c.scope = scope; return c; };
+        host.replaceChildren(el('table', 'nd-facts', [
+            el('colgroup', '', [el('col'), el('col'), el('col')]),
+            el('thead', '', el('tr', '', [el('td')].concat(heads.map(function (h) { return cell('th', 'col', h[1], el('span', '', h[0])); })))),
+            el('tbody', '', rows.map(function (r) { return el('tr', '', [cell('th', 'row', '', r[0]), el('td', '', r[1]), el('td', '', r[2])]); })),
+        ]));
     }
+    /* one table row: the same field of both picks */
+    function row(label, picks, get) { return [label, get(picks[0]), get(picks[1])]; }
 
     /* ---- Needles ---- */
     function rack() {
@@ -123,11 +128,13 @@
         D.FAMILIES.forEach(function (f) {
             var ul = el('ul', 'nd-rack');
             f.items.forEach(function (n) {
-                var b = el('button', 'nd-pick', [el('span', 'nd-pic', n.id === 'KS' ? mini(n, 1.6) : mini(n, 3.8)), el('b', '', n.id), el('small', '', n.mm + ' mm')]);
+                var b = el('button', 'nd-pick', [el('span', 'nd-pic', mini(n)), el('b', '', n.id), el('small', '', n.mm + ' mm')]);
                 b.type = 'button'; b.dataset.id = n.id;
                 btns.push(b); ul.append(el('li', '', b));
             });
-            $('nd-racks').append(el('h3', 'nd-fam', f.label), ul);
+            var fam = el('div', 'nd-family', [el('h3', 'nd-fam', f.label), ul]);
+            fam.style.setProperty('--n', f.items.length);
+            $('nd-racks').append(fam);
         });
         return btns;
     }
@@ -147,9 +154,13 @@
         kids.push(svg('text', { 'class': 'nd-dime-t', x: r3(W - DIME / 2 - 2), y: r3(H - DIME / 2 + 1.2) }, [document.createTextNode('dime')]));
         var top = Math.max(H, DIME - 0.6) + 3;
         $('nd-stage').replaceChildren(draw([0, H - top, W, top + 4], ns.map(describe).join('. ') + '. Drawn at one scale beside a dime.', kids.concat(parts)));
-        facts($('nd-facts'), ns.map(function (n) {
-            return { title: n.id, rows: [['Stands for', n.of], ['Point', n.kind], ['Curve', ARC[n.arc]], ['Length', n.mm + ' mm'], ['For', n.use]] };
-        }));
+        facts($('nd-facts'), ns.map(function (n) { return [n.id, '']; }), [
+            row('Stands for', ns, function (n) { return n.of; }),
+            row('Point', ns, function (n) { return n.kind; }),
+            row('Curve', ns, function (n) { return ARC[n.arc]; }),
+            row('Length', ns, function (n) { return n.mm + ' mm'; }),
+            row('For', ns, function (n) { return n.use; }),
+        ]);
     }
 
     /* ---- Points: the needle, and the hole it leaves beside the wound ---- */
@@ -197,11 +208,15 @@
         $('nd-plot').replaceChildren(draw([0, 0, W, H], 'Strength left, by day. ' + S.map(function (s) {
             return s.id + ': ' + (s.pts.length ? s.pts.map(function (p) { return 'day ' + p[0] + ', ' + (p[2] || p[1] + '%'); }).join('; ') : s.note);
         }).join('. ') + '.', kids));
-        facts($('nd-sfacts'), S.map(function (s, i) {
-            var rows = [['What it is', s.gen], ['Build', s.build], ['Color', s.color], ['Gone by', s.gone], ['For', s.use]];
-            if (s.note) rows.unshift(['Strength', s.note]);
-            return { title: s.id, cls: 'nd-key is-' + i, rows: rows };
-        }));
+        var rows = [
+            row('What it is', S, function (s) { return s.gen; }),
+            row('Build', S, function (s) { return s.build; }),
+            row('Color', S, function (s) { return s.color; }),
+            row('Gone by', S, function (s) { return s.gone; }),
+            row('For', S, function (s) { return s.use; }),
+        ];
+        if (S[0].note || S[1].note) rows.unshift(row('Strength', S, function (s) { return s.note || 'As plotted'; }));
+        facts($('nd-sfacts'), S.map(function (s, i) { return [s.id, 'nd-key is-' + i]; }), rows);
         function text(x, y, t, a, c) { return svg('text', { x: x, y: y, 'text-anchor': a, 'class': c || 'nd-ax' }, [document.createTextNode(t)]); }
     }
     function sutureTable() {
@@ -213,10 +228,10 @@
 
     /* ---- Combinations ---- */
     function source(r) {
-        var a = el('a', '', r.quiz ? 'Quiz' : 'Wiki');
+        var a = el('a', '', r.job);
         /* note path -> address: the same rule as skotoHref in js/quiz/engine.js */
         a.href = r.quiz ? 'quiz-study.html?m=' + r.quiz[0] + '&q=' + r.quiz[1] : WIKI + r.note.replace(/\s/g, '-').replace(/&/g, '-and-').replace(/[?#<>:"|*]/g, '').toLowerCase();
-        a.setAttribute('aria-label', (r.quiz ? 'Quiz question' : 'Wiki note') + ' behind: ' + r.job);
+        a.setAttribute('aria-label', r.job + ' (' + (r.quiz ? 'Quiz question' : 'Wiki note') + ')');
         return a;
     }
     function combos() {
@@ -225,14 +240,13 @@
             g.rows.forEach(function (r) {
                 var n = BY[r.needle];
                 ul.append(el('li', r.ended ? 'is-ended' : '', [
-                    el('span', 'nd-job', r.job),
+                    el('span', 'nd-job', source(r)),
                     el('span', 'nd-what', [el('b', '', r.suture), ' on ', el('b', '', r.needle), r.ended ? el('span', 'nd-end', 'Discontinued by Ethicon. ' + r.ended + '.') : '']),
-                    el('span', 'nd-pic', n.id === 'KS' ? mini(n, 1.6) : mini(n, 3.2)),
+                    el('span', 'nd-pic', mini(n)),
                     el('span', 'nd-code', r.code),
-                    source(r),
                 ]));
             });
-            $('nd-combo').append(el('h3', 'nd-fam', g.area), ul);
+            $('nd-combo').append(el('div', 'nd-area', [el('h3', 'nd-fam', g.area), ul]));
         });
     }
 

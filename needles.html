@@ -16,8 +16,10 @@
         /* ── Needles — page layout on css/site.css tokens ── */
         .nd { max-width: 62rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) var(--gutter) 4rem; }
         .nd h1 { margin: 0; font-size: var(--step-3); font-weight: 620; letter-spacing: -0.035em; line-height: 0.95; }
-        .nd-lede { max-width: 38rem; margin: 0.9rem 0 0; font-size: var(--step-1); line-height: 1.45; color: var(--ink-muted); }
-        .nd-lede em, .nd-red { font-style: normal; color: var(--signal); font-weight: 600; }
+        .nd-lede { max-width: 38rem; margin: 0.6rem 0 0; color: var(--ink-muted); }
+        .nd-credit { max-width: 38rem; margin: 1.1rem 0 0; font-size: var(--step-1); line-height: 1.45; }
+        .nd-credit b { font-weight: 650; }
+        .nd-lede em { font-style: normal; color: var(--signal); font-weight: 600; }
         .nd-jump { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 1rem 0 0; }
         .nd-jump a { padding: 0.6rem 0; }
         .nd section { margin-top: clamp(3rem, 7vw, 5rem); scroll-margin-top: 4.5rem; }
@@ -47,31 +49,40 @@
         @keyframes nd-drive { from { transform: rotate(-70deg); opacity: 0; } }
 
         /* the bench: two picks, side by side */
-        .nd-bench { position: sticky; top: 52px; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--ink); padding-top: 0.75rem; }
-        #nd-stage svg { width: 100%; max-height: 15rem; }
-        .nd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(1rem, 4vw, 3rem); padding: 0.9rem 0; }
-        .nd-fact h3 { margin: 0 0 0.35rem; font-size: var(--step-1); font-weight: 650; letter-spacing: -0.01em; }
-        .nd-fact dl { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0.1rem 0.75rem; margin: 0; font-size: 0.95rem; line-height: 1.4; }
-        .nd-fact dt { color: var(--ink-faint); }
-        .nd-fact dd { margin: 0; }
-        .nd-fam { margin: 1.75rem 0 0; padding-bottom: 0.45rem; border-bottom: 1px solid var(--ink); font-size: 1rem; font-weight: 650; }
-        .nd-rack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
-        .nd-pick { display: grid; gap: 0.1rem; width: 100%; height: 100%; padding: 0.8rem 0.6rem 0.6rem; background: none; border: 0; border-bottom: 1px solid var(--rule); text-align: left; cursor: pointer; }
-        .nd-pick .nd-pic { height: 3rem; margin-bottom: 0.4rem; display: flex; align-items: flex-end; }
+        .nd-bench { position: sticky; top: 52px; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--ink); padding: 0.75rem 0; }
+        #nd-stage svg { width: 100%; height: 12rem; }
+        .nd-bench { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 2rem; align-items: center; }
+        .nd .nd-facts { table-layout: fixed; line-height: 1.4; }
+        .nd .nd-facts th, .nd .nd-facts td { padding: 0.15rem 1rem 0.15rem 0; border: 0; }
+        .nd .nd-facts thead th { padding-bottom: 0.35rem; font-size: var(--step-1); font-weight: 650; letter-spacing: -0.01em; vertical-align: bottom; }
+        .nd .nd-facts tbody th { font-weight: 400; color: var(--ink-faint); }
+        .nd-facts col:first-child { width: 5.5rem; }
+        #nd-sfacts { margin-top: 1rem; }
+        #nd-racks { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; }
+        .nd-family { flex: var(--n) 1 calc(var(--n) * 5.2rem); min-width: min(100%, 10.2rem); }
+        .nd-fam { margin: 0; padding-bottom: 0.45rem; border-bottom: 1px solid var(--ink); font-size: 1rem; font-weight: 650; }
+        .nd-rack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); }
+        .nd-pick { display: grid; gap: 0.1rem; width: 100%; height: 100%; padding: 0.7rem 0.4rem 0.5rem; background: none; border: 0; border-bottom: 1px solid var(--rule); text-align: left; cursor: pointer; }
+        .nd-pick .nd-pic { height: 2.4rem; margin-bottom: 0.3rem; display: flex; align-items: flex-end; }
         .nd-pick small { font: 400 0.8125rem var(--font-mono); color: var(--ink-faint); }
         .nd-pick:hover { background: var(--wash); }
         .nd-pick[aria-pressed="true"] { background: var(--wash); box-shadow: inset 0 -3px 0 var(--ink); cursor: default; }
 
         /* points and curves */
         .nd-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.25rem, 3vw, 2.5rem); }
-        .nd-points h3, .nd-curves h3 { margin: 0.9rem 0 0.25rem; font-size: var(--step-1); font-weight: 650; }
+        .nd-points h3, .nd-curves h3 { margin: 0.9rem 0 0.2rem; font-size: var(--step-1); font-weight: 650; }
         .nd-points p, .nd-curves p { margin: 0 0 0.4rem; }
         .nd-points .nd-for, .nd-curves p { color: var(--ink-muted); }
-        .nd-curves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1rem, 3vw, 2rem); margin-top: 3rem; }
-        .nd-curves svg { width: 100%; max-width: 7rem; }
+        .nd-curves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 1rem; margin-top: 2.5rem; }
+        .nd-curves > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0 0.8rem; align-items: center; }
+        .nd-curves [data-curve] { grid-row: 1 / span 2; }
+        .nd-curves h3 { align-self: end; margin: 0; font-size: 1rem; }
+        .nd-curves p { align-self: start; margin: 0; font-size: 0.9rem; line-height: 1.4; }
 
-        .nd-steps { max-width: 38rem; margin: 0 0 1.25rem; padding-left: 1.4rem; }
-        .nd-steps li { margin: 0.6rem 0; }
+        .nd-steps { list-style: none; counter-reset: step; margin: 1rem 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1.5rem; border-top: 1px solid var(--ink); }
+        .nd-steps li { counter-increment: step; padding-top: 0.8rem; }
+        .nd-steps b { display: block; }
+        .nd-steps b::before { content: counter(step); margin-right: 0.5rem; font: 400 0.875rem var(--font-mono); color: var(--ink-faint); }
 
         /* sutures */
         #nd-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
@@ -84,10 +95,13 @@
         .nd-line.is-1 { stroke: var(--signal-2); stroke-dasharray: 7 4; }
         .nd-dot { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
         .nd-dot.is-1 { fill: var(--signal-2); }
-        .nd-key::before { content: ""; display: block; width: 2.2rem; margin-bottom: 0.5rem; border-top: 3px solid var(--ink); }
-        .nd-key.is-1::before { border-top: 3px dashed var(--signal-2); }
+        .nd-key span::before { content: ""; display: block; width: 2.2rem; margin-bottom: 0.5rem; border-top: 3px solid var(--ink); }
+        .nd-key.is-1 span::before { border-top: 3px dashed var(--signal-2); }
         .nd details { margin-top: 1rem; border-top: 1px solid var(--rule); }
+        .nd-scroll + details { margin-top: 0.25rem; border-top: 0; }
         .nd summary { padding: 0.8rem 0; cursor: pointer; font-weight: 600; }
+        .nd summary h2 { display: inline; }
+        .nd details p { max-width: 38rem; margin: 0 0 1rem; color: var(--ink-muted); }
         .nd-scroll { overflow-x: auto; }
         .nd table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
         .nd th, .nd td { padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
@@ -96,8 +110,10 @@
 
         /* combinations */
         .nd-combos { list-style: none; margin: 0; padding: 0; }
-        .nd-combos li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 6rem 9.5rem 2.6rem; gap: 0.2rem 1rem; align-items: center; min-height: 3.6rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+        .nd-area + .nd-area { margin-top: 1.75rem; }
+        .nd-combos li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 5rem 9rem; gap: 0.2rem 1rem; align-items: center; min-height: 3.1rem; padding: 0.35rem 0; border-bottom: 1px solid var(--rule); }
         .nd-code { font: 400 0.875rem/1.4 var(--font-mono); color: var(--ink-muted); }
+        .nd-job a { padding: 0.6rem 0; }
         .nd-end { display: block; font-size: 0.9rem; color: var(--ink-muted); }
         .is-ended .nd-code { text-decoration: line-through; }
         .nd-src { font-size: 0.95rem; color: var(--ink-muted); }
@@ -108,18 +124,19 @@
             .nd-points > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 1rem; align-items: start; }
             .nd-points h3 { margin-top: 0; }
             .nd-curves { grid-template-columns: 1fr 1fr; }
-            .nd-fact dl { grid-template-columns: minmax(0, 1fr); font-size: 0.9rem; }
-            .nd-bench dt { display: none; }
-            .nd-bench .nd-two { padding: 0.5rem 0; }
-            .nd-bench .nd-fact h3 { margin-bottom: 0; }
-            .nd-bench .nd-fact dd:nth-of-type(1) { display: none; }
-            #nd-sfacts dt { margin-top: 0.4rem; font-size: 0.85rem; }
+            .nd-steps { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+            .nd-steps li + li { border-top: 1px solid var(--rule); }
+            .nd-bench { grid-template-columns: minmax(0, 1fr); padding: 0.5rem 0; }
+            #nd-stage svg { height: 8.25rem; }
+            .nd .nd-facts { font-size: 0.875rem; }
+            .nd .nd-facts th, .nd .nd-facts td { padding: 0.05rem 0.6rem 0.05rem 0; }
+            .nd-facts col:first-child { width: 4.4rem; }
+            .nd-bench tbody tr:first-child { display: none; }
             .nd-ax { font-size: 20px; } .nd-val { font-size: 21px; }
             .nd-combos li { grid-template-columns: minmax(0, 1fr) auto; }
-            .nd-job { color: var(--ink-muted); }
-            .nd-what { grid-column: 1; }
-            .nd-combos .nd-pic { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
-            .nd-combos a { justify-self: end; padding: 0.4rem 0; }
+            .nd-what { grid-column: 1; grid-row: 2; }
+            .nd-combos .nd-pic, .nd-code { justify-self: end; }
+            .nd-code { font-size: 0.8125rem; }
         }
         @media (max-height: 640px) { .nd-bench { position: static; } }
     </style>
@@ -139,25 +156,37 @@
 
         <main class="nd" id="nd">
         <h1>Needles</h1>
-        <p class="nd-lede">What the letters mean, what the point does, and what goes on it. Every needle is drawn from its real length and curve. <em>Red</em> marks the edge that cuts.</p>
+        <p class="nd-credit">The guide to choosing a needle is by <b>Dr. Sara Yang</b>, Facial Plastics and Microvascular Reconstruction, OHSU.</p>
+        <p class="nd-lede">Lengths, strengths and codes are from the makers, Ethicon and Corza. Each needle is drawn from its real length and curve; <em>red</em> marks the edge that cuts.</p>
         <nav class="nd-jump" aria-label="On this page">
-            <a href="#compare">Compare needles</a><a href="#points">Points and curves</a><a href="#choose">Yang guide</a><a href="#sutures">Sutures</a><a href="#gut">Fast gut</a><a href="#combinations">Combinations</a>
+            <a href="#choose">Yang guide</a><a href="#compare">Compare</a><a href="#points">Points</a><a href="#sutures">Sutures</a><a href="#gut">Gut</a><a href="#combinations">Combinations</a>
         </nav>
+
+        <section id="choose" aria-labelledby="choose-h">
+            <h2 id="choose-h">Yang guide to surgical needles</h2>
+            <ol class="nd-steps">
+                <li><b>Point first.</b> It decides how the needle goes through tissue. We typically use taper for deeper stitches and reverse cutting for skin.</li>
+                <li><b>Then length.</b> Within a series, a larger number usually means a shorter needle: PS-1 is 24&nbsp;mm, PS-2 is 19&nbsp;mm.</li>
+                <li><b>The letters matter less.</b> They are the maker’s labels, often for the job the needle was made for: RB was for renal bypass. Some hint at the build: CT needles are heartier than SH.</li>
+                <li><b>Ask for the exact needle.</b> The more specific the request, the more likely the nurse hands you the one you need.</li>
+            </ol>
+            <p class="nd-sub">Exception, from Ethicon’s catalog: P-1 (11 mm) is shorter than P-3 (13 mm). The number does not compare one series with another: PS-2 is 19 mm, CT-2 is 26 mm.</p>
+        </section>
 
         <section id="compare" aria-labelledby="compare-h">
             <h2 id="compare-h">Compare two needles</h2>
-            <p class="nd-sub">Pick any needle below. It takes the place of the older one. The ruler is in millimeters.</p>
+            <p class="nd-sub">Pick any needle below. It replaces the older of the two. The ruler is in millimeters.</p>
             <div class="nd-bench">
                 <div id="nd-stage"></div>
-                <div class="nd-two" id="nd-facts" aria-live="polite"></div>
+                <div id="nd-facts" aria-live="polite"></div>
             </div>
             <div id="nd-racks"></div>
-            <p class="nd-sub" style="margin-top:1rem">Ethicon’s codes. Lengths run along the curve. The rack is one scale, except KS, which is too long for it. Wire thickness is not to scale.</p>
+            <p class="nd-sub" style="margin-top:1rem">Lengths run along the curve. KS is too long for this list, so it is drawn at a smaller scale. Wire thickness is not to scale.</p>
         </section>
 
         <section id="points" aria-labelledby="points-h">
             <h2 id="points-h">What the point does</h2>
-            <p class="nd-sub">Each needle, and the hole it leaves next to a wound edge. The stitch pulls the hole toward the wound.</p>
+            <p class="nd-sub">Each needle, and the hole it leaves beside a wound edge. The stitch pulls the hole toward the wound.</p>
             <div class="nd-points">
                 <div><div data-point="taper"></div><div><h3>Taper</h3><p>Spreads tissue and leaves the smallest hole.</p><p class="nd-for">Bowel, muscle, subcutaneous tissue, fascia, dura.</p></div></div>
                 <div><div data-point="reverse"></div><div><h3>Reverse cutting</h3><p>Cuts on the outer curve. The flat side of the hole faces the wound, so the stitch resists tearing through.</p><p class="nd-for">Skin, above all dense dermis such as the back.</p></div></div>
@@ -169,54 +198,40 @@
                 <div><div data-curve="0.625"></div><h3>5/8 circle</h3><p>UR, for deep or confined spaces</p></div>
                 <div><div data-curve="0"></div><h3>Straight</h3><p>KS and SC-1, passed by hand</p></div>
             </div>
-            <p class="nd-sub" style="margin-top:1.5rem">Choice depends on the tissue, where it is, how much room you have, and who is operating.</p>
-        </section>
-
-        <section id="choose" aria-labelledby="choose-h">
-            <h2 id="choose-h">Yang guide to surgical needles</h2>
-            <p class="nd-sub">From Dr. Sara Yang, Facial Plastics and Microvascular Reconstruction, OHSU.</p>
-            <ol class="nd-steps">
-                <li><b>Point first.</b> It decides how the needle goes through tissue. We typically use taper for deeper stitches and reverse cutting for skin.</li>
-                <li><b>Then length.</b> Within a series, a larger number usually means a shorter needle: PS-1 is 24 mm, PS-2 is 19 mm, PS-3 is 16 mm.</li>
-                <li><b>The letters matter less.</b> They are the maker’s labels, often for the job the needle was made for: RB was for renal bypass. Some hint at the build: CT needles are heartier than SH.</li>
-                <li><b>Ask for the exact needle.</b> The more specific the request, the more likely the nurse hands you the one you need.</li>
-            </ol>
-            <p class="nd-sub">Exception, from Ethicon’s catalog: P-1 (11 mm) is shorter than P-3 (13 mm). The number does not compare one series with another: PS-2 is 19 mm, CT-2 is 26 mm.</p>
         </section>
 
         <section id="sutures" aria-labelledby="sutures-h">
             <h2 id="sutures-h">How long does it hold?</h2>
-            <p class="nd-sub">Vicryl and Vicryl Rapide are the same polymer. Rapide is made from shorter chains, so half its strength is gone by day 5. Pick any two to compare.</p>
+            <p class="nd-sub">Pick any two sutures to see the strength left, by day. Absorbable sutures lose their strength long before they dissolve. Dots are Ethicon’s published figures; the lines only join them.</p>
             <div id="nd-pills" role="group" aria-label="Sutures to compare"></div>
             <div id="nd-plot"></div>
-            <div class="nd-two" id="nd-sfacts" aria-live="polite"></div>
-            <p class="nd-sub">Strength left, by day. Dots are Ethicon’s published figures; the lines only join them. Strength goes long before the stitch does.</p>
+            <div id="nd-sfacts" aria-live="polite"></div>
             <details><summary>All sutures in one table</summary><div class="nd-scroll"><table><thead><tr><th scope="col">Suture</th><th scope="col">Build</th><th scope="col">Strength left</th><th scope="col">Gone by</th></tr></thead><tbody id="nd-all"></tbody></table></div></details>
         </section>
 
         <section id="gut" aria-labelledby="gut-h">
-            <h2 id="gut-h">Fast gut out, Express Gut in</h2>
-            <p class="nd-sub">Ethicon told US customers in February 2026 that it is ending all of its gut: fast absorbing, chromic and plain. Final sales were expected by September 30, 2026, or when stock ran out. Its letter says safety did not change, and stock on the shelf can be used until it expires.</p>
-            <p class="nd-sub"><b>Express Gut</b> is the close match, and it is not Ethicon’s. Corza makes it (Sharpoint). Corza gives it 5 to 7 days of wound support, like fast gut. Ethicon’s own suggestion is Vicryl Rapide.</p>
+            <h2 id="gut-h">Replacing Ethicon gut</h2>
+            <p class="nd-sub">Ethicon is ending all of its gut: fast absorbing, chromic and plain. Stock on the shelf can be used until it expires.</p>
+            <p class="nd-sub">The close match for fast gut is <b>Express Gut</b>, made by Corza (Sharpoint), which gives it 5 to 7 days of wound support, like fast gut. Ethicon’s own suggestions are Vicryl Rapide for fast gut, Vicryl or violet Monocryl for chromic, and undyed Monocryl for plain.</p>
             <div class="nd-scroll"><table>
                 <thead><tr><th scope="col">You used</th><th scope="col">Express Gut</th><th scope="col">Vicryl Rapide</th></tr></thead>
                 <tbody>
                     <tr><th scope="row">5-0 fast gut, PC-1 (1915G)</th><td>B1915N, PC-1</td><td>VR834, PC-1</td></tr>
-                    <tr><th scope="row">6-0 fast gut, PC-1 (1916G)</th><td>B1916N, PC-1</td><td>None finer than 5-0 in the US catalog</td></tr>
+                    <tr><th scope="row">6-0 fast gut, PC-1 (1916G)</th><td>B1916N, PC-1</td><td>None finer than <span style="white-space:nowrap">5-0</span> in the US catalog</td></tr>
                     <tr><th scope="row">5-0 on P-3</th><td>B1919N</td><td>VR493</td></tr>
                 </tbody>
             </table></div>
-            <p class="nd-sub" style="margin-top:1rem">For chromic, Ethicon suggests Vicryl or violet Monocryl. For plain gut, undyed Monocryl.</p>
+            <details><summary>What Ethicon’s letter says</summary><p>Ethicon told US customers in February 2026. Final sales were expected by September 30, 2026, or when stock ran out. Its letter says safety did not change.</p></details>
         </section>
 
         <section id="combinations" aria-labelledby="combinations-h">
             <h2 id="combinations-h">Common combinations</h2>
-            <p class="nd-draft"><b>Draft.</b> The sutures come from the linked Wiki notes and Quiz question. The needle is one that Ethicon sells that suture on, not yet checked against what we use.</p>
+            <p class="nd-draft"><b>Draft.</b> Each needle is one that Ethicon sells that suture on, not yet checked against what we use. Each job links to the Wiki note or Quiz question its suture comes from.</p>
             <div id="nd-combo"></div>
         </section>
 
         <section aria-labelledby="sources-h">
-            <h2 id="sources-h">Sources</h2>
+            <details><summary><h2 id="sources-h">Sources</h2></summary>
             <ul class="nd-src">
                 <li>Dr. Sara Yang, OHSU Otolaryngology, suture guide email, December 2026: how to choose a needle and ask for it. The lengths beside that advice are Ethicon’s.</li>
                 <li><a href="https://p1.aprimocdn.net/jjamp/en/ethicon/product-catalogs/eth-wc-wc-catalog-2024-update-us-eth-woun-113232.1-v3--1--113232.pdf" target="_blank" rel="noopener noreferrer">Ethicon Wound Closure Catalog, US, 2024</a>: needle lengths, curves, points and product codes. Some codes have since ended, so check the pack.</li>
@@ -225,7 +240,7 @@
                 <li><a href="https://www.eboshealthcare.com.au/globalassets/ebos-au/pdf/gut-transition-sales-aid.pdf" target="_blank" rel="noopener noreferrer">Ethicon Australia, gut transition sheet, January 2026</a>: gut absorption times and suggested replacements.</li>
                 <li><a href="https://www.jnjmedtech.com/system/files/pdf/us-medtech-surgery-portfolio-transformation-customer-letter.pdf" target="_blank" rel="noopener noreferrer">Johnson &amp; Johnson letter to US customers, February 12, 2026</a>: the end of gut.</li>
                 <li><a href="https://corza.com/products/sharpoint-express-gut-sutures/" target="_blank" rel="noopener noreferrer">Corza Medical, Sharpoint Express Gut</a>: codes and wound support, read December 2026.</li>
-            </ul>
+            </ul></details>
         </section>
         <noscript><p class="nd-draft">The drawings and tables on this page need JavaScript.</p></noscript>
     </main>
@@ -237,7 +252,7 @@
     </footer>
 
     <script src="js/needles-data.js?v=96a2094d"></script>
-    <script src="js/needles.js?v=89a96fcb"></script>
+    <script src="js/needles.js?v=edfb8524"></script>
     <script src="js/site.js?v=e91bea1d"></script>
 </body>
 </html>
