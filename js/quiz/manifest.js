@@ -93,7 +93,7 @@ window.QUIZ_MANIFEST = [
     draft: true,
     desc: 'Choking, airway and esophageal foreign bodies, button batteries and caustic burns in children, sorted by how fast each has to be treated, with four synthesis cases.',
     data: 'js/quiz/modules/foreign-bodies-caustic.js',
-    v: 'b3d24c29',
+    v: '29577518',
   },
   {
     slug: 'salivary-tumors',
@@ -157,11 +157,11 @@ window.QUIZ_MANIFEST = [
     title: 'Lip Reconstruction',
     kicker: 'Facial Plastics & Recon',
     subspecialty: 'fprs',
-    count: 52,
+    count: 59,
     accent: '#7A5A3A',
-    desc: 'Lip anatomy, oncologic considerations, vermilion and small-defect repairs, cross-lip flaps (Abbe, Estlander), Karapandzic and Gillies rotation flaps, subtotal reconstruction, and clinical cases.',
+    desc: 'Lip anatomy, cancer and nodal drainage, direct closure and vermilion repair, cross-lip flaps (Abbe, Estlander), Karapandzic and Gillies flaps, total loss, and clinical cases.',
     data: 'js/quiz/modules/lip-reconstruction.js',
-    v: '533b1d42',
+    v: '0ac77d3f',
   },
   {
     slug: 'otoplasty',
@@ -217,7 +217,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Biomechanics and favorable versus unfavorable patterns, condylar classification, closed and open treatment, load-bearing fixation, the edentulous and pediatric mandible, complications, and cases.',
     data: 'js/quiz/modules/mandible-fractures.js',
-    v: 'c575ac65',
+    v: 'c272fe61',
   },
   {
     slug: 'midface-fractures',
@@ -229,7 +229,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Buttresses and occlusion, Le Fort I to III, nasal bone fractures, the zygomaticomaxillary complex, Gillies and Keen, one- to four-point fixation, and cases.',
     data: 'js/quiz/modules/midface-fractures.js',
-    v: '5748d2e7',
+    v: '80161223',
   },
   {
     slug: 'orbit-noe-trauma',
@@ -241,7 +241,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Orbital anatomy and exam, blowout fractures, timing and approaches, naso-orbito-ethmoid fractures and the canthal tendon, apex, fissure and cavernous sinus syndromes, and cases.',
     data: 'js/quiz/modules/orbit-noe-trauma.js',
-    v: 'b4d867d3',
+    v: 'd8ec70a6',
   },
   {
     slug: 'facial-trauma-evaluation',
@@ -519,9 +519,9 @@ window.QUIZ_GUIDES = [
       { id: 'start', short: 'Start here', data: 'js/quiz/guides/foreign-bodies-caustic/start.js', v: '2e13adbb' },
       { id: 'child', k: 1, short: 'The choking child', min: 10, sections: 3, data: 'js/quiz/guides/foreign-bodies-caustic/child.js', v: '51655700' },
       { id: 'airway', k: 2, short: 'Airway foreign body', min: 18, sections: 5, data: 'js/quiz/guides/foreign-bodies-caustic/airway.js', v: 'e2b0df3e' },
-      { id: 'esophagus', k: 3, short: 'Esophageal foreign body', min: 15, sections: 4, data: 'js/quiz/guides/foreign-bodies-caustic/esophagus.js', v: '1caba4ce' },
-      { id: 'battery', k: 4, short: 'Button battery', min: 18, sections: 4, data: 'js/quiz/guides/foreign-bodies-caustic/battery.js', v: '3b3e9340' },
-      { id: 'caustic', k: 5, short: 'Caustic ingestion', min: 20, sections: 5, data: 'js/quiz/guides/foreign-bodies-caustic/caustic.js', v: '141c31d4' },
+      { id: 'esophagus', k: 3, short: 'Esophageal foreign body', min: 15, sections: 4, data: 'js/quiz/guides/foreign-bodies-caustic/esophagus.js', v: '849e703e' },
+      { id: 'battery', k: 4, short: 'Button battery', min: 18, sections: 4, data: 'js/quiz/guides/foreign-bodies-caustic/battery.js', v: '5f17cded' },
+      { id: 'caustic', k: 5, short: 'Caustic ingestion', min: 20, sections: 5, data: 'js/quiz/guides/foreign-bodies-caustic/caustic.js', v: '908a0513' },
     ],
   },
   {
@@ -685,8 +685,8 @@ window.QUIZ_GUIDES = [
     desc: 'Prepare two bone operations: set back the frontal sinus wall and reshape the brow, and narrow or shorten the chin. Why, what is at risk, the steps, and the backup plan.',
     chapters: [
       { id: 'start', short: 'Start here', data: 'js/quiz/guides/facial-feminization/start.js', v: '993eb730' },
-      { id: 'forehead', k: 1, short: 'Forehead and brow', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/forehead.js', v: 'b51c297b' },
-      { id: 'chin', k: 2, short: 'Chin', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/chin.js', v: 'a71e041d' },
+      { id: 'forehead', k: 1, short: 'Forehead and brow', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/forehead.js', v: 'f161844e' },
+      { id: 'chin', k: 2, short: 'Chin', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/chin.js', v: '5aa19b31' },
     ],
   },
 ];

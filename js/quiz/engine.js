@@ -200,17 +200,22 @@
     return frag;
   }
 
+  /* [[vet|…]]: a statement or drawing the owner has not checked yet. Marked in red in a Draft module, plain in any other. */
+  let isDraft = false;
+  function ownerCheck(val) {
+    if (!isDraft) return renderTerms(val);
+    const s = h('span', 'ok-check');
+    s.title = 'Waiting for the owner\u2019s check';
+    s.appendChild(renderTerms(val));
+    return s;
+  }
   function renderChip(body) {
     const idx = body.indexOf('|');
     if (idx === -1) return document.createTextNode('[[' + body + ']]');
     const kind = body.slice(0, idx);
     const val = body.slice(idx + 1);
     if (kind === 'src') return window.QuizCite ? window.QuizCite.chip(val, citeSlugs) : txt('span', 'lr-src', val);
-    if (kind === 'vet') {
-      const s = h('span', 'ok-vet');
-      s.appendChild(renderTerms(val));
-      return s;
-    }
+    if (kind === 'vet') return ownerCheck(val);
     return document.createTextNode('[[' + body + ']]');
   }
 
@@ -260,8 +265,8 @@
     while (m) {
       if (m.index > pos) frag.appendChild(renderInline(ln.slice(pos, m.index)));
       const body = m[1] !== undefined ? m[1] : m[2];
-      const span = h('span', 'ok-vet');
-      span.appendChild(m[1] !== undefined ? renderTerms(body) : renderInline(body));
+      const span = m[1] !== undefined ? ownerCheck(body) : h('span', 'ok-vet');
+      if (m[1] === undefined) span.appendChild(renderInline(body));
       frag.appendChild(span);
       pos = m.index + m[0].length;
       m = VET_RE.exec(ln);
@@ -319,6 +324,7 @@
     const CONCEPTS = (module && module.CONCEPTS) || {};
     const slug = (entry && entry.slug) || meta.id || 'module';
     citeSlugs = [slug];
+    isDraft = !!(entry && entry.draft === true);
     const reviewer = QuizStore.norm(code);
     const hasTaxonomy = Object.keys(DOMAINS).length > 0 && Object.keys(CONCEPTS).length > 0;
 
@@ -334,12 +340,14 @@
 
     let initialConcept = null;
     let initialItem = null;
+    let preview = false;   /* &q=<id>&preview=1 (quiz-updates.html): answers showing, nothing recorded */
     try {
       const params = new URLSearchParams(window.location.search);
       const c = params.get('c');
       if (c && CONCEPTS[c] && ITEMS.some((q) => q.concepts.includes(c))) initialConcept = c;
       const qid = params.get('q');
       if (qid) initialItem = ITEMS.find((q) => q.id === qid) || null;
+      preview = !!initialItem && params.has('preview');
     } catch (e) { /* no-op */ }
     if (initialItem) initialConcept = null;
 
@@ -382,7 +390,7 @@
     let revs = initProg.revs;
 
     // Mount-write guard: write only when stale rev entries were dropped on load.
-    if (initProg.dropped) {
+    if (initProg.dropped && !preview) {
       save(PROGRESS_KEY, { v: 1, answers, firstCorrect, modes, revs, updated: new Date().toISOString() });
     }
 
@@ -391,7 +399,7 @@
     const firstMatch = initialItem || (initialConcept ? (ITEMS.find((q) => q.concepts.includes(initialConcept)) || ITEMS[0]) : ITEMS[0]);
     let currentId = firstMatch ? firstMatch.id : undefined;
     let conceptFilter = initialConcept;
-    let showDetailed = false;
+    let showDetailed = preview;
     let revealed = false;
     let choicesShown = false;
     let domainFilter = null;
@@ -410,11 +418,13 @@
       return ITEMS.filter((q) => q.concepts.includes(conceptFilter));
     };
 
-    const shownAttempt = (qId) => (answers[qId] ? { value: answers[qId], correct: firstCorrect[qId], mode: modes[qId] } : null);
+    /* In preview every question counts as answered, so no path reaches recordAnswer. */
+    const shownAttempt = (qId) => (preview ? { value: 'preview', correct: true, mode: 'preview' } : answers[qId] ? { value: answers[qId], correct: firstCorrect[qId], mode: modes[qId] } : null);
     const isOpen = (qId) => !shownAttempt(qId);
 
     const statusOf = (qId) => {
       const a = shownAttempt(qId);
+      if (preview) return '';
       if (a) {
         const g = a.mode === 'recall' ? RECALL_GRADES.find((x) => x.id === a.value) : null;
         if (g) return g.label.toLowerCase();
@@ -505,7 +515,7 @@
       commitPending(true);
       hideTip();
       currentId = qId;
-      showDetailed = false;
+      showDetailed = preview;
       revealed = false;
       choicesShown = false;
       mapOpen = false;
@@ -519,6 +529,7 @@
     };
 
     const goHome = () => {
+      if (preview) { window.location.href = 'quiz-study.html?m=' + encodeURIComponent(slug); return; }
       commitPending(true);
       hideTip();
       view = 'home';
@@ -752,16 +763,16 @@
           cells = map.appendChild(h('div', 'ok-q-cells'));
         }
         const a = shownAttempt(q.id);
-        const cls = !a ? '' : a.correct === true ? ' is-correct' : a.correct === null ? ' is-partial' : ' is-incorrect';
+        const cls = !a || preview ? '' : a.correct === true ? ' is-correct' : a.correct === null ? ' is-partial' : ' is-incorrect';
         const b = textBtn('ok-q-cell' + cls, String(i + 1), () => goToItem(q.id));
-        b.setAttribute('aria-label', 'Question ' + (i + 1) + ', ' + statusOf(q.id));
+        b.setAttribute('aria-label', 'Question ' + (i + 1) + (preview ? '' : ', ' + statusOf(q.id)));
         if (q.id === currentId) b.setAttribute('aria-current', 'true');
         cells.appendChild(b);
       });
 
       const openCount = filteredItems.filter((q) => isOpen(q.id)).length;
       const others = openCount - (isOpen(currentId) ? 1 : 0);
-      const nextOpen = textBtn('ok-next-open', others > 0 ? 'Next unanswered \u00b7 ' + openCount + ' left' : (openCount ? 'This is the last unanswered' : 'All answered'), handleNextOpen);
+      const nextOpen = textBtn('ok-next-open', preview ? 'Preview' : others > 0 ? 'Next unanswered \u00b7 ' + openCount + ' left' : (openCount ? 'This is the last unanswered' : 'All answered'), handleNextOpen);
       nextOpen.disabled = others < 1;
       const keys = textBtn('', 'Keyboard shortcuts', () => { keysOpen = !keysOpen; mapOpen = false; render(); });
       keys.setAttribute('aria-expanded', keysOpen ? 'true' : 'false');
@@ -809,7 +820,7 @@
       const correctOption = currentItem.options.find((o) => o.id === currentItem.correct);
       const revealAnswerText = isRecall ? currentItem.answer : (correctOption ? correctOption.text : '');
       const showOptions = !isRecall && (choicesShown || (answered && !answeredViaRecall));
-      const showRecallBlock = revealed || (answered && answeredViaRecall);
+      const showRecallBlock = revealed || (answered && (answeredViaRecall || (preview && isRecall)));
       const atGate = !isRecall && !answered && !revealed && !choicesShown;
 
       const container = h('div', 'ok-q-main fade-up');
@@ -819,6 +830,12 @@
         currentItem.difficulty ? txt('span', '', currentItem.difficulty) : null,
       ]));
       if (keysOpen) container.appendChild(renderKeySheet());
+
+      if (preview) {
+        const own = txt('a', '', 'Answer it yourself');
+        own.href = 'quiz-study.html?m=' + encodeURIComponent(slug) + '&q=' + encodeURIComponent(currentItem.id);
+        container.appendChild(h('div', 'ok-q-filter', [txt('span', '', 'Preview: answers are showing and nothing is recorded.'), own]));
+      }
 
       if (conceptFilter) {
         const c = CONCEPTS[conceptFilter];
@@ -952,6 +969,8 @@
         if (recallGrade) {
           if (recallGrade.correct !== null) head.appendChild((passLike ? Check : X)({ size: 16, className: 'ok-feedback-icon' }));
           head.appendChild(txt('span', 'display-font ok-feedback-verdict', recallGrade.label));
+        } else if (preview) {
+          head.appendChild(txt('span', 'display-font ok-feedback-verdict', 'Explanation'));
         } else if (isCorrect) {
           head.appendChild(Check({ size: 16, className: 'ok-correct' }));
           head.appendChild(txt('span', 'display-font ok-feedback-verdict ok-correct', 'Correct'));

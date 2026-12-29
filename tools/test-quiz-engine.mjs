@@ -440,6 +440,51 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
       } finally { await context.close(); }
     },
 
+    /* ---- Case 16: &preview=1 shows the answer and records nothing ---- */
+    async (check) => {
+      const { context, page } = await openStudy(browser, base);
+      try {
+        for (const [slug, id, type] of [['mandible-fractures', 'q6', 'mcq'], ['mandible-fractures', 'q1', 'recall']]) {
+          await page.goto(base + `/quiz-study.html?m=${slug}&q=${id}&preview=1`, { waitUntil: 'domcontentloaded' });
+          await page.waitForSelector('.ok-detail-body', { timeout: 12000 });
+          const answer = type === 'mcq' ? '.ok-option.is-correct' : '.ok-recall-answer';
+          check(`16a: preview of a ${type} question shows its answer, explanation and figure`,
+            await page.$(answer) && await page.$('.ok-detail-img-wrap img'), 'missing');
+        }
+        check('16b: a statement waiting for the owner is plain text outside a Draft', !(await page.$('.ok-check')) && /placed by hand/.test(await page.innerText('.ok-detail-body')), 'marked or missing');
+        const draft = await context.newPage();
+        await draft.goto(base + '/quiz-learn.html?g=facial-feminization&c=chin', { waitUntil: 'domcontentloaded' });
+        check('16e: and red in a Draft', await draft.waitForSelector('.ok-check', { state: 'attached', timeout: 12000 }).then(() => true, () => false), 'no mark');
+        for (const k of ['1', 'b', 'Enter', 'ArrowRight', 'c', '2']) { await page.keyboard.press(k); await page.waitForTimeout(80); }
+        await page.waitForTimeout(LOCK_WAIT);
+        const kept = await page.evaluate(() => Object.keys(localStorage).filter((k) => /^quiz:(progress|cmastery):/.test(k)));
+        check('16c: preview records nothing', kept.length === 0, kept.join(', '));
+        await page.click('.ok-q-filter a');
+        await page.waitForFunction(() => /Reveal answer/.test(document.body.innerText), null, { timeout: 12000 });
+        check('16d: "Answer it yourself" opens the question unanswered', !/preview/.test(page.url()), page.url());
+      } finally { await context.close(); }
+    },
+
+    /* ---- Case 17: the updates page marks what is new in this browser ---- */
+    async (check) => {
+      const context = await browser.newContext();
+      const page = await context.newPage();
+      const open = async () => { await page.goto(base + '/quiz-updates.html', { waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => document.documentElement.dataset.updates === 'ready', null, { timeout: 12000 }); };
+      const above = () => page.$$eval('.up-list > li', (l) => l.findIndex((x) => x.className === 'up-seen'));
+      try {
+        await open();
+        check('17a: a first visit marks nothing', await page.$('.up-new') === null, 'marked');
+        await page.evaluate(() => { const u = window.QUIZ_UPDATES[2]; localStorage.setItem('quiz:updates_seen', JSON.stringify({ date: u.date, text: u.text })); });
+        await open(); await open();
+        check('17b: newer entries stay marked until marked as seen', await above() === 2 && /^2 new updates/.test(await page.innerText('.up-new')), String(await above()));
+        await page.click('.up-new button');
+        await open();
+        check('17c: "Mark all as seen" clears the mark', await page.$('.up-new') === null, 'still marked');
+        check('17d: every question link opens in preview', await page.$$eval('.up-item details a', (l) => l.length > 0 && l.every((a) => /&preview=1$/.test(a.href))), 'not');
+        check('17e: statements waiting for the owner are listed', await page.$$eval('.up-check li a', (l) => l.length) > 0, 'none');
+      } finally { await context.close(); }
+    },
+
     /* ---- Case 14: rev bump clears stale progress on load ---- */
     async (check) => {
       const patchPediatricsRev = async (page) => {

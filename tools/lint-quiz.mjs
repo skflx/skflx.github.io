@@ -59,7 +59,7 @@ for (const entry of manifest) {
   const used = new Set(), ids = new Set();
   const badPlainMd = /\*\*|^#{1,6}\s|`|(?:\[\[|\]\])/m;
   const badRichMd = /^#{1,6}\s|`/m;
-  const citeLeak = /\[[A-Z]+\d+(?:\s*,\s*[A-Z]+\d+)*\]|\[\[src\|/;
+  const citeLeak = /\[[A-Z]+\d+(?:\s*,\s*[A-Z]+\d+)*\]|\[\[(?:src|vet)\|/;
   const checkRich = (s) => {
     if (badRichMd.test(s)) return 'markdown heading or backtick in text';
     const bare = s.replace(/\\\*/g, '').replace(/\[\[(?:src|vet)\|[^\]]+\]\]/g, '');

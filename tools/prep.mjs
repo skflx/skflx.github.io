@@ -74,7 +74,22 @@ export function buildSearchIndexPayload() {
   const tagsByNote = snap.tags || {};
   const wiki = (snap.notes || []).map((p) => [p, tagsByNote[p] || '']);
 
-  return { cpt, guides, modules, wiki };
+  /* Every [[vet|…]] mark: [module or guide slug, question or chapter id, section id ('' in a module), text]. */
+  const vet = [];
+  const marks = (v, add) => {
+    if (typeof v === 'string') for (const m of v.matchAll(/\[\[vet\|([^\]]+)\]\]/g)) add(m[1]);
+    else if (v && typeof v === 'object') Object.values(v).forEach((x) => marks(x, add));
+  };
+  for (const m of (man.QUIZ_MANIFEST || []).filter((x) => x.unlisted !== true)) {
+    for (const q of (loadWindow(rel(m.data)).__MCQ_MODULE || {}).ITEMS || []) marks(q, (t) => vet.push([m.slug, q.id, '', t]));
+  }
+  for (const g of (man.QUIZ_GUIDES || []).filter((x) => x.unlisted !== true)) {
+    for (const c of g.chapters || []) {
+      for (const s of (loadWindow(rel(c.data)).__QUIZ_CHAPTER || {}).sections || []) marks(s, (t) => vet.push([g.slug, c.id, s.id, t]));
+    }
+  }
+
+  return { cpt, guides, modules, vet, wiki };
 }
 
 function escapeRe(s) {

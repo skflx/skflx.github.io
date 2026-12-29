@@ -160,7 +160,7 @@ window.__MCQ_MODULE = __mod;
 
 Engine constraints that bite:
 
-- Formatting: `\n`, `• `, `**bold**`, `*italic*`, `\*`, `[[src|…]]`, and `[[vet|…]]` render richly; `#` headings and backticks are rejected by `lint-quiz.mjs`. Keep `stem` and `options[].text` free of raw `[K14]` or `[[src|…]]` tags.
+- Formatting: `\n`, `• `, `**bold**`, `*italic*`, `\*`, `[[src|…]]`, and `[[vet|…]]` (waiting for the owner's check: red while the module is a Draft, `docs/decisions.md` §9) render richly; `#` headings and backticks are rejected by `lint-quiz.mjs`. Keep `stem` and `options[].text` free of raw `[K14]` or `[[src|…]]` tags.
 - Template literals are convenient for multi-line text; never put `${` in them. Do not mix real and
   escaped Unicode; normalise one way.
 - `id`s are permanent: `q1…qN` in final order. Never renumber a studied module.
@@ -197,9 +197,11 @@ studied module:
 - Safe: trim tags to 3 (drop the broadest first; keep `case-*` and safety tags), merge singleton
   concepts to get under 50, add `section` labels, add `meta.sources` from the header, reorder items in
   the array (ids unchanged).
-- Never: renumber ids, reorder or relabel options, change `correct`. Answer-letter skew in studied modules
+- When an audit replaces a question or its key, set `rev: 2`. That clears the old answer, so its options may be reordered.
+- Otherwise never: renumber ids, reorder or relabel options, change `correct`. Answer-letter skew in studied modules
   is reported, not fixed, for this reason.
-- Verify that every item's id, options, `correct`, stem, brief and detailed are byte-identical to
+- Check numbers in explanations as well as keys: most errors in the lip audit were in the explanations.
+- For edits that should not touch content, verify that every item's id, options, `correct`, stem, brief and detailed are byte-identical to
   `git show HEAD:<file>` after the edit.
 
 Concept keys and item ids are what interactive guides link to (`docs/authoring-quiz-guide.md`).

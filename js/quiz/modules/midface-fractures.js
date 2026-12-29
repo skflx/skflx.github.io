@@ -114,7 +114,7 @@ const ITEMS = [
 • Posterior (pterygomaxillary) — maxilla to the sphenoid bone
 • Also the ramus of the mandible (deck bracket)`,
     brief: 'Three vertical buttresses transmit chewing forces to the skull base; the mandibular ramus is a fourth in the deck.',
-    detailed: 'These are the pillars that give vertical height to the midface and carry occlusal load upward. Restoring them restores facial height and projection. Pearl: Le Fort I sits below the buttress insertions, Le Fort II and III cross them, so higher Le Fort levels need more buttress repair.',
+    detailed: 'These are the pillars that give vertical height to the midface and carry occlusal load upward. Restoring them restores facial height and projection. Pearl: Le Fort I sits below the buttress insertions, Le Fort II and III cross them, so higher Le Fort levels need more buttress repair. [[vet|In the figure, the buttress bands were placed by hand.]]',
     explanationImage: IMG + 'buttresses.webp',
     explanationImageAlt: 'Skull turned slightly to its left: blue bands mark the medial and lateral vertical buttresses, green bands the frontal bar, the rim and arch, and the alveolus (schematic)',
     concepts: ['vertical-buttresses'],
@@ -193,7 +193,7 @@ const ITEMS = [
     ],
     correct: 'b',
     brief: 'Le Fort I separates the teeth-bearing maxilla from the face: the floating palate.',
-    detailed: 'The fracture runs horizontally above the tooth roots, through the pyriform aperture, lateral maxillary walls, septum, and the pterygoid plates. The segment is mobile, producing malocclusion. Pearl: a mobile tooth-bearing maxilla with an intact nasal bridge and orbit is Le Fort I until proven otherwise.',
+    detailed: 'The fracture runs horizontally above the tooth roots, through the pyriform aperture, lateral maxillary walls, septum, and the pterygoid plates. The segment is mobile, producing malocclusion. Pearl: a mobile tooth-bearing maxilla with an intact nasal bridge and orbit is Le Fort I until proven otherwise. [[vet|In the figure, the lines were placed by hand: the height of I, the course of II beside the infraorbital foramen, and the course of III across the orbit.]]',
     explanationImage: IMG + 'le-fort.webp',
     explanationImageAlt: 'Two skulls, front view on the left and turned view on the right, with the Le Fort I (solid blue), II (solid red) and III (dashed black) lines (schematic)',
     concepts: ['lefort-1'],
@@ -435,7 +435,7 @@ Lateral view:
 
 Sutures: ZF, ZS, ZM`,
     brief: 'ZMC fractures involve ZF, ZS, and ZM separations plus the arch (the fourth point).',
-    detailed: 'The older "tripod" label describes ZF, ZM (infraorbital rim and buttress), and ZS separations; "tetrapod" adds the arch. All ZMC fractures involve the orbit. Pearl: whether the arch is broken determines whether you need a fourth exposure.',
+    detailed: 'The older "tripod" label describes ZF, ZM (infraorbital rim and buttress), and ZS separations; "tetrapod" adds the arch. All ZMC fractures involve the orbit. Pearl: whether the arch is broken determines whether you need a fourth exposure. [[vet|In the figure, the fracture lines were placed by hand, including where the arch breaks.]]',
     explanationImage: IMG + 'zmc.webp',
     explanationImageAlt: 'Left zygoma tinted, with fracture lines in red and exposure points 1 buttress, 2 frontozygomatic suture, 3 infraorbital rim, 4 arch; alignment checked at the sphenozygomatic suture (schematic)',
     concepts: ['zmc-lines'],
