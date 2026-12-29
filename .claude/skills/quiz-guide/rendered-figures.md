@@ -57,7 +57,8 @@ files in. Before any change, run it untouched: it should match the files in the 
 - Look at operative photographs and book figures first for exposure and angle. Never trace or commit them.
 - List each file in the slug's `ATTRIBUTION.md`, add the slug to `ATTRIBUTED` in `tools/check-data.mjs`, and put the credit
   in each caption: "BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified".
-- Say in the caption what is not from the model. The owner vets the anatomy.
+- Say in the caption (or at the end of the question's `detailed`) what is not from the model, wrapped in `[[vet|…]]`: it shows
+  underlined in red and is listed on the updates page until the owner confirms it (`docs/decisions.md` §9).
 
 ## What went wrong, and the fix
 

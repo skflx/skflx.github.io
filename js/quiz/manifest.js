@@ -205,7 +205,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Biomechanics and favorable versus unfavorable patterns, condylar classification, closed and open treatment, load-bearing fixation, the edentulous and pediatric mandible, complications, and cases.',
     data: 'js/quiz/modules/mandible-fractures.js',
-    v: 'c575ac65',
+    v: 'c272fe61',
   },
   {
     slug: 'midface-fractures',
@@ -217,7 +217,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Buttresses and occlusion, Le Fort I to III, nasal bone fractures, the zygomaticomaxillary complex, Gillies and Keen, one- to four-point fixation, and cases.',
     data: 'js/quiz/modules/midface-fractures.js',
-    v: '5748d2e7',
+    v: '80161223',
   },
   {
     slug: 'orbit-noe-trauma',
@@ -229,7 +229,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Orbital anatomy and exam, blowout fractures, timing and approaches, naso-orbito-ethmoid fractures and the canthal tendon, apex, fissure and cavernous sinus syndromes, and cases.',
     data: 'js/quiz/modules/orbit-noe-trauma.js',
-    v: 'b4d867d3',
+    v: 'd8ec70a6',
   },
   {
     slug: 'facial-trauma-evaluation',
@@ -656,8 +656,8 @@ window.QUIZ_GUIDES = [
     desc: 'Prepare two bone operations: set back the frontal sinus wall and reshape the brow, and narrow or shorten the chin. Why, what is at risk, the steps, and the backup plan.',
     chapters: [
       { id: 'start', short: 'Start here', data: 'js/quiz/guides/facial-feminization/start.js', v: '993eb730' },
-      { id: 'forehead', k: 1, short: 'Forehead and brow', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/forehead.js', v: 'b51c297b' },
-      { id: 'chin', k: 2, short: 'Chin', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/chin.js', v: 'a71e041d' },
+      { id: 'forehead', k: 1, short: 'Forehead and brow', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/forehead.js', v: 'f161844e' },
+      { id: 'chin', k: 2, short: 'Chin', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/chin.js', v: '5aa19b31' },
     ],
   },
 ];

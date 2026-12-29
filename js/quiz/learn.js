@@ -153,7 +153,11 @@
     function chip(body) {
         const parts = body.split('|');
         if (parts[0] === 'src') return CITE ? CITE.chip(parts.slice(1).join('|'), [guide.slug]) : txt('span', 'lr-src', parts.slice(1).join('|'));
-        if (parts[0] === 'vet') return txt('strong', 'ok-vet', parts.slice(1).join('|'));
+        if (parts[0] === 'vet') { /* not checked by the owner yet: red underline */
+            const s = h('span', 'ok-check', [terms(parts.slice(1).join('|'))]);
+            s.title = 'Waiting for the owner\u2019s check';
+            return s;
+        }
         const tone = parts[1] === 'pos' || parts[1] === 'neg' ? parts[1] : 'neu';
         return h('span', 'lr-ev', [txt('i', '', parts[0]), txt('s', tone, parts.slice(2).join('|'))]);
     }

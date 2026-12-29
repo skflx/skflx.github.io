@@ -160,7 +160,7 @@ window.__MCQ_MODULE = __mod;
 
 Engine constraints that bite:
 
-- Formatting: `\n`, `• `, `**bold**`, `*italic*`, `\*`, `[[src|…]]`, and `[[vet|…]]` render richly; `#` headings and backticks are rejected by `lint-quiz.mjs`. Keep `stem` and `options[].text` free of raw `[K14]` or `[[src|…]]` tags.
+- Formatting: `\n`, `• `, `**bold**`, `*italic*`, `\*`, `[[src|…]]`, and `[[vet|…]]` (waiting for the owner's check: red underline, `docs/decisions.md` §9) render richly; `#` headings and backticks are rejected by `lint-quiz.mjs`. Keep `stem` and `options[].text` free of raw `[K14]` or `[[src|…]]` tags.
 - Template literals are convenient for multi-line text; never put `${` in them. Do not mix real and
   escaped Unicode; normalise one way.
 - `id`s are permanent: `q1…qN` in final order. Never renumber a studied module.
