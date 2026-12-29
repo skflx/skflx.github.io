@@ -481,7 +481,6 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
         await open();
         check('17c: "Mark all as seen" clears the mark', await page.$('.up-new') === null, 'still marked');
         check('17d: every question link opens in preview', await page.$$eval('.up-item details a', (l) => l.length > 0 && l.every((a) => /&preview=1$/.test(a.href))), 'not');
-        check('17e: statements waiting for the owner are listed', await page.$$eval('.up-check li a', (l) => l.length) > 0, 'none');
       } finally { await context.close(); }
     },
 

@@ -1,6 +1,7 @@
 /* What changed in Quiz, newest first: read by quiz-updates.html. Written by node tools/quiz-update.mjs "One sentence".
    m = module slug with question ids, g = guide slug with chapter ids. */
 window.QUIZ_UPDATES = [
+  {"date":"2026-12-29","text":"The list of statements waiting for the owner's check moved to one GitHub checklist.","changes":[]},
   {"date":"2026-12-29","text":"Mandible question 6 corrected: a fracture line running down and forward is favorable. Drafts now show in red what the owner still has to check.","changes":[{"g":"facial-feminization","c":["forehead","chin"]},{"m":"mandible-fractures","changed":["q1","q4","q6"]},{"m":"midface-fractures","changed":["q1","q5","q17"]},{"m":"orbit-noe-trauma","changed":["q2","q18"]}]},
   {"date":"2026-12-29","text":"Lip reconstruction: every question checked against Baker and the cited papers, with new figures and seven new questions.","changes":[{"m":"lip-reconstruction","added":["q53","q54","q55","q56","q57","q58","q59"],"changed":["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14","q15","q16","q17","q18","q19","q20","q21","q22","q23","q24","q25","q26","q27","q28","q29","q30","q31","q32","q33","q34","q35","q36","q37","q38","q39","q40","q41","q42","q43","q44","q45","q46","q47","q48","q49","q50","q51","q52"]}]},
   {"date":"2026-12-29","text":"A list of recent updates, linked from the last line of the Quiz page.","changes":[]},

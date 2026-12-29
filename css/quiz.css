@@ -357,12 +357,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .up-item time { font: 500 0.8rem/1.4 var(--font-mono); color: var(--ok-text-muted); }
 .up-item h2 { margin: 0.2rem 0 0; font: 600 1.05rem/1.4 var(--font-sans); color: var(--ok-text); }
 .up-item h3 { margin: 0.9rem 0 0; font: 600 0.95rem/1.4 var(--font-sans); color: var(--ok-text); }
-.up-item summary, .up-check summary { margin-top: 0.35rem; padding: 0.35rem 0; cursor: pointer; font-size: 0.95rem; color: var(--ok-text-muted); }
-.up-item ul, .up-check ul { list-style: none; margin: 0; padding: 0; }
-.up-check { margin-top: 1.5rem; }
-.up-check li { padding: 0.7rem 0; font-size: 0.95rem; line-height: 1.7; color: var(--ok-text); }
-.up-check li a { display: table; color: var(--ok-text-muted); }
-.up-item li a { display: block; padding: 0.4rem 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95rem; color: var(--ok-text); }
+.up-item summary, .up-item ul, .up-item li a { display: block; padding: 0.4rem 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95rem; color: var(--ok-text); }
 @media (min-width: 900px) {
   .hub { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .hub-head, .hub-resume, .hub-weak, .hub-find { grid-column: 1 / -1; }
