@@ -356,7 +356,7 @@
     };
 
     const PLAIN = new Set([
-        'ACE', 'AIDS', 'ALP', 'ANCA', 'APC', 'BPH', 'c-ANCA', 'CD', 'CF', 'CFTR', 'cGMP', 'CGRP', 'CI', 'CNS',
+        'ACE', 'AIDS', 'ALP', 'AO', 'BodyParts3D', 'ANCA', 'APC', 'BPH', 'c-ANCA', 'CD', 'CF', 'CFTR', 'cGMP', 'CGRP', 'CI', 'CNS',
         'COPD', 'COVID-19', 'COX-1', 'COX-2', 'CPK', 'CRP', 'CSF', 'CT', 'DAMP', 'DC', 'DNA', 'EGPA', 'EM',
         'ENT', 'EoE', 'ESR', 'FDA', 'CDC', 'FEV1', 'FOXP3', 'GERD', 'GI', 'GM-CSF', 'GPA', 'GRADE', 'H1', 'H2',
         'HIV', 'HPA', 'hpf', 'HTN', 'ICS', 'ID', 'IFN-γ', 'IgA', 'IgE', 'IgG', 'IgG4', 'IgM', 'IV', 'LFT',
