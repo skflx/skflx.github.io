@@ -19,7 +19,7 @@ import { runSmoke } from './smoke-pages.mjs';
 import { runEngineTests } from './test-quiz-engine.mjs';
 import { runLearnTests } from './test-quiz-learn.mjs';
 
-const CONTENT_OR_DOC_RE = /^(js\/quiz\/(modules|guides)\/|js\/quiz\/(manifest|terms)\.js$|js\/search-index\.json$|images\/quiz\/|docs\/|plans\/|README\.md$)/;
+const CONTENT_OR_DOC_RE = /^(js\/quiz\/(modules|guides)\/|js\/quiz\/(manifest|terms|updates)\.js$|js\/search-index\.json$|images\/quiz\/|docs\/|plans\/|README\.md$)/;
 const DOC_ONLY_RE = /^(docs|plans)\/|^README\.md$/;
 
 const args = process.argv.slice(2);
@@ -34,10 +34,10 @@ for (let i = 0; i < args.length; i++) {
 
 const fmtMs = (ms) => (ms < 1000 ? `${ms}ms` : `${(ms / 1000).toFixed(2)}s`);
 
-function runScript(label, relPath) {
+function runScript(label, relPath, ...rest) {
   const t0 = Date.now();
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, [path.join(ROOT, relPath)], {
+    const child = spawn(process.execPath, [path.join(ROOT, relPath), ...rest], {
       cwd: ROOT,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
@@ -247,8 +247,9 @@ async function main() {
     ['lint-quiz', 'tools/lint-quiz.mjs'],
     ['lint-quiz-guide', 'tools/lint-quiz-guide.mjs'],
     ['feedback-worker', 'tools/feedback-worker/test-worker.mjs'],
+    ['quiz-update', 'tools/quiz-update.mjs', '--check'],
   ];
-  const staticResults = await Promise.all(staticScripts.map(([label, rel]) => runScript(label, rel)));
+  const staticResults = await Promise.all(staticScripts.map((s) => runScript(...s)));
   let staticFailed = 0;
   for (const r of staticResults) {
     if (!r.ok) staticFailed++;

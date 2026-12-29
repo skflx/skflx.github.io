@@ -10,7 +10,7 @@ says **ASK THE OWNER** (§7). Companion docs: `docs/verification.md` (how to pro
 |---|---|---|---|
 | A new tool or utility page | `css/site.css` + a page `<style>` on its tokens | `js/theme-boot.js` in `<head>`, `js/site.js` at the end, logic in `js/<page>.js` | `cpt-search.html` |
 | A page that must work fully offline | as above; **zero remote requests** but the GoatCounter count, CSP with no other remote origin | as above | `airway-jeopardy.html` |
-| A Quiz page | `css/quiz.css` (+ `css/quiz-learn.css` for the learning viewer) | `js/theme-boot.js` + the `js/quiz/*.js` stack (vanilla JS, zero framework) | `quiz.html`, `quiz-study.html`, `quiz-learn.html` |
+| A Quiz page | `css/quiz.css` (+ `css/quiz-learn.css` for the learning viewer) | `js/theme-boot.js` + the `js/quiz/*.js` stack (vanilla JS, zero framework) | `quiz.html`, `quiz-study.html`, `quiz-learn.html`, `quiz-updates.html` |
 
 Every new page also gets: the CSP `<meta>` from its closest precedent,
 `<link rel="icon" href="images/favicon.svg">`, stamped asset references

@@ -51,7 +51,7 @@ room: predict first, then explain, then check.
    asks what an abbreviation stands for.
 7. **Wire** `drill` rows and `practice` refs to keys and ids that exist. `check-data` fails any that do not.
 8. **Register** the guide in `QUIZ_GUIDES` (`js/quiz/manifest.js`), with `draft: true`, then
-   `node tools/prep.mjs`.
+   `node tools/quiz-update.mjs "What changed, in one sentence"` (the updates page), then `node tools/prep.mjs`.
 9. **Verify**, all of it:
    ```bash
    node tools/verify.mjs --slug <slug>  # static checks + targeted smoke (or --full for all browser suites)
