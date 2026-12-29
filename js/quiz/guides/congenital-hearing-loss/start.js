@@ -2,7 +2,7 @@
    Congenital hearing loss
    Quiz · Interactive learning · congenital-hearing-loss · chapter 0
    Guide data (docs/authoring-quiz-guide.md). Vetted by the owner 2026-12-28.
-   Plan: plans/quiz/2026-12-28-congenital-hearing-loss.md. Claims: plans/quiz/claims/congenital-hearing-loss.md.
+   Plan: plans/quiz/2027-01-04-congenital-hearing-loss.md. Claims: plans/quiz/claims/congenital-hearing-loss.md.
    ============================================================= */
 
 window.__QUIZ_CHAPTER = {

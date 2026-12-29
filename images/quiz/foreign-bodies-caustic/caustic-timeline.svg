@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>After a caustic: when to look, when to stay out (schematic)</title>
+<desc>Timeline after caustic ingestion. Hours 0 to 12: airway first. 12 to 24 hours: endoscopy, the overlap of two recommendations. After 48 hours to about 2 weeks: avoid endoscopy because the wall is weak. From 3 weeks: contrast esophagram and dilation of symptomatic strictures. A curve shows wall strength falling and then recovering as scar.</desc>
+<rect width="1000" height="600" fill="#ffffff"/>
+<text x="28" y="38" font-size="21" fill="#1d1d1b" text-anchor="start" font-weight="bold">After a caustic: when to look, when to stay out</text>
+<text x="28" y="62" font-size="14" fill="#5f5a52" text-anchor="start">Schematic; time axis not to scale, curve illustrative. Cummings Ch 34; ESGE/ESPGHAN 2017.</text>
+<rect x="60" y="110" width="130" height="240" rx="0" fill="#2F5D8A" stroke="none" stroke-width="1.5" opacity="0.1" />
+<rect x="190" y="110" width="110" height="240" rx="0" fill="#2F5D8A" stroke="none" stroke-width="1.5" opacity="0.3" />
+<rect x="300" y="110" width="110" height="240" rx="0" fill="#2F5D8A" stroke="none" stroke-width="1.5" opacity="0.1" />
+<rect x="410" y="110" width="280" height="240" rx="0" fill="#B03A2E" stroke="none" stroke-width="1.5" opacity="0.13" />
+<rect x="690" y="110" width="250" height="240" rx="0" fill="#5f5a52" stroke="none" stroke-width="1.5" opacity="0.1" />
+<text x="125" y="134" font-size="15" fill="#2F5D8A" text-anchor="middle" font-weight="bold">Airway first</text>
+<text x="125" y="154" font-size="14" fill="#5f5a52" text-anchor="middle">examine larynx,</text>
+<text x="125" y="172" font-size="14" fill="#5f5a52" text-anchor="middle">nothing by mouth</text>
+<text x="245" y="134" font-size="17" fill="#2F5D8A" text-anchor="middle" font-weight="bold">Scope</text>
+<text x="245" y="154" font-size="14" fill="#1d1d1b" text-anchor="middle">satisfies both</text>
+<text x="245" y="172" font-size="14" fill="#1d1d1b" text-anchor="middle">sources</text>
+<text x="355" y="134" font-size="14" fill="#5f5a52" text-anchor="middle">Cummings</text>
+<text x="355" y="152" font-size="14" fill="#5f5a52" text-anchor="middle">allows up</text>
+<text x="355" y="170" font-size="14" fill="#5f5a52" text-anchor="middle">to 48 h</text>
+<text x="550" y="134" font-size="17" fill="#B03A2E" text-anchor="middle" font-weight="bold">Stay out</text>
+<text x="550" y="154" font-size="14" fill="#5f5a52" text-anchor="middle">the necrotic wall sloughs;</text>
+<text x="550" y="172" font-size="14" fill="#5f5a52" text-anchor="middle">a scope can perforate</text>
+<text x="815" y="134" font-size="17" fill="#1d1d1b" text-anchor="middle" font-weight="bold">Scar contracts</text>
+<text x="815" y="154" font-size="14" fill="#5f5a52" text-anchor="middle">esophagram at 3 weeks;</text>
+<text x="815" y="172" font-size="14" fill="#5f5a52" text-anchor="middle">dilate if symptomatic</text>
+<path d="M60 218 C150 220 240 226 330 250 C420 282 500 326 590 326 C680 324 720 280 790 250 C850 226 900 220 940 218" fill="none" stroke="#1d1d1b" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="604" y="206" font-size="14" fill="#1d1d1b" text-anchor="start" font-style="italic">wall strength</text>
+<line x1="640" y1="212" x2="660" y2="300" stroke="#1d1d1b" stroke-width="1"/>
+<line x1="60" y1="350" x2="940" y2="350" stroke="#1d1d1b" stroke-width="2"/>
+<line x1="60" y1="344" x2="60" y2="356" stroke="#1d1d1b" stroke-width="2"/>
+<text x="60" y="376" font-size="15" fill="#1d1d1b" text-anchor="middle" font-weight="bold">0</text>
+<line x1="190" y1="344" x2="190" y2="356" stroke="#1d1d1b" stroke-width="2"/>
+<text x="190" y="376" font-size="15" fill="#1d1d1b" text-anchor="middle" font-weight="bold">12 h</text>
+<line x1="300" y1="344" x2="300" y2="356" stroke="#1d1d1b" stroke-width="2"/>
+<text x="300" y="376" font-size="15" fill="#1d1d1b" text-anchor="middle" font-weight="bold">24 h</text>
+<line x1="410" y1="344" x2="410" y2="356" stroke="#1d1d1b" stroke-width="2"/>
+<text x="410" y="376" font-size="15" fill="#1d1d1b" text-anchor="middle" font-weight="bold">48 h</text>
+<line x1="560" y1="344" x2="560" y2="356" stroke="#1d1d1b" stroke-width="2"/>
+<text x="560" y="376" font-size="15" fill="#1d1d1b" text-anchor="middle" font-weight="bold">day 7</text>
+<line x1="690" y1="344" x2="690" y2="356" stroke="#1d1d1b" stroke-width="2"/>
+<text x="690" y="376" font-size="15" fill="#1d1d1b" text-anchor="middle" font-weight="bold">day 14</text>
+<line x1="790" y1="344" x2="790" y2="356" stroke="#1d1d1b" stroke-width="2"/>
+<text x="790" y="376" font-size="15" fill="#1d1d1b" text-anchor="middle" font-weight="bold">week 3</text>
+<line x1="940" y1="344" x2="940" y2="356" stroke="#1d1d1b" stroke-width="2"/>
+<text x="940" y="376" font-size="15" fill="#1d1d1b" text-anchor="middle" font-weight="bold">months</text>
+<text x="60" y="420" font-size="16" fill="#1d1d1b" text-anchor="start" font-weight="bold">What the tissue is doing</text>
+<text x="60" y="446" font-size="14.5" fill="#5f5a52" text-anchor="start">edema,</text>
+<text x="60" y="465" font-size="14.5" fill="#5f5a52" text-anchor="start">hemorrhage</text>
+<text x="245" y="446" font-size="14.5" fill="#5f5a52" text-anchor="start">necrosis</text>
+<text x="245" y="465" font-size="14.5" fill="#5f5a52" text-anchor="start">under way</text>
+<text x="430" y="446" font-size="14.5" fill="#5f5a52" text-anchor="start">day 4: fibroblasts,</text>
+<text x="430" y="465" font-size="14.5" fill="#5f5a52" text-anchor="start">new vessels</text>
+<text x="600" y="446" font-size="14.5" fill="#5f5a52" text-anchor="start">day 7: necrosis</text>
+<text x="600" y="465" font-size="14.5" fill="#5f5a52" text-anchor="start">complete</text>
+<text x="760" y="446" font-size="14.5" fill="#5f5a52" text-anchor="start">week 2 on: granulation, then</text>
+<text x="760" y="465" font-size="14.5" fill="#5f5a52" text-anchor="start">contraction and stricture</text>
+<line x1="60" y1="490" x2="940" y2="490" stroke="#d8d2c6" stroke-width="1"/>
+<text x="60" y="520" font-size="16" fill="#B03A2E" text-anchor="start" font-weight="bold">Never:</text>
+<text x="118" y="520" font-size="16" fill="#1d1d1b" text-anchor="start">induced vomiting, charcoal, neutralizing, a blind nasogastric tube.</text>
+<text x="60" y="550" font-size="16" fill="#2F5D8A" text-anchor="start" font-weight="bold">By grade:</text>
+<text x="138" y="550" font-size="16" fill="#1d1d1b" text-anchor="start">I does well untreated. IIb and III can scar: book the 3-week study before discharge.</text>
+<text x="60" y="578" font-size="14.5" fill="#5f5a52" text-anchor="start">ESGE: within 24 h if symptomatic. Cummings: 12 to 48 h, because an earlier look may under-grade the burn.</text>
+</svg>

@@ -106,11 +106,16 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   Cohen-atlas chapters plus the owner's update, and to ASCO 2021 where older sources disagree; `practice` blocks reuse
   `facial-reanimation`, `ear-anatomy` and `congenital-neck-masses` items in place; purpose-drawn schematic SVGs in
   `images/quiz/salivary-tumors/`.
-- **Congenital Hearing Loss** (`congenital-hearing-loss`, brief `plans/quiz/2026-12-28-congenital-hearing-loss.md`,
+- **Congenital Hearing Loss** (`congenital-hearing-loss`, brief `plans/quiz/2027-01-04-congenital-hearing-loss.md`,
   claims `plans/quiz/claims/congenital-hearing-loss.md`): guide and companion module, both vetted and listed without a Draft notice; the module is the old `pediatrics`
   module rebuilt in place (slug kept for saved progress and the engine tests; changed items carry `rev: 2`); audited
-  and corrected first (`plans/quiz/2026-12-28-congenital-hearing-loss-audit.md`); keyed to Dr. Kim's notes for congenital CMV; `practice` blocks reuse `iac-anatomy` and `cholesteatoma`
+  and corrected first (`plans/quiz/2027-01-04-congenital-hearing-loss-audit.md`); keyed to Dr. Kim's notes for congenital CMV; `practice` blocks reuse `iac-anatomy` and `cholesteatoma`
   items in place; purpose-drawn schematic SVGs in `images/quiz/congenital-hearing-loss/`.
+- **Foreign Bodies and Caustic Ingestion** (`foreign-bodies-caustic`, brief `plans/quiz/2027-01-11-foreign-bodies-caustic.md`,
+  claims `plans/quiz/claims/foreign-bodies-caustic.md`): guide and companion module, both **Draft**; keyed to the newest guideline,
+  with Cummings practice it replaced labelled previous practice; the steroid named for grade IIb burns awaits the owner; several
+  trials and one guideline were read as abstracts or summaries, and each citation says so; purpose-drawn schematic SVGs in
+  `images/quiz/foreign-bodies-caustic/`.
 - **Pretrichial Brow Lift** (`brow-lift`, source conflicts `plans/2026-12-22-brow-lift-source-conflicts.md`, decisions #470):
   guide and companion module, both **Draft**; teaches both sides of each open conflict until the owner decides it; many
   primary papers were read as abstracts only, and each citation says so; purpose-drawn schematic SVGs in

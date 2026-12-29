@@ -1,4 +1,4 @@
-# Quiz brief: Congenital hearing loss (Dr. Kim, quiz 2026-12-28)
+# Quiz brief: Congenital hearing loss (Dr. Kim, quiz 2027-01-04)
 
 Blueprint for `.claude/skills/quiz-prep/SKILL.md`. Issue: #386 (umbrella).
 

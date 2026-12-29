@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>Air gets in and cannot get out (schematic)</title>
+<desc>Two chests seen from the front with a foreign body in the right main bronchus. On inspiration both lungs fill. On expiration the left lung empties while the right stays inflated and the mediastinum shifts to the left.</desc>
+<rect width="1000" height="600" fill="#ffffff"/>
+<text x="28" y="38" font-size="21" fill="#1d1d1b" text-anchor="start" font-weight="bold">Air gets in and cannot get out</text>
+<text x="28" y="62" font-size="14" fill="#5f5a52" text-anchor="start">Schematic, seen from the front (the child&#x27;s right is on your left). Cummings Pediatric Otolaryngology 2021 Ch 34.</text>
+<path d="M200 130 C90 150 64 300 74 470 L466 470 C476 300 450 150 340 130 Z" fill="#F6F3EC" stroke="#5f5a52" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M236.0 170 C160 158 98 270 96 428 C150 410 210 418 242 440 C254 350 254 230 236.0 170 Z" fill="#DCE8F0" stroke="#2F5D8A" stroke-width="2.2" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M304 170 C380 158 442 270 444 428 C390 410 350 418 320 436 C296 350 292 230 304 170 Z" fill="#DCE8F0" stroke="#2F5D8A" stroke-width="2.2" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M266 330 C238 380 256 430 296 436 C340 440 366 410 332 360 C314 334 284 316 266 330 Z" fill="#EBC9BF" stroke="#B03A2E" stroke-width="1.6" opacity="0.9" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M257.0 96 L257.0 226 L198.0 296 L218.0 312 L270.0 256 L326.0 306 L342.0 288 L283.0 226 L283.0 96 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="230.0" cy="276" rx="13" ry="11" fill="#8A5A2B" stroke="#1d1d1b" stroke-width="1.6"/>
+<line x1="270.0" y1="120" x2="270.0" y2="190" stroke="#2F5D8A" stroke-width="3"/>
+<polygon points="270.0,193.0 264.4,181.7 275.6,181.7" fill="#2F5D8A"/>
+<line x1="212.0" y1="322" x2="184.0" y2="356" stroke="#2F5D8A" stroke-width="3"/>
+<polygon points="182.1,358.3 185.0,346.0 193.6,353.1" fill="#2F5D8A"/>
+<line x1="342.0" y1="318" x2="368.0" y2="352" stroke="#2F5D8A" stroke-width="3"/>
+<polygon points="369.8,354.4 358.5,348.8 367.4,342.0" fill="#2F5D8A"/>
+<path d="M660 130 C550 150 524 300 534 470 L926 470 C936 300 910 150 800 130 Z" fill="#F6F3EC" stroke="#5f5a52" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M714.2 170 C620 158 558 270 556 428 C610 410 696 418 728 440 C740 350 740 230 714.2 170 Z" fill="#CFE0EC" stroke="#2F5D8A" stroke-width="2.2" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M788 200 C848 190 890 270 894 372 C860 352 826 352 806 372 C792 320 784 250 788 200 Z" fill="#9FB6C6" stroke="#2F5D8A" stroke-width="2.2" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M752 330 C724 380 742 430 782 436 C826 440 852 410 818 360 C800 334 770 316 752 330 Z" fill="#EBC9BF" stroke="#B03A2E" stroke-width="1.6" opacity="0.9" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M732.6 96 L732.6 226 L673.6 296 L693.6 312 L745.6 256 L801.6 306 L817.6 288 L758.6 226 L758.6 96 Z" fill="#ffffff" stroke="#1d1d1b" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="705.6" cy="276" rx="13" ry="11" fill="#8A5A2B" stroke="#1d1d1b" stroke-width="1.6"/>
+<line x1="745.6" y1="190" x2="745.6" y2="120" stroke="#2F5D8A" stroke-width="3"/>
+<polygon points="745.6,117.0 751.2,128.3 740.0,128.3" fill="#2F5D8A"/>
+<line x1="845.6" y1="344" x2="821.6" y2="312" stroke="#2F5D8A" stroke-width="3"/>
+<polygon points="819.8,309.6 831.0,315.3 822.1,322.0" fill="#2F5D8A"/>
+<path d="M653.6 344 l14 14 M667.6 344 l-14 14" fill="none" stroke="#B03A2E" stroke-width="3.5" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="650" y1="496" x2="762" y2="496" stroke="#B03A2E" stroke-width="3"/>
+<polygon points="765.0,496.0 753.7,501.6 753.7,490.4" fill="#B03A2E"/>
+<text x="80" y="112" font-size="18" fill="#1d1d1b" text-anchor="start" font-weight="bold">Inspiration</text>
+<text x="540" y="112" font-size="18" fill="#1d1d1b" text-anchor="start" font-weight="bold">Expiration</text>
+<text x="270" y="530" font-size="16" fill="#1d1d1b" text-anchor="middle">The bronchus widens. Air slips past.</text>
+<text x="270" y="554" font-size="15" fill="#5f5a52" text-anchor="middle">Both lungs fill, so the film can look normal.</text>
+<text x="730" y="530" font-size="16" fill="#1d1d1b" text-anchor="middle">The bronchus narrows. Air is trapped on the right.</text>
+<text x="730" y="554" font-size="15" fill="#B03A2E" text-anchor="middle">Right stays lucent and the mediastinum moves away.</text>
+<text x="500" y="586" font-size="14" fill="#5f5a52" text-anchor="middle">If the bronchus is blocked completely, the lung collapses and the mediastinum moves toward the object.</text>
+</svg>

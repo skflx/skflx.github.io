@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1d1d1b">
+<title>Where an esophageal foreign body stops (schematic)</title>
+<desc>Front view of the esophagus behind the trachea, with four narrowings from top to bottom: cricopharyngeus, aortic arch, left main bronchus and lower esophageal sphincter. The structure beside each level is named.</desc>
+<rect width="1000" height="700" fill="#ffffff"/>
+<text x="28" y="38" font-size="21" fill="#1d1d1b" text-anchor="start" font-weight="bold">Where an esophageal foreign body stops</text>
+<text x="28" y="62" font-size="14" fill="#5f5a52" text-anchor="start">Schematic, not to scale; seen from the front; heart left out. Cummings Pediatric Otolaryngology 2021 Ch 34; ESPGHAN 2021.</text>
+<path d="M236 594 C222 640 262 676 320 664 C384 650 408 596 384 560 C362 530 316 548 304 576 C296 592 284 594 276 590 Z" fill="#E9C3B6" stroke="#1d1d1b" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M222 120 C222 135.0 222 135.0 222 150 C222 163.0 238 163.0 238 176 C238 190.5 222 190.5 222 205 C222 235.0 220 235.0 220 265 C220 278.5 234 278.5 234 292 C234 305.0 222 305.0 222 318 C222 334.0 234 334.0 234 350 C234 367.5 220 367.5 220 385 C220 442.5 222 442.5 222 500 C222 520.0 228 520.0 228 540 C228 556.0 240 556.0 240 572 C240 584.0 236 584.0 236 596 L276 592 C276 582.0 268 582.0 268 572 C268 556.0 282 556.0 282 540 C282 520.0 282 520.0 282 500 C282 442.5 280 442.5 280 385 C280 367.5 266 367.5 266 350 C266 334.0 278 334.0 278 318 C278 305.0 266 305.0 266 292 C266 278.5 280 278.5 280 265 C280 235.0 278 235.0 278 205 C278 190.5 262 190.5 262 176 C262 163.0 278 163.0 278 150 C278 135.0 278 135.0 278 120 Z" fill="#E9C3B6" stroke="#1d1d1b" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 590 C130 545 200 548 232 566" fill="none" stroke="#5f5a52" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M274 566 C320 520 400 530 452 588" fill="none" stroke="#5f5a52" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="76" y="618" font-size="14" fill="#5f5a52" text-anchor="start">diaphragm</text>
+<path d="M322 318 C334 380 330 470 306 560" fill="none" stroke="#D98B80" stroke-width="34" opacity="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M206 120 L206 322 C194 344 166 360 136 382 L150 405 C188 380 214 364 228 350 C254 366 312 378 356 394 L365 367 C324 352 266 344 246 322 L246 120 Z" fill="#D6E2EA" stroke="#2F5D8A" stroke-width="2" opacity="0.88" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="210" y1="134" x2="242" y2="134" stroke="#2F5D8A" stroke-width="1.6"/>
+<line x1="210" y1="150" x2="242" y2="150" stroke="#2F5D8A" stroke-width="1.6"/>
+<line x1="210" y1="166" x2="242" y2="166" stroke="#2F5D8A" stroke-width="1.6"/>
+<line x1="210" y1="182" x2="242" y2="182" stroke="#2F5D8A" stroke-width="1.6"/>
+<line x1="210" y1="198" x2="242" y2="198" stroke="#2F5D8A" stroke-width="1.6"/>
+<line x1="210" y1="214" x2="242" y2="214" stroke="#2F5D8A" stroke-width="1.6"/>
+<line x1="210" y1="230" x2="242" y2="230" stroke="#2F5D8A" stroke-width="1.6"/>
+<line x1="210" y1="246" x2="242" y2="246" stroke="#2F5D8A" stroke-width="1.6"/>
+<path d="M196 356 C186 300 214 268 262 272 C306 276 322 292 322 322" fill="none" stroke="#D98B80" stroke-width="36" opacity="0.95" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M196 356 C186 300 214 268 262 272 C306 276 322 292 322 322" fill="none" stroke="#F0B7AE" stroke-width="27" opacity="0.95" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M236 594 L276 594" stroke="#E9C3B6" stroke-width="7"/>
+<text x="134" y="140" font-size="14" fill="#2F5D8A" text-anchor="start">trachea</text>
+<line x1="188" y1="136" x2="204" y2="138" stroke="#2F5D8A" stroke-width="1.2"/>
+<text x="66" y="366" font-size="14" fill="#2F5D8A" text-anchor="start">right main</text>
+<text x="66" y="383" font-size="14" fill="#2F5D8A" text-anchor="start">bronchus</text>
+<text x="96" y="280" font-size="14" fill="#B03A2E" text-anchor="start">aortic arch</text>
+<line x1="170" y1="280" x2="184" y2="298" stroke="#B03A2E" stroke-width="1.2"/>
+<text x="292" y="628" font-size="14" fill="#5f5a52" text-anchor="start">stomach</text>
+<text x="120" y="480" font-size="14" fill="#5f5a52" text-anchor="start">esophagus</text>
+<line x1="192" y1="476" x2="224" y2="474" stroke="#5f5a52" stroke-width="1.2"/>
+<path d="M270 176 L430 176 L470 176" fill="none" stroke="#B03A2E" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="488" cy="176" r="17" fill="#B03A2E" stroke="none" stroke-width="2" opacity="1"/>
+<text x="488" y="182" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="520" y="172" font-size="18" fill="#B03A2E" text-anchor="start" font-weight="bold">Cricopharyngeus (upper sphincter)</text>
+<text x="520" y="195" font-size="15" fill="#1d1d1b" text-anchor="start">The commonest site: the object sits just beyond it.</text>
+<text x="520" y="216" font-size="15" fill="#5f5a52" text-anchor="start">Beside it: trachea, recurrent laryngeal nerves, thyroid vessels.</text>
+<path d="M344 300 L430 290 L470 290" fill="none" stroke="#B03A2E" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="488" cy="290" r="17" fill="#B03A2E" stroke="none" stroke-width="2" opacity="1"/>
+<text x="488" y="296" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="520" y="286" font-size="18" fill="#B03A2E" text-anchor="start" font-weight="bold">Aortic arch</text>
+<text x="520" y="309" font-size="15" fill="#1d1d1b" text-anchor="start">A battery or sharp object here can reach a great vessel.</text>
+<text x="520" y="330" font-size="15" fill="#5f5a52" text-anchor="start">Fistula risk is greatest from mid-esophageal burns.</text>
+<path d="M362 380 L430 404 L470 404" fill="none" stroke="#1d1d1b" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="488" cy="404" r="17" fill="#1d1d1b" stroke="none" stroke-width="2" opacity="1"/>
+<text x="488" y="410" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="520" y="400" font-size="18" fill="#1d1d1b" text-anchor="start" font-weight="bold">Left main bronchus</text>
+<text x="520" y="423" font-size="15" fill="#1d1d1b" text-anchor="start">Crosses just below the arch; many texts count 2 and 3 as one.</text>
+<text x="520" y="444" font-size="15" fill="#5f5a52" text-anchor="start">Beside it: the airway.</text>
+<path d="M276 574 L430 572 L470 572" fill="none" stroke="#1d1d1b" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="488" cy="572" r="17" fill="#1d1d1b" stroke="none" stroke-width="2" opacity="1"/>
+<text x="488" y="578" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="520" y="568" font-size="18" fill="#1d1d1b" text-anchor="start" font-weight="bold">Lower esophageal sphincter</text>
+<text x="520" y="591" font-size="15" fill="#1d1d1b" text-anchor="start">A food bolus here suggests eosinophilic esophagitis or a stricture.</text>
+<text x="520" y="612" font-size="15" fill="#5f5a52" text-anchor="start">Coins this low are the likeliest to pass on their own.</text>
+</svg>

@@ -3,10 +3,10 @@
 // MODULE · Congenital & Pediatric Hearing Loss
 // Pediatric Otolaryngology
 // Companion module to the guide js/quiz/guides/congenital-hearing-loss/,
-// built for Dr. Kim's quiz (2026-12-28). The slug stays 'pediatrics' so saved
+// built for Dr. Kim's quiz (2027-01-04). The slug stays 'pediatrics' so saved
 // progress and the engine tests keep working; old ids q1–q40 keep their place
 // (items whose answer changed carry rev: 2; q2 was removed), new items start at q41.
-// Brief: plans/quiz/2026-12-28-congenital-hearing-loss.md. Every fact is a row
+// Brief: plans/quiz/2027-01-04-congenital-hearing-loss.md. Every fact is a row
 // of plans/quiz/claims/congenital-hearing-loss.md; tags in [brackets] name its
 // source. Faculty source: Miller and Kim teaching notes [MK] (cCMV and Oregon
 // House Bill 2685). Figures: purpose-drawn schematic SVGs in
