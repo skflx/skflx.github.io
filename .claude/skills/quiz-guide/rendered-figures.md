@@ -58,7 +58,7 @@ files in. Before any change, run it untouched: it should match the files in the 
 - List each file in the slug's `ATTRIBUTION.md`, add the slug to `ATTRIBUTED` in `tools/check-data.mjs`, and put the credit
   in each caption: "BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified".
 - Say in the caption (or at the end of the question's `detailed`) what is not from the model, wrapped in `[[vet|…]]`: it shows
-  in red while the guide or module is a Draft, and is listed on the updates page until the owner confirms it (`docs/decisions.md` §9).
+  in red while the guide or module is a Draft, and is listed in issue #538 until the owner confirms it (`docs/decisions.md` §9).
 
 ## What went wrong, and the fix
 

@@ -21,7 +21,7 @@ The canonical operating manual for every coding agent in this repository (Claude
 **Goal: a quick, accurate, iterable teaching tool.** Merging to `master` is the deploy.
 
 - A spec under `plans/` only when the task carries decisions or data others must read (`plans/README.md`).
-  Content vetting: parent issue #412.
+  Content vetting: the owner's checklist, issue #538 (`docs/decisions.md` §9).
 - Detail: `docs/delegation.md`. Quiz topics: `.claude/skills/quiz-prep/SKILL.md`.
 - The pointer files (`CLAUDE.md`, `.claude/CLAUDE.md`, `.gemini/GEMINI.md`, `.agents/AGENTS.md`) only name
   this file; `check-data` fails if one stops doing so. Edit rules here only.
