@@ -377,6 +377,19 @@ window.QUIZ_MANIFEST = [
     data: 'js/quiz/modules/skin-cancer-recon.js',
     v: '5c16e963',
   },
+  {
+    slug: 'facial-feminization',
+    title: 'Facial Feminization: Forehead & Chin',
+    kicker: 'Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    count: 24,
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Burr or set back the forehead, the frontal sinus and supraorbital nerve, chin narrowing and height, the mental nerve canal, and what to do when a step fails.',
+    data: 'js/quiz/modules/facial-feminization.js',
+    v: '1d07765f',
+  },
 ];
 
 /* Interactive learning: first-pass study guides (docs/authoring-quiz-guide.md).
@@ -630,6 +643,21 @@ window.QUIZ_GUIDES = [
       { id: 'nose', k: 2, short: 'The nose', min: 35, sections: 6, data: 'js/quiz/guides/skin-cancer-recon/nose.js', v: 'bdb95e74' },
       { id: 'malar', k: 3, short: 'The malar cheek', min: 30, sections: 6, data: 'js/quiz/guides/skin-cancer-recon/malar.js', v: '1bac46c2' },
       { id: 'backup', k: 4, short: 'Backup plan', min: 15, sections: 3, data: 'js/quiz/guides/skin-cancer-recon/backup.js', v: '93ab169b' },
+    ],
+  },
+  {
+    slug: 'facial-feminization',
+    title: 'Facial Feminization: Forehead & Chin',
+    kicker: 'Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Prepare two bone operations: set back the frontal sinus wall and reshape the brow, and narrow or shorten the chin. Why, what is at risk, the steps, and the backup plan.',
+    chapters: [
+      { id: 'start', short: 'Start here', data: 'js/quiz/guides/facial-feminization/start.js', v: '993eb730' },
+      { id: 'forehead', k: 1, short: 'Forehead and brow', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/forehead.js', v: 'b51c297b' },
+      { id: 'chin', k: 2, short: 'Chin', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/chin.js', v: 'a71e041d' },
     ],
   },
 ];
