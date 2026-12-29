@@ -137,6 +137,27 @@
     return save(learnKey(slug, who), rec);
   }
 
+  /* ---- a failed save ----
+     One line under the top bar, once per page. The question viewer and the guide viewer
+     call it when save or saveLearn returns false. */
+  var warned = false;
+  function warnUnsaved() {
+    if (warned || !document.body) return;
+    warned = true;
+    var line = document.createElement('div');
+    line.className = 'ok-unsaved';
+    line.setAttribute('role', 'alert');
+    var msg = document.createElement('span');
+    msg.textContent = 'Your progress is not being saved in this browser. It will be lost when you leave this page.';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = 'Dismiss';
+    close.addEventListener('click', function () { line.hidden = true; });
+    line.appendChild(msg);
+    line.appendChild(close);
+    document.body.insertBefore(line, document.body.firstChild);
+  }
+
   /* ---- wipe every local trace for one namespace ---- */
   function resetLocal(who) {
     var r = norm(who);
@@ -158,6 +179,6 @@
     load: load, save: save, setRaw: setRaw, remove: remove, keysWithPrefix: keysWithPrefix, norm: norm,
     reviewer: reviewer, resetLocal: resetLocal, today: today,
     recordConceptResult: recordConceptResult, getConceptMastery: getConceptMastery,
-    getLearn: getLearn, saveLearn: saveLearn,
+    getLearn: getLearn, saveLearn: saveLearn, warnUnsaved: warnUnsaved,
   };
 })();

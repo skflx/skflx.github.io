@@ -87,6 +87,7 @@ are permanent within a section.
 | `steps` | `items: [{n, x, side?}]`, `rise?`, `label?`, `cap?` | ladder; `rise` indents each rung |
 | `figure` | `src`, `alt`, `label?`, `cap?` | SVG or image from `images/quiz/` |
 | `tool` | `id`, `title`, `src`, `pre?`, `crit`, `rules`, `note?` | checkbox checker |
+| `chooser` | `id`, `title`, `src`, `axes: [{k, label, opts: [{v, x}]}]`, `rows: [{when, h, items, tone?, extra?}]`, `note?` | pick one value per axis, read the matching options; stores nothing |
 | `check` | `id`, `q`, `a` | retrieval prompt |
 | `practice` | `title?`, `refs: ['<module>:<item>'…]` | module questions answered in place |
 | `hotspot` | `id`, `alt`, `label?`, `modes?` (`explore`, `find`), `frames` | tap regions on a figure; graded in find mode |
@@ -199,6 +200,16 @@ The last rule must match (`min: 0`). Use a checker only for a rule the learner
 applies with a checklist in hand (a criteria set with a threshold), and cite its
 source in `src`.
 
+### Choosers (`chooser`)
+
+For a choice that depends on several facts at once (site, size, depth). The
+reader picks one value on each axis; every row whose `when` allows those values
+is shown, in order. `when` maps an axis key to the values it accepts; an axis
+left out accepts any. `extra: true` marks a row that adds a caution and is not an
+answer by itself; `check-data` fails a chooser with a combination that no other
+row answers. `tone: 'no'` marks a warning. Every number in a row carries its
+source chip. Use it only after the section that teaches the reasoning.
+
 ### Module questions in place (`practice`)
 
 `refs` name real module items. The viewer loads the module, renders each item
@@ -239,6 +250,9 @@ list of distinct cited notes in first-cited order with their citing section numb
   `images/quiz/<guide slug>/` (`docs/authoring-quiz.md`). Draw one only where a
   picture carries what prose cannot: a mechanism or loop, a time course, a spatial
   relation, a threshold. Place it after the teaching it illustrates.
+  Draw it 640 units wide with text of 14 or more: a phone shows it 34rem wide,
+  so a 1000-unit drawing has unreadable labels. Show it after the answer too
+  (`explanationImage`) on each question it explains.
 - **Synonyms**: when a term has several names (CD number, eponym, abbreviation),
   give both at first use, figures included, and add the term to `terms.js`. A
   Start-chapter glossary table is for synonym sets worth reading as a list, not

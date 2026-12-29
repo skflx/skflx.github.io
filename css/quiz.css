@@ -184,6 +184,11 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .ok-notice p { color: var(--ok-text-muted); margin-bottom: 1.5rem; }
 .ok-notice a { color: var(--ok-accent); }
 
+/* Progress could not be saved (QuizStore.warnUnsaved) */
+.ok-unsaved { position: sticky; top: 52px; z-index: 40; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.6rem var(--gutter); background: var(--ok-bg); border-bottom: 1px solid var(--ok-border); font-size: var(--ok-fs-sm); color: var(--ok-text); }
+.ok-unsaved[hidden] { display: none; }
+.ok-unsaved button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
 
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
@@ -292,7 +297,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 #hub-filter:focus { border-bottom-color: var(--ok-ochre); }
 #hub-filter::placeholder { color: var(--ok-text-faint); font-weight: 400; }
 .hub-find p, .hub-foot { margin-top: 0.6rem; font-size: 0.95rem; color: var(--ok-text-muted); }
-.hub-find a, .hub-empty a { color: var(--ok-text); }
+.hub-find a, .hub-empty a, .hub-foot a { color: var(--ok-text); }
 
 /* the one loud thing on the page, and only when there is something to go back to */
 .hub-resume {
@@ -341,6 +346,16 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 [data-theme="dark"] :is(.hub-topic, .hub-nav a)::before, [data-theme="dark"] .hub-bar > span { background: color-mix(in srgb, var(--h) 60%, white); }
 .hub-empty { padding: 2rem 0; color: var(--ok-text-muted); }
 .hub-foot { margin-top: 2rem; }
+/* quiz-updates.html */
+.hub.up { display: block; max-width: 46rem; }
+.up-list { list-style: none; margin: 2rem 0 0; padding: 0; }
+.up-item { padding: 1.1rem 0; border-top: 1px solid var(--ok-border); }
+.up-item time { font: 500 0.8rem/1.4 var(--font-mono); color: var(--ok-text-muted); }
+.up-item h2 { margin: 0.2rem 0 0; font: 600 1.05rem/1.4 var(--font-sans); color: var(--ok-text); }
+.up-item h3 { margin: 0.9rem 0 0; font: 600 0.95rem/1.4 var(--font-sans); color: var(--ok-text); }
+.up-item summary { margin-top: 0.35rem; padding: 0.35rem 0; cursor: pointer; font-size: 0.95rem; color: var(--ok-text-muted); }
+.up-item ul { list-style: none; margin: 0; padding: 0; }
+.up-item li a { display: block; padding: 0.4rem 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95rem; color: var(--ok-text); }
 @media (min-width: 900px) {
   .hub { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .hub-head, .hub-resume, .hub-weak, .hub-find { grid-column: 1 / -1; }
@@ -520,7 +535,9 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .ok-detail-chev { color: var(--ok-text-muted); transition: transform 0.2s; }
 .ok-detail-chev.is-open { transform: rotate(180deg); }
 .ok-detail-body { line-height: 1.6; color: var(--ok-text); font-size: var(--ok-fs-body); }
-.ok-detail-img-wrap { margin-top: 0.75rem; }
+.ok-detail-img-wrap { margin-top: 0.75rem; overflow-x: auto; }
+/* A drawn figure keeps readable text on a phone and scrolls sideways, as in the guides. */
+@media (max-width: 719px) { .ok-detail-img-wrap img[src$=".svg"] { min-width: 34rem; } }
 
 
 

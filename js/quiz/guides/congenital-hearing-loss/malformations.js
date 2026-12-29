@@ -1,7 +1,7 @@
 /* =============================================================
    Inner ear malformations and EVA
    Quiz · Interactive learning · congenital-hearing-loss · chapter 4
-   Guide data (docs/authoring-quiz-guide.md). Draft: the owner verifies.
+   Guide data (docs/authoring-quiz-guide.md). Vetted by the owner 2026-12-28.
    ============================================================= */
 
 window.__QUIZ_CHAPTER = {
@@ -15,7 +15,7 @@ window.__QUIZ_CHAPTER = {
         'Membranous-only malformations (Scheibe) are commoner still and invisible; only about 20% of congenital SNHL shows a bony anomaly.',
         'IP-III (POU3F4, X-linked) gushes; recurrent meningitis gets an inner ear CT and pneumococcal vaccine.',
         'EVA: third-window low-frequency gap, stepwise drops after minor trauma; no surgery helps and sac surgery harms.',
-        'SLC26A4: M2 25%, M1 25%, M0 50%; sibling risk 1 in 4 unless M0.',
+        'SLC26A4 in North American white patients: M2 25%, M1 25%, M0 50% (East Asia: mostly M2); sibling risk 1 in 4 unless M0.',
     ],
     sections: [
         {
@@ -29,7 +29,7 @@ window.__QUIZ_CHAPTER = {
                     t: 'figure',
                     src: 'images/quiz/congenital-hearing-loss/malformation-ladder.svg',
                     alt: 'Ladder schematic: before week 4 Michel aplasia, week 4 common cavity, week 5 cochlear aplasia, week 6 hypoplasia, week 7 incomplete partition with 1.5 turns, week 8 normal 2.5 turns, with each share of cochlear malformations.',
-                    cap: 'The arrest ladder. Original schematic for this guide, after Jackler as given in Cummings Ch 13 (Table 13.1). [[src|CP13]]',
+                    cap: 'Cochlear malformations by the week development stopped. Original schematic for this guide, after Jackler as given in Cummings Ch 13 (Table 13.1). [[src|CP13]]',
                 },
                 {
                     t: 'call',
@@ -55,28 +55,28 @@ window.__QUIZ_CHAPTER = {
                     t: 'table',
                     head: ['Sennaroglu', 'Anatomy', 'Remember'],
                     rows: [
-                        ['IP-I', 'no modiolus, no interscalar septa: cystic', 'severe; gusher risk [[src|CP13 p. 182]]'],
+                        ['IP-I', 'no modiolus, no interscalar septa: cystic', 'the cystic cochleovestibular malformation [[src|CP13 p. 182]]'],
                         ['IP-II (Mondini)', 'normal basal turn, cystic apex; with enlarged vestibule and EVA', 'think Pendred [[src|CP13 p. 182]] [[src|CP14 p. 201]]'],
-                        ['IP-III', 'deficient modiolus, partial septation; IAC opens into the cochlea', 'X-linked (POU3F4); stapes gusher [[src|CP13 p. 182]] [[src|K10]]'],
+                        ['IP-III', 'absent modiolus, septa preserved; IAC opens into the cochlea', 'X-linked (POU3F4); stapes gusher [[src|CP13 p. 191]] [[src|K10]]'],
                     ],
                 },
-                { t: 'p', x: 'Mean three-tone threshold in incomplete partition was 75 dB; about 40% of malformed cochleae also have a dysplastic lateral canal. [[src|CP13 pp. 181, 183]]' },
+                { t: 'p', x: 'Mean three-tone threshold in incomplete partition was 75 dB; about 40% of malformed cochleae also have a dysplastic lateral canal. [[src|CP13 pp. 182–183]]' },
                 {
                     t: 'call',
                     k: 'pearl',
-                    label: 'Michel or meningitis?',
+                    label: 'Aplasia or meningitis?',
                     blocks: [
-                        { t: 'p', x: 'A CT with no visible labyrinth: look at the otic capsule bone **in front of the IAC**. Absent in Michel aplasia, dense in labyrinthitis ossificans, which follows meningitis and is not congenital. [[src|CP13 pp. 177, 180]]' },
+                        { t: 'p', x: 'A CT with no visible cochlea: look at the otic capsule bone **in front of the IAC**. Absent in aplasia, dense in labyrinthitis ossificans, which follows meningitis and is not congenital. [[src|CP13 pp. 177, 180]]' },
                     ],
                 },
                 {
                     t: 'figure',
                     src: 'images/quiz/congenital-hearing-loss/partition-types.svg',
-                    alt: 'Simplified sections of a normal cochlea and incomplete partition types I, II and III, then Michel aplasia beside labyrinthitis ossificans, separated by the otic capsule bone in front of the canal.',
+                    alt: 'Mid-modiolar sections of a normal cochlea and incomplete partition types I, II and III, then axial sketches of Michel aplasia beside labyrinthitis ossificans, told apart by the otic capsule bone in front of the canal.',
                     cap: 'Partition defects and the empty labyrinth. Original schematic for this guide, after the Sennaroglu classification. [[src|CP13]] [[src|K10]]',
                 },
                 { t: 'check', id: 'c1', q: 'Normal basal turn, cystic apex, big vestibule, big aqueduct. Name it.', a: 'IP-II, Mondini dysplasia.' },
-                { t: 'check', id: 'c2', q: 'How do you tell Michel aplasia from ossification on CT?', a: 'Otic capsule bone anterior to the IAC: absent in aplasia, dense in ossification.' },
+                { t: 'check', id: 'c2', q: 'How do you tell aplasia from ossification on CT?', a: 'Otic capsule bone anterior to the IAC: absent in aplasia, dense in ossification.' },
                 { t: 'practice', title: 'Apply it', refs: ['pediatrics:q58', 'pediatrics:q59', 'iac-anatomy:q74'] },
             ],
             drill: [{ m: 'pediatrics', c: ['cochlear-malformations'] }],
@@ -88,7 +88,7 @@ window.__QUIZ_CHAPTER = {
             title: 'Gushers, meningitis and missing nerves',
             blocks: [
                 { t: 'p', x: 'A gusher at stapes surgery or implantation comes mostly from an IAC-to-vestibule connection through a modiolar or fundal defect, and can be X-linked; **get a CT before stapes surgery for congenital conductive loss**. [[src|CP13 pp. 187, 191]]' },
-                { t: 'p', x: 'Recurrent meningitis without an obvious source: CT of the inner ear; most such meningitis is pneumococcal (71%), so vaccinate. Avoid contact sports and scuba diving with inner ear malformations. [[src|CP13 pp. 191, 193]]' },
+                { t: 'p', x: 'Recurrent meningitis without an obvious source: CT of the inner ear; most such meningitis is pneumococcal (71% in a review of 24 cases), so vaccinate. Avoid contact sports and scuba diving with inner ear malformations. [[src|CP13 pp. 191, 193]]' },
                 { t: 'p', x: 'A narrow IAC (under 3 mm) with a working facial nerve usually means no cochlear nerve; MRI decides before an implant. [[src|CR6 p. 115]] [[src|CP13 p. 188]]' },
                 {
                     t: 'call',
@@ -119,11 +119,11 @@ window.__QUIZ_CHAPTER = {
                         { t: 'p', x: 'The big aqueduct is a second soft spot in the inner ear wall. It gives a **low-frequency air-bone gap with a normal middle ear**: suspect EVA before placing tubes in a dry ear. [[src|CP14 p. 201]]' },
                     ],
                 },
-                { t: 'p', x: 'Loss is sensorineural or mixed, often asymmetric, and fluctuates or drops stepwise after **minor head trauma** or barotrauma; course 51% stable, 28% fluctuating, 21% progressive; at least 40% end profound. Prelingual children may walk late or seem clumsy. [[src|CP14 pp. 201–202]] [[src|CP13 pp. 182, 186]]' },
+                { t: 'p', x: 'Loss is sensorineural or mixed, often asymmetric, and fluctuates or drops stepwise after **minor head trauma** or barotrauma; course 51% stable, 28% fluctuating, 21% progressive; at least 40% end profound. Prelingual children may walk late or seem clumsy. [[src|CP14 pp. 201–202]] [[src|CP13 p. 186]]' },
                 {
                     t: 'figure',
                     src: 'images/quiz/congenital-hearing-loss/eva-third-window.svg',
-                    alt: 'Axial sketch of the vestibular aqueduct with its midpoint and operculum marked and the Valvassori and Cincinnati cutoffs, beside a third-window diagram and an audiogram with a low-frequency air-bone gap.',
+                    alt: 'Axial sketch of a right temporal bone with the vestibular aqueduct running from the common crus to its operculum on the posterior surface, midpoint and operculum marked and the Valvassori and Cincinnati cutoffs, beside a third-window diagram and an audiogram with a low-frequency air-bone gap.',
                     cap: 'Measure the aqueduct, then explain the gap. Original schematic for this guide. [[src|CP14]] [[src|CR6 p. 115]]',
                 },
                 { t: 'check', id: 'c1', q: 'Give the Cincinnati EVA cutoffs.', a: '1.0 mm or more at the midpoint, or 2.0 mm or more at the operculum.' },
@@ -138,17 +138,19 @@ window.__QUIZ_CHAPTER = {
             n: '4.5',
             title: 'Pendred, genotype and counseling',
             blocks: [
-                { t: 'p', x: 'Pendred is the commonest syndrome with EVA and the commonest syndromic SNHL: autosomal recessive SLC26A4 (pendrin). Goiter is incompletely penetrant and usually not before the second decade, so a child looks nonsyndromic; most are euthyroid. Sequencing and imaging have replaced the perchlorate test. [[src|CP14 p. 202]] [[src|CR6 p. 118]]' },
+                { t: 'p', x: 'Pendred is the commonest syndrome with EVA: autosomal recessive SLC26A4 (pendrin). It is often taught as the commonest syndromic SNHL (Cummings Review); some sources rank Usher first. Goiter is incompletely penetrant and usually not before the second decade, so a child looks nonsyndromic; most are euthyroid. Sequencing and imaging have replaced the perchlorate test. [[src|CP14 p. 202]] [[src|CR6 p. 118]]' },
                 {
                     t: 'table',
                     head: ['SLC26A4 alleles', 'Share of EVA', 'Phenotype', 'Sibling risk'],
                     rows: [
                         ['M2 (two)', 'about 25%', 'bilateral EVA, worse loss, thyroid defect', '1 in 4 [[src|CP14 pp. 203–204]]'],
-                        ['M1 (one)', 'about 25%', 'variable', '1 in 4 [[src|CP14 pp. 203–204]]'],
+                        ['M1 (one)', 'about 25%', 'moderate loss, unilateral or bilateral; normal thyroid iodine handling', '1 in 4 [[src|CP14 pp. 203–204]]'],
                         ['M0 (none)', 'about 50%', 'no SLC26A4 cause found', 'about 0 [[src|CP14 pp. 203–204]]'],
                     ],
                 },
-                { t: 'p', x: 'Counsel helmets and no scuba or hyperbaric oxygen, but no avoidance or drug has been shown to stop progression; endolymphatic sac surgery made hearing worse in about half. Implants work as well as in normal anatomy. EVA is not a simple arrest: the aqueduct grows after birth. [[src|CP14 pp. 202, 204–205]] [[src|CP13 p. 193]]' },
+                { t: 'p', x: 'These shares are for North American white patients; in East Asian series M2 is 67 to 90%. [[src|CP14 p. 203]]' },
+                { t: 'p', x: 'Counsel helmets and no scuba or hyperbaric oxygen, but no avoidance or drug has been shown to stop progression. Steroids after a sudden drop are unproven: one Cummings chapter calls them possibly helpful on limited data, the other finds no proven benefit. [[src|CP13 pp. 186, 193]] [[src|CP14 p. 204]]' },
+                { t: 'p', x: 'Endolymphatic sac surgery made hearing worse in about half. Implants work as well as in normal anatomy. EVA is not a simple arrest: the aqueduct grows after birth. [[src|CP14 pp. 202, 204–205]] [[src|CP13 p. 193]]' },
                 {
                     t: 'call',
                     k: 'trap',

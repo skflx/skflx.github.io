@@ -107,9 +107,9 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   `facial-reanimation`, `ear-anatomy` and `congenital-neck-masses` items in place; purpose-drawn schematic SVGs in
   `images/quiz/salivary-tumors/`.
 - **Congenital Hearing Loss** (`congenital-hearing-loss`, brief `plans/quiz/2026-12-28-congenital-hearing-loss.md`,
-  claims `plans/quiz/claims/congenital-hearing-loss.md`): guide **Draft**; its companion module is the old `pediatrics`
-  module rebuilt in place (slug kept for saved progress and the engine tests; changed items carry `rev: 2`), also
-  **Draft**; keyed to Dr. Kim's notes for congenital CMV; `practice` blocks reuse `iac-anatomy` and `cholesteatoma`
+  claims `plans/quiz/claims/congenital-hearing-loss.md`): guide and companion module, both vetted and listed without a Draft notice; the module is the old `pediatrics`
+  module rebuilt in place (slug kept for saved progress and the engine tests; changed items carry `rev: 2`); audited
+  and corrected first (`plans/quiz/2026-12-28-congenital-hearing-loss-audit.md`); keyed to Dr. Kim's notes for congenital CMV; `practice` blocks reuse `iac-anatomy` and `cholesteatoma`
   items in place; purpose-drawn schematic SVGs in `images/quiz/congenital-hearing-loss/`.
 - **Pretrichial Brow Lift** (`brow-lift`, source conflicts `plans/2026-12-22-brow-lift-source-conflicts.md`, decisions #470):
   guide and companion module, both **Draft**; teaches both sides of each open conflict until the owner decides it; many
@@ -117,15 +117,25 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   `images/quiz/brow-lift/`. Listed under Operate.
 - **Operative guides** (`nasal-valve-repair`, `scalp-reconstruction`, `cheek-reconstruction`; source conflicts
   `plans/2026-12-23-operative-guides-source-conflicts.md`, decisions #472): guides and companion modules, all **Draft**,
-  listed under Operate. Same three chapters each: why operate, critical steps, backup plan. Figures are blank drawings
+  listed under Operate. Same three chapters each: why operate, critical steps, backup plan. `nasal-valve-repair` adds three
+  on rhinoplasty (plan the shape, the dorsum, the tip), sourced from the owner's facial plastics curriculum papers. Figures are blank drawings
   with switch-on answers (`layers` blocks), in `images/quiz/<slug>/`. Steps that rest only on the owner's machine-drafted
   outline are tagged `Study doc`; steps no source states are tagged `Reasoning`.
+- **Skin Cancer Defects: Nose & Malar Cheek** (`skin-cancer-recon`, source conflicts
+  `plans/2026-12-28-skin-cancer-recon-source-conflicts.md`, decisions #520): operative guide and companion module, both
+  **Draft**, listed under Operate. Four chapters: why operate, the nose, the malar cheek, backup plan. Primary source is
+  Baker, *Local Flaps in Facial Reconstruction*. Holds the first `chooser` block (site, size, depth, margins to a usual
+  repair). Purpose-drawn schematic SVGs in `images/quiz/skin-cancer-recon/`. Lip, ear and eyelid defects are not covered.
+- **Facial Feminization: Forehead & Chin** (`facial-feminization`, source differences
+  `plans/2026-12-29-facial-feminization-source-conflicts.md`): operative guide and companion module, both **Draft**, listed
+  under Operate. Two chapters. Figures are rendered from the BodyParts3D skull (CC BY 4.0) by `tools/ffs-figures.py`.
+  Nose, jaw angle and tracheal shave are not covered.
 - **Sphenopalatine artery ligation** (`spa-ligation`, source conflicts `plans/2026-12-23-spa-ligation-source-conflicts.md`,
   decisions #476): the first rhinology operative guide, same shape and companion module, both **Draft**, listed under Operate.
   Keyed to two atlas chapters, with most series and cadaver papers read as abstracts only.
 
 Question module without a guide: **Congenital neck masses** (`congenital-neck-masses`, brief
-`plans/quiz/2026-12-07-congenital-neck-masses.md`), listed as **Draft**.
+`plans/quiz/2026-12-07-congenital-neck-masses.md`), vetted and listed without a Draft notice.
 
 Images under `images/quiz/` are WebP (capped at 1600 px), except the generated CT slices, which stay PNG.
 

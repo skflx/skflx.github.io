@@ -26,6 +26,8 @@
    or Caveat:. Nothing here is clinically verified; the owner sets
    that. */
 
+const IMG = 'images/quiz/orbit-noe-trauma/';
+
 const meta = {
     title: 'Orbital & NOE\nTrauma',
     subtitle:
@@ -40,6 +42,7 @@ const meta = {
         'Kolk A, et al. Secondary post-traumatic enophthalmos: high-resolution MRI compared with multislice CT in postoperative orbital volume measurement. J Oral Maxillofac Surg 2007;65:1926-34 (doi 10.1016/j.joms.2006.06.269)',
         'Gerbino G, et al. Surgical management of orbital trapdoor fracture in a pediatric population. J Oral Maxillofac Surg 2010;68:1310-6 (doi 10.1016/j.joms.2009.12.037)',
         'Claims marked "added" (canthotomy, the bimanual canthal test, steroid response in Tolosa-Hunt) are standard teaching not stated in the decks; unvetted',
+        'Figures: bone rendered from BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified',
     ],
 };
 
@@ -116,6 +119,8 @@ const ITEMS = [
 • Sphenoid`,
     brief: 'Seven bones: frontal, lacrimal, ethmoid, maxillary, palatine, zygomatic, sphenoid.',
     detailed: 'The medial wall is the thinnest area (lamina papyracea of the ethmoid, lacrimal), the floor is the maxilla (thin over the infraorbital canal), the roof the frontal bone with the lesser wing of the sphenoid, and the lateral wall the zygoma and greater wing of the sphenoid. Pearl: the thin floor and medial wall are why blowouts occur there; the lateral wall and roof are thicker.',
+    explanationImage: IMG + 'orbital-bones.webp',
+    explanationImageAlt: 'Right orbit from in front and to the side, the seven bones each tinted: frontal above, zygomatic and sphenoid laterally, maxilla below, lacrimal and ethmoid medially, small palatine far back on the floor (schematic)',
     concepts: ['orbital-bones'],
 },
 {
@@ -130,6 +135,8 @@ const ITEMS = [
     correct: 'b',
     brief: 'AEA 24 mm, PEA 36 mm, optic nerve 42 mm: 24, then +12, then +6.',
     detailed: 'The mnemonic is 24, +12, +6. These distances set how far you can safely dissect along the medial wall; the posterior ethmoidal artery and optic nerve are only 6 mm apart. Pearl: stay anterior to the PEA when working on the medial wall without a navigation system, and respect the 6 mm that remains.',
+    explanationImage: IMG + 'medial-wall.webp',
+    explanationImageAlt: 'Left medial orbital wall seen from the side, front of the face to the left. From the anterior lacrimal crest straight back: anterior ethmoidal artery 24 mm, posterior ethmoidal artery 36 mm, optic nerve 42 mm (schematic)',
     concepts: ['foramina-distances'],
     skoto: ['Sinus/The 24-12-6 rule governs anterior and posterior ethmoidal artery surgical localization'],
 },
@@ -444,6 +451,8 @@ Treatment:
 Notes: type II often has nasolacrimal duct injury; types II and III are hard to separate on CT; 3D reconstruction helps`,
     brief: 'The type depends on the medial canthal tendon: attached to one large piece (I), to a fragment (II), or avulsed (III).',
     detailed: 'Type I often involves the nasal bone and frontal sinus and carries a CSF leak risk. Pearl: because the plan depends on what the tendon is attached to, the exam and intraoperative findings can change the type you assigned from CT.',
+    explanationImage: IMG + 'noe-types.webp',
+    explanationImageAlt: 'Three front views of the nose and right medial orbit, left to right: type I, one large fragment holding the canthal tendon; type II, comminuted, tendon on a fixable piece; type III, severe comminution, tendon free of the bone with a gap (schematic)',
     concepts: ['noe-types'],
     skoto: [
         'FPRS/Naso-orbito-ethmoid NOE fractures staged by Markowitz and Manson require medial canthal tendon fixation',
@@ -462,6 +471,8 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     correct: 'b',
     brief: 'Type I: miniplates; type II: transnasal wiring of the fragment with plating; type III: identify the tendon and suspend it transnasally.',
     detailed: 'The 2017 deck gives the supporting adjuncts: plating for poor support of the nasal dorsum, bone graft if comminuted, and wiring for telecanthus. The hole is drilled posterior and superior to the lacrimal fossa so the vector pulls the canthus back and up. Pearl: overcorrect slightly, because the canthus drifts laterally.',
+    explanationImage: IMG + 'noe-types.webp',
+    explanationImageAlt: 'Three front views of the nose and right medial orbit, left to right: type I, one large fragment holding the canthal tendon; type II, comminuted, tendon on a fixable piece; type III, severe comminution, tendon free of the bone with a gap (schematic)',
     concepts: ['noe-repair'],
     skoto: [
         'Trauma/Type III nasoorbitoethmoidal fractures require transnasal canthopexy directed posterior and superior to the lacrimal crest',

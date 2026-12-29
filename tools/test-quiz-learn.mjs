@@ -86,6 +86,15 @@ const FX_SECTIONS = [
     { t: 'layers', id: 'lay2', alt: 'Layers base', base: 'images/quiz/fx-anat/base.svg', mode: 'step', cumulative: false, layers: LAYERS },
     { t: 'layers', id: 'lay3', alt: 'Layers base', base: 'images/quiz/fx-anat/base.svg', mode: 'step', cumulative: true, layers: LAYERS },
   ] },
+  { id: 'ch-s', n: '5b', title: 'Chooser', blocks: [
+    { t: 'chooser', id: 'ch1', title: 'Pick a repair', src: 'Fixture',
+      axes: [{ k: 'site', label: 'Site', opts: [{ v: 'tip', x: 'Tip' }, { v: 'ala', x: 'Ala' }] }, { k: 'size', label: 'Size', opts: [{ v: 's', x: 'Small' }, { v: 'l', x: 'Large' }] }],
+      rows: [
+        { when: { site: ['tip'] }, h: 'Tip row', items: ['first'] },
+        { when: { site: ['ala'] }, h: 'Ala row', items: ['second'] },
+        { when: { size: ['l'] }, extra: true, tone: 'no', h: 'Large caution', items: ['third'] },
+      ] },
+  ] },
   { id: 'nb-s', n: '6', title: 'Neighbors', blocks: [{ t: 'neighbors', id: 'nb1', g: 'antrum', label: 'Neighbours of the antrum' }] },
   { id: 'sq-s', n: '7', title: 'Sequence', blocks: [
     { t: 'sequence', id: 'sq1', q: 'Order the stapedial reflex arc.', items: SEQ_ITEMS },
@@ -102,7 +111,7 @@ const FX_SECTIONS = [
   ])] },
   { id: 'dg-s', n: '10', title: 'A degraded figure does not block Ready to mark done', blocks: [
     { t: 'check', id: 'dc1', q: 'Predict the answer.', a: 'The answer.' },
-    hs('dg1', [{ src: 'images/quiz/fx-anat/absent.svg', cap: 'Gone', regions: [{ g: 'antrum' }, { g: 'tegmen' }, { g: 'aditus' }] }]),
+    hs('dg1', [{ src: 'images/quiz/fx-anat/absent.svg', cap: 'Gone. [[src|Fixture source]]', regions: [{ g: 'antrum' }, { g: 'tegmen' }, { g: 'aditus' }] }]),
   ] },
 ];
 const FX_CHAPTER = { id: 'anat', kicker: 'Fixture', title: 'Anatomy blocks fixture', lede: 'Served by route interception.', sections: FX_SECTIONS };
@@ -611,6 +620,13 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
         await page.keyboard.press('ArrowRight');
         check('10-T7e: step at 1 with cumulative shows layers 0 to 1', JSON.stringify(await hidden(2)) === '[false,false]', JSON.stringify(await hidden(2)));
 
+        /* T7f: chooser shows every row that matches the picked values */
+        const rows = () => page.$$eval('#ch-s .lr-choose-row > strong', (e) => e.map((x) => x.textContent));
+        check('10-T7f: a chooser opens on its first values', JSON.stringify(await rows()) === '["Tip row"]', JSON.stringify(await rows()));
+        await page.locator('#ch-s .lr-chipbtn', { hasText: 'Ala' }).click();
+        await page.locator('#ch-s .lr-chipbtn', { hasText: 'Large' }).click();
+        check('10-T7g: a chooser follows both axes and adds the caution row', JSON.stringify(await rows()) === '["Ala row","Large caution"]', JSON.stringify(await rows()));
+
         /* T8: neighbors reveal and grade */
         await page.waitForSelector('#nb-s .lr-nbwrap .lr-reveal', { timeout: 10000 });
         await page.click('#nb-s .lr-nbwrap .lr-reveal');
@@ -678,6 +694,7 @@ export async function runLearnTests({ browser, base, headed = false } = {}) {
 
         /* T13: a figure that fails to load is not counted, so the section can reach Ready to mark done */
         await page.waitForSelector('#dg-s .lr-figure img', { state: 'attached', timeout: 12000 });
+        check('10-T13c: a caption renders its source chip, not the markup', await page.$eval('#dg-s figcaption', (c) => !c.textContent.includes('[[') && c.children.length === 1));
         check('10-T13a: a degraded hotspot leaves the count at 0 of 1', /^0 of 1 prompts graded$/.test(await page.textContent('#dg-s .lr-hint')), await page.textContent('#dg-s .lr-hint'));
         await page.click('#dg-s .lr-q .lr-reveal');
         await page.keyboard.press('3');

@@ -219,6 +219,10 @@
 .lr-tool-out { padding: 0.65rem 0.85rem; font-weight: 600; background: var(--ok-bg); border-left: 3px solid var(--ok-border); line-height: 1.45; }
 .lr-tool-out.is-yes { color: var(--ok-correct); background: var(--ok-correct-bg); border-left-color: var(--ok-correct); }
 .lr-tool-out.is-no { color: var(--ok-incorrect); background: var(--ok-incorrect-bg); border-left-color: var(--ok-incorrect); }
+.lr-choose-axis { display: grid; gap: 0.35rem; }
+.lr-choose-out { display: grid; gap: 0.6rem; }
+.lr-choose-row { padding: 0.65rem 0.85rem; background: var(--ok-bg); border-left: 3px solid var(--lr-hue); line-height: 1.45; }
+.lr-choose-row.is-no { border-left-color: var(--ok-incorrect); }
 
 /* ===== MODULE QUESTIONS INLINE ===== */
 .lr-practice { border-top: 1px solid var(--ok-text); padding-top: 0.9rem; margin-top: 1.5rem; display: grid; gap: 0.9rem; }
