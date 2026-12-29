@@ -3,6 +3,7 @@ Each figure is composed as an SVG (rendered bone plus vector labels) and saved a
 tools/check-data.mjs refuses an SVG with an embedded image.
 
     pip install vtk trimesh manifold3d scipy rtree pillow     (needs libosmesa6 or a display, and Chromium)
+    How to set it up, change a figure or start a new one: .claude/skills/quiz-guide/rendered-figures.md
     python3 tools/ffs-figures.py <bodyparts3d dir> images/quiz/facial-feminization [fig_risk fig_steps fig_section fig_chin]
 
 <bodyparts3d dir> holds isa_element_parts.txt, isa_parts_list_e.txt and the unzipped isa_BP3D_4.0_obj_99/ from
@@ -169,7 +170,7 @@ def clipz(p):
     P=vtk.vtkPlane(); P.SetOrigin(0,0,1441); P.SetNormal(0,0,1); c=vtk.vtkClipPolyData(); c.SetInputData(p); c.SetClipFunction(P); c.Update(); return actor(c.GetOutput(),TOOTH)
 def cutcol(m,planes,col=BONE,cap=CUT):
     t=mt(m); c=t.triangles; on=np.zeros(len(c),bool)
-    for n,d in planes: on|=(np.abs(c@np.asarray(n,float)-d)<2e-2).all(1)
+    for n,d in planes: on|=(np.abs(c @ np.asarray(n,float)-d)<2e-2).all(1)
     return [act(trimesh.Trimesh(t.vertices,t.faces[~on],process=False),col),act(trimesh.Trimesh(t.vertices,t.faces[on],process=False),cap)]
 FOR=np.array([22.5,-157,1434.5])
 def ian(s): # schematic: the canal dips below the foramen before it exits
