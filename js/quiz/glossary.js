@@ -2502,6 +2502,167 @@
         "peritubal": {
             "name": "Peritubal cell tract",
             "note": "Cells around the Eustachian tube and carotid canal, toward the apex."
+        },
+        "tpf": {
+            "name": "Temporoparietal fascia",
+            "note": "The galea continued into the temple, and the SMAS continued upward. Carries the superficial temporal artery and the frontal (temporal) branch of the facial nerve.",
+            "rel": {
+                "sup": [
+                    "galea"
+                ],
+                "inf": [
+                    "smas"
+                ],
+                "lat": [
+                    "temple-fat"
+                ],
+                "med": [
+                    "deep-temp-fascia"
+                ]
+            }
+        },
+        "galea": {
+            "name": "Galea aponeurotica",
+            "note": "The dense, inelastic scalp layer that wraps around frontalis in front and occipitalis behind. It carries the tension when the scalp is closed."
+        },
+        "smas": {
+            "name": "SMAS",
+            "note": "Superficial musculoaponeurotic system. The fibrofatty layer under the facial skin; above the arch the same layer is the temporoparietal fascia."
+        },
+        "temple-fat": {
+            "name": "Skin and subcutaneous fat of the temple",
+            "note": "Holds the hair follicles. Loosely attached to the temporoparietal fascia beneath."
+        },
+        "deep-temp-fascia": {
+            "name": "Deep temporal fascia",
+            "note": "The dense fascia over temporalis. A few centimeters above the zygomatic arch it splits into a superficial and a deep layer around a fat pad.",
+            "rel": {
+                "med": [
+                    "temporalis-m"
+                ]
+            }
+        },
+        "temporalis-m": {
+            "name": "Temporalis muscle",
+            "note": "Fills the temporal fossa and inserts on the coronoid process of the mandible."
+        },
+        "gonial-angle": {
+            "name": "Angle of the mandible",
+            "note": "Where the ramus meets the body. Thinner toward its lower edge.",
+            "rel": {
+                "lat": [
+                    "masseter"
+                ],
+                "med": [
+                    "med-pterygoid"
+                ],
+                "sup": [
+                    "ia-canal"
+                ],
+                "inf": [
+                    "marg-mand"
+                ],
+                "ant": [
+                    "facial-artery"
+                ]
+            }
+        },
+        "masseter": {
+            "name": "Masseter muscle",
+            "note": "Attaches to the outer surface of the lower border and angle."
+        },
+        "med-pterygoid": {
+            "name": "Medial pterygoid muscle",
+            "note": "Attaches to the inner surface of the lower border and angle."
+        },
+        "ia-canal": {
+            "name": "Inferior alveolar canal",
+            "note": "Carries the inferior alveolar nerve and artery through the ramus and body to the mental foramen."
+        },
+        "marg-mand": {
+            "name": "Marginal mandibular branch of the facial nerve",
+            "note": "Deep to platysma and usually superficial to the facial vessels. Behind the facial artery it can dip below the border of the mandible."
+        },
+        "facial-artery": {
+            "name": "Facial artery",
+            "note": "Crosses the lower border of the mandible at the front edge of masseter."
+        },
+        "geniohyoid": {
+            "name": "Geniohyoid muscle",
+            "note": "From the lower part of the genial tubercle to the hyoid.",
+            "rel": {
+                "sup": [
+                    "genioglossus"
+                ],
+                "inf": [
+                    "mylohyoid"
+                ],
+                "ant": [
+                    "genial-tubercle"
+                ],
+                "post": [
+                    "hyoid"
+                ]
+            }
+        },
+        "genioglossus": {
+            "name": "Genioglossus muscle",
+            "note": "From the upper part of the genial tubercle into the tongue."
+        },
+        "mylohyoid": {
+            "name": "Mylohyoid muscle",
+            "note": "The floor of the mouth, from the mylohyoid ridge on the inner surface of the mandible to the hyoid and the midline.",
+            "rel": {
+                "inf": [
+                    "ant-digastric"
+                ]
+            }
+        },
+        "ant-digastric": {
+            "name": "Anterior belly of the digastric",
+            "note": "Attaches to the inner side of the lower border of the mandible beside the midline."
+        },
+        "genial-tubercle": {
+            "name": "Genial tubercle",
+            "note": "The bony point on the inner surface of the mandible in the midline."
+        },
+        "hyoid": {
+            "name": "Hyoid bone",
+            "note": "Above the thyroid cartilage, joined to it by the thyrohyoid membrane."
+        },
+        "ant-commissure": {
+            "name": "Anterior commissure",
+            "note": "Where the two vocal folds meet and attach to the inside of the thyroid cartilage, about halfway down its midline.",
+            "rel": {
+                "sup": [
+                    "thyroepiglottic"
+                ],
+                "ant": [
+                    "thyroid-midline"
+                ],
+                "post": [
+                    "vocal-ligaments"
+                ],
+                "inf": [
+                    "cricothyroid-mem"
+                ]
+            }
+        },
+        "thyroepiglottic": {
+            "name": "Thyroepiglottic ligament",
+            "note": "Holds the stalk (petiole) of the epiglottis to the inside of the thyroid cartilage."
+        },
+        "thyroid-midline": {
+            "name": "Midline of the thyroid cartilage, at the diamond-shaped mark",
+            "note": "A small diamond-shaped area of different color and depth on the front of the cartilage, level with the anterior commissure."
+        },
+        "vocal-ligaments": {
+            "name": "Vocal ligaments",
+            "note": "Run backward from the anterior commissure to the vocal processes of the arytenoids."
+        },
+        "cricothyroid-mem": {
+            "name": "Cricothyroid membrane",
+            "note": "Joins the lower border of the thyroid cartilage to the cricoid."
         }
     };
 
