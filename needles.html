@@ -70,6 +70,9 @@
         .nd-curves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1rem, 3vw, 2rem); margin-top: 3rem; }
         .nd-curves svg { width: 100%; max-width: 7rem; }
 
+        .nd-steps { max-width: 38rem; margin: 0 0 1.25rem; padding-left: 1.4rem; }
+        .nd-steps li { margin: 0.6rem 0; }
+
         /* sutures */
         #nd-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
         #nd-pills .site-pill { min-height: 40px; font-family: var(--font-sans); font-size: 0.9rem; color: var(--ink); }
@@ -138,7 +141,7 @@
         <h1>Needles</h1>
         <p class="nd-lede">What the letters mean, what the point does, and what goes on it. Every needle is drawn from its real length and curve. <em>Red</em> marks the edge that cuts.</p>
         <nav class="nd-jump" aria-label="On this page">
-            <a href="#compare">Compare needles</a><a href="#points">Points and curves</a><a href="#sutures">Sutures</a><a href="#gut">Fast gut</a><a href="#combinations">Combinations</a>
+            <a href="#compare">Compare needles</a><a href="#points">Points and curves</a><a href="#choose">Yang guide</a><a href="#sutures">Sutures</a><a href="#gut">Fast gut</a><a href="#combinations">Combinations</a>
         </nav>
 
         <section id="compare" aria-labelledby="compare-h">
@@ -167,6 +170,18 @@
                 <div><div data-curve="0"></div><h3>Straight</h3><p>KS and SC-1, passed by hand</p></div>
             </div>
             <p class="nd-sub" style="margin-top:1.5rem">Choice depends on the tissue, where it is, how much room you have, and who is operating.</p>
+        </section>
+
+        <section id="choose" aria-labelledby="choose-h">
+            <h2 id="choose-h">Yang guide to surgical needles</h2>
+            <p class="nd-sub">From Dr. Sara Yang, Facial Plastics and Microvascular Reconstruction, OHSU.</p>
+            <ol class="nd-steps">
+                <li><b>Point first.</b> It decides how the needle goes through tissue. We typically use taper for deeper stitches and reverse cutting for skin.</li>
+                <li><b>Then length.</b> Within a series, a larger number usually means a shorter needle: PS-1 is 24 mm, PS-2 is 19 mm, PS-3 is 16 mm.</li>
+                <li><b>The letters matter less.</b> They are the maker’s labels, often for the job the needle was made for: RB was for renal bypass. Some hint at the build: CT needles are heartier than SH.</li>
+                <li><b>Ask for the exact needle.</b> The more specific the request, the more likely the nurse hands you the one you need.</li>
+            </ol>
+            <p class="nd-sub">Exception, from Ethicon’s catalog: P-1 (11 mm) is shorter than P-3 (13 mm). The number does not compare one series with another: PS-2 is 19 mm, CT-2 is 26 mm.</p>
         </section>
 
         <section id="sutures" aria-labelledby="sutures-h">
@@ -203,6 +218,7 @@
         <section aria-labelledby="sources-h">
             <h2 id="sources-h">Sources</h2>
             <ul class="nd-src">
+                <li>Dr. Sara Yang, OHSU Otolaryngology, suture guide email, December 2026: how to choose a needle and ask for it. The lengths beside that advice are Ethicon’s.</li>
                 <li><a href="https://p1.aprimocdn.net/jjamp/en/ethicon/product-catalogs/eth-wc-wc-catalog-2024-update-us-eth-woun-113232.1-v3--1--113232.pdf" target="_blank" rel="noopener noreferrer">Ethicon Wound Closure Catalog, US, 2024</a>: needle lengths, curves, points and product codes. Some codes have since ended, so check the pack.</li>
                 <li><a href="https://anwresidency.com/simulation/guide/resources/Ethicon_Wound_Closure_manual.pdf" target="_blank" rel="noopener noreferrer">Ethicon Wound Closure Manual</a>: what the letters stand for, what each point is for, gut and Monocryl strength.</li>
                 <li><a href="https://www.e-julkaisu.fi/ethicon_sutures/pdf/Wound_Closure_and_Healing_Catalog.pdf" target="_blank" rel="noopener noreferrer">Ethicon Wound Closure and Healing Catalog, 2022</a>: Vicryl, Rapide and PDS II strength.</li>
