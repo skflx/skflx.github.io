@@ -153,7 +153,8 @@
     function chip(body) {
         const parts = body.split('|');
         if (parts[0] === 'src') return CITE ? CITE.chip(parts.slice(1).join('|'), [guide.slug]) : txt('span', 'lr-src', parts.slice(1).join('|'));
-        if (parts[0] === 'vet') { /* not checked by the owner yet: red underline */
+        if (parts[0] === 'vet') { /* not checked by the owner yet: red in a Draft guide, plain in any other */
+            if (guide.draft !== true) return terms(parts.slice(1).join('|'));
             const s = h('span', 'ok-check', [terms(parts.slice(1).join('|'))]);
             s.title = 'Waiting for the owner\u2019s check';
             return s;

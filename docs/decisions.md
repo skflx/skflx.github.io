@@ -161,7 +161,7 @@ progress. Removing `draft` is the owner's call.
 page, as the owner reads them; a page goes from live to vetted without waiting for the rest of the site.
 
 **A statement or drawing to check** inside live content is wrapped in `[[vet|…]]` (owner, 2026-12-29): it shows
-underlined in red, and `quiz-updates.html` lists every one with a link. Agents add the mark to what no source
+in red in a Draft module or guide and as plain text in any other, and `quiz-updates.html` lists every one with a link. Agents add the mark to what no source
 supports or what was placed by hand in a figure (in the caption or explanation). Only the owner's word removes it. Not in a
 question's stem or options, which print it as typed.
 

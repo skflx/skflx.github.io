@@ -451,7 +451,10 @@ export async function runEngineTests({ browser, base, headed = false } = {}) {
           check(`16a: preview of a ${type} question shows its answer, explanation and figure`,
             await page.$(answer) && await page.$('.ok-detail-img-wrap img'), 'missing');
         }
-        check('16b: a statement waiting for the owner is underlined', await page.$('.ok-detail-body .ok-check'), 'no mark');
+        check('16b: a statement waiting for the owner is plain text outside a Draft', !(await page.$('.ok-check')) && /placed by hand/.test(await page.innerText('.ok-detail-body')), 'marked or missing');
+        const draft = await context.newPage();
+        await draft.goto(base + '/quiz-learn.html?g=facial-feminization&c=chin', { waitUntil: 'domcontentloaded' });
+        check('16e: and red in a Draft', await draft.waitForSelector('.ok-check', { state: 'attached', timeout: 12000 }).then(() => true, () => false), 'no mark');
         for (const k of ['1', 'b', 'Enter', 'ArrowRight', 'c', '2']) { await page.keyboard.press(k); await page.waitForTimeout(80); }
         await page.waitForTimeout(LOCK_WAIT);
         const kept = await page.evaluate(() => Object.keys(localStorage).filter((k) => /^quiz:(progress|cmastery):/.test(k)));

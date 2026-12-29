@@ -65,7 +65,7 @@
   function openChecks(vet, stems) {
     if (!vet.length) return;
     var d = el('details', 'up-check'), ul = el('ul');
-    d.appendChild(el('summary', '', plural(vet.length, 'statement') + ' waiting for the owner\u2019s check, underlined in red where they appear'));
+    d.appendChild(el('summary', '', plural(vet.length, 'statement') + ' waiting for the owner\u2019s check'));
     vet.forEach(function (v) {
       var g = v[2] && guides[v[0]], x = g || mods[v[0]];
       if (!x) return;
@@ -73,7 +73,7 @@
         + (g ? 'chapter: ' + x.chapters.filter(function (c) { return c.id === v[1]; })[0].short : 'question ' + stems[v[0]][v[1]][0]));
       a.href = g ? 'quiz-learn.html?g=' + encodeURIComponent(v[0]) + '&c=' + encodeURIComponent(v[1]) + '#' + encodeURIComponent(v[2])
         : 'quiz-study.html?m=' + encodeURIComponent(v[0]) + '&q=' + encodeURIComponent(v[1]) + '&preview=1';
-      li.appendChild(el('span', 'ok-check', v[3]));
+      li.appendChild(el('span', '', v[3]));
       li.appendChild(a);
       ul.appendChild(li);
     });

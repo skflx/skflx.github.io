@@ -200,8 +200,10 @@
     return frag;
   }
 
-  /* [[vet|…]]: a statement or drawing the owner has not checked yet, underlined in red. */
+  /* [[vet|…]]: a statement or drawing the owner has not checked yet. Marked in red in a Draft module, plain in any other. */
+  let isDraft = false;
   function ownerCheck(val) {
+    if (!isDraft) return renderTerms(val);
     const s = h('span', 'ok-check');
     s.title = 'Waiting for the owner\u2019s check';
     s.appendChild(renderTerms(val));
@@ -322,6 +324,7 @@
     const CONCEPTS = (module && module.CONCEPTS) || {};
     const slug = (entry && entry.slug) || meta.id || 'module';
     citeSlugs = [slug];
+    isDraft = !!(entry && entry.draft === true);
     const reviewer = QuizStore.norm(code);
     const hasTaxonomy = Object.keys(DOMAINS).length > 0 && Object.keys(CONCEPTS).length > 0;
 

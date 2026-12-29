@@ -386,7 +386,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .module-draft { display: inline-block; white-space: nowrap; margin-left: 0.5rem; padding: 0 6px; border: 1px solid var(--ok-ochre); color: var(--ok-ochre); font-family: var(--ok-font-ui); font-size: var(--ok-fs-xs); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; vertical-align: 0.2em; line-height: 1.6; }
 .ok-draft-note { max-width: min(46rem, 100% - 2.5rem); margin: 1rem auto; padding: 0.6rem 0.9rem; border: 1px solid var(--ok-ochre); font-family: var(--ok-font-ui); font-size: var(--ok-fs-sm); line-height: 1.5; color: var(--ok-text); }
 .ok-vet { color: var(--ok-ochre); font-weight: 700; }
-.ok-check { text-decoration: underline 2px var(--signal); text-underline-offset: 0.25em; }
+.ok-check { text-decoration: underline 2px var(--signal); text-underline-offset: 0.25em; background: color-mix(in srgb, var(--signal) 14%, transparent); }
 
 /* Pending lock (js/quiz/engine.js LOCK_MS): a pick waits, undoable, before it
    becomes the first attempt. No feedback until it locks. */

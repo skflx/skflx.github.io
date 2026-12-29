@@ -1,7 +1,7 @@
 /* What changed in Quiz, newest first: read by quiz-updates.html. Written by node tools/quiz-update.mjs "One sentence".
    m = module slug with question ids, g = guide slug with chapter ids. */
 window.QUIZ_UPDATES = [
-  {"date":"2026-12-29","text":"Mandible question 6 corrected: a fracture line running down and forward is favorable. Statements waiting for the owner's check are now underlined in red.","changes":[{"g":"facial-feminization","c":["forehead","chin"]},{"m":"mandible-fractures","changed":["q1","q4","q6"]},{"m":"midface-fractures","changed":["q1","q5","q17"]},{"m":"orbit-noe-trauma","changed":["q2","q18"]}]},
+  {"date":"2026-12-29","text":"Mandible question 6 corrected: a fracture line running down and forward is favorable. Drafts now show in red what the owner still has to check.","changes":[{"g":"facial-feminization","c":["forehead","chin"]},{"m":"mandible-fractures","changed":["q1","q4","q6"]},{"m":"midface-fractures","changed":["q1","q5","q17"]},{"m":"orbit-noe-trauma","changed":["q2","q18"]}]},
   {"date":"2026-12-29","text":"A list of recent updates, linked from the last line of the Quiz page.","changes":[]},
   {"date":"2026-12-29","text":"Nine rendered bone figures in the facial fracture questions.","changes":[{"m":"mandible-fractures","changed":["q1","q2","q3","q4","q22","q39"]},{"m":"midface-fractures","changed":["q1","q2","q5","q6","q7","q17","q24","q39"]},{"m":"orbit-noe-trauma","changed":["q1","q2","q18","q19"]}]},
   {"date":"2026-12-28","text":"New operative guide and questions: facial feminization of the forehead and chin.","changes":[{"g":"facial-feminization","isNew":true},{"m":"facial-feminization","isNew":true}]},
