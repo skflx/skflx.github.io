@@ -67,6 +67,7 @@ Key registry (`<rev>` = namespace code, `<slug>` = module, `<guide>` = guide slu
 | `quiz:progress:<slug>:<rev>` | `js/quiz/engine.js` | answers and firstCorrect |
 | `quiz:cmastery:<slug>:<rev>` | `js/quiz/store.js` (written by the engine) | concept mastery; the hub's Weak concepts list |
 | `quiz:learn:<guide>:<rev>` | `js/quiz/store.js` (`getLearn`/`saveLearn`), written by `js/quiz/learn.js` | guide record: sections done, grades, inline module answers, reading mode. Never a module's own progress |
+| `quiz:updates_seen` | `js/quiz/updates-page.js` | date and sentence of the newest update marked as seen |
 | `quiz:fb_who` | `js/quiz/feedback.js` | optional remembered name / PGY label for the in-page feedback bar |
 | `cpt-history`, `cpt-analytics` | `js/cpt-search.js` | recent searches and counts; predate the namespaces |
 | `sk_search_recent` | `js/search.js` | the last few queries opened from `search.html`, with scope and hit count; this browser only |
@@ -159,6 +160,11 @@ progress. Removing `draft` is the owner's call.
 **Live** means listed with a Draft notice. **Vetted** means its claims are verified by the owner, page by
 page, as the owner reads them; a page goes from live to vetted without waiting for the rest of the site.
 
+**A statement or drawing to check** inside live content is wrapped in `[[vet|…]]` (owner, 2026-12-29): it shows
+in red in a Draft module or guide and as plain text in any other, and `quiz-updates.html` lists every one with a link. Agents add the mark to what no source
+supports or what was placed by hand in a figure (in the caption or explanation). Only the owner's word removes it. Not in a
+question's stem or options, which print it as typed.
+
 ## 10. Settled owner decisions
 
 - **Hero.** `index.html` leads with `skflx.MD`, not the owner's name (owner, 2026-12-27). The dot opens the
@@ -172,6 +178,9 @@ page, as the owner reads them; a page goes from live to vetted without waiting f
   `quiz-study`, `quiz-learn`, `pdf-chapter-splitter`) so in-progress state is never discarded.
 - **Surgical red signal color.** `--signal` is calibrated to `#941B1B` (light, WCAG AAA 7.62:1) and `#F03E4D`
   (dark, WCAG AA 5.06:1), eliminating terracotta orange drift while preserving perceptual lightness with `--signal-2`.
+
+- **Horizontally favorable angle fracture** (owner, 2026-12-29). A line running down and forward (posterior-superior to
+  anterior-inferior) is favorable; down and backward (anterior-superior to posterior-inferior) is unfavorable.
 
 ## 11. Open data we may commit
 

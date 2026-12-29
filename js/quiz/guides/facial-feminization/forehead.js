@@ -64,7 +64,7 @@ window.__QUIZ_CHAPTER = {
                     src: 'images/quiz/facial-feminization/forehead-risk.webp',
                     alt: 'Front view of the brow. A dashed line marks the frontal sinus edge and a solid line just inside it marks the osteotomy. The supraorbital nerves leave the orbit lateral to the sinus and the supratrochlear nerves cross its lower corners. The lateral rim lies beyond the sinus.',
                     label: 'The cut stays inside the sinus edge',
-                    cap: 'Schematic on a real skull model. The sinus is drawn in and its size varies: it can reach past the supraorbital nerve. Bone: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified.',
+                    cap: 'Schematic on a real skull model. [[vet|The sinus outline is drawn by hand]] and its size varies: it can reach past the supraorbital nerve. Bone: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified.',
                 },
                 {
                     t: 'table',
@@ -115,7 +115,7 @@ window.__QUIZ_CHAPTER = {
                         { id: 'lift', label: '2. Lift off', src: 'images/quiz/facial-feminization/forehead-step-2.webp' },
                         { id: 'fix', label: '3. Set back and fix', src: 'images/quiz/facial-feminization/forehead-step-3.webp' },
                     ],
-                    cap: 'Steps 4 to 7. Schematic on a real skull model with the ridge enlarged. Nerves are left out. Bone: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified.',
+                    cap: 'Steps 4 to 7. Schematic on a real skull model with the ridge enlarged. [[vet|The bone cuts were placed by hand.]] Nerves are left out. Bone: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified.',
                 },
                 { t: 'p', x: 'Now the same operation in section. How far back is too far?' },
                 {
@@ -156,7 +156,7 @@ window.__QUIZ_CHAPTER = {
                     rows: [
                         ['**Burr opens the sinus** during a planned type I', 'Small opening: cover it with split skull graft, as in type I+ [[src|Moghadam 2024]], or titanium mesh. [[src|Capitán 2023]] Still too prominent: convert to type III. [[src|Reasoning]]'],
                         ['**Anterior table breaks**', 'Keep every piece. Rebuild with plates, or mesh where the bone is thin. [[src|Louis 2021]]'],
-                        ['**Clear fluid or dura in view**', 'Stop. Expose the full hole, call neurosurgery and repair before closing. [[src|Reasoning]] The pericranial flap raised in step 2 is available for cover.'],
+                        ['**Clear fluid or dura in view**', '[[vet|Stop. Expose the full hole, call neurosurgery and repair the dura before closing.]] [[src|Reasoning]] The pericranial flap raised in step 2 is available for cover.'],
                         ['**Drainage path is injured**', 'Do not just close over it. In trauma, a blocked path is treated by obliterating the sinus. If the posterior wall is badly broken, the sinus is cranialized. [[src|AO ch. 4]]'],
                         ['**Supraorbital nerve is cut**', 'Repair it. [[src|Reasoning]] One team cuts and repairs it on purpose when a very high foramen would need too much bone work. [[src|Louis 2021]]'],
                     ],

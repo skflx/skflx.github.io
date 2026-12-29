@@ -116,7 +116,7 @@ const ITEMS = [
 • Condyle
 • Alveolus`,
     brief: 'Eight regions; fracture reports name the region, so know where each begins and ends.',
-    detailed: 'The symphysis is the midline; the parasymphysis extends laterally to the canine; the body runs from there to the angle, which bounds the ramus. The condylar process and coronoid process are the two superior projections of the ramus, and the alveolus is the tooth-bearing, dense cortical ridge. Pearl: describing the region correctly drives everything downstream (muscle pull, favorable versus unfavorable, approach, plate choice).',
+    detailed: 'The symphysis is the midline; the parasymphysis extends laterally to the canine; the body runs from there to the angle, which bounds the ramus. The condylar process and coronoid process are the two superior projections of the ramus, and the alveolus is the tooth-bearing, dense cortical ridge. Pearl: describing the region correctly drives everything downstream (muscle pull, favorable versus unfavorable, approach, plate choice). [[vet|In the figure, the borders between regions were placed by hand, with the symphysis drawn 12 mm wide.]]',
     explanationImage: IMG + 'regions.webp',
     explanationImageAlt: 'Three-quarter view of the lower jaw with each region tinted and labelled, the mental nerve leaving its foramen below the second premolar, and red rings at the third molar area, mental foramen and condylar neck (schematic)',
     concepts: ['mandible-anatomy'],
@@ -165,7 +165,7 @@ Patient groups:
     ],
     correct: 'c',
     brief: 'Occlusal load puts the superior border of the body and angle in tension and the inferior border in compression.',
-    detailed: 'The tooth-bearing superior border distracts under occlusal load; the inferior border is compressed. This is why a plate placed at the superior border (a tension band, Champy) neutralizes the distracting force while the lower border is compressed. The symphysis behaves differently: compression at the upper border, and tension plus torsion along the lower border, which is why a single superior plate is not enough there. Pearl: the 2022 deck states this for body and angle only; do not extrapolate it to the symphysis.',
+    detailed: 'The tooth-bearing superior border distracts under occlusal load; the inferior border is compressed. This is why a plate placed at the superior border (a tension band, Champy) neutralizes the distracting force while the lower border is compressed. The symphysis behaves differently: compression at the upper border, and tension plus torsion along the lower border, which is why a single superior plate is not enough there. Pearl: the 2022 deck states this for body and angle only; do not extrapolate it to the symphysis. [[vet|In the figure, the plate positions were placed by hand.]]',
     explanationImage: IMG + 'champy.webp',
     explanationImageAlt: 'Three-quarter view of the lower jaw: tension along the upper border and compression along the lower border, one miniplate on the upper border across an angle fracture, and two plates across a symphysis fracture (schematic)',
     concepts: ['biomechanics'],
@@ -189,8 +189,8 @@ Patient groups:
     concepts: ['biomechanics', 'symphysis-body-angle'],
 },
 {
-    id: 'q6', type: 'mcq', section: 'Anatomy & Biomechanics',
-    stem: 'A mandibular angle fracture line runs from posterior-superior to anterior-inferior so that the pull of the masseter, medial pterygoid, and temporalis displaces the proximal segment superiorly and medially, separating the fracture. How is this fracture classed?',
+    id: 'q6', rev: 2, type: 'mcq', section: 'Anatomy & Biomechanics',
+    stem: 'A mandibular angle fracture line runs from anterior-superior to posterior-inferior so that the pull of the masseter, medial pterygoid, and temporalis displaces the proximal segment superiorly and medially, separating the fracture. How is this fracture classed?',
     options: [
         { id: 'a', text: 'Vertically favorable'  },
         { id: 'b', text: 'Greenstick'  },
@@ -198,8 +198,10 @@ Patient groups:
         { id: 'd', text: 'Horizontally unfavorable'  },
     ],
     correct: 'd',
-    brief: 'Unfavorable = muscles displace the fragments; most angle fractures are horizontally unfavorable.',
-    detailed: 'A fracture is favorable when muscle pull seats the fragments against each other (it tends to reduce the fracture) and unfavorable when muscle pull displaces them. The majority of angle fractures are horizontally unfavorable: the masseter, medial pterygoid, and temporalis pull the proximal segment up and in, and (added) the suprahyoid group pulls the distal segment down and back. Pearl: horizontally unfavorable angle fractures are the usual reason a single IMF does not hold the reduction and why they are the fractures most often fixed.',
+    brief: 'Unfavorable = muscles displace the fragments. Down and backward is unfavorable; down and forward is favorable.',
+    detailed: 'A fracture is favorable when muscle pull seats the fragments against each other (it tends to reduce the fracture) and unfavorable when muscle pull displaces them. At the angle, the direction of the line decides. A line that runs down and forward (posterior-superior to anterior-inferior) is horizontally favorable: the body blocks the ramus from riding up. A line that runs down and backward (anterior-superior to posterior-inferior) is horizontally unfavorable: nothing blocks the ramus. The majority of angle fractures are horizontally unfavorable: the masseter, medial pterygoid, and temporalis pull the proximal segment up and in, and (added) the suprahyoid group pulls the distal segment down and back. Pearl: horizontally unfavorable angle fractures are the usual reason a single IMF does not hold the reduction and why they are the fractures most often fixed.',
+    explanationImage: IMG + 'angle-favorable.webp',
+    explanationImageAlt: 'Two side views, front to the left. Left, horizontally favorable: the line runs down and forward and the body blocks the ramus. Right, horizontally unfavorable: the line runs down and backward and the ramus has ridden up (schematic)',
     concepts: ['favorable-unfavorable'],
 },
 {

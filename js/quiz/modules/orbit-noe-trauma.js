@@ -134,7 +134,7 @@ const ITEMS = [
     ],
     correct: 'b',
     brief: 'AEA 24 mm, PEA 36 mm, optic nerve 42 mm: 24, then +12, then +6.',
-    detailed: 'The mnemonic is 24, +12, +6. These distances set how far you can safely dissect along the medial wall; the posterior ethmoidal artery and optic nerve are only 6 mm apart. Pearl: stay anterior to the PEA when working on the medial wall without a navigation system, and respect the 6 mm that remains.',
+    detailed: 'The mnemonic is 24, +12, +6. These distances set how far you can safely dissect along the medial wall; the posterior ethmoidal artery and optic nerve are only 6 mm apart. Pearl: stay anterior to the PEA when working on the medial wall without a navigation system, and respect the 6 mm that remains. [[vet|The figure marks true distances on one skull. There, 24 mm falls within 1 mm of the anterior ethmoidal nerve, but 36 mm falls about 5 mm behind the posterior one.]]',
     explanationImage: IMG + 'medial-wall.webp',
     explanationImageAlt: 'Left medial orbital wall seen from the side, front of the face to the left. From the anterior lacrimal crest straight back: anterior ethmoidal artery 24 mm, posterior ethmoidal artery 36 mm, optic nerve 42 mm (schematic)',
     concepts: ['foramina-distances'],
@@ -450,7 +450,7 @@ Treatment:
 
 Notes: type II often has nasolacrimal duct injury; types II and III are hard to separate on CT; 3D reconstruction helps`,
     brief: 'The type depends on the medial canthal tendon: attached to one large piece (I), to a fragment (II), or avulsed (III).',
-    detailed: 'Type I often involves the nasal bone and frontal sinus and carries a CSF leak risk. Pearl: because the plan depends on what the tendon is attached to, the exam and intraoperative findings can change the type you assigned from CT.',
+    detailed: 'Type I often involves the nasal bone and frontal sinus and carries a CSF leak risk. Pearl: because the plan depends on what the tendon is attached to, the exam and intraoperative findings can change the type you assigned from CT. [[vet|In the figure, the bone fragments and the tendon are drawn by hand.]]',
     explanationImage: IMG + 'noe-types.webp',
     explanationImageAlt: 'Three front views of the nose and right medial orbit, left to right: type I, one large fragment holding the canthal tendon; type II, comminuted, tendon on a fixable piece; type III, severe comminution, tendon free of the bone with a gap (schematic)',
     concepts: ['noe-types'],

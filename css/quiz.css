@@ -347,14 +347,21 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .hub-empty { padding: 2rem 0; color: var(--ok-text-muted); }
 .hub-foot { margin-top: 2rem; }
 /* quiz-updates.html */
+.up-new { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; margin-top: 1.5rem; }
+.up-new p { margin: 0; font-weight: 600; color: var(--ok-text); }
+.up-seen { padding: 0.6rem 0; border-top: 2px solid var(--ok-text); font-size: 0.95rem; color: var(--ok-text-muted); }
+.up-seen + .up-item { border-top: 0; }
 .hub.up { display: block; max-width: 46rem; }
 .up-list { list-style: none; margin: 2rem 0 0; padding: 0; }
 .up-item { padding: 1.1rem 0; border-top: 1px solid var(--ok-border); }
 .up-item time { font: 500 0.8rem/1.4 var(--font-mono); color: var(--ok-text-muted); }
 .up-item h2 { margin: 0.2rem 0 0; font: 600 1.05rem/1.4 var(--font-sans); color: var(--ok-text); }
 .up-item h3 { margin: 0.9rem 0 0; font: 600 0.95rem/1.4 var(--font-sans); color: var(--ok-text); }
-.up-item summary { margin-top: 0.35rem; padding: 0.35rem 0; cursor: pointer; font-size: 0.95rem; color: var(--ok-text-muted); }
-.up-item ul { list-style: none; margin: 0; padding: 0; }
+.up-item summary, .up-check summary { margin-top: 0.35rem; padding: 0.35rem 0; cursor: pointer; font-size: 0.95rem; color: var(--ok-text-muted); }
+.up-item ul, .up-check ul { list-style: none; margin: 0; padding: 0; }
+.up-check { margin-top: 1.5rem; }
+.up-check li { padding: 0.7rem 0; font-size: 0.95rem; line-height: 1.7; color: var(--ok-text); }
+.up-check li a { display: table; color: var(--ok-text-muted); }
 .up-item li a { display: block; padding: 0.4rem 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95rem; color: var(--ok-text); }
 @media (min-width: 900px) {
   .hub { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 4rem); align-items: start; }
@@ -379,6 +386,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .module-draft { display: inline-block; white-space: nowrap; margin-left: 0.5rem; padding: 0 6px; border: 1px solid var(--ok-ochre); color: var(--ok-ochre); font-family: var(--ok-font-ui); font-size: var(--ok-fs-xs); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; vertical-align: 0.2em; line-height: 1.6; }
 .ok-draft-note { max-width: min(46rem, 100% - 2.5rem); margin: 1rem auto; padding: 0.6rem 0.9rem; border: 1px solid var(--ok-ochre); font-family: var(--ok-font-ui); font-size: var(--ok-fs-sm); line-height: 1.5; color: var(--ok-text); }
 .ok-vet { color: var(--ok-ochre); font-weight: 700; }
+.ok-check { text-decoration: underline 2px var(--signal); text-underline-offset: 0.25em; background: color-mix(in srgb, var(--signal) 14%, transparent); }
 
 /* Pending lock (js/quiz/engine.js LOCK_MS): a pick waits, undoable, before it
    becomes the first attempt. No feedback until it locks. */
@@ -544,7 +552,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 /* ===== QUESTION PAGE: map on the left, one question on the right, the way on at the bottom ===== */
 .ok-q { max-width: 66rem; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0 3.5rem; }
 .ok-q-rail { position: sticky; top: 52px; align-self: start; max-height: calc(100dvh - 52px); overflow-y: auto; overscroll-behavior: contain; padding: 2rem 0.25rem 2rem 0; scrollbar-width: thin; }
-.ok-q-rail button, .ok-q-more button, .ok-q-filter button { background: none; border: none; padding: 0; text-align: left; color: inherit; font: inherit; }
+.ok-q-rail button, .ok-q-more button, .ok-q-filter button, .ok-q-filter a { background: none; border: none; padding: 0; text-align: left; color: inherit; font: inherit; }
 .ok-q-home { font-weight: 600 !important; line-height: 1.3; text-decoration: underline; text-decoration-color: var(--ok-border); text-underline-offset: 0.25em; }
 .ok-q-home:hover, .ok-q-tools button:hover, .ok-q-more button:hover { text-decoration-color: currentColor; }
 .ok-q-rail .ok-q-toggle { display: none; }
@@ -564,7 +572,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 .ok-q-where { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin-bottom: 1rem; font-size: var(--ok-fs-sm); color: var(--ok-text-muted); }
 .ok-q-where b { font-weight: 600; color: var(--ok-text); }
 .ok-q-filter { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; padding: 0.5rem 0 0.5rem 0.75rem; border-left: 4px solid var(--ok-border); font-size: var(--ok-fs-md); }
-.ok-q-filter button, .ok-q-more p button { text-decoration: underline; text-decoration-color: var(--ok-border); text-underline-offset: 0.25em; }
+.ok-q-filter button, .ok-q-filter a, .ok-q-more p button { text-decoration: underline; text-decoration-color: var(--ok-border); text-underline-offset: 0.25em; }
 
 .ok-q-more { margin-top: 0.75rem; }
 .ok-q-more h2 { margin: 0 0 0.5rem; font-size: var(--ok-fs-md); font-weight: 600; }
