@@ -26,6 +26,8 @@
    or Caveat:. Nothing here is clinically verified; the owner sets
    that. */
 
+const IMG = 'images/quiz/midface-fractures/';
+
 const meta = {
     title: 'Midface\nFractures',
     subtitle:
@@ -38,6 +40,7 @@ const meta = {
         'Cienfuegos R, Figari M, Lim TC, Cornelius CP, Kunz C, Antonyshyn O, Shumrick KA, Chadwell JB. Principles of Internal Fixation of the Craniomaxillofacial Skeleton. AO Foundation; 2012 (owner mastery note: buttresses, palatal fractures, Zingg, fixation ladder)',
         'AO-text figures (palatal fracture incidence, plate counts, the Zingg wording) are single-source; unvetted',
         'Claims marked "added" (Keen approach, coronoid impingement, septal hematoma, Le Fort mobility testing) are standard teaching not stated in the decks; unvetted',
+        'Figures: bone rendered from BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified',
     ],
 };
 
@@ -112,6 +115,8 @@ const ITEMS = [
 • Also the ramus of the mandible (deck bracket)`,
     brief: 'Three vertical buttresses transmit chewing forces to the skull base; the mandibular ramus is a fourth in the deck.',
     detailed: 'These are the pillars that give vertical height to the midface and carry occlusal load upward. Restoring them restores facial height and projection. Pearl: Le Fort I sits below the buttress insertions, Le Fort II and III cross them, so higher Le Fort levels need more buttress repair.',
+    explanationImage: IMG + 'buttresses.webp',
+    explanationImageAlt: 'Skull turned slightly to its left: blue bands mark the medial and lateral vertical buttresses, green bands the frontal bar, the rim and arch, and the alveolus (schematic)',
     concepts: ['vertical-buttresses'],
     skoto: ['Trauma/The facial skeleton absorbs impact forces through vertical and horizontal structural buttresses'],
 },
@@ -123,6 +128,8 @@ const ITEMS = [
 • Arch of the hard palate and arch of the mandible (angle, body, symphysis)`,
     brief: 'Horizontal buttresses set width and AP projection; the zygomatic arch to inferior orbital rim set malar position.',
     detailed: 'Vertical buttresses restore height; horizontal buttresses restore width and projection. A fixated vertical buttress with a collapsed horizontal one gives a face that is tall but flat or wide. Pearl: this is why the arch matters in ZMC fractures (see below).',
+    explanationImage: IMG + 'buttresses.webp',
+    explanationImageAlt: 'Skull turned slightly to its left: blue bands mark the medial and lateral vertical buttresses, green bands the frontal bar, the rim and arch, and the alveolus (schematic)',
     concepts: ['horizontal-buttresses', 'zygomatic-arch'],
     skoto: [
         'Trauma/The facial skeleton absorbs impact forces through vertical and horizontal structural buttresses',
@@ -187,6 +194,8 @@ const ITEMS = [
     correct: 'b',
     brief: 'Le Fort I separates the teeth-bearing maxilla from the face: the floating palate.',
     detailed: 'The fracture runs horizontally above the tooth roots, through the pyriform aperture, lateral maxillary walls, septum, and the pterygoid plates. The segment is mobile, producing malocclusion. Pearl: a mobile tooth-bearing maxilla with an intact nasal bridge and orbit is Le Fort I until proven otherwise.',
+    explanationImage: IMG + 'le-fort.webp',
+    explanationImageAlt: 'Two skulls, front view on the left and turned view on the right, with the Le Fort I (solid blue), II (solid red) and III (dashed black) lines (schematic)',
     concepts: ['lefort-1'],
     skoto: ['FPRS/Le Fort I fractures separate the hard palate and require bilateral buttress plate fixation'],
 },
@@ -202,6 +211,8 @@ const ITEMS = [
 Notes: involves the orbit; must check occlusion; significant bleeding; CSF leak risk`,
     brief: 'Pyramidal: nasofrontal junction, medial orbit, infraorbital rim, maxillary face, pterygoid plates; the zygoma stays attached to the skull.',
     detailed: 'The apex of the pyramid is at the nasofrontal junction, the base at the tooth-bearing maxilla, so the nose and central face move as one piece with the palate. Because the fracture passes the ethmoid region, a CSF leak is possible and bleeding can be brisk. Pearl: infraorbital foramen involvement explains the cheek and upper-lip numbness.',
+    explanationImage: IMG + 'le-fort.webp',
+    explanationImageAlt: 'Two skulls, front view on the left and turned view on the right, with the Le Fort I (solid blue), II (solid red) and III (dashed black) lines (schematic)',
     concepts: ['lefort-2'],
     skoto: ['FPRS/Le Fort II pyramidal and Le Fort III craniofacial disjunction fractures disrupt facial buttresses'],
 },
@@ -217,6 +228,8 @@ Notes: involves the orbit; must check occlusion; significant bleeding; CSF leak 
 • Zygomatic arch`,
     brief: 'Complete craniofacial dysjunction: the face separates from the skull base across the nasofrontal, orbital, and zygomatic lines.',
     detailed: 'The 2017 deck summarizes as nasofrontal, maxillofrontal, and zygomaticofrontal sutures plus the orbital walls. Pearl: Le Fort III is craniofacial dysjunction, so the zygoma moves with the face (unlike Le Fort II), and the lateral orbit through the greater wing is the key alignment to restore.',
+    explanationImage: IMG + 'le-fort.webp',
+    explanationImageAlt: 'Two skulls, front view on the left and turned view on the right, with the Le Fort I (solid blue), II (solid red) and III (dashed black) lines (schematic)',
     concepts: ['lefort-3'],
     skoto: ['FPRS/Le Fort II pyramidal and Le Fort III craniofacial disjunction fractures disrupt facial buttresses'],
 },
@@ -423,6 +436,8 @@ Lateral view:
 Sutures: ZF, ZS, ZM`,
     brief: 'ZMC fractures involve ZF, ZS, and ZM separations plus the arch (the fourth point).',
     detailed: 'The older "tripod" label describes ZF, ZM (infraorbital rim and buttress), and ZS separations; "tetrapod" adds the arch. All ZMC fractures involve the orbit. Pearl: whether the arch is broken determines whether you need a fourth exposure.',
+    explanationImage: IMG + 'zmc.webp',
+    explanationImageAlt: 'Left zygoma tinted, with fracture lines in red and exposure points 1 buttress, 2 frontozygomatic suture, 3 infraorbital rim, 4 arch; alignment checked at the sphenozygomatic suture (schematic)',
     concepts: ['zmc-lines'],
     skoto: ['FPRS/Zygomaticomaxillary complex fractures disrupt four buttress articulations requiring multi-point reduction'],
 },
@@ -555,6 +570,8 @@ Sutures: ZF, ZS, ZM`,
 • Four-point with orbital reconstruction — adds the zygomatic arch via a coronal approach. Use for complex fractures, or with frontal sinus or NOE fractures or calvarial graft harvest`,
     brief: 'Each added point improves verification of reduction at the cost of exposure.',
     detailed: 'Four-point exposure restores facial projection and width but costs a visible scar, operative time, temporal hollowing, and risk to the temporal branch of the facial nerve. Pearl: choose the minimum exposure that lets you see the lines that determine alignment.',
+    explanationImage: IMG + 'zmc.webp',
+    explanationImageAlt: 'Left zygoma tinted, with fracture lines in red and exposure points 1 buttress, 2 frontozygomatic suture, 3 infraorbital rim, 4 arch; alignment checked at the sphenozygomatic suture (schematic)',
     concepts: ['point-fixation', 'coronal'],
 },
 {
@@ -598,6 +615,8 @@ Sutures: ZF, ZS, ZM`,
     correct: 'a',
     brief: 'One suture does not constrain rotation; confirm at the sphenozygomatic suture (greater wing of the sphenoid) and the zygomaticomaxillary buttress before final tightening.',
     detailed: 'The greater wing of the sphenoid on the lateral orbital wall is the most accurate landmark of rotational reduction (see q16). A single point is a pivot, so the bone can swing around it; a second point at the buttress or rim removes one rotational axis. Caveat: the AO text labels one-point as rarely stable and four-point as "mandatory" in comminuted or panfacial injuries, counting ZM, zygomaticofrontal, infraorbital rim, and arch; the decks count by exposure sites (q22 to q24), so a "two-point" in one source may be a "three-point" in another. "Mandatory" is an overstatement of what the evidence supports and is only a teaching rule. Pearl: the orbital floor gap is the cue to explore and reconstruct the floor.',
+    explanationImage: IMG + 'zmc.webp',
+    explanationImageAlt: 'Left zygoma tinted, with fracture lines in red and exposure points 1 buttress, 2 frontozygomatic suture, 3 infraorbital rim, 4 arch; alignment checked at the sphenozygomatic suture (schematic)',
     concepts: ['zmc-rotation', 'point-fixation', 'zmc-orbit'],
     skoto: [
         'Trauma/The sphenozygomatic suture along the lateral orbital wall serves as the primary key for three-dimensional ZMC reduction',

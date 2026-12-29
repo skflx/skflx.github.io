@@ -10,7 +10,9 @@
       and search.js, replacing runtime iframe/script loading).
    3. Runs stampPalette({ write: true }) and stampHtml across all
       root HTML pages.
-   4. With --prune-terms, removes unused keys from TERMS in
+   4. Brings this branch's entry in js/quiz/updates.js up to date
+      (its sentence comes from tools/quiz-update.mjs).
+   5. With --prune-terms, removes unused keys from TERMS in
       js/quiz/terms.js.
 
    Usage:
@@ -20,6 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { refresh as refreshUpdates } from './quiz-update.mjs';
 import { hashOf, stampHtml, stampPalette, rootPages } from './stamp-assets.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -187,6 +190,7 @@ function pruneUnusedTerms() {
 function main() {
   const pruneTerms = process.argv.includes('--prune-terms');
   updateManifest();
+  refreshUpdates();
 
   const indexPath = rel('js/search-index.json');
   const indexJson = JSON.stringify(buildSearchIndexPayload()) + '\n';

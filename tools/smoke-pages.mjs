@@ -69,6 +69,11 @@ const PAGES = [
   { path: 'Fusion.html', ready: (p) => wait(p, () => !!document.querySelector('.fusion-qr-svg')) },
   { path: 'quiz.html', ready: (p) => wait(p, () => document.querySelectorAll('.hub-act[data-kind="module"]').length > 0
     && document.querySelectorAll('.hub-act[data-kind="guide"]').length > 0) },
+  /* Updates: every entry renders, and each question link carries its number and wording from the search index. */
+  { path: 'quiz-updates.html', ready: (p) => wait(p, () => document.documentElement.dataset.updates === 'ready'
+    && document.querySelectorAll('.up-item').length === window.QUIZ_UPDATES.length
+    && document.querySelectorAll('.up-item details a').length > 10
+    && [...document.querySelectorAll('.up-item details a')].every((a) => /^\d+\. \S/.test(a.textContent))) },
   /* The old addresses forward to the same page under its new name, query and hash kept. */
   { path: 'oksat.html#g-trauma', ready: async (p) => { await p.waitForURL(/\/quiz\.html#g-trauma$/); return wait(p, () => document.querySelector('.hub-nav a[aria-current]').hash === '#g-trauma'); } },
   { path: 'oksat-study.html?m=pediatrics&q=q3', ready: async (p) => { await p.waitForURL(/\/quiz-study\.html\?m=pediatrics&q=q3$/); return wait(p, () => !document.querySelector('.ok-notice') && document.title.startsWith('Congenital')); } },

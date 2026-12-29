@@ -126,6 +126,10 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   **Draft**, listed under Operate. Four chapters: why operate, the nose, the malar cheek, backup plan. Primary source is
   Baker, *Local Flaps in Facial Reconstruction*. Holds the first `chooser` block (site, size, depth, margins to a usual
   repair). Purpose-drawn schematic SVGs in `images/quiz/skin-cancer-recon/`. Lip, ear and eyelid defects are not covered.
+- **Facial Feminization: Forehead & Chin** (`facial-feminization`, source differences
+  `plans/2026-12-29-facial-feminization-source-conflicts.md`): operative guide and companion module, both **Draft**, listed
+  under Operate. Two chapters. Figures are rendered from the BodyParts3D skull (CC BY 4.0) by `tools/ffs-figures.py`.
+  Nose, jaw angle and tracheal shave are not covered.
 - **Sphenopalatine artery ligation** (`spa-ligation`, source conflicts `plans/2026-12-23-spa-ligation-source-conflicts.md`,
   decisions #476): the first rhinology operative guide, same shape and companion module, both **Draft**, listed under Operate.
   Keyed to two atlas chapters, with most series and cadaver papers read as abstracts only.

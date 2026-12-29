@@ -205,7 +205,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Biomechanics and favorable versus unfavorable patterns, condylar classification, closed and open treatment, load-bearing fixation, the edentulous and pediatric mandible, complications, and cases.',
     data: 'js/quiz/modules/mandible-fractures.js',
-    v: '864981eb',
+    v: 'c575ac65',
   },
   {
     slug: 'midface-fractures',
@@ -217,7 +217,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Buttresses and occlusion, Le Fort I to III, nasal bone fractures, the zygomaticomaxillary complex, Gillies and Keen, one- to four-point fixation, and cases.',
     data: 'js/quiz/modules/midface-fractures.js',
-    v: '7a8bfac9',
+    v: '5748d2e7',
   },
   {
     slug: 'orbit-noe-trauma',
@@ -229,7 +229,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Orbital anatomy and exam, blowout fractures, timing and approaches, naso-orbito-ethmoid fractures and the canthal tendon, apex, fissure and cavernous sinus syndromes, and cases.',
     data: 'js/quiz/modules/orbit-noe-trauma.js',
-    v: '4b465a72',
+    v: 'b4d867d3',
   },
   {
     slug: 'facial-trauma-evaluation',
@@ -376,6 +376,19 @@ window.QUIZ_MANIFEST = [
     desc: 'Melanoma margins before a flap, reading the defect, nasal repair from bilobe to forehead flap, malar and medial cheek flaps, eyelid protection, and what to do when it goes wrong.',
     data: 'js/quiz/modules/skin-cancer-recon.js',
     v: '5c16e963',
+  },
+  {
+    slug: 'facial-feminization',
+    title: 'Facial Feminization: Forehead & Chin',
+    kicker: 'Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    count: 24,
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Burr or set back the forehead, the frontal sinus and supraorbital nerve, chin narrowing and height, the mental nerve canal, and what to do when a step fails.',
+    data: 'js/quiz/modules/facial-feminization.js',
+    v: '1d07765f',
   },
 ];
 
@@ -630,6 +643,21 @@ window.QUIZ_GUIDES = [
       { id: 'nose', k: 2, short: 'The nose', min: 35, sections: 6, data: 'js/quiz/guides/skin-cancer-recon/nose.js', v: 'bdb95e74' },
       { id: 'malar', k: 3, short: 'The malar cheek', min: 30, sections: 6, data: 'js/quiz/guides/skin-cancer-recon/malar.js', v: '1bac46c2' },
       { id: 'backup', k: 4, short: 'Backup plan', min: 15, sections: 3, data: 'js/quiz/guides/skin-cancer-recon/backup.js', v: '93ab169b' },
+    ],
+  },
+  {
+    slug: 'facial-feminization',
+    title: 'Facial Feminization: Forehead & Chin',
+    kicker: 'Facial Plastics & Recon',
+    subspecialty: 'fprs',
+    group: 'operate',
+    accent: '#7A5A3A',
+    draft: true,
+    desc: 'Prepare two bone operations: set back the frontal sinus wall and reshape the brow, and narrow or shorten the chin. Why, what is at risk, the steps, and the backup plan.',
+    chapters: [
+      { id: 'start', short: 'Start here', data: 'js/quiz/guides/facial-feminization/start.js', v: '993eb730' },
+      { id: 'forehead', k: 1, short: 'Forehead and brow', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/forehead.js', v: 'b51c297b' },
+      { id: 'chin', k: 2, short: 'Chin', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/chin.js', v: 'a71e041d' },
     ],
   },
 ];

@@ -51,7 +51,7 @@ room: predict first, then explain, then check.
    asks what an abbreviation stands for.
 7. **Wire** `drill` rows and `practice` refs to keys and ids that exist. `check-data` fails any that do not.
 8. **Register** the guide in `QUIZ_GUIDES` (`js/quiz/manifest.js`), with `draft: true`, then
-   `node tools/prep.mjs`.
+   `node tools/quiz-update.mjs "What changed, in one sentence"` (the updates page), then `node tools/prep.mjs`.
 9. **Verify**, all of it:
    ```bash
    node tools/verify.mjs --slug <slug>  # static checks + targeted smoke (or --full for all browser suites)
@@ -82,6 +82,8 @@ One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `s
   List the labels layer last so it stays on top, then switch **every** layer on at once and look: labels collide there.
   Generate a set of related drawings from one script with shared outlines, so a face or flap is corrected once. A base
   image that carries its own label needs a look under every step: a later label can cover it.
+  Where bone shape matters, render it from the BodyParts3D meshes (CC BY 4.0) instead of drawing it, add the labels, and
+  save WebP. Set-up, how to change a figure, and what to improve: `rendered-figures.md` in this folder.
 - **Look at the book's figures, not only its text and legends, before drawing.** Reading the text alone, a guide drew a
   flap as if its base were cut, left out where the extra skin forms, and missed the graft a lining flap needs. Extracted
   book figures may already be in the owner's Drive. Take the idea and the numbers, name the figure, redraw from scratch.
@@ -94,6 +96,9 @@ One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `s
 - **Surgeons disagree more than textbooks admit.** With more than a couple of conflicts, record them in
   `plans/<date>-<slug>-source-conflicts.md` (each position, its source, how much of it was read, what the
   guide teaches meanwhile) and open one issue for the owner's decisions. Teach both sides until decided.
+- **Different technique is not a conflict** (owner, 2026-12-29: "everyone does it differently"). Keep "Source conflict" for
+  facts that disagree, such as a measurement or a rate. Where surgeons do a step differently, label it "Surgeons differ",
+  show the ways and the goal they share, and do not ask the owner to pick one.
 - **Check a textbook's "never" against the paper it cites.** One atlas said nerve deficits "have not been described"
   and cited a series that reports them in 13%.
 

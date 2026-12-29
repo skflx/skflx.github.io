@@ -171,7 +171,7 @@ Engine constraints that bite:
 
 Append one entry to `js/quiz/manifest.js`: `slug`, `title`, `kicker`, `subspecialty`, `count`
 (= `ITEMS.length`), `accent` (that subspecialty's hue), `desc` (one line), `data`, and `draft: true`.
-Then `node tools/prep.mjs`.
+Then `node tools/quiz-update.mjs "What changed, in one sentence"` (the updates page) and `node tools/prep.mjs`.
 
 ## 6. Verify (all of it, before saying "done")
 

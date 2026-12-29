@@ -297,7 +297,7 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 #hub-filter:focus { border-bottom-color: var(--ok-ochre); }
 #hub-filter::placeholder { color: var(--ok-text-faint); font-weight: 400; }
 .hub-find p, .hub-foot { margin-top: 0.6rem; font-size: 0.95rem; color: var(--ok-text-muted); }
-.hub-find a, .hub-empty a { color: var(--ok-text); }
+.hub-find a, .hub-empty a, .hub-foot a { color: var(--ok-text); }
 
 /* the one loud thing on the page, and only when there is something to go back to */
 .hub-resume {
@@ -346,6 +346,16 @@ a:focus-visible, button:focus-visible, [role="radio"]:focus-visible, summary:foc
 [data-theme="dark"] :is(.hub-topic, .hub-nav a)::before, [data-theme="dark"] .hub-bar > span { background: color-mix(in srgb, var(--h) 60%, white); }
 .hub-empty { padding: 2rem 0; color: var(--ok-text-muted); }
 .hub-foot { margin-top: 2rem; }
+/* quiz-updates.html */
+.hub.up { display: block; max-width: 46rem; }
+.up-list { list-style: none; margin: 2rem 0 0; padding: 0; }
+.up-item { padding: 1.1rem 0; border-top: 1px solid var(--ok-border); }
+.up-item time { font: 500 0.8rem/1.4 var(--font-mono); color: var(--ok-text-muted); }
+.up-item h2 { margin: 0.2rem 0 0; font: 600 1.05rem/1.4 var(--font-sans); color: var(--ok-text); }
+.up-item h3 { margin: 0.9rem 0 0; font: 600 0.95rem/1.4 var(--font-sans); color: var(--ok-text); }
+.up-item summary { margin-top: 0.35rem; padding: 0.35rem 0; cursor: pointer; font-size: 0.95rem; color: var(--ok-text-muted); }
+.up-item ul { list-style: none; margin: 0; padding: 0; }
+.up-item li a { display: block; padding: 0.4rem 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95rem; color: var(--ok-text); }
 @media (min-width: 900px) {
   .hub { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .hub-head, .hub-resume, .hub-weak, .hub-find { grid-column: 1 / -1; }
