@@ -687,7 +687,7 @@ window.QUIZ_GUIDES = [
       { id: 'start', short: 'Start here', data: 'js/quiz/guides/facial-feminization/start.js', v: '964587f0' },
       { id: 'forehead', k: 1, short: 'Forehead and brow', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/forehead.js', v: 'f161844e' },
       { id: 'chin', k: 2, short: 'Chin', min: 20, sections: 4, data: 'js/quiz/guides/facial-feminization/chin.js', v: '5aa19b31' },
-      { id: 'hairline', k: 3, short: 'Dr. Yang’s forehead', min: 25, sections: 4, data: 'js/quiz/guides/facial-feminization/hairline.js', v: 'f296891f' },
+      { id: 'hairline', k: 3, short: 'Dr. Yang’s forehead', min: 25, sections: 4, data: 'js/quiz/guides/facial-feminization/hairline.js', v: 'f44e652d' },
       { id: 'jaw', k: 4, short: 'Jaw angle and chin', min: 25, sections: 3, data: 'js/quiz/guides/facial-feminization/jaw.js', v: '78e8a348' },
       { id: 'neck', k: 5, short: 'Neck', min: 20, sections: 3, data: 'js/quiz/guides/facial-feminization/neck.js', v: 'a260c7d6' },
       { id: 'soft', k: 6, short: 'Nose, lip and fat', min: 20, sections: 3, data: 'js/quiz/guides/facial-feminization/soft.js', v: '3bb23531' },

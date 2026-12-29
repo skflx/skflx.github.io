@@ -12,7 +12,7 @@ window.__QUIZ_CHAPTER = {
     lede: 'Dr. Sara Yang’s forehead operation from the hairline incision to the last suture. Chapter 1 covers when to set back the sinus. This chapter covers how she does it, and which layer you are in at each step.',
     src: 'Yang · Baker ch. 20, 21, 24 · Vaca 2017',
     tldr: [
-        'Middle of the forehead: go under the galea. Temple: go under the superficial layer of the deep temporal fascia.',
+        'Middle of the forehead: Dr. Yang goes under the galea. Temple: she goes under the superficial layer of the deep temporal fascia. Others stay on top of it.',
         'The frontal branch of the facial nerve is in the temporoparietal fascia, which is the galea continued into the temple. Stay deep to it.',
         'Raise the pericranium as its own flap. It later covers the bone and holds the brow sutures.',
         'The galea carries the closing tension, not the skin. Tension on the skin costs hair.',
@@ -41,7 +41,7 @@ window.__QUIZ_CHAPTER = {
                     src: 'images/quiz/brow-lift/temporal-line.svg',
                     alt: 'Cross-section from the forehead on the left to the temple on the right. A deep route runs under the galea, stops at the fused temporal line, then continues on the deep temporal fascia below the temporal branch.',
                     label: 'From forehead to temple',
-                    cap: 'Schematic, shared with the brow lift guide. Dr. Yang uses the deep route. The layers are fused at the temporal line, so you have to release them there to join the two pockets.',
+                    cap: 'Schematic, shared with the brow lift guide. Dr. Yang’s route is the deep one, but at the temple she goes one layer deeper than drawn: under the superficial layer of the deep temporal fascia. The layers are fused at the temporal line, so you have to release them there to join the two pockets.',
                 },
                 { t: 'neighbors', id: 'hl-tpf-nb', g: 'tpf', label: 'Fill in what lies around the temporoparietal fascia' },
                 { t: 'ul', items: [
