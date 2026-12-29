@@ -1,7 +1,9 @@
 # Rendered bone figures: how to repeat, change and improve them
 
 Use this when a figure depends on true bone shape (osteotomies, plates, a sinus, a nerve canal). For skin, flaps and
-incisions, a drawn SVG is quicker. Worked example: `tools/ffs-figures.py`, which draws `images/quiz/facial-feminization/`.
+incisions, a drawn SVG is quicker. The shared helpers are in `tools/bone_figures.py`. Each topic has its own script beside it:
+`tools/ffs-figures.py` (facial feminization; cuts and moves bone), `tools/mandible-figures.py`, `tools/midface-figures.py`
+and `tools/orbit-figures.py` (lines, plates and tinted bones on the whole skull).
 
 ## How it works
 
@@ -30,7 +32,7 @@ cd .. && mkdir out && venv/bin/python <repo>/tools/ffs-figures.py bp3d out      
 Add `fig_risk`, `fig_steps`, `fig_section` or `fig_chin` to draw one group. Write to a scratch folder, look, then copy the
 files in. Before any change, run it untouched: it should match the files in the repo.
 
-## Change a figure
+## Change a facial feminization figure
 
 | To change | Edit |
 |---|---|
@@ -48,7 +50,10 @@ files in. Before any change, run it untouched: it should match the files in the 
 ## Start a new figure
 
 - Search `isa_parts_list_e.txt` for the part. It has bones, teeth, nerves, vessels and muscles, and names are exact.
-- Copy the script's helper functions, not its geometry. When a second script needs them, move them to a shared file then.
+- Start the script with `from bone_figures import *`. `hit()` finds the bone surface along a direction, `trace()` lays a line
+  on the bone and drops the hidden parts, `miniplate()` lays a plate on it, `shot()` renders and returns the projection.
+- After changing `tools/bone_figures.py`, run every script again and compare the pictures with the ones in the repo.
+- Check the anatomy against the module's own text first. Where the two disagree, leave the text alone and tell the owner.
 - Look at operative photographs and book figures first for exposure and angle. Never trace or commit them.
 - List each file in the slug's `ATTRIBUTION.md`, add the slug to `ATTRIBUTED` in `tools/check-data.mjs`, and put the credit
   in each caption: "BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified".
@@ -64,6 +69,15 @@ files in. Before any change, run it untouched: it should match the files in the 
 - **The bone plate stuck out after setback.** It has to be reshaped to the new contour, not only moved back, as in surgery.
 - **A rendered figure passed on this machine and failed in CI**, because `check-data` reads only tracked files. Run
   `git add` before `node tools/verify.mjs`.
+- **A band went up the orbital rim when it should have followed the zygomatic arch.** Its points were picked in one view and drawn in
+  another. Pick points in the view the figure uses, and check that each named structure has its line.
+- **A plate screw landed on the fracture line.** `miniplate()` puts screws at 0, 3/8, 5/8 and 1 of its length, so centre the
+  plate on the fracture.
+- **`trace()` leaves short stubs** where a line dips behind an edge. Drop runs shorter than about 5 units.
+- **Tinting regions by position leaves slivers.** Assign the regions in order, each taking a share of what is left, and let
+  the last one take the remainder.
+- **When subagents draw the figures**, give each its own script and folder, keep the shared files to yourself, and look at every
+  picture yourself. The band and screw problems above were found that way, not by the worker.
 - Look at every figure on one contact sheet, then in the page at phone width. Labels smaller than 14 units are hard to read
   in a `layers` block on a phone.
 

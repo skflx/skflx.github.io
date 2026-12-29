@@ -205,7 +205,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Biomechanics and favorable versus unfavorable patterns, condylar classification, closed and open treatment, load-bearing fixation, the edentulous and pediatric mandible, complications, and cases.',
     data: 'js/quiz/modules/mandible-fractures.js',
-    v: '864981eb',
+    v: 'c575ac65',
   },
   {
     slug: 'midface-fractures',
@@ -217,7 +217,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Buttresses and occlusion, Le Fort I to III, nasal bone fractures, the zygomaticomaxillary complex, Gillies and Keen, one- to four-point fixation, and cases.',
     data: 'js/quiz/modules/midface-fractures.js',
-    v: '7a8bfac9',
+    v: '5748d2e7',
   },
   {
     slug: 'orbit-noe-trauma',
@@ -229,7 +229,7 @@ window.QUIZ_MANIFEST = [
     accent: '#7A5A3A',
     desc: 'Orbital anatomy and exam, blowout fractures, timing and approaches, naso-orbito-ethmoid fractures and the canthal tendon, apex, fissure and cavernous sinus syndromes, and cases.',
     data: 'js/quiz/modules/orbit-noe-trauma.js',
-    v: '4b465a72',
+    v: 'b4d867d3',
   },
   {
     slug: 'facial-trauma-evaluation',

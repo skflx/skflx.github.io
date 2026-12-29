@@ -24,6 +24,8 @@
    the explanation under Discrepancy: or Caveat:. "Added" = standard
    teaching not stated in the decks; the owner should verify. */
 
+const IMG = 'images/quiz/mandible-fractures/';
+
 const meta = {
     title: 'Mandible\nFractures',
     subtitle:
@@ -37,6 +39,7 @@ const meta = {
         'Bruce RA, Ellis E 3rd. The second Chalmers J. Lyons Academy study of fractures of the edentulous mandible. J Oral Maxillofac Surg 1993 (PMID 8336228); Luhr HG et al. J Oral Maxillofac Surg 1996 (PMID 8600229), as cited in the 2016 deck',
         'Valentino J, Levy FE, Marentette LJ. Intraoral monocortical miniplating of mandible fractures. Arch Otolaryngol Head Neck Surg 1994 (PMID 8198783), as cited in the 2016 deck',
         'Items marked "added" in the explanation (occlusion definitions, muscle pull on the distal segment) are standard teaching not stated in the decks; unvetted',
+        'Figures: bone rendered from BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified',
     ],
 };
 
@@ -114,6 +117,8 @@ const ITEMS = [
 • Alveolus`,
     brief: 'Eight regions; fracture reports name the region, so know where each begins and ends.',
     detailed: 'The symphysis is the midline; the parasymphysis extends laterally to the canine; the body runs from there to the angle, which bounds the ramus. The condylar process and coronoid process are the two superior projections of the ramus, and the alveolus is the tooth-bearing, dense cortical ridge. Pearl: describing the region correctly drives everything downstream (muscle pull, favorable versus unfavorable, approach, plate choice).',
+    explanationImage: IMG + 'regions.webp',
+    explanationImageAlt: 'Three-quarter view of the lower jaw with each region tinted and labelled, the mental nerve leaving its foramen below the second premolar, and red rings at the third molar area, mental foramen and condylar neck (schematic)',
     concepts: ['mandible-anatomy'],
 },
 {
@@ -128,6 +133,8 @@ const ITEMS = [
     correct: 'a',
     brief: 'Mental foramen at the second premolar; the body begins distal to the canine.',
     detailed: 'Both landmarks are from the 2016 deck. The foramen sits at the level of the second premolar, so a parasymphyseal fracture near the canine puts the mental nerve at risk as the plate or screw passes toward it. Pearl: bicortical screws below the apices and a plate placed along the lower border keep clear of the nerve; know where it exits before you drill.',
+    explanationImage: IMG + 'regions.webp',
+    explanationImageAlt: 'Three-quarter view of the lower jaw with each region tinted and labelled, the mental nerve leaving its foramen below the second premolar, and red rings at the third molar area, mental foramen and condylar neck (schematic)',
     concepts: ['mandible-anatomy'],
 },
 {
@@ -143,6 +150,8 @@ Patient groups:
 • Children in the deciduous phase of dentition`,
     brief: 'Weak points are where bone is thinned by a tooth or foramen, or a long narrow neck; the atrophic mandible is weak everywhere.',
     detailed: 'The impacted M3 displaces bone at the angle; the mental foramen and the tooth socket of the canine make the parasymphysis a thin region; the condylar neck is a narrow stalk. In children, tooth buds fill the body so the cortex is thin. Pearl: with a fracture at one weak point, look for a second at the contralateral one (classically parasymphysis plus contralateral angle or condyle) because the mandible is a ring.',
+    explanationImage: IMG + 'regions.webp',
+    explanationImageAlt: 'Three-quarter view of the lower jaw with each region tinted and labelled, the mental nerve leaving its foramen below the second premolar, and red rings at the third molar area, mental foramen and condylar neck (schematic)',
     concepts: ['weak-points'],
 },
 {
@@ -157,6 +166,8 @@ Patient groups:
     correct: 'c',
     brief: 'Occlusal load puts the superior border of the body and angle in tension and the inferior border in compression.',
     detailed: 'The tooth-bearing superior border distracts under occlusal load; the inferior border is compressed. This is why a plate placed at the superior border (a tension band, Champy) neutralizes the distracting force while the lower border is compressed. The symphysis behaves differently: compression at the upper border, and tension plus torsion along the lower border, which is why a single superior plate is not enough there. Pearl: the 2022 deck states this for body and angle only; do not extrapolate it to the symphysis.',
+    explanationImage: IMG + 'champy.webp',
+    explanationImageAlt: 'Three-quarter view of the lower jaw: tension along the upper border and compression along the lower border, one miniplate on the upper border across an angle fracture, and two plates across a symphysis fracture (schematic)',
     concepts: ['biomechanics'],
     skoto: [
         'FPRS/Champy lines of ideal osteosynthesis dictate monocortical miniplate fixation along mandibular tension zones',
@@ -431,6 +442,8 @@ Closed reduction with IMF:
     correct: 'c',
     brief: 'Champy: transoral monocortical miniplates along the superior border (above or just below the oblique ridge for angle fractures).',
     detailed: 'Michelet (1973) described small bendable noncompression miniplates placed transorally with monocortical screws, in contrast to the AO and Luhr emphasis on compression and absolute rigidity. Champy then defined ideal lines of osteosynthesis; for the angle the plate sits on the superior border. Monocortical screws avoid tooth roots and the nerve, and the construct allows immediate function. Caveat: Schierle et al. reported that two-plate fixation may not offer advantages over a single plate in general. Pearl: Champy works because the superior border is the tension side (see biomechanics).',
+    explanationImage: IMG + 'champy.webp',
+    explanationImageAlt: 'Three-quarter view of the lower jaw: tension along the upper border and compression along the lower border, one miniplate on the upper border across an angle fracture, and two plates across a symphysis fracture (schematic)',
     concepts: ['champy', 'biomechanics'],
     skoto: [
         'FPRS/Champy lines of ideal osteosynthesis dictate monocortical miniplate fixation along mandibular tension zones',
@@ -727,6 +740,8 @@ Long term:
     correct: 'd',
     brief: 'Open, unfavorable angle fracture with a pre-treatment IAN deficit.',
     detailed: 'The communication makes it open (antibiotics 24 to 48 hours, chlorhexidine). The pull of masseter, medial pterygoid, and temporalis displaces the proximal segment, so it is unfavorable. Posterior IAN-bearing fractures carry the highest rate of nerve injury and a deficit present on arrival is part of the injury. Pearl: record sensation, and the displacement over 5 mm, before you operate.',
+    explanationImage: IMG + 'angle-favorable.webp',
+    explanationImageAlt: 'Two side views, front to the left. Left, horizontally favorable: the line runs down and forward and the body blocks the ramus. Right, horizontally unfavorable: the line runs down and backward and the ramus has ridden up (schematic)',
     concepts: ['case-angle', 'favorable-unfavorable'],
 },
 {

@@ -45,3 +45,4 @@ scratchpad*/
 
 # Agent worktrees (harness-managed checkouts)
 .claude/worktrees/
+__pycache__/
