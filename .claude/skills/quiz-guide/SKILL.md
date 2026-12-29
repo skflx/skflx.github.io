@@ -51,7 +51,7 @@ room: predict first, then explain, then check.
    asks what an abbreviation stands for.
 7. **Wire** `drill` rows and `practice` refs to keys and ids that exist. `check-data` fails any that do not.
 8. **Register** the guide in `QUIZ_GUIDES` (`js/quiz/manifest.js`), with `draft: true`, then
-   `node tools/prep.mjs`.
+   `node tools/quiz-update.mjs "What changed, in one sentence"` (the updates page), then `node tools/prep.mjs`.
 9. **Verify**, all of it:
    ```bash
    node tools/verify.mjs --slug <slug>  # static checks + targeted smoke (or --full for all browser suites)
@@ -67,20 +67,38 @@ room: predict first, then explain, then check.
 ## 2. Operative guides (Operate)
 
 One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `scalp-reconstruction`,
-`cheek-reconstruction`, `spa-ligation`. What differs from a topic guide:
+`cheek-reconstruction`, `spa-ligation`, `skin-cancer-recon`. What differs from a topic guide:
 
 - **`group: 'operate'`** on the guide and its module lists both under the hub's Operate section.
-- **Three chapters after Start, always the same**: *Why operate* (the indication and the choice it forces),
+- **The same three chapters after Start**: *Why operate* (the indication and the choice it forces),
   *Critical steps* (in operative order, each with the structure at risk), *Backup plan* (what to do when a
   step fails, in the room and afterwards).
+  A related operation can follow as extra chapters in the same guide (`nasal-valve-repair` adds rhinoplasty); keep
+  existing chapter, section and check ids, because progress is stored under them.
+- **Reread the paper for each causal claim after drafting.** Numbers survive note-taking better than reasons do: a
+  draft gave the wrong reason for starting a septal flap on the concave side until the paper was searched again.
 - **Figures are practice sheets**: a blank drawing as a `layers` block, answers (labels, incisions, planes,
   grafts) switched on one at a time. Drawn for the purpose and labelled schematic; never traced from a book.
   List the labels layer last so it stays on top, then switch **every** layer on at once and look: labels collide there.
+  Generate a set of related drawings from one script with shared outlines, so a face or flap is corrected once. A base
+  image that carries its own label needs a look under every step: a later label can cover it.
+  Where bone shape matters, render it from the BodyParts3D meshes (CC BY 4.0) instead of drawing it, add the labels, and
+  save WebP. Set-up, how to change a figure, and what to improve: `rendered-figures.md` in this folder.
+- **Look at the book's figures, not only its text and legends, before drawing.** Reading the text alone, a guide drew a
+  flap as if its base were cut, left out where the extra skin forms, and missed the graft a lining flap needs. Extracted
+  book figures may already be in the owner's Drive. Take the idea and the numbers, name the figure, redraw from scratch.
+- **When the operation is a choice among many repairs, use a `chooser` block** and split the steps by region
+  (`skin-cancer-recon`: the nose, the malar cheek).
+- **When a source reports two numbers that clash, look for its explanation** before listing them: a review quoted 59%
+  and 100% sensitivity and said, two lines later, that the samples were chosen differently.
 - **Say what a step rests on.** A step no source states is tagged `[[src|Reasoning]]`; one resting only on
   the owner's unpublished outline, `[[src|Study doc]]`. Declare both in the companion module's `meta.sources`.
 - **Surgeons disagree more than textbooks admit.** With more than a couple of conflicts, record them in
   `plans/<date>-<slug>-source-conflicts.md` (each position, its source, how much of it was read, what the
   guide teaches meanwhile) and open one issue for the owner's decisions. Teach both sides until decided.
+- **Different technique is not a conflict** (owner, 2026-12-29: "everyone does it differently"). Keep "Source conflict" for
+  facts that disagree, such as a measurement or a rate. Where surgeons do a step differently, label it "Surgeons differ",
+  show the ways and the goal they share, and do not ask the owner to pick one.
 - **Check a textbook's "never" against the paper it cites.** One atlas said nerve deficits "have not been described"
   and cited a series that reports them in 13%.
 
