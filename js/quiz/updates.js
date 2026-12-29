@@ -1,6 +1,7 @@
 /* What changed in Quiz, newest first: read by quiz-updates.html. Written by node tools/quiz-update.mjs "One sentence".
    m = module slug with question ids, g = guide slug with chapter ids. */
 window.QUIZ_UPDATES = [
+  {"date":"2026-12-29","text":"Facial feminization: four new chapters on Dr. Yang's steps for the forehead, jaw, neck, nose, lip and fat, with the anatomy around each cut and 19 new questions.","changes":[{"g":"facial-feminization","c":["start","hairline","jaw","neck","soft"]},{"m":"facial-feminization","added":["q25","q26","q27","q28","q29","q30","q31","q32","q33","q34","q35","q36","q37","q38","q39","q40","q41","q42","q43"]}]},
   {"date":"2026-12-29","text":"New draft guide and questions: foreign bodies and caustic ingestion. Red marks show what the owner still has to check.","changes":[{"g":"foreign-bodies-caustic","isNew":true},{"g":"congenital-hearing-loss","c":["start"]},{"m":"foreign-bodies-caustic","isNew":true}]},
   {"date":"2026-12-29","text":"The list of statements waiting for the owner's check moved to one GitHub checklist.","changes":[]},
   {"date":"2026-12-29","text":"Mandible question 6 corrected: a fracture line running down and forward is favorable. Drafts now show in red what the owner still has to check.","changes":[{"g":"facial-feminization","c":["forehead","chin"]},{"m":"mandible-fractures","changed":["q1","q4","q6"]},{"m":"midface-fractures","changed":["q1","q5","q17"]},{"m":"orbit-noe-trauma","changed":["q2","q18"]}]},

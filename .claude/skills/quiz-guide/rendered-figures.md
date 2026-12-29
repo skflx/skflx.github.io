@@ -2,7 +2,7 @@
 
 Use this when a figure depends on true bone shape (osteotomies, plates, a sinus, a nerve canal). For skin, flaps and
 incisions, a drawn SVG is quicker. The shared helpers are in `tools/bone_figures.py`. Each topic has its own script beside it:
-`tools/ffs-figures.py` (facial feminization; cuts and moves bone), `tools/mandible-figures.py`, `tools/midface-figures.py`
+`tools/ffs-figures.py` (facial feminization; cuts and moves bone), `tools/jaw-angle-figure.py`, `tools/mandible-figures.py`, `tools/midface-figures.py`
 and `tools/orbit-figures.py` (lines, plates and tinted bones on the whole skull).
 
 ## How it works
@@ -66,6 +66,8 @@ files in. Before any change, run it untouched: it should match the files in the 
   need exists in the mesh before planning the figure.
 - **The canal is drawn twice**, once as a tube and once as a dashed line. Change both or they will disagree.
 - **Lines fell onto the orbital roof.** Find the front surface with a ray from the front, and reject points too far back.
+- **The BodyParts3D larynx and floor of the mouth are wrong.** The vocal ligament meets the cartilage near the notch, not halfway
+  down, and the suprahyoid muscles attach about 10 mm too high. Draw these as SVG schematics.
 - **Labels drifted off the anatomy** when read from the render window after it closed. Compute the projection instead.
 - **The bone plate stuck out after setback.** It has to be reshaped to the new contour, not only moved back, as in surgery.
 - **A rendered figure passed on this machine and failed in CI**, because `check-data` reads only tracked files. Run
