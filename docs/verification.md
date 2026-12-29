@@ -29,4 +29,4 @@ The browser suites need only Chromium; every page script is same-origin, so they
 content (`page.waitForFunction`, never a sleep).
 
 **Content:** no test judges medicine. The owner vets each guide and module by reading it at phone width
-(vetting issues, parent #412).
+(the owner's checklist, issue #538).

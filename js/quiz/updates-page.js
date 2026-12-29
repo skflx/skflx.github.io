@@ -1,8 +1,7 @@
 /* =============================================================
    js/quiz/updates-page.js — quiz-updates.html: the entries of js/quiz/updates.js with links to what changed.
    A question link opens in preview (answer showing, nothing recorded). Entries above the last one marked as
-   seen in this browser (quiz:updates_seen) are the new ones. Question numbers, wording and the list of
-   statements waiting for the owner's check come from js/search-index.json; without it the links still work.
+   seen in this browser (quiz:updates_seen) are the new ones. Question numbers and wording come from js/search-index.json; without it the links still work.
    Every string reaches the DOM as textContent.
    ============================================================= */
 (function () {
@@ -62,25 +61,6 @@
     box.parentNode.insertBefore(top, box);
     if (box.children[n]) box.insertBefore(line, box.children[n]);
   }
-  function openChecks(vet, stems) {
-    if (!vet.length) return;
-    var d = el('details', 'up-check'), ul = el('ul');
-    d.appendChild(el('summary', '', plural(vet.length, 'statement') + ' waiting for the owner\u2019s check'));
-    vet.forEach(function (v) {
-      var g = v[2] && guides[v[0]], x = g || mods[v[0]];
-      if (!x) return;
-      var li = el('li'), a = el('a', '', x.title + ', '
-        + (g ? 'chapter: ' + x.chapters.filter(function (c) { return c.id === v[1]; })[0].short : 'question ' + stems[v[0]][v[1]][0]));
-      a.href = g ? 'quiz-learn.html?g=' + encodeURIComponent(v[0]) + '&c=' + encodeURIComponent(v[1]) + '#' + encodeURIComponent(v[2])
-        : 'quiz-study.html?m=' + encodeURIComponent(v[0]) + '&q=' + encodeURIComponent(v[1]) + '&preview=1';
-      li.appendChild(el('span', '', v[3]));
-      li.appendChild(a);
-      ul.appendChild(li);
-    });
-    d.appendChild(ul);
-    box.parentNode.insertBefore(d, box);
-  }
-
   function render(ix) {
     var stems = {};
     (ix.modules || []).forEach(function (m) {
@@ -123,7 +103,6 @@
       box.appendChild(li);
     });
     markNew(window.QUIZ_UPDATES || []);
-    openChecks(ix.vet || [], stems);
     document.documentElement.setAttribute('data-updates', 'ready');
   }
 
