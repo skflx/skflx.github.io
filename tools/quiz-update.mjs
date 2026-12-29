@@ -63,7 +63,10 @@ export const write = (list) => fs.writeFileSync(path.join(ROOT, FILE), HEAD + li
 /* This branch's entry is the one master does not have. null: no origin/master to compare with. */
 function state() {
   let base;
-  try { base = git('merge-base', 'origin/master', 'HEAD').trim(); } catch { return null; }
+  /* While a merge of master is not committed yet, HEAD does not hold master's entries: compare with what is coming in. */
+  let head = 'HEAD';
+  try { git('rev-parse', '-q', '--verify', 'MERGE_HEAD'); head = 'MERGE_HEAD'; } catch { /* no merge running */ }
+  try { base = git('merge-base', 'origin/master', head).trim(); } catch { return null; }
   const list = [...(run(read(null, FILE)).QUIZ_UPDATES || [])];
   const known = new Set((run(read(base, FILE)).QUIZ_UPDATES || []).map((e) => e.text));
   const at = list.findIndex((e) => !known.has(e.text));

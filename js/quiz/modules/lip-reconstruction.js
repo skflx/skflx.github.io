@@ -3,19 +3,44 @@
    Lip Reconstruction
    Quiz · Facial Plastics & Recon Module
    ================================================================= */
-/* Source: Krane — Lip Reconstruction Study Guide, adapted.
-   Cross-referenced with Baker & Swanson, Local Flaps in Facial
-   Reconstruction, and Obsidian reference vault (sk.obs). */
+/* Checked item by item against the sources below on 2026-12-28. Verdicts, page
+   numbers and source disagreements: plans/quiz/2026-12-28-lip-reconstruction-audit.md.
+   Figures are original schematics drawn for this module.
+
+   Draft: the owner verifies. */
+
+const IMG = 'images/quiz/lip-reconstruction/';
+const ABS = ' (abstract read, not the full paper)';
 
 const meta = {
     title: 'Lip\nReconstruction',
     subtitle:
-        'Lip anatomy and labial artery supply, aesthetic subunits, oncologic epidemiology and embryologic lymphatic drainage, the defect-size reconstructive algorithm, small-defect repairs (wedge, mucosal advancement, O-to-T, V-to-Y, melolabial and perialar flaps), large-defect flaps (Abbe, Estlander, Karapandzic, Gillies), subtotal/total reconstruction (Bernard-Burow-Webster, free flap with palmaris longus sling), and three integrating clinical cases.',
+        'Lip anatomy, cancer and nodal drainage, then repair by size and site: direct closure and small flaps, cross-lip and rotation flaps, and total loss, ending in cases.',
     kicker: 'Facial Plastics & Recon Module',
     id: 'lip-reconstruction',
     sources: [
-        'Krane — Lip Reconstruction Study Guide',
-        'Baker & Swanson — Local Flaps in Facial Reconstruction',
+        // full text read
+        'Renner GJ. Reconstruction of the lips. In: Baker SR, ed. Local Flaps in Facial Reconstruction, 3rd ed. Elsevier, 2014, Ch. 19 [Baker ch. 19]',
+        'Luce EA. Upper lip reconstruction. Plast Reconstr Surg 2017;140:999–1007. doi:10.1097/PRS.0000000000003400 [Luce 2017]',
+        'Ebrahimi A, Kalantar Motamedi MH, Ebrahimi A, et al. Lip reconstruction after tumor ablation. World J Plast Surg 2016;5:15–25. PMID 27308236 [Ebrahimi 2016]',
+        'Liu Y, Yang M, Fan Y, Du W. Sentinel lymph node biopsy in cT1-2N0 lip squamous cell carcinoma: site-specific diagnostic accuracy, anatomic mapping, and survival impact. BMC Oral Health 2026;26(1). doi:10.1186/s12903-026-07803-y [Liu 2026]',
+        'Milla GL, Dos Santos HCS, de Sousa MC, et al. Anatomical distribution of the superior and inferior labial arteries: a cadaveric, systematic review, and meta-analysis study. Aesthetic Plast Surg 2026;50:6446–6456. doi:10.1007/s00266-026-06037-1 [Milla 2026]',
+        'Vastardis H, Spyropoulos MN, Burdi AR. Re-visiting the embryogenesis of the human lower lip: an overlooked paradigm. Front Physiol 2012;3:333. doi:10.3389/fphys.2012.00333 [Vastardis 2012]',
+        'Cummings Review of Otolaryngology (2017), Ch. 3 and Ch. 5, lip sections read [CR3, CR5]',
+        'KJ Lee, Essential Otolaryngology 11e, Ch. 47, facial development section read [KJ]',
+        // abstract only
+        'Cotofana S, Pretterklieber B, Lucius R, et al. Distribution pattern of the superior and inferior labial arteries: impact for safe upper and lower lip augmentation procedures. Plast Reconstr Surg 2017;139:1075–1082. doi:10.1097/PRS.0000000000003244' + ABS + ' [Cotofana 2017]',
+        'Mohanty SR, Panigrahi M, Upadhyaya J. Descriptive study on vascular anatomy of the upper lip. Aesthetic Plast Surg 2022;46:2248–2257. doi:10.1007/s00266-022-02772-3' + ABS + ' [Mohanty 2022]',
+        'Han AY, Kuan EC, Mallen-St Clair J, et al. Epidemiology of squamous cell carcinoma of the lip in the United States: a population-based cohort analysis. JAMA Otolaryngol Head Neck Surg 2016;142:1216–1223. doi:10.1001/jamaoto.2016.3455' + ABS + ' [Han 2016]',
+        'Dawn A, Lawrence N. Significant differences in nonmelanoma skin cancers of the upper and lower lip. Dermatol Surg 2013;39:1252–1257. doi:10.1111/dsu.12227' + ABS + ' [Dawn 2013]',
+        'Jin S, Zhang S, Jiao X. Applied anatomy of lymph drainage of lower lip mucosa (in Chinese). Hua Xi Yi Ke Da Xue Xue Bao 1991;22:300–302. PMID 1748415' + ABS + ' [Jin 1991]',
+        'Kriet JD, Cupp CL, Sherris DA, Murakami CS. The extended Abbé flap. Laryngoscope 1995;105:988–992. doi:10.1288/00005537-199509000-00020' + ABS + ' [Kriet 1995]',
+        'McGregor IA. Reconstruction of the lower lip. Br J Plast Surg 1983;36:40–47. doi:10.1016/0007-1226(83)90008-5' + ABS + ' [McGregor 1983]',
+        'Godek CP, Weinzweig J, Bartlett SP. Lip reconstruction following Mohs\' surgery: the role for composite resection and primary closure. Plast Reconstr Surg 2000;106:798–804. doi:10.1097/00006534-200009040-00007' + ABS + ' [Godek 2000]',
+        'Jeng SF, Kuo YR, Wei FC, Su CY, Chien CY. Total lower lip reconstruction with a composite radial forearm-palmaris longus tendon flap: a clinical series. Plast Reconstr Surg 2004;113:19–23. doi:10.1097/01.PRS.0000090722.16689.9A' + ABS + ' [Jeng 2004]',
+        'Sadove RC, Luce EA, McGrath PC. Reconstruction of the lower lip and chin with the composite radial forearm-palmaris longus free flap. Plast Reconstr Surg 1991;88:209–214. doi:10.1097/00006534-199108000-00005' + ABS + ' [Sadove 1991]',
+        'Yammine K. Clinical prevalence of palmaris longus agenesis: a systematic review and meta-analysis. Clin Anat 2013;26:709–718. doi:10.1002/ca.22289' + ABS + ' [Yammine 2013]',
+        'Pękala PA, Henry BM, Pękala JR, et al. Congenital absence of the palmaris longus muscle: a meta-analysis comparing cadaveric and functional studies. J Plast Reconstr Aesthet Surg 2017;70:1715–1724. doi:10.1016/j.bjps.2017.08.002' + ABS + ' [Pękala 2017]',
     ],
 };
 
@@ -43,29 +68,32 @@ const CONCEPTS = {
     'embryologic-development':{ label: 'Embryologic Development',      domain: 'oncology' },
 
     // principles
-    'reconstructive-algorithm': { label: 'Reconstructive Algorithm',   domain: 'principles' },
-    'commissure-decision':    { label: 'Commissure Decision Point',    domain: 'principles' },
+    'reconstructive-algorithm': { label: 'Choosing by Size & Site',   domain: 'principles' },
+    'commissure-decision':    { label: 'Commissure Involvement',    domain: 'principles' },
     'vermilion-alignment':    { label: 'Vermilion Border Alignment',   domain: 'principles' },
     'sphincter-repair':       { label: 'Sphincteric Repair',           domain: 'principles' },
     'flap-design':            { label: 'Flap Design Principles',       domain: 'principles' },
 
     // small defects
     'mucosal-advancement':    { label: 'Mucosal Advancement Flap',     domain: 'small-defects' },
+    'vermilion-flaps':        { label: 'Vermilion Flaps',              domain: 'small-defects' },
     'wedge-excision':         { label: 'Wedge Excision',               domain: 'small-defects' },
-    'o-to-t-plasty':          { label: 'O-to-T Plasty',                domain: 'small-defects' },
-    'v-to-y-flap':            { label: 'V-to-Y Island Pedicle',        domain: 'small-defects' },
+    'o-to-t-plasty':          { label: 'O-to-T Repair',                domain: 'small-defects' },
+    'v-to-y-flap':            { label: 'V-Y Island Flap',        domain: 'small-defects' },
     'melolabial-transposition': { label: 'Melolabial Transposition',   domain: 'small-defects' },
-    'perialar-crescentic':    { label: 'Perialar Crescentic',           domain: 'small-defects' },
+    'perialar-crescentic':    { label: 'Perialar Crescents',           domain: 'small-defects' },
 
     // large defects
+    'lip-advancement':        { label: 'Bilateral Lip Advancement',    domain: 'large-defects' },
     'abbe-flap':              { label: 'Abbe Flap',                    domain: 'large-defects' },
     'estlander-flap':         { label: 'Estlander Flap',               domain: 'large-defects' },
     'karapandzic-flap':       { label: 'Karapandzic Flap',             domain: 'large-defects' },
     'gillies-fan':            { label: 'Gillies Fan Flap',             domain: 'large-defects' },
 
     // subtotal
-    'bernard-burow':          { label: 'Bernard-Burow-Webster',        domain: 'subtotal' },
+    'bernard-burow':          { label: 'Cheek Advancement',        domain: 'subtotal' },
     'nasolabial-flap':        { label: 'Nasolabial Flap',              domain: 'subtotal' },
+    'temporoparietal-flap':   { label: 'Temporoparietal Scalp Flap',   domain: 'subtotal' },
     'free-flap-lip':          { label: 'Free Flap Reconstruction',     domain: 'subtotal' },
 
     // cases
@@ -76,7 +104,7 @@ const CONCEPTS = {
 
 const ITEMS = [
 
-// ════════════════ ANATOMY & FOUNDATIONS ════════════════
+// ════════════════ ANATOMY ════════════════
 
 {
     id: 'q1', type: 'mcq', section: 'Anatomy',
@@ -88,8 +116,13 @@ const ITEMS = [
         { id: 'd', text: 'Deep to the buccinator, lateral to orbicularis oris' },
     ],
     correct: 'c',
-    brief: 'The labial arteries run in a submucosal plane — between the orbicularis oris and the mucosal surface of the lip, not between muscle and skin.',
-    detailed: 'The superior labial artery is submucosal in ~81% of cadaveric specimens (within the muscle in ~19%), while the inferior labial artery is submucosal in ~87%. Near the midline, the superior labial artery sits within 10 mm of the free lip margin. This is the anatomy the Abbe and Estlander flaps live or die by: the labial artery runs 1–2 mm posterior to the vermilion-cutaneous junction, so the full-thickness incision has to be started carefully to avoid transecting the pedicle. The submucosal position also explains why mucosal advancement flaps are undermined deep to the minor salivary glands — staying in the submucosal plane avoids the artery.',
+    brief: 'The labial arteries usually run in the submucosa, between the orbicularis oris and the oral mucosa.',
+    detailed: `In a study of 193 cadaver heads the artery was submucosal in 78%, inside the muscle in 17.5% and under the skin in 2%. The plane changed along the course in about 30% of lips, most often at the midline. [Cotofana 2017]
+Application: the artery sits just deep to the posterior vermilion line. When a cross-lip flap is cut, the skin incision may therefore pass a short way into the front of the vermilion on the pedicle side without reaching the artery. [Baker ch. 19]
+Pearl: Doppler or gentle palpation finds the artery before the incision, which matters because it does not always follow the usual plane. [Baker ch. 19]
+**Discrepancy:** 15 Brazilian cadavers had the lower lip artery inside the muscle at the midline in 73%, but the pooled estimate from the same paper still favours the submucosa at every site except the lower midline, where the two are about equal. [Milla 2026]`,
+    explanationImage: IMG + 'lip-section.svg',
+    explanationImageAlt: 'Schematic section through the lower lip. From outside to inside: skin, subcutaneous tissue, orbicularis oris, submucosa with minor salivary glands, mucosa. The labial artery lies behind the muscle, just deep to the posterior vermilion line. Original drawing from the text of Baker ch. 19; follows no book figure.',
     concepts: ['labial-artery', 'abbe-flap'],
     skoto: [
         'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
@@ -98,83 +131,91 @@ const ITEMS = [
 },
 
 {
-    id: 'q2', type: 'mcq', section: 'Anatomy',
-    stem: 'Which statement about the superior labial artery near the midline is correct?',
+    id: 'q2', type: 'mcq', section: 'Anatomy', rev: 2,
+    stem: 'How many superior labial arteries does each side of the upper lip usually have, and where do they arise?',
     options: [
-        { id: 'a', text: 'Paired vessels in 60% of specimens; within 5 mm of the free margin' },
-        { id: 'b', text: 'Single vessel in 100% of specimens; within 10 mm of the free margin; near the commissure it runs superior to the vermilion border in 94%' },
-        { id: 'c', text: 'Single vessel in 80% of specimens; runs within the muscle belly in the majority of cases' },
-        { id: 'd', text: 'Absent in up to 20% of individuals; replaced by branches of the facial artery' },
+        { id: 'a', text: 'Two on each side, both arising at the alar base' },
+        { id: 'b', text: 'None; the upper lip is supplied by septal branches' },
+        { id: 'c', text: 'One on each side, arising from the infraorbital artery' },
+        { id: 'd', text: 'One on each side, arising from the facial artery near the commissure' },
     ],
-    correct: 'b',
-    brief: 'The superior labial artery is a single vessel in 100% of specimens, sits within 10 mm of the free margin near the midline, and near the oral commissure runs superior to the vermilion border in 94% of dissections.',
-    detailed: 'These anatomic constants make the superior labial artery one of the most reliable axial vessels for lip flap design. Near the commissure it consistently runs superior to the vermilion border, which is why commissure-based flaps (Estlander, Gillies) can reliably capture it in their pedicle. The inferior labial artery is also a single vessel but more variable — it can lie up to 15 mm from the free margin at the commissure. Both arteries are branches of the facial artery, arising as it crosses the oral commissure.',
+    correct: 'd',
+    brief: 'Each side usually has one superior labial artery. It leaves the facial artery about 1.3 cm from the commissure.',
+    detailed: `In 54 dissected half-faces every specimen had a single superior labial artery. It arose 1.29 ± 0.32 cm from the commissure, and above the commissure in about two thirds. The same authors still call its course and depth highly variable. [Mohanty 2022]
+Application: the artery enters the lip near the commissure, so a flap that turns around the corner of the mouth can keep it in a small pedicle. In the central upper lip the artery tends to rise slightly, which makes a lateral pedicle a little safer when the flap comes from the upper lip. [Baker ch. 19]`,
     concepts: ['labial-artery'],
 },
 
 {
     id: 'q3', type: 'mcq', section: 'Anatomy',
-    stem: 'Referring to the image below, how many aesthetic subunits comprise the upper lip?',
-    image: 'images/quiz/lip-recon/subunits.webp',
-    imageAlt: 'Lip aesthetic subunits diagram showing philtrum, lateral subunits, vermilion, and perioral landmarks',
+    stem: 'How many aesthetic subunits make up the upper lip?',
     options: [
-        { id: 'a', text: 'Two — the philtrum and a single lateral subunit' },
-        { id: 'b', text: 'Three — the central philtrum and two lateral subunits' },
-        { id: 'c', text: 'Four — the philtrum, two lateral subunits, and the vermilion as a separate subunit' },
-        { id: 'd', text: 'One — the upper lip is a single aesthetic subunit, like the lower lip' },
+        { id: 'a', text: 'Two: the philtrum and a single lateral subunit' },
+        { id: 'b', text: 'Three: the central philtrum and two lateral subunits' },
+        { id: 'c', text: 'Four: the philtrum, two lateral subunits, and the vermilion' },
+        { id: 'd', text: 'One: the upper lip is a single unit, like the lower lip' },
     ],
     correct: 'b',
-    brief: 'The upper lip has three aesthetic subunits: the central philtrum (bounded by the philtral columns) and two lateral subunits, each extending to the melolabial crease.',
-    detailed: 'The philtral subunit has unique anatomy — the two philtral columns, Cupid\'s bow, and the tubercle — that cannot be replicated by adjacent tissue advancement alone. The lateral subunits are bounded medially by the philtral columns, superiorly by the nasal base and alar-facial sulcus, and laterally by the melolabial (nasolabial) crease. This anatomy matters because reconstruction should ideally replace like with like within subunit boundaries. The lower lip, by contrast, is a single aesthetic subunit — reconstruction aims to maintain symmetry across the entire unit.',
+    brief: 'Three: the philtrum in the middle and a lateral subunit on each side, which ends at the melolabial crease.',
+    detailed: `The philtrum with its two columns is the central subunit. Each lateral subunit is bounded by the philtral column, the nasal base and the melolabial crease. Luce splits the lateral subunit again into a medial part, tethered near the nasal base, and a more mobile lateral part, because they are repaired differently. [Luce 2017]
+Application: the philtrum has no function but is easy to notice when it is missing or shifted. Bilateral advancement leaves only a vertical scar in its place. [Baker ch. 19]`,
+    explanationImage: IMG + 'subunits-lines.svg',
+    explanationImageAlt: 'Schematic of the mouth, two panels. Left: the upper lip has a central and two lateral subunits, the lower lip has one. Right: dashed tension lines are upright in the middle and slanted at the sides; the central V-shaped excision is upright and the lateral one is skewed. Original drawing; tension lines and skewed V follow the idea of Baker Figs. 19-3 and 19-21.',
     concepts: ['lip-subunits', 'perioral-landmarks'],
 },
 
 {
     id: 'q4', type: 'mcq', section: 'Anatomy',
-    stem: 'How many aesthetic subunits comprise the lower lip, and how does this differ functionally from the upper lip?',
+    stem: 'How many aesthetic subunits make up the lower lip, and how does that differ from the upper lip?',
     options: [
-        { id: 'a', text: 'Three subunits; both lips have matching subunit architecture' },
-        { id: 'b', text: 'Two subunits (medial and lateral); the lower lip has a less defined philtral equivalent' },
-        { id: 'c', text: 'One subunit; unlike the upper lip\'s three subunits, the lower lip is a single aesthetic unit from commissure to commissure' },
-        { id: 'd', text: 'One subunit; however the lower lip vermilion is considered a separate subunit' },
+        { id: 'a', text: 'Three; a central subunit and two lateral ones, like the upper lip' },
+        { id: 'b', text: 'Two (medial and lateral); the lower lip has a faint philtrum' },
+        { id: 'c', text: 'One; the lower lip has no central subunit, unlike the upper lip' },
+        { id: 'd', text: 'Two; the vermilion of the lower lip counts as its own subunit' },
     ],
     correct: 'c',
-    brief: 'The lower lip is a single aesthetic subunit from commissure to commissure. This simplifies reconstruction compared to the upper lip, where the philtral subunit demands precise matching.',
-    detailed: 'The upper lip\'s three subunits (philtrum + two lateral) create reconstruction challenges: defects crossing subunit boundaries may need separate tissue sources to maintain natural-appearing landmarks. The lower lip\'s single-subunit status means advancement and rotation flaps can recruit tissue from anywhere along the lip without crossing a visible aesthetic boundary. However, the lower lip does have important landmarks — the vermilion border, the white roll, and the labiomental crease — that must be precisely aligned during reconstruction.',
+    brief: 'One. The lower lip is a single subunit from commissure to commissure, so tissue can cross its midline without distorting a landmark.',
+    detailed: `Full-thickness lip flaps can be advanced past the midline of the lower lip. The same move in the upper lip shifts the philtrum and is generally avoided. [Baker ch. 19]
+Application: the lines to respect in the lower lip are the anterior vermilion line and the mental crease, which separates lip from chin.`,
     concepts: ['lip-subunits'],
 },
 
 {
     id: 'q5', type: 'mcq', section: 'Anatomy',
-    stem: 'A full-thickness lip flap traverses five histological tissue layers. From external to internal, what is the correct sequence?',
+    stem: 'A full-thickness lip flap crosses five tissue layers. From outside to inside, what are they?',
     options: [
         { id: 'a', text: 'Skin → orbicularis oris → submucosa → minor salivary glands → mucosa' },
-        { id: 'b', text: 'Skin → subcutaneous fat → orbicularis oris → submucosa (labial vessels, minor salivary glands) → oral mucosa' },
+        { id: 'b', text: 'Skin → subcutaneous fat → orbicularis oris → submucosa → mucosa' },
         { id: 'c', text: 'Epidermis → dermis → orbicularis oris → oral mucosa → periosteum' },
         { id: 'd', text: 'Skin → deep investing fascia → orbicularis oris → buccinator → oral mucosa' },
     ],
     correct: 'b',
-    brief: 'The lip comprises five layers: skin, subcutaneous fat, orbicularis oris muscle, submucosa (containing the labial vessels and minor salivary glands), and oral mucosa.',
-    detailed: 'Although surgeons often describe three functional layers (skin, muscle, mucosa) when planning flaps, the full five-layer model matters for dissection. The submucosal layer houses the labial artery and minor salivary glands — this is why a mucosal advancement flap is undermined deep to the minor salivary glands (to mobilize mucosa without devascularizing it) and why the labial artery pedicle lies in the submucosal plane. The vermilion is not a separate histological layer; it is a mucocutaneous transition zone coinciding with the white roll — a subtle cutaneous ridge at the vermilion-cutaneous junction.',
+    brief: 'Skin, subcutaneous tissue, orbicularis oris, submucosa (with the labial vessels and minor salivary glands), and mucosa.',
+    detailed: `Lip is often summarized as three layers: skin, muscle and mucosa. The submucosa deserves its own name because it holds the minor salivary glands and, usually, the labial artery. [Baker ch. 19] [Cotofana 2017]
+The vermilion is modified mucosa covering the free margin. Its front edge, where skin begins, is the **anterior vermilion line**. Its back edge, where the closed lips touch, is the **posterior vermilion line**. It has few glands beneath it. [Baker ch. 19]
+Application: closure takes at least four layers: mucosa, muscle, subcutaneous tissue with deep dermis, and epidermis. [Baker ch. 19]`,
+    explanationImage: IMG + 'lip-section.svg',
+    explanationImageAlt: 'Schematic section through the lower lip. From outside to inside: skin, subcutaneous tissue, orbicularis oris, submucosa with minor salivary glands, mucosa. The labial artery lies behind the muscle, just deep to the posterior vermilion line. Original drawing from the text of Baker ch. 19; follows no book figure.',
     concepts: ['lip-layers', 'labial-artery', 'perioral-landmarks'],
 },
 
 {
     id: 'q6', type: 'mcq', section: 'Anatomy',
-    stem: 'What is the white roll, and why does even a 1 mm malalignment during lip reconstruction matter?',
+    stem: 'What is the white roll, and why does it matter in lip repair?',
     options: [
-        { id: 'a', text: 'The mucosal fold at the wet-dry vermilion junction; malalignment causes chronic lip dryness' },
-        { id: 'b', text: 'A subtle cutaneous ridge at the vermilion-cutaneous junction; even 1 mm mismatch is visible at conversational distance' },
-        { id: 'c', text: 'The superior edge of the philtral column; malalignment distorts Cupid\'s bow symmetry' },
-        { id: 'd', text: 'The orbicularis oris roll visible during lip eversion; malalignment impairs oral competence' },
+        { id: 'a', text: 'The mucosal fold at the wet-dry junction; misalignment dries the lip' },
+        { id: 'b', text: 'The ridge where lip skin meets vermilion; misalignment leaves a visible step' },
+        { id: 'c', text: 'The upper end of the philtral column; misalignment widens the nose' },
+        { id: 'd', text: 'The roll of muscle seen when the lip is everted; misalignment causes drooling' },
     ],
     correct: 'b',
-    brief: 'The white roll is a subtle cutaneous ridge at the vermilion-cutaneous junction. Even 1 mm malalignment creates a visible step-off that is immediately apparent to a casual observer.',
-    detailed: 'The white roll and the vermilion border are the two most scrutinized landmarks during lip reconstruction. Together they form the line that separates the cutaneous (white) lip from the vermilion (red) lip. Because the human eye is highly sensitive to symmetry at the lips, even minor irregularities are conspicuous — far more so than equivalent mismatches on the nose or ear. This is why vermilion border alignment must be marked before infiltrating local anesthetic: tissue swelling from the anesthetic distorts these landmarks and makes intraoperative alignment unreliable.',
+    brief: 'The white roll is the ridge along the junction of lip skin and vermilion. It is lined up exactly, because a step in that line shows.',
+    detailed: `Baker calls the same junction the anterior vermilion line and names it the principal landmark of lip repair. It is found on both wound edges early and marked, for example with a 6-0 silk stitch left untied, before the rest of the closure. [Baker ch. 19]
+Application: the posterior vermilion line is matched too. If the two edges differ in vermilion height, the lateral vermilion is moved forward and the medial vermilion slightly back. [Baker ch. 19]`,
     concepts: ['perioral-landmarks', 'vermilion-alignment'],
 },
 
-// ════════════════ ONCOLOGY & EPIDEMIOLOGY ════════════════
+// ════════════════ ONCOLOGY ════════════════
 
 {
     id: 'q7', type: 'mcq', section: 'Oncology',
@@ -186,14 +227,16 @@ const ITEMS = [
         { id: 'd', text: 'Melanoma' },
     ],
     correct: 'b',
-    brief: 'Basal cell carcinoma is the most common malignancy of the upper lip. The upper lip is relatively UV-shielded, favoring BCC over the UV-driven SCC that predominates on the lower lip.',
-    detailed: 'The upper lip receives less direct UV exposure than the lower lip due to the overhang of the nose and the downward-facing orientation of the lower lip\'s cutaneous surface. BCC is the most common skin cancer overall but its lip distribution differs from SCC, which specifically correlates with chronic UV exposure. The practical implication: an upper lip malignancy is more likely BCC, while a lower lip malignancy is more likely SCC — but both require biopsy for definitive diagnosis before planning reconstruction.',
+    brief: 'Basal cell carcinoma. On the lower lip it is squamous cell carcinoma.',
+    detailed: `In 470 lip skin cancers treated by one practice, 86% of upper lip tumors were basal cell and 80% of lower lip tumors were squamous cell. [Dawn 2013]
+The tissue explains much of this: 98% of the upper lip tumors were mainly on skin, while more than half of the lower lip tumors were mainly on vermilion or mucosa. [Dawn 2013]
+**Caveat:** this was a referral practice for Mohs surgery, which treats many basal cell carcinomas, so the percentages do not describe lip cancer in the general population.`,
     concepts: ['lip-cancer'],
 },
 
 {
     id: 'q8', type: 'mcq', section: 'Oncology',
-    stem: 'What is the most common malignancy of the lower lip, and what percentage of all lip SCCs arise there?',
+    stem: 'What is the most common cancer of the lower lip, and about what share of lip squamous cell carcinomas arise there?',
     options: [
         { id: 'a', text: 'Basal cell carcinoma; ~60% of lip BCCs' },
         { id: 'b', text: 'Squamous cell carcinoma; ~90% of all lip SCCs' },
@@ -201,55 +244,65 @@ const ITEMS = [
         { id: 'd', text: 'Melanoma; ~70% of lip melanomas' },
     ],
     correct: 'b',
-    brief: 'Squamous cell carcinoma is the most common malignancy of the lower lip. Approximately 90% of all lip SCCs occur on the lower lip due to its greater UV exposure.',
-    detailed: 'The lower lip\'s cutaneous surface faces upward and outward, receiving substantially more cumulative UV radiation than the upper lip. This UV exposure drives actinic damage and SCC development. Lower lip malignancy is also more common than upper lip malignancy overall. This epidemiologic pattern has reconstructive implications: because most lip cancers requiring reconstruction are lower lip SCCs, the reconstructive algorithm is weighted toward lower lip techniques (wedge excision, Abbe/Estlander, Karapandzic).',
+    brief: 'Squamous cell carcinoma. About 90% of lip squamous cell carcinomas are on the lower lip.',
+    detailed: `In the US SEER registry (15,832 cases, 1973 to 2012), 88% were on the lower lip, 9% on the upper lip and 1% at the commissure. [Han 2016] Sun exposure is the usual explanation. [CR5]
+Application: most full-thickness lip repairs are therefore for the lower lip, and cross-lip flaps more often move upper lip tissue down than lower lip tissue up. [Baker ch. 19]
+Pearl: prognosis is better for the lower lip than for the upper lip or commissure. [CR5]`,
     concepts: ['lip-cancer', 'lymphatic-drainage'],
 },
 
 {
-    id: 'q9', type: 'mcq', section: 'Oncology',
-    stem: 'Upper lip malignancies drain to ipsilateral cervical lymph nodes. What embryologic basis explains this pattern?',
+    id: 'q9', type: 'mcq', section: 'Oncology', rev: 2,
+    stem: 'Which embryonic facial prominences form the upper lip?',
     options: [
-        { id: 'a', text: 'The upper lip receives unilateral arterial supply from the ipsilateral facial artery' },
-        { id: 'b', text: 'The upper lip forms from fusion of the maxillary and medial nasal prominences, creating an embryologic midline boundary' },
-        { id: 'c', text: 'The upper lip dermis has unilateral lymphatic channels that do not cross the philtral columns' },
-        { id: 'd', text: 'The upper lip musculature is innervated by ipsilateral buccal branches, and lymphatics follow the motor nerve distribution' },
+        { id: 'a', text: 'The maxillary prominences joined to the medial nasal prominences' },
+        { id: 'b', text: 'The paired mandibular prominences' },
+        { id: 'c', text: 'The lateral nasal prominences alone' },
+        { id: 'd', text: 'The frontonasal prominence joined to the mandibular prominences' },
     ],
-    correct: 'b',
-    brief: 'The upper lip forms from bilateral fusion of the maxillary and medial nasal prominences, establishing an embryologic midline boundary. Lymphatic channels respect this boundary, producing ipsilateral drainage.',
-    detailed: 'Embryologic development determines lymphatic drainage patterns throughout the head and neck. The upper lip derives from two paired processes — the maxillary prominences and the medial nasal prominences — that fuse in the midline. This fusion plane creates a true midline boundary that lymphatic channels do not cross. The clinical consequence: upper lip cancers can generally be treated with ipsilateral neck staging or surveillance. The lower lip, by contrast, develops as a single midline structure from the mandibular process with no embryologic left/right partition, allowing bilateral drainage.',
+    correct: 'a',
+    brief: 'The lateral upper lip forms where the maxillary prominences meet the nasal prominences. The central part forms where the two medial nasal prominences meet.',
+    detailed: `This happens at about 6 weeks of gestation. [KJ] A cleft lip is a failure of that joining.
+Application: do not use embryology to predict the side of nodal spread. The lower lip is also formed from a right and a left prominence that merge in the midline, so the claim that only the upper lip has an embryologic midline is wrong. [Vastardis 2012]
+**Caveat:** textbooks often teach that the upper lip drains to nodes on the same side. No source read for this module measured how often upper lip lymph crosses the midline.`,
     concepts: ['lymphatic-drainage', 'embryologic-development'],
 },
 
 {
-    id: 'q10', type: 'mcq', section: 'Oncology',
-    stem: 'How does the lymphatic drainage of the lower lip differ from the upper lip, and what is the clinical consequence?',
+    id: 'q10', type: 'mcq', section: 'Oncology', rev: 2,
+    stem: 'Where does lymph from the central third of the lower lip drain, compared with the lateral thirds?',
     options: [
-        { id: 'a', text: 'Strictly ipsilateral; the lower lip shares the upper lip\'s embryologic midline boundary' },
-        { id: 'b', text: 'Bilateral drainage is possible, especially for centrally located lesions; the lower lip develops from a single midline mandibular process with no embryologic left/right boundary' },
-        { id: 'c', text: 'Contralateral only; the lower lip drains to the opposite side by convention' },
-        { id: 'd', text: 'No cervical drainage; the lower lip drains directly to the submental nodes without further spread' },
+        { id: 'a', text: 'Central: preauricular nodes on both sides; lateral: submental nodes' },
+        { id: 'b', text: 'Central: straight to the lower jugular nodes; lateral: parotid nodes' },
+        { id: 'c', text: 'Both: submandibular nodes, and only on the same side as the injection' },
+        { id: 'd', text: 'Central: submental nodes, then both sides of the neck; lateral: submandibular' },
     ],
-    correct: 'b',
-    brief: 'Lower lip lymphatic drainage can be bilateral because the lower lip develops from a single midline mandibular process without an embryologic left/right boundary.',
-    detailed: 'This bilateral drainage potential is most clinically significant for centrally located lower lip lesions, which can spread to either or both sides of the neck. Lateralized lesions tend to drain ipsilaterally but can still cross the midline. The staging consequence: a lower lip SCC may require bilateral neck imaging, sentinel lymph node biopsy, or surveillance — particularly for midline or locally advanced tumors. Compare this with the upper lip\'s reliable ipsilateral pattern derived from its bilateral embryologic fusion.',
+    correct: 'd',
+    brief: 'The central third drains to submental nodes, which empty into both sides of the neck. Each lateral third drains to submandibular nodes.',
+    detailed: `Dye injected into 30 fetal and newborn cadavers showed this pattern. The submental nodes emptied into right and left jugulo-omohyoid nodes. [Jin 1991]
+In patients mapped before sentinel node biopsy, level I was the most common site for both lips. Lower lip tumors also reached facial nodes in 20 cases, which sit above the mandible and outside a standard neck dissection. Upper lip tumors were too few to compare. [Liu 2026]
+Application: evaluate both sides of the neck when a lower lip cancer is central or crosses the midline.`,
     concepts: ['lymphatic-drainage', 'embryologic-development', 'lip-cancer'],
 },
 
-// ════════════════ RECONSTRUCTIVE PRINCIPLES ════════════════
+// ════════════════ PRINCIPLES ════════════════
 
 {
     id: 'q11', type: 'mcq', section: 'Principles',
-    stem: 'Which defect-size category is correctly matched with its primary reconstructive approach for full-thickness lower lip defects?',
+    stem: 'Match full-thickness lower lip defect size to the usual repair.',
     options: [
-        { id: 'a', text: '<1/3 lip width → Abbe flap; 1/3–2/3 → Karapandzic; >2/3 → primary closure' },
-        { id: 'b', text: '<1/3 lip width → primary closure; 1/3–2/3 → Abbe/Estlander/Karapandzic; >2/3 → advancement flaps or free tissue transfer' },
-        { id: 'c', text: '<1/2 lip width → mucosal advancement; 1/2–2/3 → free flap; >2/3 → Gillies fan' },
-        { id: 'd', text: '<1/3 lip width → primary closure; 1/3–2/3 → Bernard-Burow-Webster; >2/3 → Abbe flap' },
+        { id: 'a', text: 'Up to 1/3: Abbe; 1/3 to 2/3: Karapandzic; over 2/3: direct closure' },
+        { id: 'b', text: 'Up to 1/3: direct closure; 1/3 to 2/3: Abbe, Estlander or Karapandzic; over 2/3: cheek or free tissue' },
+        { id: 'c', text: 'Up to 1/2: mucosal advancement; 1/2 to 2/3: free flap; over 2/3: Gillies fan flap' },
+        { id: 'd', text: 'Up to 1/3: direct closure; 1/3 to 2/3: Bernard-von Burow or Webster; over 2/3: Abbe flap' },
     ],
     correct: 'b',
-    brief: 'The lip reconstruction algorithm is defect-size-driven: <1/3 → primary closure (wedge), 1/3–2/3 → cross-lip or rotation flaps (Abbe, Estlander, Karapandzic), >2/3 → regional advancement or free tissue transfer.',
-    detailed: 'This three-tier framework is the foundation of the lip reconstruction decision tree. Within the middle tier (1/3–2/3), the next branch point is commissure involvement: Estlander if the commissure is involved, Abbe if spared, and Karapandzic for larger defects requiring more tissue recruitment. The alternative threshold system in some references (<30%, 30–60%, 60–80%, >80%) adds a fourth tier recognizing near-total defects (>80%) as requiring microvascular free tissue transfer when local tissue is inadequate. Both frameworks converge on the same principle: reconstruct with the simplest technique that restores form and function.',
+    brief: 'Up to one third: primary closure. One third to two thirds: lip advancement, a cross-lip flap or Karapandzic flaps. More than two thirds: tissue from outside the lip.',
+    detailed: `• **Up to 1/3:** close directly. [Baker ch. 19]
+• **Up to about 1/2, central:** bilateral lip advancement flaps are another choice. [Baker ch. 19]
+• **1/3 to 2/3:** Abbe flap if the commissure is spared, Estlander flap if it is involved, or Karapandzic flaps, which reach about 2/3. [Baker ch. 19] [CR3]
+• **More than 2/3:** cheek, scalp or free tissue, because using only lip would make the mouth too small.
+**Discrepancy:** the limit for direct closure is one third in Baker, but up to one half of the lower lip in Ebrahimi and in Cummings Review. Lip laxity, which increases with age, decides in practice. [Baker ch. 19] [Ebrahimi 2016] [CR5]`,
     concepts: ['reconstructive-algorithm'],
     skoto: [
         'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
@@ -259,7 +312,7 @@ const ITEMS = [
 
 {
     id: 'q12', type: 'mcq', section: 'Principles',
-    stem: 'In the reconstructive algorithm for full-thickness lip defects of the middle tier (1/3–2/3), what single factor determines whether to use an Abbe flap or an Estlander flap?',
+    stem: 'For a full-thickness defect of one third to two thirds of the lip, what feature of the defect separates an Abbe flap from an Estlander flap?',
     options: [
         { id: 'a', text: 'Whether the defect is on the upper or lower lip' },
         { id: 'b', text: 'Whether the defect involves the oral commissure' },
@@ -267,45 +320,51 @@ const ITEMS = [
         { id: 'd', text: 'Whether adequate vermilion remains for border alignment' },
     ],
     correct: 'b',
-    brief: 'Commissure involvement is the single biggest branch point: Estlander if the commissure is involved, Abbe if the commissure is spared.',
-    detailed: 'Both flaps are full-thickness, labial-artery-pedicled cross-lip flaps with identical design principles (width = half the defect). They differ only in their relationship to the commissure. The Abbe flap transfers tissue from one lip to a defect medial to the commissure on the other lip and requires a two-stage procedure (pedicle division at ~21 days). The Estlander flap is designed to incorporate the commissure itself, rotating tissue around it to create a neo-commissure at the pivot point — often completable in a single stage. This distinction also predicts the secondary procedure needed: commissuroplasty for the Estlander\'s blunted neo-commissure, versus none for the Abbe flap.',
+    brief: 'The oral commissure. Use an Estlander flap if the defect includes it and an Abbe flap if it does not.',
+    detailed: `Both are full-thickness wedges of the opposite lip carried on a labial artery and usually about half as wide as the defect. [Baker ch. 19]
+• **Abbe:** the pedicle crosses the open mouth and is divided about 3 weeks later. The commissures are left alone.
+• **Estlander:** the flap turns around the corner of the mouth and its pedicle becomes the new commissure. It takes one stage but leaves that corner rounded, so a second operation to sharpen it is common. [Baker ch. 19]`,
     concepts: ['commissure-decision', 'abbe-flap', 'estlander-flap'],
-    skoto: ['FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects'],
+    skoto: [
+        'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
+    ],
 },
 
 {
     id: 'q13', type: 'mcq', section: 'Principles',
-    stem: 'Why must the vermilion border be marked before infiltrating local anesthetic for lip reconstruction?',
+    stem: 'Why is the vermilion border marked before local anesthetic is injected?',
     options: [
-        { id: 'a', text: 'Local anesthetic causes blanching that makes the vermilion invisible' },
-        { id: 'b', text: 'Tissue swelling from local anesthetic distorts the vermilion border and white roll, making intraoperative alignment unreliable' },
-        { id: 'c', text: 'The anesthetic diffuses across the midline and obscures the philtral columns' },
-        { id: 'd', text: 'Vasoconstriction from epinephrine causes the vermilion to retract inferiorly' },
+        { id: 'a', text: 'Anesthetic blanches the vermilion until it cannot be seen at all' },
+        { id: 'b', text: 'The injected volume distorts the border and spoils its alignment' },
+        { id: 'c', text: 'Anesthetic crosses the midline and hides the philtral columns' },
+        { id: 'd', text: 'Epinephrine makes the vermilion retract downward' },
     ],
     correct: 'b',
-    brief: 'Tissue swelling from local anesthetic distorts the vermilion border and white roll. Even small mismatches are immediately obvious to a casual observer, so landmarks must be marked before injection.',
-    detailed: 'This is a core surgical pearl: the vermilion border and white roll are the landmarks most sensitive to malalignment during lip reconstruction. A 1 mm step-off is visible at conversational distance. Local anesthetic infiltration causes tissue edema that shifts these landmarks unpredictably. The solution is to mark them with ink or a needle scratch before any injection. This principle extends to all perioral surgery — lip biopsies, Mohs reconstructions, and cleft lip repair all require pre-anesthetic landmark identification.',
+    brief: 'Injection and dissection distort the border. A mark made first shows where the two edges belong.',
+    detailed: `Ebrahimi recommends marking the vermilion before the incision for this reason. [Ebrahimi 2016] Baker likewise identifies and marks the anterior vermilion line on both edges at the start of the repair. [Baker ch. 19]
+Application: ink works for a small excision. For a full-thickness repair, a fine stitch at the line on each side holds the reference while the deeper layers are closed.`,
     concepts: ['vermilion-alignment', 'perioral-landmarks'],
 },
 
 {
     id: 'q14', type: 'mcq', section: 'Principles',
-    stem: 'What functional consequence results from failure to realign orbicularis oris muscle fibers along their original orientation during full-thickness lip repair?',
+    stem: 'What happens to the lip margin if the orbicularis oris is not brought together during a full-thickness repair?',
     options: [
-        { id: 'a', text: 'Lip numbness from mental nerve traction' },
-        { id: 'b', text: 'Wound dehiscence from excessive tension' },
-        { id: 'c', text: 'The unrepaired muscular defect contracts during healing, producing a permanent notch at the wet-lip border and impaired sphincteric function' },
-        { id: 'd', text: 'Excessive scar contracture producing microstomia' },
+        { id: 'a', text: 'The lip goes numb from traction on the mental nerve' },
+        { id: 'b', text: 'The skin edges separate within days' },
+        { id: 'c', text: 'The vermilion heals notched and the sphincter has a gap' },
+        { id: 'd', text: 'The mouth becomes too small' },
     ],
     correct: 'c',
-    brief: 'Failure to realign orbicularis oris produces a permanent notch at the wet-lip border from unbalanced wound contraction, plus impaired sphincteric function (oral incompetence).',
-    detailed: 'Orbicularis oris is a circumferential sphincter whose fibers must be in continuity to generate the seal needed for eating, drinking, and speech. Disrupted fibers heal with scar rather than functional muscle, creating an area of focal weakness. During healing, the intact muscle fibers on either side of the defect contract and pull the wound edges inward — but the unreconstructed gap between them creates a visible notch at the wet-lip/dry-lip junction. Repairing the muscle in its own layer is therefore not optional: it restores both functional competence and aesthetic contour. This principle also explains why Karapandzic flaps are functionally superior — they maintain orbicularis oris continuity rather than transecting it.',
+    brief: 'The vermilion heals with a notch, because muscle gives the free margin its fullness. The sphincter is also left with a gap.',
+    detailed: `The part of the muscle that lies directly under the vermilion produces the rounded free margin. It is closed with two or three stitches of its own, between the anterior and posterior vermilion lines. [Baker ch. 19]
+Application: accurate muscle closure along the whole height of the lip also reduces a depressed scar in the skin. [Baker ch. 19]`,
     concepts: ['sphincter-repair', 'karapandzic-flap'],
 },
 
 {
     id: 'q15', type: 'mcq', section: 'Principles',
-    stem: 'During undermining for lip advancement flaps, the standard dissection plane is:',
+    stem: 'In which plane are skin-only advancement and rotation flaps of the lip raised?',
     options: [
         { id: 'a', text: 'Deep to the orbicularis oris, in the submucosal plane' },
         { id: 'b', text: 'Superficial to orbicularis oris, preserving muscle integrity and vascular supply' },
@@ -313,16 +372,19 @@ const ITEMS = [
         { id: 'd', text: 'Deep to the buccinator, in the buccal space' },
     ],
     correct: 'b',
-    brief: 'Lip advancement flaps are undermined superficial to the orbicularis oris. This preserves the muscle\'s integrity and its vascular supply from the labial arteries running on its deep surface.',
-    detailed: 'Dissecting superficial to the orbicularis oris mobilizes skin and subcutaneous tissue while leaving the muscle and its submucosal vasculature intact. This plane is used for cutaneous lip defects (perialar crescentic advancement, melolabial transposition) and for the mucosal advancement flap (which dissects between mucosa/submucosa and the muscle\'s deep surface). Full-thickness flaps (Abbe, Estlander, Karapandzic) by definition traverse all layers, but even in those procedures, the pedicle dissection respects the submucosal vascular plane.',
+    brief: 'In the subcutaneous tissue, superficial to the orbicularis oris and the other facial muscles.',
+    detailed: `This leaves the muscle, its nerves and the labial artery on its deep surface undisturbed. [Baker ch. 19]
+Two other repairs use different planes:
+• **Mucosal advancement flap:** on the inner side of the lip, deep to the minor salivary glands and superficial to the back of the muscle.
+• **Full-thickness flaps** (Abbe, Estlander, Gillies): through all layers.`,
     concepts: ['flap-design', 'labial-artery'],
 },
 
-// ════════════════ SMALL/MEDIUM DEFECTS ════════════════
+// ════════════════ SMALL AND MEDIUM DEFECTS ════════════════
 
 {
     id: 'q16', type: 'mcq', section: 'Small/Medium Defects',
-    stem: 'A mucosal advancement flap is best indicated for which type of lip defect?',
+    stem: 'What defect is a labial mucosal advancement flap used for?',
     options: [
         { id: 'a', text: 'Full-thickness defects <1/3 of lip width' },
         { id: 'b', text: 'Isolated vermilion defects without full-thickness loss' },
@@ -330,225 +392,313 @@ const ITEMS = [
         { id: 'd', text: 'Large cutaneous defects with intact vermilion' },
     ],
     correct: 'b',
-    brief: 'Mucosal advancement flaps reconstruct isolated vermilion defects where the underlying orbicularis oris and cutaneous lip are intact.',
-    detailed: 'The vermilion is reconstructed by advancing oral mucosa from the gingivolabial sulcus. The incision runs commissure to commissure along the vermilion border; mucosa is undermined deep to the minor salivary glands (which ride with the flap), superficial to the orbicularis oris. This is not appropriate for full-thickness defects because it does not restore muscle or skin. The resulting lip will have a thinner red lip than the native vermilion — some surgeons augment with a supraclavicular dermal-fat graft placed under the flap to restore bulk.',
+    brief: 'Loss of vermilion with the muscle and skin still present. It is the most favored way to replace vermilion.',
+    detailed: `The mucosa lining the lip is freed and pulled forward over the free margin to the anterior vermilion line. [Baker ch. 19]
+What to warn the patient about:
+• The new vermilion is often a darker red.
+• Contraction can round the lip and turn whisker hairs up against the opposite lip.
+• Some sensation usually returns over several months, but not in everyone. [Baker ch. 19]
+Pearl: it does not replace muscle. If muscle under the vermilion is missing, choose a flap that carries muscle.`,
     concepts: ['mucosal-advancement'],
-    skoto: ['FPRS/Vermilion reconstruction requires mucosal advancement, tongue flaps, or vermilionectomy with mucosal lip crawl'],
+    skoto: [
+        'FPRS/Vermilion reconstruction requires mucosal advancement, tongue flaps, or vermilionectomy with mucosal lip crawl',
+    ],
 },
 
 {
     id: 'q17', type: 'mcq', section: 'Small/Medium Defects',
-    stem: 'During a mucosal advancement flap, where is the mucosa undermined to mobilize it toward the vermilion border?',
-    explanationImage: 'images/quiz/lip-recon/mucosal-advancement.webp',
-    explanationImageAlt: 'Clinical photos showing stages of mucosal advancement flap for vermilion reconstruction',
+    stem: 'In which plane, and how far, is the mucosa freed for a mucosal advancement flap?',
     options: [
-        { id: 'a', text: 'Between mucosa and orbicularis oris, superficial to minor salivary glands' },
-        { id: 'b', text: 'Deep to minor salivary glands but superficial to orbicularis oris, all the way to the gingivolabial sulcus' },
-        { id: 'c', text: 'Between the orbicularis oris and the buccinator' },
+        { id: 'a', text: 'Superficial to the glands; as far as the mucosa can be lifted' },
+        { id: 'b', text: 'Deep to the glands, superficial to muscle; only as far as needed' },
+        { id: 'c', text: 'Between the orbicularis oris and the buccinator; to the commissure' },
         { id: 'd', text: 'In the subcutaneous plane between skin and muscle' },
     ],
     correct: 'b',
-    brief: 'The mucosa is undermined deep to the minor salivary glands, superficial to orbicularis oris, all the way to the gingivolabial sulcus. The salivary glands travel with the flap.',
-    detailed: 'This plane carries the minor salivary glands with the flap, which provides both bulk to the reconstructed vermilion and preserves the mucosal surface\'s moisture. The undermining extends from the commissure-to-commissure incision at the vermilion border all the way down to the gingivolabial sulcus, providing enough tissue laxity to advance the mucosa up to the white roll. The submucosal plane is consistent with the labial artery\'s position — the vessel runs in this same plane, so awareness of its location is important to avoid hemorrhage during undermining.',
+    brief: 'Deep to the minor salivary glands and superficial to the back of the orbicularis oris. Go only as far as needed; the limit is the gingivolabial sulcus.',
+    detailed: `The glands move with the flap. A flap that needs little undermining retracts less as it heals, so the dissection reaches the sulcus only when the mucosa will not otherwise come forward. [Baker ch. 19]
+Application: spread gently rather than cutting. Small nerves and vessels can then be stretched forward with the flap, which may help sensation return. [Baker ch. 19]
+Pearl: the labial artery usually runs in this layer near the free margin, so expect to meet it. [Cotofana 2017]`,
     concepts: ['mucosal-advancement', 'labial-artery'],
-    skoto: ['FPRS/Vermilion reconstruction requires mucosal advancement, tongue flaps, or vermilionectomy with mucosal lip crawl'],
+    skoto: [
+        'FPRS/Vermilion reconstruction requires mucosal advancement, tongue flaps, or vermilionectomy with mucosal lip crawl',
+    ],
 },
 
 {
     id: 'q18', type: 'mcq', section: 'Small/Medium Defects',
-    stem: 'For a lower lip defect involving less than one-third of the lip width, what is the primary reconstructive technique?',
-    explanationImage: 'images/quiz/lip-recon/v-excision-clinical.webp',
-    explanationImageAlt: 'Clinical photos of full-thickness V-shaped excision: marking, post-excision closure, and healed result at 6 months',
+    stem: 'What is the usual repair for a full-thickness lower lip defect smaller than one third of the lip?',
     options: [
-        { id: 'a', text: 'Abbe cross-lip flap' },
-        { id: 'b', text: 'Primary wedge closure, with optional refinements (W-plasty, barrel excision)' },
-        { id: 'c', text: 'Karapandzic rotation-advancement flap' },
-        { id: 'd', text: 'Bernard-Burow-Webster advancement flaps' },
+        { id: 'a', text: 'Abbe cross-lip flap with division of the pedicle later' },
+        { id: 'b', text: 'Direct closure after a V-, W- or shield-shaped excision' },
+        { id: 'c', text: 'Bilateral Karapandzic flaps with both commissures moved' },
+        { id: 'd', text: 'Bernard-von Burow cheek advancement' },
     ],
     correct: 'b',
-    brief: 'Defects <1/3 of lip width are closed primarily with a wedge excision, refined with W-plasty or barrel excision variants to avoid crossing the mental crease.',
-    detailed: 'Primary closure is the simplest reconstructive option and produces excellent results when enough lip tissue remains for tension-free layered repair. The closure is done in three layers: mucosa, orbicularis oris muscle (the critical functional layer), and skin. W-plasty modifications redirect the scar to avoid crossing the labiomental crease, where a vertical scar would be conspicuous. Barrel excision rounds the wedge tips to reduce standing cutaneous deformities. The upper limit of primary closure is roughly one-third of the lip width, though this varies with individual tissue laxity.',
+    brief: 'Direct closure in layers. The excision is shaped as a V, W or shield so that it closes to a line.',
+    detailed: `• **V:** the standard shape, running from the vermilion to the mental crease.
+• **Shield or U:** gives a little more margin around the tumor.
+• **W:** removes more tissue without the scar crossing the mental crease. [Baker ch. 19]
+Close at least four layers: mucosa, muscle, subcutaneous tissue with deep dermis, and epidermis. [Baker ch. 19]
+Pearl: the resection margin sets the shape. If a V would cut the margin short, change the shape.`,
     concepts: ['wedge-excision', 'reconstructive-algorithm'],
-    skoto: ['FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects'],
+    skoto: [
+        'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
+    ],
 },
 
 {
     id: 'q19', type: 'mcq', section: 'Small/Medium Defects',
-    stem: 'When performing a V-shaped full-thickness excision in the lateral lower lip, why is the V often skewed (asymmetric) rather than centered on the lesion?',
-    explanationImage: 'images/quiz/lip-recon/v-excision-marking.webp',
-    explanationImageAlt: 'Lip marked for V-shaped excision with skewed orientation to accommodate lateral relaxed skin tension lines',
+    stem: 'In the lateral lower lip, why is a V-shaped excision skewed instead of symmetric?',
     options: [
-        { id: 'a', text: 'To center the scar in the philtral column' },
-        { id: 'b', text: 'To accommodate the slanted relaxed skin tension lines in the lateral lip' },
-        { id: 'c', text: 'To avoid the mental nerve foramen' },
-        { id: 'd', text: 'To preserve the marginal mandibular nerve' },
+        { id: 'a', text: 'To place the scar in the philtral column' },
+        { id: 'b', text: 'To match the slanted relaxed skin tension lines there' },
+        { id: 'c', text: 'To avoid the mental foramen' },
+        { id: 'd', text: 'To avoid the marginal mandibular nerve' },
     ],
     correct: 'b',
-    brief: 'A skewed V accommodates the slanted relaxed skin tension lines (RSTLs) in the lateral lip, placing the scar along lines of minimal tension for optimal healing.',
-    detailed: 'RSTLs in the lateral lower lip run obliquely rather than vertically, so a symmetric midline-style V-excision would cross them and heal with a more visible scar under greater tension. Skewing the V aligns its limbs closer to the local RSTLs while still achieving a full-thickness excision with adequate margins. The central lower lip, by contrast, has more vertically oriented RSTLs, allowing a more symmetric wedge.',
+    brief: 'The relaxed skin tension lines slant in the lateral lip. A skewed V lets the scar follow them.',
+    detailed: `Tension lines spread from the mouth like spokes. They are vertical in the middle of the lip and become more oblique toward the sides, so a central V has equal limbs and a lateral V is angled. [Baker ch. 19]
+Application: for a W-shaped excision in the lateral lip, make the medial angle smaller and the lateral angle larger. The limbs then differ in length, and the closure spreads out that difference. [Baker ch. 19]`,
+    explanationImage: IMG + 'subunits-lines.svg',
+    explanationImageAlt: 'Schematic of the mouth, two panels. Left: the upper lip has a central and two lateral subunits, the lower lip has one. Right: dashed tension lines are upright in the middle and slanted at the sides; the central V-shaped excision is upright and the lateral one is skewed. Original drawing; tension lines and skewed V follow the idea of Baker Figs. 19-3 and 19-21.',
     concepts: ['wedge-excision', 'flap-design'],
 },
 
 {
-    id: 'q20', type: 'mcq', section: 'Small/Medium Defects',
-    stem: 'An O-to-T plasty for a lip defect leaves three standing cutaneous deformities after closure. Where should the vertical limb of the "T" be positioned?',
+    id: 'q20', type: 'mcq', section: 'Small/Medium Defects', rev: 2,
+    stem: 'An O-to-T (A-to-T) repair closes a small lateral skin defect at the edge of the lip. Where do the two limbs of the T go?',
     options: [
-        { id: 'a', text: 'Perpendicular to the vermilion border for maximum tissue recruitment' },
-        { id: 'b', text: 'Along a natural crease or subunit boundary to minimize visible scarring' },
-        { id: 'c', text: 'Centered on the mental crease to distribute tension evenly' },
-        { id: 'd', text: 'In the commissure itself to hide the scar within the oral aperture' },
+        { id: 'a', text: 'Crossbar along the mental crease, upright limb across the vermilion' },
+        { id: 'b', text: 'Crossbar and upright limb both on the vermilion' },
+        { id: 'c', text: 'Crossbar along the vermilion border, upright limb parallel to the tension lines' },
+        { id: 'd', text: 'Crossbar through the commissure, upright limb in the cheek' },
     ],
-    correct: 'b',
-    brief: 'The vertical limb should sit along a natural crease or subunit boundary (e.g., the vermilion-cutaneous border, the melolabial crease) to minimize visible scarring.',
-    detailed: 'The O-to-T plasty uses wide undermining to advance tissue into a round or oval defect, with the closure forming a T-shaped scar. One standing cutaneous deformity is excised to form the vertical limb of the T; the other two are managed with undermining or allowed to settle. This technique is versatile for lateral upper lip and central/lateral lower lip defects. The key design principle is placing incisions along existing boundaries — the vermilion-cutaneous border and the alar-facial sulcus are ideal camouflage lines. Wide undermining reduces tension and distortion, but the technique requires enough surrounding tissue laxity.',
+    correct: 'c',
+    brief: 'The crossbar follows the vermilion border and the upright limb follows the relaxed skin tension lines, so both scars lie on existing lines.',
+    detailed: `Two skin flaps slide toward each other along the border and meet in the upright limb. Baker uses this for small lateral skin defects of the lip and shows it for a 1 × 1.5 cm defect, with a mucosal flap for the vermilion part. [Baker ch. 19]
+Application: skin defects of 2 cm or more in the lateral upper lip usually need more skin than this supplies; a V-Y island flap from the melolabial area is then an option. [Baker ch. 19]`,
     concepts: ['o-to-t-plasty', 'flap-design'],
 },
 
 {
-    id: 'q21', type: 'mcq', section: 'Small/Medium Defects',
-    stem: 'The V-to-Y island pedicle flap for lateral lip defects >1 cm² is a subcutaneous-pedicle advancement flap. What determines its width and incision length?',
+    id: 'q21', type: 'mcq', section: 'Small/Medium Defects', rev: 2,
+    stem: 'A 2.2 cm skin-only defect lies in the lateral upper lip. What flap suits it, and what keeps the flap alive?',
     options: [
-        { id: 'a', text: 'Width = defect width; incision length = defect height' },
-        { id: 'b', text: 'Width = defect height; incision length = 2× defect width, tapered to a point' },
-        { id: 'c', text: 'Width = 1.5× defect width; incision length = 3× defect height' },
-        { id: 'd', text: 'Width and length are equal, forming an equilateral triangle' },
+        { id: 'a', text: 'V-Y island flap of melolabial skin, on subcutaneous fat' },
+        { id: 'b', text: 'Abbe flap, on the inferior labial artery' },
+        { id: 'c', text: 'Mucosal advancement flap, on the minor salivary glands' },
+        { id: 'd', text: 'Full-thickness skin graft, on the bared orbicularis oris' },
     ],
-    correct: 'b',
-    brief: 'Flap width equals the defect height, and incision length equals twice the defect width, tapered to a point. The pedicle can be narrowed to the central third and still maintain adequate blood supply.',
-    detailed: 'The V-to-Y island pedicle flap is shaped as a V with the defect at its base. The incisions run along the alar-facial sulcus and vermilion border for camouflage. "Island" means the flap is connected to the surrounding tissue only by its deep subcutaneous pedicle — no skin bridges. This pedicle can be narrowed to the central third of the flap\'s width without compromising perfusion, providing significant mobility. The technique is reported for defects up to 3 cm² and is specifically suited to lateral cutaneous lip defects — not full-thickness defects requiring muscle reconstruction.',
+    correct: 'a',
+    brief: 'A V-Y island advancement flap from the melolabial area. All skin around it is cut, and it lives on a pedicle of subcutaneous fat lateral to the commissure.',
+    detailed: `Advantages: no standing cone of extra skin has to be cut off, and little empty space is left under the flap for blood to collect. [Baker ch. 19]
+Application: if a small strip of skin remains between the ala and the melolabial fold, remove it and replace it with the top of the flap. The scar then lies in the crease beside the nose. [Baker ch. 19]
+**Discrepancy:** Baker reserves this flap for lateral defects of 2 cm or more; Ebrahimi uses it above 1 cm². [Baker ch. 19] [Ebrahimi 2016]`,
     concepts: ['v-to-y-flap', 'flap-design'],
 },
 
 {
     id: 'q22', type: 'mcq', section: 'Small/Medium Defects',
-    stem: 'A melolabial transposition flap for cutaneous lip repair can be based on a superior or inferior pedicle. Which pedicle is favored for central upper lip defects?',
-    explanationImage: 'images/quiz/lip-recon/melolabial-transposition.webp',
-    explanationImageAlt: 'Clinical photos of inferiorly based melolabial transposition flap for lateral lip repair',
+    stem: 'For a skin defect of the central upper lip, on which side is the pedicle of a melolabial transposition flap based?',
     options: [
-        { id: 'a', text: 'Inferior pedicle — blood supply is more reliable from below' },
-        { id: 'b', text: 'Superior pedicle — it rotates tissue downward into the central upper lip from the cheek above' },
-        { id: 'c', text: 'Either pedicle is equivalent; the choice is arbitrary' },
-        { id: 'd', text: 'Neither — a free flap is required for central upper lip defects' },
+        { id: 'a', text: 'Inferior, because blood supply is better from below' },
+        { id: 'b', text: 'Superior, so cheek skin turns down into the central lip' },
+        { id: 'c', text: 'Either; the choice makes no difference' },
+        { id: 'd', text: 'Neither; a free flap is needed' },
     ],
     correct: 'b',
-    brief: 'A superiorly based pedicle is favored for central upper lip defects; an inferiorly based pedicle is used for lateral upper or lower lip defects.',
-    detailed: 'The melolabial transposition flap recruits medial cheek skin from the melolabial fold. The pedicle orientation determines the arc of rotation and the resulting tissue inset. A superior pedicle rotates tissue from the nasolabial fold downward into a central upper lip defect. An inferior pedicle serves lateral upper or lower lip defects. The transposed tissue should be only slightly wider than the defect to account for contracture. Known risks include trapdoor deformity (bulge from circumferential scar contraction), flattening of the melolabial fold (loss of the natural crease), and transposing hair-bearing skin into a non-hair-bearing area — the last requiring electrolysis or laser depilation.',
+    brief: 'Superiorly. An inferior pedicle is used for more lateral defects of either lip.',
+    detailed: `The flap is drawn with its medial edge in the melolabial crease. It is made slightly wider than the height of the defect, because contraction would otherwise shorten the lip. This matters most near the free margin. [Baker ch. 19]
+Pearl: the superior pedicle crosses the most visible part of the melolabial fold and distorts it more, so a second procedure to revise the pedicle is often needed. [Baker ch. 19]`,
     concepts: ['melolabial-transposition', 'lip-subunits'],
 },
 
 {
     id: 'q23', type: 'mcq', section: 'Small/Medium Defects',
-    stem: 'What are the three principal risks of a melolabial transposition flap for lip reconstruction?',
+    stem: 'What are the three main drawbacks of a melolabial transposition flap for lip skin?',
     options: [
         { id: 'a', text: 'Microstomia, oral incompetence, and flap necrosis' },
-        { id: 'b', text: 'Trapdoor deformity, flattening of the melolabial fold, and transposing hair-bearing skin into a non-hair-bearing area' },
+        { id: 'b', text: 'Trap-door deformity, a flattened melolabial fold, and misplaced hair' },
         { id: 'c', text: 'Marginal mandibular nerve injury, parotid duct injury, and hematoma' },
         { id: 'd', text: 'Vermilion notching, lip asymmetry, and drooling' },
     ],
     correct: 'b',
-    brief: 'The three principal risks are trapdoor deformity (circumferential scar contraction), flattening of the melolabial fold, and transposition of hair-bearing skin into the non-hair-bearing lip.',
-    detailed: 'Trapdoor deformity occurs when circumferential scar contracture around the transposed flap creates a raised, bulging appearance. It can be addressed with scar revision and dermal thinning at 6–12 months. Flattening of the melolabial fold results from recruiting tissue from this natural crease, removing the depression that defines the aesthetic boundary between lip and cheek. Hair-bearing skin transfer is especially problematic in male patients with thick facial hair — the lip should be a non-hair-bearing surface, so depilation is often required. These risks collectively make the melolabial transposition flap best reserved for defects where advancement or V-to-Y flaps cannot provide adequate coverage.',
+    brief: 'A raised (trap-door) flap, flattening of the melolabial fold, and hair growing in the wrong direction or place.',
+    detailed: `Baker says these three are why the flap is used infrequently for lip skin. [Baker ch. 19]
+To reduce a trap-door deformity:
+• undermine widely around the defect;
+• close the deep layers and evert the skin edges;
+• tack the flap to its bed, because blood collecting under it is a common cause. [Baker ch. 19]`,
     concepts: ['melolabial-transposition'],
 },
 
 {
     id: 'q24', type: 'mcq', section: 'Small/Medium Defects',
-    stem: 'Bilateral perialar crescentic advancement flaps are preferred over a unilateral flap for which type of upper lip defect, and why?',
-    explanationImage: 'images/quiz/lip-recon/perialar-crescentic.webp',
-    explanationImageAlt: 'Clinical photos showing bilateral perialar crescentic advancement for full-thickness upper lip defect with 6-month follow-up',
+    stem: 'For which full-thickness upper lip defects are bilateral lip advancement flaps with perialar crescents best suited, and why?',
     options: [
-        { id: 'a', text: 'Lateral defects — bilateral flaps provide more tissue' },
-        { id: 'b', text: 'Central defects — splitting tension between two flaps reduces distortion and improves perfusion' },
-        { id: 'c', text: 'Commissure defects — bilateral flaps reconstruct both corners' },
-        { id: 'd', text: 'Full-thickness defects — bilateral flaps restore muscle continuity' },
+        { id: 'a', text: 'Lateral defects, because two flaps give more tissue' },
+        { id: 'b', text: 'Central defects, because both sides pull equally' },
+        { id: 'c', text: 'Commissure defects, because both corners are rebuilt' },
+        { id: 'd', text: 'Skin-only defects, because the muscle is left alone' },
     ],
     correct: 'b',
-    brief: 'Central upper lip defects benefit from bilateral perialar crescentic advancement because splitting the tension between two flaps reduces tissue distortion and improves perfusion compared to a unilateral flap.',
-    detailed: 'The perialar crescentic advancement flap uses crescentic skin excisions along the alar-facial sulcus to create room for advancement. The dissection plane is superficial to the orbicularis oris. For central defects, bilateral flaps divide the closure tension equally on both sides, preventing asymmetric pull that would distort the nasal base or commissure. A unilateral flap suffices for defects just off midline, where one side can absorb the tension without significant distortion. The alar-facial sulcus incision provides excellent scar camouflage because it sits in a natural shadow line.',
+    brief: 'Central defects. Equal pull from both sides keeps the lip symmetric.',
+    detailed: `A crescent of cheek skin beside each ala is removed so that the lip can slide medially. The crescent is **skin only**, which protects the sensory nerves to the upper lip. [Baker ch. 19]
+Limits: the philtrum is not rebuilt; only a vertical scar marks it, which shows less in older patients. Large movement can also distort what remains of the philtrum and the nasal base. [Baker ch. 19]`,
     concepts: ['perialar-crescentic', 'lip-subunits'],
+},
+
+{
+    id: 'q53', type: 'recall', section: 'Small/Medium Defects',
+    stem: 'A lower lip defect involves the vermilion. Name four flaps that can restore vermilion, and say when a mucosal advancement flap is not enough.',
+    answer: '• Labial mucosal advancement flap (first choice)\n• V-Y mucosal advancement flap, for a small deficiency\n• Cross-lip mucosal or vermilion flap, pedicle divided at about 3 weeks\n• Tongue flap, pedicle divided at about 3 weeks\n• Vermilion advancement flap, for full-thickness vermilion loss under one third of the lip width\n\nMucosal advancement is not enough when the muscle under the vermilion is also missing.',
+    brief: 'Mucosa alone replaces surface. A vermilion advancement flap brings the vermilion part of the muscle with it.',
+    detailed: `The vermilion advancement flap is cut full thickness along the anterior vermilion line, below the labial artery in the lower lip, so the artery and muscle stay in the flap. It may need a long incision to stretch enough. [Baker ch. 19]
+Tongue flaps give a good red color but are awkward for the patient, so they are not a first choice. [Baker ch. 19]`,
+    concepts: ['vermilion-flaps', 'mucosal-advancement'],
+},
+
+{
+    id: 'q54', type: 'mcq', section: 'Small/Medium Defects',
+    stem: 'A 2 cm defect of the central upper lip involves only skin. The muscle and mucosa are intact. What simple repair does Baker usually use?',
+    options: [
+        { id: 'a', text: 'Make it full thickness and close it directly' },
+        { id: 'b', text: 'Superiorly based melolabial transposition flap' },
+        { id: 'c', text: 'Split-thickness skin graft from the thigh' },
+        { id: 'd', text: 'Abbe flap from the central lower lip' },
+    ],
+    correct: 'a',
+    brief: 'Remove the deeper tissue so that the defect can be closed in a straight line.',
+    detailed: `Baker usually does this for central skin defects of 2 cm or more, sparing most of the muscle in the case shown. Smaller central defects are often closed with bilateral advancement flaps. [Baker ch. 19]
+In 12 selected patients closed directly after Mohs surgery, half had a full-thickness excision. No change in eating, speech or continence was seen. [Godek 2000]
+**Caveat:** those 12 were picked from 27 for having good follow-up and photographs, so the results may look better than usual.`,
+    concepts: ['wedge-excision', 'reconstructive-algorithm'],
+},
+
+{
+    id: 'q55', type: 'recall', section: 'Small/Medium Defects',
+    stem: 'State Luce\'s choice of repair for a full-thickness upper lip defect in each area: philtrum; medial part of the lateral subunit; lateral part of the lateral subunit; whole lateral subunit.',
+    answer: '• **Philtrum:** Abbe flap; if half or more is lost, remove the rest and replace the whole subunit\n• **Medial part, under 1.5 cm:** advance the remaining lateral lip, with a perialar crescent\n• **Medial part, 1.5 cm or more:** Abbe flap\n• **Lateral part, under 1 to 1.5 cm:** direct closure\n• **Lateral part, over 1.5 cm, or the whole lateral subunit:** inferiorly based nasolabial flap',
+    brief: 'In the upper lip, location is as important as size, because the philtrum must stay in the middle.',
+    detailed: `The medial part of the lateral subunit is tethered near the nasal base, so it stretches less than the lateral part. A vertical ellipse there can make the lip too long. [Luce 2017]
+**Caveat:** this is one author's scheme from experience, not a comparison of outcomes.`,
+    concepts: ['reconstructive-algorithm', 'lip-subunits', 'abbe-flap'],
 },
 
 // ════════════════ LARGE DEFECTS ════════════════
 
 {
-    id: 'q25', type: 'mcq', section: 'Large Defects',
-    stem: 'What is an Abbe flap?',
-    image: 'images/quiz/lip-recon/abbe-flap-illustration.webp',
-    imageAlt: 'Illustration of Abbe cross-lip flap showing full-thickness flap rotated 180 degrees on labial artery pedicle',
+    id: 'q56', type: 'mcq', section: 'Large Defects',
+    stem: 'A rectangular full-thickness defect takes up 45% of the central lower lip. Which repair uses only the remaining lower lip and needs one stage?',
     options: [
-        { id: 'a', text: 'A rotation-advancement flap that preserves the neurovascular bundle near the commissure' },
-        { id: 'b', text: 'A full-thickness cross-lip flap transferring skin, orbicularis oris, and mucosa from one lip to reconstruct a defect medial to the commissure in the other lip' },
-        { id: 'c', text: 'A free tissue transfer from the forearm to the lip' },
-        { id: 'd', text: 'A mucosal advancement flap for vermilion-only defects' },
+        { id: 'a', text: 'Abbe flap from the upper lip' },
+        { id: 'b', text: 'Tongue flap from the ventral surface' },
+        { id: 'c', text: 'Temporoparietal scalp flap' },
+        { id: 'd', text: 'Bilateral lip advancement flaps' },
     ],
-    correct: 'b',
-    brief: 'The Abbe flap is a full-thickness cross-lip (lip-switch) flap that transfers all three layers — skin, orbicularis oris, and mucosa — from the opposing lip to reconstruct a defect medial to the commissure.',
-    detailed: 'The Abbe flap was first described in the English literature by Robert Abbe in 1898 (though similar techniques were described by Sabittini in 1837). It is an axial-pattern flap pedicled on the labial artery — specifically the contralateral labial artery relative to the defect. The flap is designed as a full-thickness triangular or rectangular segment of the donor lip, rotated 180° on its vascular pedicle into the defect. The pedicle bridges the oral aperture for approximately 21 days before second-stage division and inset. This technique uniquely restores like with like: lip tissue replaces lip tissue, including the sphincteric muscle layer.',
-    concepts: ['abbe-flap', 'labial-artery'],
-    skoto: ['FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects'],
+    correct: 'd',
+    brief: 'Bilateral lip advancement. It suits central full-thickness defects of up to about half of either lip.',
+    detailed: `Incisions follow the mental crease and curve down around the chin. Extra skin on the chin side is removed as small triangles. The mucosa stretches, so it needs a shorter incision than the skin and muscle. [Baker ch. 19]
+A stair-step version (Johanson) also works but leaves a scar less natural than one in the crease. [Baker ch. 19]
+Pearl: spreading the deeper tissue as in a Karapandzic flap preserves more sensation. The lip is tight at first and loosens with time. [Baker ch. 19]`,
+    concepts: ['lip-advancement', 'reconstructive-algorithm'],
 },
 
 {
-    id: 'q26', type: 'mcq', section: 'Large Defects',
-    stem: 'An Abbe flap reconstructing a left lower lip defect is pedicled on which artery?',
+    id: 'q25', type: 'mcq', section: 'Large Defects',
+    stem: 'What is an Abbe flap?',
     options: [
-        { id: 'a', text: 'Left inferior labial artery' },
-        { id: 'b', text: 'Right superior labial artery' },
-        { id: 'c', text: 'Left superior labial artery' },
-        { id: 'd', text: 'Right inferior labial artery' },
+        { id: 'a', text: 'A full-thickness flap turned around the commissure with its nerves kept' },
+        { id: 'b', text: 'A full-thickness wedge moved on its labial artery to the opposite lip' },
+        { id: 'c', text: 'A free flap from the forearm' },
+        { id: 'd', text: 'A mucosal flap for vermilion defects' },
     ],
     correct: 'b',
-    brief: 'The flap is pedicled on the contralateral labial artery relative to the defect. For a left lower lip defect, the donor tissue comes from the upper lip, pedicled on the right (superior) labial artery.',
-    detailed: 'The naming convention follows the artery\'s origin: the upper lip carries the superior labial artery, and the donor flap is designed on the side contralateral to the defect. When the flap is rotated 180° into the lower lip defect, the pedicle — containing the right superior labial artery — bridges the oral aperture. This vascular anatomy is why the labial artery\'s submucosal position matters (see the anatomy section): the surgeon must dissect carefully near the vermilion to preserve the artery within the pedicle. Both labial arteries run within ~10 mm of the free margin near the midline, so the pedicle is reliably captured with a controlled full-thickness incision.',
+    brief: 'A full-thickness cross-lip flap: skin, muscle and mucosa from one lip, moved on a labial artery pedicle into a defect of the other lip that spares the commissure.',
+    detailed: `Sabattini described this transfer in 1838; Abbe reported his in 1898, moving lower lip into the upper lip. [Baker ch. 19] Today it more often goes from upper to lower lip, where cancer is more common.
+Main benefit: it replaces lip with lip and leaves both commissures alone. Main costs: a pedicle across the mouth for about 3 weeks, months without normal nerve supply, and a flap that often looks thick. [Baker ch. 19]`,
+    concepts: ['abbe-flap', 'labial-artery'],
+    skoto: [
+        'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
+    ],
+},
+
+{
+    id: 'q26', type: 'mcq', section: 'Large Defects', rev: 2,
+    stem: 'An Abbe flap is planned for a lower lip defect. Which artery supplies it, and on which side is the pedicle placed?',
+    options: [
+        { id: 'a', text: 'Superior labial artery; medial or lateral, whichever turns in more easily' },
+        { id: 'b', text: 'Inferior labial artery; always on the side of the defect' },
+        { id: 'c', text: 'Superior labial artery; always on the side opposite the defect' },
+        { id: 'd', text: 'Facial artery; always lateral' },
+    ],
+    correct: 'a',
+    brief: 'The superior labial artery, because the flap comes from the upper lip. The pedicle can be medial or lateral.',
+    detailed: `The artery is that of the **donor** lip. The side is chosen by which gives the easier turn and inset in relation to the commissure. [Baker ch. 19]
+Two rules narrow the choice:
+• If the defect is far lateral, base the flap medially.
+• From the upper lip, a lateral pedicle is slightly safer, because the artery rises near the midline. [Baker ch. 19]
+Pearl: leave a small cuff of tissue around the artery for the veins. Too little risks congestion; too much makes the donor lip hard to close.`,
+    explanationImage: IMG + 'abbe-stages.svg',
+    explanationImageAlt: 'Schematic of an Abbe flap, two panels. Left: a wedge of upper lip half as wide as the lower lip defect, with the artery at its inner edge. Right: the wedge turned into the lower lip, joined to the upper lip by a pedicle across the mouth. Original drawing; follows the idea of Baker Fig. 19-36.',
     concepts: ['abbe-flap', 'labial-artery'],
 },
 
 {
     id: 'q27', type: 'mcq', section: 'Large Defects',
-    stem: 'When designing an Abbe flap, the donor flap width should be approximately what fraction of the defect width, and why?',
+    stem: 'How wide is an Abbe flap usually made compared with the defect, and why?',
     options: [
-        { id: 'a', text: 'Equal to the defect width — a 1:1 ratio ensures adequate tissue' },
-        { id: 'b', text: 'One-half the defect width — so both donor and recipient lips end up equal in width once healed' },
-        { id: 'c', text: 'One-third the defect width — to minimize donor site morbidity' },
-        { id: 'd', text: 'Twice the defect width — to account for flap contracture' },
+        { id: 'a', text: 'The same width, so no tension is needed' },
+        { id: 'b', text: 'Half the width, so both lips are shortened in proportion' },
+        { id: 'c', text: 'One third, to protect the donor lip' },
+        { id: 'd', text: 'Twice the width, to allow for contraction' },
     ],
     correct: 'b',
-    brief: 'The donor flap width is designed at approximately one-half the defect width. This ratio ensures both lips end up equal in width after the donor site is closed and the flap is inset.',
-    detailed: 'This is the key Abbe flap design principle: the donor lip loses tissue (narrowing it) and the recipient lip gains tissue (widening it). A 1:2 ratio means each lip changes by the same amount, producing symmetry. The flap height equals the defect height for full-thickness match. An important nuance: the resting tone of the orbicularis oris pulls wound edges together after excision, making the true defect appear smaller than it is before closure. The surgeon must account for this by measuring the defect before orbicularis retraction distorts the apparent width.',
+    brief: 'About half the width of the defect, so the two lips stay in proportion. The height matches the defect.',
+    detailed: `If a defect of 4 cm receives a 2 cm flap, each lip ends up 2 cm shorter. The rest of the defect is closed by advancing the lip on either side. [Baker ch. 19]
+**Exception:** when a whole subunit of the upper lip is replaced, such as the philtrum, the flap is made the same size as the subunit. [Baker ch. 19] Luce also advises removing what is left of the philtrum and replacing all of it when half or more is lost. [Luce 2017]`,
     concepts: ['abbe-flap', 'flap-design'],
-    skoto: ['FPRS/Philtral subunit reconstruction requires Abbe cross-lip flaps or bilateral melolabial advancement to restore three-dimensional contour'],
+    skoto: [
+        'FPRS/Philtral subunit reconstruction requires Abbe cross-lip flaps or bilateral melolabial advancement to restore three-dimensional contour',
+    ],
 },
 
 {
     id: 'q28', type: 'mcq', section: 'Large Defects',
-    stem: 'During Abbe flap transfer, the flap is rotated how many degrees, and for how long is the pedicle maintained before division?',
-    explanationImage: 'images/quiz/lip-recon/abbe-flap-diagram.webp',
-    explanationImageAlt: 'Line drawings showing Abbe flap excision from upper lip, 180-degree rotation, and final closure',
+    stem: 'How far does an Abbe flap turn, and when is its pedicle divided?',
     options: [
-        { id: 'a', text: '90° rotation; pedicle divided at 10 days' },
-        { id: 'b', text: '180° rotation; pedicle maintained ~21 days before second-stage division' },
-        { id: 'c', text: '270° rotation; pedicle maintained ~14 days' },
-        { id: 'd', text: '180° rotation; pedicle divided at 7 days' },
+        { id: 'a', text: '90°; divided at 10 days' },
+        { id: 'b', text: 'About 180°; divided at about 3 weeks' },
+        { id: 'c', text: '270°; divided at 2 weeks' },
+        { id: 'd', text: 'About 180°; divided at 7 days' },
     ],
     correct: 'b',
-    brief: 'The flap is rotated 180° on its labial artery pedicle. The pedicle bridges the oral aperture for approximately 21 days before second-stage division and inset.',
-    detailed: 'The 180° rotation brings the mucosal surface of the donor flap to face the oral cavity of the recipient lip, and the skin surface to face outward — matching the orientation of the recipient bed. During the pedicle phase, the patient is kept on a liquid or soft diet because the pedicle bridges the oral aperture and restricts mouth opening. The 21-day interval allows neovascularization from the recipient bed to establish independent perfusion of the flap before the pedicle is divided. Dividing too early risks partial flap necrosis. The second-stage procedure divides the pedicle and insets the remaining edges of the flap.',
+    brief: 'It turns about 180° on the labial artery. The pedicle is divided at about 3 weeks.',
+    detailed: `The wait lets the flap gain a blood supply from its new bed before the original one is cut. [Baker ch. 19] Ebrahimi gives 2 to 3 weeks. [Ebrahimi 2016]
+Application: until division the patient takes liquids and soft food that needs little biting or chewing. [Baker ch. 19]`,
+    explanationImage: IMG + 'abbe-stages.svg',
+    explanationImageAlt: 'Schematic of an Abbe flap, two panels. Left: a wedge of upper lip half as wide as the lower lip defect, with the artery at its inner edge. Right: the wedge turned into the lower lip, joined to the upper lip by a pedicle across the mouth. Original drawing; follows the idea of Baker Fig. 19-36.',
     concepts: ['abbe-flap'],
-    skoto: ['FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects'],
+    skoto: [
+        'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
+    ],
 },
 
 {
     id: 'q29', type: 'mcq', section: 'Large Defects',
-    stem: 'After pedicle division of an Abbe flap, the transferred tissue is initially denervated. What is the expected timeline and mechanism for functional recovery?',
+    stem: 'An Abbe flap loses its nerve supply when it is raised. What recovery should the patient expect?',
     options: [
-        { id: 'a', text: 'Motor function returns in 2–3 weeks via preserved nerve branches within the pedicle' },
-        { id: 'b', text: 'Motor and sensory function typically return without special retraining, over approximately one year, via reinnervation from the recipient bed' },
-        { id: 'c', text: 'No functional recovery occurs; the flap remains permanently denervated and adynamic' },
-        { id: 'd', text: 'Motor function returns in 3 months; sensation never recovers' },
+        { id: 'a', text: 'Full movement in 2 to 3 weeks through nerves in the pedicle' },
+        { id: 'b', text: 'Sensation, and movement of variable quality, over about a year' },
+        { id: 'c', text: 'No recovery; the flap never moves or feels' },
+        { id: 'd', text: 'Movement at 3 months, but no sensation' },
     ],
     correct: 'b',
-    brief: 'Motor and sensory function typically return over approximately one year via reinnervation from the recipient bed. No special neuromuscular retraining is required.',
-    detailed: 'The transferred orbicularis oris muscle is initially denervated because the nerve fibers are transected when the flap is elevated. Over ~12 months, motor axons from the intact orbicularis oris in the recipient lip sprout into the transferred muscle segment, restoring contraction. Sensory reinnervation follows a similar timeline. This spontaneous reinnervation distinguishes the Abbe flap from free tissue transfer, where the transferred muscle is permanently adynamic unless a motor nerve coaptation is performed. The Karapandzic flap, by contrast, never loses innervation because it preserves the neurovascular pedicle throughout.',
+    brief: 'Nerves grow in from the surrounding lip over about a year. Sensation is usually close to normal by then; movement varies.',
+    detailed: `In the studies Baker cites, pain returned at about 2 months, touch at 3, cold at 6 and warmth at 9. Muscle activity appears after a few months and strengthens over the first year. [Baker ch. 19]
+Some patients keep a weak segment and leak liquids. This is more likely with advanced age and without teeth. [Baker ch. 19]
+Compare: Karapandzic flaps keep most of their nerves, so they do not have to wait for nerves to grow back.`,
     concepts: ['abbe-flap', 'sphincter-repair'],
 },
 
@@ -556,31 +706,48 @@ const ITEMS = [
     id: 'q30', type: 'mcq', section: 'Large Defects',
     stem: 'How does the extended Abbe flap differ from the standard version?',
     options: [
-        { id: 'a', text: 'It uses a free tissue graft rather than a pedicled flap' },
-        { id: 'b', text: 'It incorporates a vertical labiomental branch off the inferior labial artery, extending coverage to the columella, perialar area, or premaxilla' },
-        { id: 'c', text: 'It uses bilateral flaps from both lips simultaneously' },
-        { id: 'd', text: 'It adds a nerve graft to provide immediate motor reinnervation' },
+        { id: 'a', text: 'It is a free graft, not a pedicled flap' },
+        { id: 'b', text: 'It includes chin tissue, for upper lip defects that extend onto the face' },
+        { id: 'c', text: 'It uses a flap from each lip at the same time, joined in the midline' },
+        { id: 'd', text: 'It adds a nerve graft so that the flap moves within a few weeks' },
     ],
     correct: 'b',
-    brief: 'The extended Abbe flap incorporates a vertical labiomental branch of the inferior labial artery, allowing coverage of large composite defects reaching the columella, perialar area, or premaxilla.',
-    detailed: 'The labiomental branch supplies the chin and submental region. By including this vascular territory in the flap design, the surgeon can harvest a larger segment of tissue with reliable perfusion — extending the standard Abbe flap beyond the lip proper to reconstruct adjacent structures. This variant is specifically indicated when adjacent cheek tissue is inadequate for perialar or columellar reconstruction and the defect extends beyond what a standard Abbe flap can reach.',
+    brief: 'It carries chin tissue with the lower lip wedge, so it can fill an upper lip defect that extends onto the face.',
+    detailed: `Vertical labiomental branches run down from the lip toward the chin. [Baker ch. 19] Dye injection in cadavers was used to map how far the inferior labial artery supplies the area under the chin. The flap was then used in three patients with combined upper lip and midface defects. [Kriet 1995]
+**Caveat:** the clinical evidence read here is that three-patient series and one case illustrated in Baker.`,
     concepts: ['abbe-flap', 'labial-artery'],
 },
 
 {
-    id: 'q31', type: 'mcq', section: 'Large Defects',
-    stem: 'The Estlander flap shares the same labial-artery-pedicled, full-thickness concept as the Abbe flap. What is the key indication that differentiates the Estlander from the Abbe?',
-    image: 'images/quiz/lip-recon/estlander-diagram.webp',
-    imageAlt: 'Diagram of Estlander flap showing rotation around the commissure with neo-commissure at pivot point',
+    id: 'q57', type: 'mcq', section: 'Large Defects',
+    stem: 'A year after an Abbe flap, the scars are fine but the flap looks thick when the lips are at rest. What causes this?',
     options: [
-        { id: 'a', text: 'The Estlander is used when the defect is on the upper lip; the Abbe is only for lower lip defects' },
-        { id: 'b', text: 'The Estlander is used when the defect involves the oral commissure; the Abbe is used when the commissure is spared' },
-        { id: 'c', text: 'The Estlander uses a free graft; the Abbe uses a pedicled flap' },
-        { id: 'd', text: 'The Estlander is larger (>2/3 of lip); the Abbe is for smaller (1/3–1/2) defects' },
+        { id: 'a', text: 'Tumor recurrence under the flap' },
+        { id: 'b', text: 'Regrowth of nerve into the flap muscle' },
+        { id: 'c', text: 'Trap-door deformity from the surrounding scar' },
+        { id: 'd', text: 'A pedicle that was divided too late' },
+    ],
+    correct: 'c',
+    brief: 'A full-thickness scar runs around the whole flap except the free margin. It does not stretch like lip, so the flap bulges at rest.',
+    detailed: `The flap can look normal when stretched in a smile and thick when relaxed. The scar also limits lymph drainage, and the change can last for years. [Baker ch. 19]
+To reduce it, close every layer carefully, most of all the muscle. [Baker ch. 19]
+Pearl: a new mass or ulcer is different from even, soft thickening and needs biopsy.`,
+    concepts: ['abbe-flap'],
+},
+
+{
+    id: 'q31', type: 'mcq', section: 'Large Defects',
+    stem: 'What defect is an Estlander flap designed for, compared with an Abbe flap?',
+    options: [
+        { id: 'a', text: 'Any upper lip defect; the Abbe flap is only for the lower lip' },
+        { id: 'b', text: 'A lateral defect of either lip that includes the commissure' },
+        { id: 'c', text: 'A defect that needs a free graft' },
+        { id: 'd', text: 'A defect larger than two thirds of the lip' },
     ],
     correct: 'b',
-    brief: 'The Estlander flap is used when the defect involves the oral commissure. The Abbe flap is reserved for defects that spare the commissure.',
-    detailed: 'Both flaps use identical principles: full-thickness composite tissue from the opposing lip, pedicled on the labial artery, with width = half the defect. The commissure involvement determines which one. The Estlander flap\'s lateral incision is designed to incorporate the oral commissure itself, with the incision lying along the melolabial sulcus. The new oral commissure ends up at the pivot point of the flap — recreating the corner of the mouth from tissue that was previously mid-lip. This commissure-reconstructing design is what allows the Estlander to be completed as a single-stage procedure in many cases.',
+    brief: 'A lateral defect of either lip that includes the commissure.',
+    detailed: `The flap comes from the lateral part of the opposite lip and turns around the corner of the mouth on a small pedicle that contains the labial artery. That pedicle becomes the new commissure. [Baker ch. 19]
+Application: drawing the outer edge of the flap in the melolabial crease hides the donor scar. [Baker ch. 19]`,
     concepts: ['estlander-flap', 'commissure-decision'],
     skoto: [
         'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
@@ -590,18 +757,19 @@ const ITEMS = [
 
 {
     id: 'q32', type: 'mcq', section: 'Large Defects',
-    stem: 'Unlike the Abbe flap\'s two-stage design, the Estlander flap can often be completed in a single stage. Why?',
-    explanationImage: 'images/quiz/lip-recon/estlander-illustration.webp',
-    explanationImageAlt: 'Four-panel illustration of Estlander flap showing defect, flap design, rotation, and closure with neo-commissure',
+    stem: 'Why can an Estlander flap be done in one stage when an Abbe flap needs two?',
     options: [
-        { id: 'a', text: 'The Estlander flap does not require a vascular pedicle' },
-        { id: 'b', text: 'The flap rotates around the commissure rather than bridging the oral aperture, so the pedicle does not need to be divided separately' },
-        { id: 'c', text: 'The Estlander flap uses a random-pattern rather than axial blood supply' },
-        { id: 'd', text: 'The Estlander flap is always smaller and revascularizes immediately' },
+        { id: 'a', text: 'It has no blood vessel in its pedicle' },
+        { id: 'b', text: 'Its pedicle stays in place as the new commissure' },
+        { id: 'c', text: 'It is supplied at random, without a named artery' },
+        { id: 'd', text: 'It is always small enough to survive as a free graft' },
     ],
     correct: 'b',
-    brief: 'The Estlander flap rotates around the commissure itself. Because the pivot point becomes the neo-commissure, the pedicle does not bridge the oral aperture and often does not need a separate division stage.',
-    detailed: 'In an Abbe flap, the pedicle bridges across the oral aperture (upper lip to lower lip), physically linking the two lips and requiring a second-stage procedure to divide it and separate the lips. The Estlander flap avoids this because it rotates around the commissure — the pedicle stays at the corner of the mouth, where it becomes incorporated into the reconstruction as the new commissure. However, some surgeons still elect to perform a two-stage Estlander depending on flap bulk and design. The trade-off is that the neo-commissure is typically rounded and blunted, often requiring secondary commissuroplasty.',
+    brief: 'The pedicle sits at the corner of the mouth and stays there as the new commissure. Nothing crosses the opening, so nothing has to be divided.',
+    detailed: `An Abbe pedicle ties the two lips together partway along the mouth, so it must be cut later. [Baker ch. 19]
+The price of one stage is a full, rounded corner. It is easiest to see when the mouth is open and the two sides can be compared. [Baker ch. 19]`,
+    explanationImage: IMG + 'estlander.svg',
+    explanationImageAlt: 'Schematic of an Estlander flap, two panels. Left: a lateral lower lip defect that reaches the commissure and a wedge of lateral upper lip beside it. Right: the wedge turned into the lower lip, with a rounded new commissure circled at the pivot. Original drawing from the text of Baker ch. 19; follows no book figure.',
     concepts: ['estlander-flap', 'abbe-flap'],
     skoto: [
         'FPRS/Oral commissure reconstruction balances single-stage Estlander transpositions against staged commissuroplasty to prevent microstomia and incontinence',
@@ -611,16 +779,18 @@ const ITEMS = [
 
 {
     id: 'q33', type: 'mcq', section: 'Large Defects',
-    stem: 'What is the principal aesthetic complication of the Estlander flap, and what secondary procedure addresses it?',
+    stem: 'What is the main cosmetic drawback of an Estlander flap, and what procedure addresses it?',
     options: [
-        { id: 'a', text: 'Microstomia → oral stretching exercises' },
-        { id: 'b', text: 'Lip asymmetry → contralateral lip reduction' },
-        { id: 'c', text: 'Rounded/blunted neo-commissure → secondary commissuroplasty' },
-        { id: 'd', text: 'Vermilion notching → mucosal advancement flap' },
+        { id: 'a', text: 'Small mouth; stretching exercises alone' },
+        { id: 'b', text: 'Lip asymmetry; reduction of the other lip' },
+        { id: 'c', text: 'Rounded commissure; secondary commissuroplasty' },
+        { id: 'd', text: 'Notched vermilion; mucosal advancement' },
     ],
     correct: 'c',
-    brief: 'The Estlander flap produces a rounded, blunted neo-commissure because the pivot point lacks the sharp angle of a natural oral commissure. Secondary commissuroplasty restores the angle.',
-    detailed: 'The natural oral commissure has a sharp, well-defined angle where the upper and lower lip vermilion meet. When the Estlander flap rotates tissue around this point, the resulting neo-commissure is a smooth curve rather than a defined angle — creating a rounded, blunted appearance. Commissuroplasty (Dieffenbach or Converse technique) is typically performed 3–6 months after the initial reconstruction, once healing is complete and tissue has softened. This secondary procedure reshapes the rounded corner into a more natural-appearing angle. Note that the Karapandzic flap shares this same complication of blunted commissures, though via a different mechanism (bilateral rotation rather than cross-lip transfer).',
+    brief: 'A rounded, blunted commissure. A later commissuroplasty sharpens it, although no technique fully restores a natural corner.',
+    detailed: `The simplest commissuroplasty is a horizontal full-thickness cut through the blunted corner, out to the level of the normal commissure on the other side. Mucosa is then advanced over both cut edges to make vermilion. [Baker ch. 19]
+A second method transposes a small flap of vermilion and muscle from one lip. [Baker ch. 19]
+Pearl: remove skin and cut muscle sparingly. Too much can make the corner leak.`,
     concepts: ['estlander-flap', 'commissure-decision'],
     skoto: [
         'FPRS/Oral commissure reconstruction balances single-stage Estlander transpositions against staged commissuroplasty to prevent microstomia and incontinence',
@@ -630,16 +800,20 @@ const ITEMS = [
 
 {
     id: 'q34', type: 'mcq', section: 'Large Defects',
-    stem: 'What is the defining innovation of the Karapandzic flap (described in 1974) compared to the older Gillies fan flap?',
+    stem: 'What did Karapandzic change in 1974 about flaps turned around the commissure?',
     options: [
-        { id: 'a', text: 'The Karapandzic flap uses free tissue transfer instead of local tissue' },
-        { id: 'b', text: 'The Karapandzic flap uses full-thickness cuts to mobilize more tissue' },
-        { id: 'c', text: 'The Karapandzic flap uses partial-thickness incisions that preserve the neurovascular pedicle, maintaining dynamic sphincter function and sensation' },
-        { id: 'd', text: 'The Karapandzic flap reconstructs the commissure; the Gillies flap does not' },
+        { id: 'a', text: 'He replaced local tissue with a free flap' },
+        { id: 'b', text: 'He cut all layers in one line in order to move more tissue' },
+        { id: 'c', text: 'He cut skin and mucosa but spared nerves and vessels' },
+        { id: 'd', text: 'He added a second stage to divide a pedicle' },
     ],
     correct: 'c',
-    brief: 'The Karapandzic flap uses curvilinear, partial-thickness incisions that spare the neurovascular pedicle — labial arteries, buccal and marginal mandibular motor nerves, and mental sensory nerves — so the reconstructed lip keeps dynamic sphincter function and sensation.',
-    detailed: 'The Gillies fan flap uses full-thickness cuts that transect motor and sensory nerves, leaving a denervated, adynamic lip segment. Karapandzic\'s refinement was to dissect around the neurovascular bundle near the commissure rather than through it — the bundle carrying the labial artery branches plus the buccal and marginal mandibular branches of the facial nerve. That means skeletonizing each structure as the partial-thickness incisions are made; it is slower and more demanding than the Gillies, but it is what lets the reconstructed lip stay competent. The Karapandzic is a bilateral rotation-advancement flap, with curvilinear incisions running from the defect edges into the melolabial and nasolabial creases.',
+    brief: 'He cut the skin and the mucosa separately, then spread the tissue between them bluntly so that most nerves and vessels stay intact.',
+    detailed: `Von Bruns had already described full-thickness flaps rotated around the mouth in 1857. Karapandzic kept the movement but preserved most of the nerve and blood supply, so the rebuilt lip can feel and close. [Baker ch. 19]
+How it is drawn: incisions run parallel to the lip margin at a constant width, along the mental crease, around the commissure and into the melolabial crease, usually ending level with the ala. [Baker ch. 19]
+Pearl: near the commissure the incision runs lateral to the melolabial crease. Following the crease there would make the flap too narrow.`,
+    explanationImage: IMG + 'karapandzic-gillies.svg',
+    explanationImageAlt: 'Schematic comparing two flaps for the same central lower lip defect. Left: Karapandzic flaps on both sides, with nerves and vessels crossing the incisions intact. Right: a one-sided Gillies flap with a full-thickness cut around the commissure and a second cut down into the upper lip. Original drawing; follows the idea of Baker Figs. 19-30 and 19-49.',
     concepts: ['karapandzic-flap', 'gillies-fan', 'sphincter-repair'],
     skoto: [
         'FPRS/Karapandzic orbicularis oris myocutaneous rotation flaps preserve oral sphincter innervation',
@@ -649,7 +823,7 @@ const ITEMS = [
 
 {
     id: 'q35', type: 'mcq', section: 'Large Defects',
-    stem: 'Which of the following lip reconstruction flaps preserves dynamic oral sphincter function, motor innervation, and sensation in the reconstructed lip?',
+    stem: 'Which lip flap keeps most of its own motor and sensory nerves?',
     options: [
         { id: 'a', text: 'Abbe flap' },
         { id: 'b', text: 'Estlander flap' },
@@ -657,134 +831,195 @@ const ITEMS = [
         { id: 'd', text: 'Karapandzic flap' },
     ],
     correct: 'd',
-    brief: 'Only the Karapandzic flap preserves all three: dynamic sphincter function, motor innervation, and sensation. Abbe, Estlander, and Gillies flaps all produce initially denervated tissue.',
-    detailed: 'This is a high-yield differentiator. The Abbe and Estlander flaps transfer denervated tissue that reinnervates slowly over ~12 months from the recipient bed. The Gillies fan flap makes full-thickness cuts that transect nerves, producing permanent denervation of the rotated segment. Only the Karapandzic flap — through its partial-thickness dissection preserving the buccal/marginal mandibular motor nerves and mental sensory nerves — maintains immediate postoperative sphincter function. The trade-off is the well-known disadvantage of microstomia: recruiting tissue circumorally narrows the oral aperture, which may require secondary commissuroplasty.',
+    brief: 'The Karapandzic flap. Abbe, Estlander and Gillies flaps are cut full thickness and lose nerve supply.',
+    detailed: `Nerves and vessels are freed enough to stretch with the flap, so they need not be cut. That gives the best blood supply and keeps the sphincter working. [Baker ch. 19]
+Compare: cross-lip flaps recover partly as nerves grow in over about a year. [Baker ch. 19]
+Pearl: the cost is a smaller mouth, because the flap borrows lip and adds none.`,
     concepts: ['karapandzic-flap', 'sphincter-repair', 'abbe-flap'],
-    skoto: ['FPRS/Karapandzic orbicularis oris myocutaneous rotation flaps preserve oral sphincter innervation'],
+    skoto: [
+        'FPRS/Karapandzic orbicularis oris myocutaneous rotation flaps preserve oral sphincter innervation',
+    ],
 },
 
 {
     id: 'q36', type: 'mcq', section: 'Large Defects',
-    stem: 'What are the primary disadvantages of the Karapandzic flap?',
+    stem: 'What are the main drawbacks of Karapandzic flaps?',
     options: [
-        { id: 'a', text: 'Flap necrosis and need for a second-stage pedicle division' },
-        { id: 'b', text: 'Permanent denervation and oral incompetence' },
-        { id: 'c', text: 'Microstomia and blunted/rounded commissures' },
-        { id: 'd', text: 'Donor site morbidity on the forearm' },
+        { id: 'a', text: 'Flap loss and a second stage to divide a pedicle' },
+        { id: 'b', text: 'Permanent loss of movement and sensation' },
+        { id: 'c', text: 'A small mouth (microstomia) and rounded commissures' },
+        { id: 'd', text: 'A visible scar on the forearm' },
     ],
     correct: 'c',
-    brief: 'The Karapandzic flap\'s primary disadvantages are microstomia (narrowing of the oral aperture from bilateral tissue recruitment) and blunted commissures.',
-    detailed: 'Microstomia is the inherent trade-off of circumoral tissue recruitment — the more tissue rotated inward from the cheeks, the smaller the resulting oral aperture. Severe microstomia may interfere with eating, dental care, and intubation. Secondary commissuroplasty (Dieffenbach or Converse procedure) at 3–6 months can partially widen the aperture. Blunted commissures result from the same rotation mechanism. Despite these drawbacks, the Karapandzic flap remains the preferred technique for defects of 50–80% of the lip width because preserving sphincter function is generally prioritized over aperture size.',
+    brief: 'A smaller mouth and rounded commissures. Both get worse as the defect gets larger.',
+    detailed: `The usual upper limit is a defect of about **two thirds** of the lip. [Baker ch. 19] [CR3] Older patients have looser lips and tolerate more stretching.
+Ask about dentures before choosing this flap: the patient must be able to pass them through the new opening. The mouth can be enlarged over weeks with manual stretching or a stretching appliance. [Baker ch. 19]
+**Discrepancy:** Ebrahimi allows Karapandzic flaps for defects above two thirds when enough lip remains. [Ebrahimi 2016]`,
     concepts: ['karapandzic-flap'],
-    skoto: ['FPRS/Karapandzic orbicularis oris myocutaneous rotation flaps preserve oral sphincter innervation'],
+    skoto: [
+        'FPRS/Karapandzic orbicularis oris myocutaneous rotation flaps preserve oral sphincter innervation',
+    ],
 },
 
 {
-    id: 'q37', type: 'mcq', section: 'Large Defects',
-    stem: 'The Gillies fan flap is a rotation-advancement flap for large lateral lower lip defects. What artery is it based on, and how do its incisions differ from the Karapandzic flap?',
+    id: 'q58', type: 'mcq', section: 'Large Defects',
+    stem: 'A 78-year-old man with full dentures needs repair of 60% of his lower lip. Which consequence of Karapandzic flaps matters most for him?',
     options: [
-        { id: 'a', text: 'Inferior labial artery; partial-thickness incisions preserving nerves' },
-        { id: 'b', text: 'Superior labial artery; full-thickness incisions that transect the neurovascular pedicle' },
-        { id: 'c', text: 'Facial artery; subperiosteal incisions' },
-        { id: 'd', text: 'Mental artery; mucosal-only incisions' },
+        { id: 'a', text: 'Loss of lip sensation' },
+        { id: 'b', text: 'The smaller mouth may not let the dentures through' },
+        { id: 'c', text: 'A second operation to divide the pedicle' },
+        { id: 'd', text: 'Hair growing on the vermilion' },
     ],
     correct: 'b',
-    brief: 'The Gillies fan flap is based on the superior labial artery and uses full-thickness incisions — unlike the Karapandzic flap\'s partial-thickness dissection, the Gillies flap transects the neurovascular pedicle.',
-    detailed: 'The Gillies fan flap incisions start at the inferior defect edge, extend laterally around the commissure and superiorly into the melolabial fold, then curve toward the superior vermilion — all while preserving the superior labial artery pedicle. Despite the artery being preserved, the full-thickness incisions cut through the buccal and marginal mandibular motor nerves and the mental sensory nerve. This produces a denervated, adynamic reconstructed lip that cannot generate voluntary sphincteric contraction. Oral competence is therefore reduced compared to the Karapandzic. The Gillies flap maintains orbicularis oris continuity (the muscle is rotated as a unit), but without its innervation, this continuity is structural rather than functional.',
-    concepts: ['gillies-fan', 'karapandzic-flap', 'labial-artery'],
-    skoto: ['FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects'],
+    brief: 'The dentures have to pass through the new, smaller opening.',
+    detailed: `This does not rule the flap out. Older lips are looser and stretch more, and the opening can be enlarged over weeks by hand or with a stretching appliance. [Baker ch. 19]
+Ebrahimi's rule of thumb is that trouble begins when the opening is less than half its original size, especially in people with dentures. [Ebrahimi 2016]`,
+    concepts: ['karapandzic-flap'],
 },
 
 {
-    id: 'q38', type: 'mcq', section: 'Large Defects',
-    stem: 'How does the McGregor modification improve upon the standard Gillies fan flap?',
+    id: 'q37', type: 'mcq', section: 'Large Defects', rev: 2,
+    stem: 'How do the incisions of a Gillies fan flap differ from those of a Karapandzic flap?',
     options: [
-        { id: 'a', text: 'It preserves the neurovascular bundle, converting the Gillies flap into a Karapandzic flap' },
-        { id: 'b', text: 'It uses a free graft to replace the vermilion' },
-        { id: 'c', text: 'It rotates the flap about the commissure itself, bringing the medial flap margin up to form the new vermilion border directly' },
-        { id: 'd', text: 'It adds a second stage for pedicle division' },
+        { id: 'a', text: 'Gillies cuts only the skin and spares the nerves and vessels' },
+        { id: 'b', text: 'Gillies cuts only the mucosa and leaves the skin attached' },
+        { id: 'c', text: 'Gillies is raised under the periosteum of the mandible' },
+        { id: 'd', text: 'Gillies is full thickness and also cuts into the opposite lip' },
     ],
-    correct: 'c',
-    brief: 'The McGregor modification rotates the flap about the commissure itself (rather than a point adjacent to it), so the medial flap margin becomes the new vermilion border directly — improving the aesthetic match.',
-    detailed: 'In the standard Gillies flap, the pivot point is adjacent to the commissure, meaning the rotated tissue arrives at the defect with its margin offset from the vermilion border — requiring additional vermilion reconstruction. The McGregor modification shifts the pivot point to the commissure itself, aligning the flap\'s medial edge with the vermilion border and reducing the need for separate vermilion reconstruction. Both versions still produce a rounded commissure that may need commissuroplasty, and both still transect the neurovascular pedicle (neither is a Karapandzic variant).',
+    correct: 'd',
+    brief: 'The Gillies flap is cut through all layers and includes a near-vertical cut into the opposite lip. It turns on a narrow pedicle at the commissure.',
+    detailed: `It moves the rest of the injured lip together with a lateral piece of the opposite lip, like opening a hand-held fan. The cut into the opposite lip resembles the medial incision of an Estlander flap. [Baker ch. 19]
+Drawbacks: a blunted commissure, a small mouth when used on both sides, and loss of nerve supply from the full-thickness cuts.
+Application: Karapandzic flaps have largely replaced it. [Baker ch. 19]`,
+    explanationImage: IMG + 'karapandzic-gillies.svg',
+    explanationImageAlt: 'Schematic comparing two flaps for the same central lower lip defect. Left: Karapandzic flaps on both sides, with nerves and vessels crossing the incisions intact. Right: a one-sided Gillies flap with a full-thickness cut around the commissure and a second cut down into the upper lip. Original drawing; follows the idea of Baker Figs. 19-30 and 19-49.',
+    concepts: ['gillies-fan', 'karapandzic-flap', 'labial-artery'],
+    skoto: [
+        'FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects',
+    ],
+},
+
+{
+    id: 'q38', type: 'mcq', section: 'Large Defects', rev: 2,
+    stem: 'What does the McGregor modification of the Gillies fan flap add, and what does it still not restore?',
+    options: [
+        { id: 'a', text: 'It adds tissue, but not a complete sphincter or natural vermilion' },
+        { id: 'b', text: 'It adds a free graft of mucosa, but it brings no skin with it' },
+        { id: 'c', text: 'It spares every nerve, but it does not keep the blood supply' },
+        { id: 'd', text: 'It adds a second stage, but no tissue' },
+    ],
+    correct: 'a',
+    brief: 'It brings in tissue from the melolabial area, so the mouth is less tight. The sphincter stays incomplete and the vermilion must still be made.',
+    detailed: `Baker describes it for the upper lip and finds it reasonable for a lateral upper lip defect when too little lip remains. Mucosa from the back of the flap may be advanced to make vermilion. Expect contraction, more so if the flap needs a skin graft for lining. [Baker ch. 19]
+**Discrepancy:** McGregor's 1983 paper describes the modification for the **lower** lip, for defects of part or all of it. [McGregor 1983] Baker and Cummings Review assign it to the upper lip. [Baker ch. 19] [CR3]`,
     concepts: ['gillies-fan'],
 },
 
-// ════════════════ SUBTOTAL/TOTAL RECONSTRUCTION ════════════════
+// ════════════════ SUBTOTAL AND TOTAL LOSS ════════════════
 
 {
     id: 'q39', type: 'mcq', section: 'Subtotal/Total',
-    stem: 'Bernard-Burow-Webster flaps are indicated for which type of lip defect?',
+    stem: 'When is Bernard-von Burow or Webster cheek advancement considered?',
     options: [
-        { id: 'a', text: 'Medium defects (1/3–2/3) involving the commissure' },
-        { id: 'b', text: 'Near-total or total lower lip defects that spare the commissure' },
-        { id: 'c', text: 'Isolated vermilion defects' },
-        { id: 'd', text: 'Upper lip defects with philtral involvement' },
+        { id: 'a', text: 'For a defect of one third of the lip' },
+        { id: 'b', text: 'For near-total or total loss of a lip' },
+        { id: 'c', text: 'For loss of the vermilion with the muscle still intact' },
+        { id: 'd', text: 'For a small skin defect of the upper lip' },
     ],
     correct: 'b',
-    brief: 'Bernard-Burow-Webster flaps are bilateral cheek advancement flaps used for near-total or total lower lip defects that spare the commissure.',
-    detailed: 'When defects exceed what circumoral rotation (Karapandzic) or cross-lip transfer (Abbe/Estlander) can reconstruct — generally >2/3 of the lip — tissue must be recruited from the cheeks. The Bernard-Burow-Webster technique advances medial cheek soft tissue plus mucosa bilaterally into the central defect. Triangular (Burow\'s) excisions are removed at the perialar and labiomental creases to allow advancement without cheek distortion. Because this advanced cheek tissue lacks orbicularis oris muscle, the reconstructed lip has significant neuromuscular dysfunction and the missing vermilion must be recreated with a buccal mucosal or tongue flap.',
+    brief: 'For very large or total loss of a lip. Tissue is moved in from the cheeks on both sides.',
+    detailed: `Bernard and von Burow described it in the 1850s; Webster revised the lower lip design in 1960. [Baker ch. 19]
+Skin triangles are removed where the moving cheek would bunch up. Buccal mucosa is raised as a separate layer and folded over the edge to make vermilion. [Baker ch. 19]
+Pearl: the cheek incisions should go through skin and subcutaneous tissue only where possible, with muscle spread rather than cut, to protect movement and sensation. [Baker ch. 19]`,
     concepts: ['bernard-burow', 'reconstructive-algorithm'],
-    skoto: ['FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects'],
+    skoto: [
+        'FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects',
+    ],
 },
 
 {
-    id: 'q40', type: 'mcq', section: 'Subtotal/Total',
-    stem: 'When planning Bernard-Burow-Webster flaps, the horizontal length of each cheek limb and the height of each limb are determined by what measurements?',
+    id: 'q40', type: 'mcq', section: 'Subtotal/Total', rev: 2,
+    stem: 'For the lower lip, how does the Webster design differ from the Bernard-von Burow design in the triangles removed?',
     options: [
-        { id: 'a', text: 'Length = the total defect width; height = half the lip height' },
-        { id: 'b', text: 'Length = half the desired horizontal lip length; height = the desired lip height' },
-        { id: 'c', text: 'Both length and height equal the defect dimensions exactly' },
-        { id: 'd', text: 'Length = twice the defect width; height = the defect height plus 1 cm' },
+        { id: 'a', text: 'Webster removes no triangles' },
+        { id: 'b', text: 'Both remove two triangles, cut through the full thickness of the cheek' },
+        { id: 'c', text: 'Webster removes one from the chin; Bernard removes four from the cheeks' },
+        { id: 'd', text: 'Webster removes four and spares the chin; Bernard takes one from the chin' },
     ],
-    correct: 'b',
-    brief: 'Each cheek limb\'s horizontal length = half the desired horizontal lip length; height = the desired lip height. Two limbs advancing bilaterally together reconstruct the full lip width.',
-    detailed: 'This 1:2 ratio (each side provides half the lip width) ensures symmetric bilateral advancement. The Burow\'s triangles — full-thickness crescentic excisions at the perialar and labiomental creases — are critical to prevent bunching and distortion of the cheek tissue as it advances medially. Without these excisions, the advancement would create standing cutaneous deformities and distort the nose. The technique is powerful but causes significant facial deformity and neuromuscular dysfunction because the advanced tissue is cheek (not lip), lacking the specialized orbicularis oris muscle and lip innervation.',
+    correct: 'd',
+    brief: 'Bernard-von Burow: three triangles, two above the commissures and one in the midline of the chin. Webster: four triangles in natural creases, with the chin left alone.',
+    detailed: `Webster's design moves the cheek more directly sideways and is less likely to leave the new lip short in the midline. [Baker ch. 19]
+The triangles are removed as **skin and subcutaneous tissue**, not through the whole cheek. [Baker ch. 19] [Ebrahimi 2016]
+For the upper lip the Bernard-von Burow design also uses four triangles, two beside the nose and two below the commissures. [Baker ch. 19]`,
+    explanationImage: IMG + 'bernard-webster.svg',
+    explanationImageAlt: 'Schematic comparing two cheek advancements for loss of the whole lower lip. Left, Bernard-von Burow: a triangle above each commissure and one in the midline of the chin. Right, Webster: four triangles in the creases beside the nose and chin, sparing the chin. Original drawing; follows the idea of Baker Figs. 19-55 and 19-56.',
     concepts: ['bernard-burow', 'flap-design'],
 },
 
 {
     id: 'q41', type: 'mcq', section: 'Subtotal/Total',
-    stem: 'Why are Bernard-Burow-Webster flaps generally considered a last resort in the lip reconstruction algorithm?',
+    stem: 'Why is cheek advancement avoided when enough lip tissue is available?',
     options: [
-        { id: 'a', text: 'They require microsurgical expertise' },
-        { id: 'b', text: 'The advanced cheek tissue lacks orbicularis oris, causing significant neuromuscular dysfunction and facial deformity; the missing vermilion must be separately reconstructed' },
-        { id: 'c', text: 'They have a high rate of flap necrosis' },
-        { id: 'd', text: 'They cannot be combined with other flap techniques' },
+        { id: 'a', text: 'It needs microsurgery' },
+        { id: 'b', text: 'Cheek has no sphincter muscle and no vermilion' },
+        { id: 'c', text: 'It usually loses its blood supply' },
+        { id: 'd', text: 'It cannot be combined with mucosal flaps for lining' },
     ],
     correct: 'b',
-    brief: 'The advanced cheek tissue lacks orbicularis oris muscle, producing significant neuromuscular dysfunction (oral incompetence) and facial deformity. The absent vermilion must be recreated with a buccal mucosal or tongue flap.',
-    detailed: 'Unlike the Karapandzic flap, which rotates lip tissue with its innervation intact, or the Abbe flap, which transfers lip tissue that can reinnervate, the Bernard-Burow-Webster technique advances non-lip tissue (cheek skin, subcutaneous fat, and buccal mucosa) that has no orbicularis oris and no sphincteric function. The reconstructed lip can close passively at rest but cannot generate the active contraction needed for oral competence during eating, drinking, or speech. Additionally, the advanced cheek skin has no vermilion, so a separate buccal mucosal or tongue flap must be performed to create a neovermilion — adding another stage to an already complex reconstruction.',
+    brief: 'Cheek has no orbicularis oris and no vermilion. The new lip opens and closes in a basic way but cannot purse.',
+    detailed: `Baker calls function fair at best. Tightness of the new lip makes up for part of the missing sphincter, but whistling and kissing are clearly impaired. [Baker ch. 19]
+**Discrepancy:** Ebrahimi places cheek advancement among the main choices for defects above two thirds. Baker prefers a melolabial or temporoparietal scalp flap once lip tissue is not enough. [Ebrahimi 2016] [Baker ch. 19]`,
     concepts: ['bernard-burow', 'sphincter-repair'],
 },
 
 {
     id: 'q42', type: 'mcq', section: 'Subtotal/Total',
-    stem: 'A nasolabial flap for lower lip reconstruction has its width dictated by what measurement, and what additional flap is commonly needed?',
+    stem: 'A nasolabial (melolabial) flap replaces a full-thickness piece of lip. What sets its width, and what else must be supplied?',
     options: [
-        { id: 'a', text: 'Width = the horizontal defect width; additional tongue flap for oral lining' },
-        { id: 'b', text: 'Width = the vertical height of the lip defect; a buccal mucosal flap is commonly added to create a neovermilion' },
-        { id: 'c', text: 'Width = twice the defect width; no additional flap needed' },
-        { id: 'd', text: 'Width = the distance from commissure to commissure; additional skin graft for the donor site' },
+        { id: 'a', text: 'Horizontal width of the defect; nothing else' },
+        { id: 'b', text: 'Vertical height of the lip; lining and vermilion' },
+        { id: 'c', text: 'Twice the width of the defect; a tendon sling' },
+        { id: 'd', text: 'Distance between the commissures; bone' },
     ],
     correct: 'b',
-    brief: 'Nasolabial flap width = the vertical height of the lip defect. A buccal mucosal flap is commonly added to create a neovermilion because the nasolabial skin lacks vermilion.',
-    detailed: 'The nasolabial (melolabial) flap is drawn from the nasolabial fold and rotated into the lip defect. It is used as a less morbid alternative to large bilateral cheek advancement flaps for near-total/total lower lip defects, or for large lateral upper lip defects. Like the Bernard-Burow-Webster, the nasolabial flap provides cutaneous tissue without orbicularis oris — so sphincteric function is not restored. The buccal mucosal flap to create the neovermilion can be harvested from the inner cheek, providing mucosal tissue that approximates the appearance and moisture of native vermilion.',
+    brief: 'The vertical height of the lip sets the width. The flap is only skin and fat, so lining and vermilion must be added.',
+    detailed: `Lining is a buccal mucosal flap [Luce 2017] or a skin graft on the deep surface. [Baker ch. 19]
+**Discrepancy:** Luce makes the flap equal to the height of the lip. Baker makes it wider than the defect is high, because both flap and graft contract. [Luce 2017] [Baker ch. 19]
+Pearl: the blood supply is random. A long flap, smoking or previous radiation raises the risk of loss, and raising the flap in two stages is an option. [Baker ch. 19]`,
     concepts: ['nasolabial-flap'],
 },
 
 {
-    id: 'q43', type: 'mcq', section: 'Subtotal/Total',
-    stem: 'When is free tissue transfer indicated in lip reconstruction, and what is the classic donor site with its key adjunct?',
+    id: 'q59', type: 'mcq', section: 'Subtotal/Total',
+    stem: 'A man with a mustache loses his whole upper lip. Which regional flap can carry hair to hide the repair, and what supplies it?',
     options: [
-        { id: 'a', text: 'For any defect >1/3; anterolateral thigh flap with gracilis muscle' },
-        { id: 'b', text: 'When local/regional tissue is inadequate (prior radiation, extensive resection); radial forearm free flap, often with palmaris longus tendon sling for static sphincter support' },
-        { id: 'c', text: 'For commissure defects only; fibula free flap with osseous reconstruction' },
-        { id: 'd', text: 'For all total lip defects regardless of local tissue; latissimus dorsi flap' },
+        { id: 'a', text: 'Deltopectoral flap; internal mammary perforators' },
+        { id: 'b', text: 'Temporoparietal scalp flap; superficial temporal artery' },
+        { id: 'c', text: 'Paramedian forehead flap; supratrochlear artery' },
+        { id: 'd', text: 'Submental island flap; submental branch of the facial artery' },
     ],
     correct: 'b',
-    brief: 'Free tissue transfer is reserved for defects where local/regional tissue is inadequate (prior radiation, extensive resection). The classic choice is the radial forearm free flap (RFFF), often combined with a palmaris longus tendon sling for static oral sphincter support.',
-    detailed: 'The RFFF provides thin, pliable fasciocutaneous tissue that closely matches lip thickness. The palmaris longus tendon — harvested in continuity with the radial forearm flap — is anchored to the bilateral oral modioli or zygomatic arches as a static suspension sling, holding the lip against gravity to prevent ptosis and the drooling of oral incontinence. It buys competence at rest only; voluntary pucker and dynamic function are not restored. An alternative donor is the anterolateral thigh (ALT) flap, which offers more tissue bulk and can incorporate tensor fascia lata for sling support, but its thickness can be problematic for lip reconstruction.',
+    brief: 'The temporoparietal scalp flap, on the posterior branch of the superficial temporal artery.',
+    detailed: `A strip of scalp is lined with a skin graft and swung to the lip. The pedicle usually stays attached for at least 3 weeks. For a whole lip, raising it in two stages is preferred, to protect the tip. [Baker ch. 19]
+Limits: it does not move, so it suits the upper lip better than the lower, and the hair makes it a poor match for most women. [Baker ch. 19]
+Pearl: it leaves the other lip and the cheeks untouched, one reason Baker prefers it to cheek advancement.`,
+    concepts: ['temporoparietal-flap'],
+},
+
+{
+    id: 'q43', type: 'mcq', section: 'Subtotal/Total',
+    stem: 'When is a free flap used for the lip, and which one is most often chosen?',
+    options: [
+        { id: 'a', text: 'For any defect over one third; anterolateral thigh with gracilis' },
+        { id: 'b', text: 'When local tissue is not enough; radial forearm' },
+        { id: 'c', text: 'For commissure defects only; fibula' },
+        { id: 'd', text: 'For every upper lip defect; latissimus dorsi' },
+    ],
+    correct: 'b',
+    brief: 'When local tissue is not enough. The radial forearm flap is thin and pliable, and the palmaris longus tendon can be taken with it as a sling.',
+    detailed: `Baker calls single-stage free flap repair the current trend for total lip loss. [Baker ch. 19] Previous radiation or too little neighbouring tissue also favours it. [Ebrahimi 2016]
+Limits: the flap has little or no movement and tends to sag, mostly in the lower lip. [Baker ch. 19] The tendon sling is there to counter that.
+Alternative: the anterolateral thigh flap, whose donor site can usually be closed directly. [Ebrahimi 2016]`,
     concepts: ['free-flap-lip', 'reconstructive-algorithm'],
     skoto: [
         'FPRS/Near-total lip reconstruction combines functional local muscle flaps with microvascular free flaps',
@@ -795,80 +1030,92 @@ const ITEMS = [
 
 {
     id: 'q44', type: 'mcq', section: 'Subtotal/Total',
-    stem: 'A radial forearm free flap for total lip reconstruction includes a palmaris longus tendon sling. Where is the tendon anchored, and what function does it restore?',
+    stem: 'In a radial forearm flap for the lower lip, where is the palmaris longus tendon anchored, and what does it do?',
     options: [
-        { id: 'a', text: 'Anchored to the mandibular periosteum; restores dynamic oral sphincter function' },
-        { id: 'b', text: 'Anchored to the bilateral oral modioli or zygomatic arches; provides static oral continence at rest' },
-        { id: 'c', text: 'Anchored to the masseter muscle; provides dynamic chewing function' },
-        { id: 'd', text: 'Anchored to the nasal spine; restores lip elevation during speech' },
+        { id: 'a', text: 'The mandible on both sides; it restores chewing strength' },
+        { id: 'b', text: 'Both modioli and upper lip muscle; it holds the lip up' },
+        { id: 'c', text: 'The masseter on both sides; it opens the mouth' },
+        { id: 'd', text: 'The nasal spine; it lifts the upper lip during speech' },
     ],
     correct: 'b',
-    brief: 'The palmaris longus tendon sling is anchored under tension to the bilateral oral modioli or zygomatic arches, establishing a static suspension that prevents lip ptosis and restores oral continence at rest.',
-    detailed: 'The modiolus is the fibromuscular convergence point at each oral commissure where multiple facial expression muscles insert — it acts as a natural anchor point for the tendon sling. Anchoring the palmaris longus between both modioli (or to the zygomatic arches for higher suspension) creates a hammock-like support under the reconstructed lip. This prevents the flap from sagging under gravity and controls drooling at rest. It provides static, not dynamic, support — the patient cannot generate voluntary lip contraction. Dynamic function can be partially augmented by transferring local innervated muscle slips (depressor anguli oris or masseter) at a separate stage. The palmaris longus is absent in ~14% of individuals; the plantaris tendon is an alternative.',
+    brief: 'The tendon is passed through the modiolus on each side and fixed under tension to the orbicularis of the upper lip. It supports the new lip and helps keep the mouth sealed.',
+    detailed: `The modiolus is the point beside each commissure where the facial muscles meet. This anchoring was used in 12 patients. [Jeng 2004] An earlier series of 4 total lip and chin repairs reported a good seal and no drooling with a palmaris sling. [Sadove 1991]
+**Caveat:** both are small series without a comparison group.
+Check for the tendon before planning on it. Pooled clinical studies find it absent in about 20% of people, with wide variation between populations. [Yammine 2013] Bedside tests probably overcount absence, so consider imaging before giving up on it. [Pękala 2017]`,
     concepts: ['free-flap-lip', 'labial-artery'],
-    skoto: ['FPRS/Near-total lip reconstruction combines functional local muscle flaps with microvascular free flaps'],
+    skoto: [
+        'FPRS/Near-total lip reconstruction combines functional local muscle flaps with microvascular free flaps',
+    ],
 },
 
 // ════════════════ CASES ════════════════
 
 {
     id: 'q45', type: 'mcq', section: 'Cases',
-    stem: 'A 68-year-old farmer presents with a 2.5 cm ulcerated lesion on the central lower lip. Biopsy confirms squamous cell carcinoma. Given the location, what pattern of lymphatic spread should inform the neck staging?',
+    stem: 'A 68-year-old farmer has a 2.5 cm ulcerated squamous cell carcinoma of the central lower lip. Which parts of the neck need evaluation?',
     options: [
-        { id: 'a', text: 'Strictly ipsilateral drainage — only the ipsilateral neck needs evaluation' },
-        { id: 'b', text: 'Bilateral cervical drainage is possible — both sides of the neck should be evaluated, especially for a central lesion' },
-        { id: 'c', text: 'No cervical drainage — lower lip SCC rarely metastasizes' },
-        { id: 'd', text: 'Contralateral drainage only — lower lip lesions cross to the opposite side' },
+        { id: 'a', text: 'Only the side the tumor leans toward' },
+        { id: 'b', text: 'Submental and submandibular nodes, and both sides of the neck' },
+        { id: 'c', text: 'None; lower lip cancer does not spread to nodes' },
+        { id: 'd', text: 'Only the side opposite the tumor' },
     ],
     correct: 'b',
-    brief: 'Central lower lip lesions can drain bilaterally because the lower lip develops from a single midline mandibular process without an embryologic left/right boundary. Both sides of the neck require evaluation.',
-    detailed: 'This case integrates two foundational concepts: (1) lower lip = most common site for lip SCC (~90% of lip SCCs), and (2) lower lip lymphatic drainage = bilateral potential, especially for midline/central lesions. The staging work-up should include bilateral imaging or bilateral sentinel lymph node biopsy. Contrast this with an upper lip malignancy, where the embryologic midline boundary from maxillary/medial nasal prominence fusion restricts drainage to the ipsilateral side. The farmer\'s occupation (chronic UV exposure) reinforces the epidemiologic link between UV exposure and lower lip SCC.',
+    brief: 'Both sides. The central lower lip drains to submental nodes, which empty to the right and the left.',
+    detailed: `The drainage pattern comes from cadaver injection. [Jin 1991] In patients, level I is the most common first site, and facial nodes above the mandible can also be the first site in lower lip cancer. [Liu 2026]
+**Caveat:** sentinel node biopsy found every metastasis in lower lip tumors in that study, but only a handful of patients had metastases, so the true accuracy is uncertain. [Liu 2026]`,
     concepts: ['case-lower-lip-scc', 'lymphatic-drainage', 'lip-cancer'],
 },
 
 {
     id: 'q46', type: 'mcq', section: 'Cases',
-    stem: '(Same patient.) Wide local excision of the lower lip SCC results in a full-thickness defect measuring approximately 40% of the total lip width. The oral commissure is intact bilaterally. Which reconstructive technique is most appropriate?',
+    stem: '(Same patient, central lower lip cancer.) Excision leaves a full-thickness central defect of 55% of the lower lip. Both commissures are intact. Which option fits best?',
     options: [
-        { id: 'a', text: 'Primary wedge closure' },
-        { id: 'b', text: 'Abbe cross-lip flap' },
+        { id: 'a', text: 'Direct closure' },
+        { id: 'b', text: 'Abbe flap' },
         { id: 'c', text: 'Estlander flap' },
-        { id: 'd', text: 'Bernard-Burow-Webster advancement flaps' },
+        { id: 'd', text: 'Bernard-von Burow cheek advancement' },
     ],
     correct: 'b',
-    brief: 'A 40% defect falls in the middle tier (1/3–2/3). With the commissure intact, the Abbe flap is the appropriate choice — the commissure-sparing branch of the algorithm.',
-    detailed: 'Walking the algorithm: (1) Defect size = 40% → too large for primary closure (<1/3), appropriate for cross-lip or rotation flaps (1/3–2/3). (2) Commissure involved? → No → Abbe flap, not Estlander. (3) Could the Karapandzic work? → Yes, but for a 40% defect the Abbe provides adequate tissue transfer with less microstomia risk. The Abbe flap will be pedicled on the contralateral superior labial artery, with width = half the defect (~20% of total lip width), rotated 180°, and maintained for ~21 days before pedicle division. Bernard-Burow-Webster flaps are reserved for >2/3 defects.',
+    brief: 'An Abbe flap. The defect is too wide to close directly, it spares the commissures, and enough lip remains to avoid using cheek.',
+    detailed: `1. **Size:** 55% is above the limit for direct closure in every source used here (one third to one half).
+2. **Commissure:** spared, so an Abbe rather than an Estlander flap.
+3. **Width:** about half the defect, roughly 27% of the lower lip width. The rest closes by advancing the lip on both sides. [Baker ch. 19]
+Karapandzic flaps, not listed here, are the main alternative. They keep nerves and take one stage but narrow the mouth more. Baker describes the choice between the two as a judgement about the likely result. [Baker ch. 19]`,
     concepts: ['case-lower-lip-scc', 'commissure-decision', 'reconstructive-algorithm'],
-    skoto: ['FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects'],
+    skoto: [
+        'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
+    ],
 },
 
 {
     id: 'q47', type: 'mcq', section: 'Cases',
-    stem: '(Same patient.) Six months after Abbe flap reconstruction, the patient reports difficulty whistling and diminished sensation of the reconstructed segment. What is the expected trajectory?',
+    stem: '(Same patient.) Six months after the Abbe flap he cannot whistle, and he cannot feel warmth in the flap. What should he be told?',
     options: [
-        { id: 'a', text: 'This represents permanent deficit — the patient should be counseled that the flap will remain denervated' },
-        { id: 'b', text: 'Motor and sensory function typically return over approximately one year via recipient-bed reinnervation; 6 months is within the expected recovery window' },
-        { id: 'c', text: 'Immediate nerve transfer is indicated to prevent irreversible atrophy' },
-        { id: 'd', text: 'Physical therapy should have been started immediately; the deficit at 6 months indicates a missed window' },
+        { id: 'a', text: 'The loss is permanent, because the nerves were cut' },
+        { id: 'b', text: 'This is expected; recovery continues through about a year' },
+        { id: 'c', text: 'He needs a nerve transfer now' },
+        { id: 'd', text: 'The pedicle was divided too early' },
     ],
     correct: 'b',
-    brief: 'Both motor and sensory function after Abbe flap reconstruction typically return without special retraining over approximately one year. At 6 months, the patient is within the expected recovery window.',
-    detailed: 'Abbe flap tissue is initially denervated because the motor and sensory nerve fibers are transected during harvest. Reinnervation occurs from the intact nerve fibers in the surrounding recipient bed, which sprout into the transferred muscle and skin over 6–12 months. No specific neuromuscular retraining protocol is required (unlike free muscle transfer for facial reanimation, which may benefit from targeted PT). Whistling requires fine, coordinated orbicularis contraction — it is often one of the last functions to recover. If function has not returned by 12–18 months, evaluation for incomplete reinnervation may be warranted, but intervention at 6 months is premature.',
+    brief: 'Recovery is still under way. Warmth is the last sensation to return, at about 9 months, and muscle activity improves through the first year.',
+    detailed: `Order of return: pain (2 months), touch (3), cold (6), warmth (9). [Baker ch. 19]
+Do not promise full movement. Some patients keep a weak segment, and leakage of liquids is more likely in older patients and those without teeth. [Baker ch. 19]`,
     concepts: ['case-lower-lip-scc', 'abbe-flap', 'sphincter-repair'],
 },
 
 {
     id: 'q48', type: 'mcq', section: 'Cases',
-    stem: 'A 72-year-old woman undergoes excision of a recurrent lower lip basal cell carcinoma that extends to involve the right oral commissure. The resulting full-thickness defect spans approximately 45% of the lower lip width. What flap is most appropriate?',
+    stem: 'A 72-year-old woman has a recurrent basal cell carcinoma removed from the right lower lip. The full-thickness defect is 45% of the lip and includes the right commissure. Which cross-lip flap repairs it in one stage?',
     options: [
-        { id: 'a', text: 'Abbe cross-lip flap' },
+        { id: 'a', text: 'Abbe flap' },
         { id: 'b', text: 'Estlander flap' },
-        { id: 'c', text: 'Primary wedge closure' },
-        { id: 'd', text: 'Karapandzic flap' },
+        { id: 'c', text: 'Cross-lip mucosal flap' },
+        { id: 'd', text: 'Extended Abbe flap' },
     ],
     correct: 'b',
-    brief: 'With the commissure involved, the Estlander flap is indicated. Despite the 45% defect being within Abbe territory by size, the commissure involvement overrides — the Abbe is reserved for commissure-sparing defects.',
-    detailed: 'The algorithm: (1) Defect size = 45% → middle tier (1/3–2/3). (2) Commissure involved? → Yes → Estlander, not Abbe. The Karapandzic flap could also be considered for this defect size, but the Karapandzic does not specifically reconstruct the commissure — it preserves the neurovascular pedicle near the commissure, which requires the commissure to be present. When the commissure itself is part of the defect, the Estlander flap creates a neo-commissure at its pivot point. Note the epidemiologic nuance: BCC on the lower lip is the minority pattern (SCC predominates), though BCC remains the second most common lower lip malignancy.',
+    brief: 'The Estlander flap. It fills the lateral lip and makes a new commissure in one operation.',
+    detailed: `An Abbe flap is made for defects that spare the commissure and needs a second stage. [Baker ch. 19]
+Alternative: Karapandzic flaps of unequal length can also repair a half-lip defect that involves the commissure; Baker illustrates one. Most of the tissue then comes from the longer flap of the remaining lower lip. [Baker ch. 19]`,
     concepts: ['case-commissure-defect', 'estlander-flap', 'commissure-decision'],
     skoto: [
         'FPRS/Abbe and Estlander cross-lip flaps are pedicled on the labial artery to repair lip defects',
@@ -878,63 +1125,73 @@ const ITEMS = [
 
 {
     id: 'q49', type: 'mcq', section: 'Cases',
-    stem: '(Same patient.) Three months after the Estlander flap, the right oral commissure appears rounded and blunted. What is the appropriate next step?',
+    stem: '(Same patient.) Six months after the Estlander flap, the right corner of the mouth is rounded. She is otherwise healed and wants it improved. What is the next step?',
     options: [
-        { id: 'a', text: 'Revision Estlander flap' },
-        { id: 'b', text: 'Observation only — the commissure will sharpen over time' },
-        { id: 'c', text: 'Secondary commissuroplasty (Dieffenbach or Converse technique)' },
-        { id: 'd', text: 'Contralateral commissuroplasty to symmetrize both sides' },
+        { id: 'a', text: 'Repeat the Estlander flap' },
+        { id: 'b', text: 'Wait; the corner sharpens by itself' },
+        { id: 'c', text: 'Commissuroplasty on the right' },
+        { id: 'd', text: 'Round off the left corner to match' },
     ],
     correct: 'c',
-    brief: 'A rounded commissure after an Estlander flap is the expected aesthetic complication, not a surgical error. Secondary commissuroplasty at 3–6 months restores the natural commissure angle.',
-    detailed: 'The blunted neo-commissure is inherent to the Estlander flap design: the pivot point creates a smooth curve rather than the sharp angle of a natural commissure. Commissuroplasty (Dieffenbach excises the rounded corner and re-creates the angle; Converse uses a mucosal advancement) is the standard secondary procedure. Timing at 3–6 months allows complete wound healing and tissue softening before revision. This complication is shared by the Karapandzic and Gillies flaps, which also blunt the commissures through different mechanisms. It is not an indication for a revision flap — the tissue transfer was successful.',
+    brief: 'Commissuroplasty. A rounded corner is expected after this flap and does not mean the first operation failed.',
+    detailed: `In the simple method, a horizontal cut lengthens the mouth to match the other side and mucosa is advanced over the edges. [Baker ch. 19]
+Timing: Baker shows it done 6 months after the flap. No source read here compares different intervals.
+Tell her that revision improves the corner but does not fully restore a natural one. [Baker ch. 19]`,
     concepts: ['case-commissure-defect', 'estlander-flap'],
-    skoto: ['FPRS/Oral commissure reconstruction balances single-stage Estlander transpositions against staged commissuroplasty to prevent microstomia and incontinence'],
+    skoto: [
+        'FPRS/Oral commissure reconstruction balances single-stage Estlander transpositions against staged commissuroplasty to prevent microstomia and incontinence',
+    ],
 },
 
 {
     id: 'q50', type: 'mcq', section: 'Cases',
-    stem: 'A 75-year-old man requires near-total lower lip resection for an advanced SCC, resulting in loss of approximately 80% of the lip width. He has no history of prior radiation. Adequate cheek tissue is available. What is the primary reconstructive option?',
+    stem: 'A 75-year-old man loses 80% of the lower lip to squamous cell carcinoma. He has had no radiation, his cheeks are lax, and he is not fit for a free flap. Which listed option can rebuild the lip?',
     options: [
-        { id: 'a', text: 'Bilateral Abbe flaps' },
+        { id: 'a', text: 'Two Abbe flaps' },
         { id: 'b', text: 'Bilateral Karapandzic flaps' },
-        { id: 'c', text: 'Bernard-Burow-Webster cheek advancement flaps (± buccal mucosal flap for neovermilion)' },
-        { id: 'd', text: 'Radial forearm free flap with palmaris longus tendon sling' },
+        { id: 'c', text: 'Cheek advancement with mucosal flaps' },
+        { id: 'd', text: 'Direct closure in layers' },
     ],
     correct: 'c',
-    brief: 'With adequate cheek tissue and an 80% defect, Bernard-Burow-Webster bilateral cheek advancement is the primary regional option. A buccal mucosal flap is needed to recreate the absent vermilion.',
-    detailed: 'The algorithm for >2/3 defects branches on tissue availability: if adequate adjacent cheek tissue exists, Bernard-Burow-Webster flaps provide regional reconstruction. If tissue is inadequate (prior radiation, extensive scarring), free tissue transfer is required. In this case, available cheek tissue allows regional reconstruction without microsurgery. Burow\'s triangles at the perialar and labiomental creases facilitate medial cheek advancement. The vermilion must be separately reconstructed because cheek tissue has no vermilion component — a buccal mucosal advancement flap or tongue flap provides the wet mucosal surface. Bilateral Karapandzic flaps for an 80% defect would produce severe microstomia.',
+    brief: 'Cheek advancement. At 80%, using only the remaining lip would leave the mouth too small.',
+    detailed: `Karapandzic flaps reach about two thirds of the lip. [Baker ch. 19] [CR3] Lax cheeks without radiation make advancement possible.
+**Discrepancy:** Baker would first consider a melolabial or temporoparietal scalp flap, and names a free radial forearm flap as the trend for total loss. He finds that cheek advancement gives crude function. Ebrahimi lists Karapandzic or cheek advancement when neighbouring tissue is sufficient, and a free flap when it is not. [Baker ch. 19] [Ebrahimi 2016]`,
     concepts: ['case-near-total', 'bernard-burow', 'reconstructive-algorithm'],
-    skoto: ['FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects'],
+    skoto: [
+        'FPRS/Gilles fan flaps and Webster-Bernard cheek advancements reconstruct large lower lip defects',
+    ],
 },
 
 {
     id: 'q51', type: 'mcq', section: 'Cases',
-    stem: '(Same patient.) The surgeon successfully advances bilateral cheek flaps. Six months later, the patient has significant difficulty with oral competence — food falls from the lip, and liquids drool. What is the mechanistic reason for this dysfunction?',
+    stem: '(Same patient.) Six months after cheek advancement, food and liquids leak from his mouth. Why?',
     options: [
-        { id: 'a', text: 'Surgical denervation of the mental nerve during the advancement' },
-        { id: 'b', text: 'The advanced cheek tissue lacks orbicularis oris muscle, so there is no dynamic sphincteric contraction' },
-        { id: 'c', text: 'Excessive scar contracture has produced microstomia' },
-        { id: 'd', text: 'The buccal mucosal flap has contracted, pulling the lip inward' },
+        { id: 'a', text: 'The mental nerve was cut, so he cannot feel liquid on the new lip' },
+        { id: 'b', text: 'Cheek contains no orbicularis oris, so there is no sphincter' },
+        { id: 'c', text: 'The mouth has become too small' },
+        { id: 'd', text: 'The mucosal flap has contracted' },
     ],
     correct: 'b',
-    brief: 'The advanced cheek tissue lacks orbicularis oris muscle. Without a dynamic sphincter, the reconstructed lip cannot generate the active contraction needed to seal the oral aperture during eating and drinking.',
-    detailed: 'This is the fundamental limitation of Bernard-Burow-Webster and similar cheek advancement techniques: they provide tissue bulk and mucosal lining but not the specialized circumferential sphincter of the orbicularis oris. Contrast this with the Karapandzic flap (which preserves the muscle with its innervation) and the Abbe flap (which transfers muscle that can reinnervate). For this patient, a static sling (palmaris longus or fascia lata graft sutured between the modioli) could partially compensate by providing passive support. Dynamic function could potentially be augmented by transferring an innervated muscle slip (depressor anguli oris or masseter transfer). These are the same principles used in free flap lip reconstruction with a palmaris longus sling.',
+    brief: 'Cheek brings skin, fat and mucosa but no orbicularis oris, so the new lip cannot tighten around food or liquid.',
+    detailed: `Seal depends on the tightness of the repair. Mouth opening and closing can be acceptable while pursing is lost. [Baker ch. 19]
+Compare: Karapandzic flaps keep innervated muscle, and an Abbe flap brings muscle that can regain nerve supply.`,
     concepts: ['case-near-total', 'bernard-burow', 'free-flap-lip'],
 },
 
 {
     id: 'q52', type: 'mcq', section: 'Cases',
-    stem: '(Alternative scenario.) If the same patient had a history of prior radiation to the lower face, rendering local tissue inadequate, what free flap and adjunct would provide the best reconstruction?',
+    stem: '(Different patient.) An 80% lower lip defect follows radiation to the lower face, and the cheeks are scarred. Which reconstruction fits best?',
     options: [
-        { id: 'a', text: 'Latissimus dorsi free flap with no adjunct' },
-        { id: 'b', text: 'Anterolateral thigh (ALT) free flap with gracilis muscle transfer' },
-        { id: 'c', text: 'Radial forearm free flap (RFFF) with palmaris longus tendon sling anchored to the bilateral oral modioli' },
-        { id: 'd', text: 'Fibula free flap with osseous mandibular reconstruction' },
+        { id: 'a', text: 'Latissimus dorsi flap alone' },
+        { id: 'b', text: 'Bernard-von Burow cheek advancement with mucosal flaps' },
+        { id: 'c', text: 'Radial forearm free flap with a palmaris longus sling' },
+        { id: 'd', text: 'Bilateral melolabial flaps' },
     ],
     correct: 'c',
-    brief: 'The radial forearm free flap provides thin, pliable fasciocutaneous tissue matching lip thickness. The palmaris longus tendon, harvested in continuity, creates a static sling anchored to the bilateral modioli for oral continence.',
-    detailed: 'The RFFF is the classic choice for lip free tissue transfer because its thin, pliable tissue closely matches native lip thickness — unlike the ALT or latissimus, which tend to be thicker and may produce a bulky reconstructed lip. The palmaris longus tendon (absent in ~14% of individuals; plantaris tendon is an alternative) is sutured under tension between the oral modioli, suspending the flap against gravity and preventing drooling at rest. The ALT with tensor fascia lata is a viable alternative offering more tissue volume, useful when the defect extends to the chin and mandible. In the irradiated field, microsurgical recipient vessels may be scarred — the facial artery and superior thyroid artery are the usual recipients, ideally accessed outside the radiation zone.',
+    brief: 'A radial forearm free flap with a palmaris longus sling. It brings tissue from outside the radiated field.',
+    detailed: `Local flaps with a random blood supply, such as melolabial flaps, are more likely to die in radiated skin. [Baker ch. 19] Previous radiation is a reason to choose a free flap. [Ebrahimi 2016]
+In 12 patients, 8 of them with more than 80% of the lower lip removed, the tendon was passed through both modioli and fixed to the upper lip muscle. At one year all kept a seal at rest and an adequate one while eating. [Jeng 2004] Three of the four patients in an earlier series tolerated radiotherapy after the repair. [Sadove 1991]
+Pearl: test for the palmaris longus before surgery; it is absent in a sizeable minority. [Yammine 2013]`,
     concepts: ['case-near-total', 'free-flap-lip', 'reconstructive-algorithm'],
     skoto: [
         'FPRS/Near-total lip reconstruction combines functional local muscle flaps with microvascular free flaps',
@@ -945,7 +1202,6 @@ const ITEMS = [
 
 ];
 
-window.__MCQ_MODULE = { meta, DOMAINS, CONCEPTS, ITEMS };
 const __mod = { meta, DOMAINS, CONCEPTS, ITEMS };
 window.__MCQ_MODULE = __mod;
 (window.QUIZ_MODULES = window.QUIZ_MODULES || {})['lip-reconstruction'] = __mod;
