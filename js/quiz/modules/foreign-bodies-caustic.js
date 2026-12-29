@@ -1098,7 +1098,7 @@ const ITEMS = [
       '• 0: normal\n• I: edema and hyperemia\n• IIa: superficial, noncircumferential ulcers, exudate, friability\n• IIb: deep, circumferential ulcers\n• IIIa: small, scattered necrosis\n• IIIb: extensive necrosis\n• IV: perforation (added in the modified scheme)',
     brief: 'Circumferential separates IIa from IIb; necrosis makes III.',
     detailed:
-      'From Table 34.3 [CP34 p. 492]; the board review prints the same grades [CR6 p. 137].\nCaveat: both print IIb as deep and circumferential together, and IIa as superficial and not circumferential. Neither says where a deep ulcer on one wall belongs. This unit counts it as IIb. [[vet|owner to confirm]]\n**Discrepancy:** another chapter of that review grades from first to fourth degree, where third is circumferential exudate and fourth is perforation [CR7 p. 168]. The chapter\'s own algorithm prints "Stage V" where the table has IV.\nPearl: A burn around the whole circumference heals as a narrowed ring, which is why grade IIb carries the stricture risk.',
+      'From Table 34.3 [CP34 p. 492]; the board review prints the same grades [CR6 p. 137].\nCaveat: both print IIb as deep and circumferential together, and IIa as superficial and not circumferential. Neither says where a deep ulcer on one wall belongs. [[vet|This unit counts a deep ulcer on one wall as IIb.]]\n**Discrepancy:** another chapter of that review grades from first to fourth degree, where third is circumferential exudate and fourth is perforation [CR7 p. 168]. The chapter\'s own algorithm prints "Stage V" where the table has IV.\nPearl: A burn around the whole circumference heals as a narrowed ring, which is why grade IIb carries the stricture risk.',
     concepts: ['caustic-grade'],
     skoto: [SK.ca],
   },
@@ -1134,7 +1134,7 @@ const ITEMS = [
     correct: 'b',
     brief: 'IIb only; no benefit has been shown for I, IIa or III.',
     detailed:
-      'The recommendation rests on one randomized trial of 83 children: strictures on barium in 14.3% with high-dose **methylprednisolone** and 45.0% without [USTA14].\n**Discrepancy:** ESGE/ESPGHAN prints the trial\'s dose, 1 g/1.73 m² per day, as **dexamethasone** [ESGE17]. Dexamethasone is roughly five times as potent, so the two are not interchangeable. Confirm the drug and dose with pharmacy. [[vet|owner to rule on the drug name]]\nCummings, citing a pooled analysis of 572 patients, calls steroids unproven in grade II [CP34 pp. 483, 494].\nPearl: The guideline rests on one small trial, which studied only grade IIb and used methylprednisolone.',
+      'The recommendation rests on one randomized trial of 83 children: strictures on barium in 14.3% with high-dose **methylprednisolone** and 45.0% without [USTA14].\n**Discrepancy:** ESGE/ESPGHAN prints the trial\'s dose, 1 g/1.73 m² per day, as **dexamethasone** [ESGE17]. Dexamethasone is roughly five times as potent, so the two are not interchangeable. [[vet|This unit names methylprednisolone, as in the trial, and not the guideline\'s dexamethasone.]] Confirm the drug and dose with pharmacy.\nCummings, citing a pooled analysis of 572 patients, calls steroids unproven in grade II [CP34 pp. 483, 494].\nPearl: The guideline rests on one small trial, which studied only grade IIb and used methylprednisolone.',
     concepts: ['caustic-grade'],
   },
   {

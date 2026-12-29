@@ -148,7 +148,7 @@ window.__QUIZ_CHAPTER = {
                         ['IV', 'perforation', 'surgery'],
                     ],
                 },
-                { t: 'p', x: 'The table does not say where a deep ulcer on one wall belongs; this guide counts it as IIb. That reading is waiting for the site owner. Grades from Table 34.3; the plan column combines Cummings and ESGE. [[src|CP34 pp. 492, 494]] [[src|ESGE17]]' },
+                { t: 'p', x: '[[vet|The table does not say where a deep ulcer on one wall belongs; this guide counts it as IIb.]] Grades from Table 34.3; the plan column combines Cummings and ESGE. [[src|CP34 pp. 492, 494]] [[src|ESGE17]]' },
                 {
                     t: 'call',
                     k: 'trap',
@@ -156,7 +156,7 @@ window.__QUIZ_CHAPTER = {
                     blocks: [
                         { t: 'p', x: '**ESGE:** 3 days of high-dose IV steroid for **IIb only**. [[src|ESGE17]] **Cummings:** unproven; a pooled analysis of 572 patients showed no benefit in grade II, perhaps because doses were low. [[src|CP34 p. 494]]' },
                         { t: 'p', x: 'ESGE rests on one trial of 83 children: strictures on barium in 14.3% with treatment and 45.0% without. [[src|USTA14]]' },
-                        { t: 'p', x: '**Check the drug name.** The trial used **methylprednisolone** 1 g/1.73 m² per day. [[src|USTA14]] The guideline prints that dose as **dexamethasone** [[src|ESGE17]], which is roughly five times as potent. Do not copy it from the guideline; confirm with pharmacy.' },
+                        { t: 'p', x: '**Check the drug name.** The trial used **methylprednisolone** 1 g/1.73 m² per day. [[src|USTA14]] The guideline prints that dose as **dexamethasone** [[src|ESGE17]], which is roughly five times as potent. [[vet|This guide names methylprednisolone, as in the trial, and not the guideline\'s dexamethasone.]] Do not copy the dose from the guideline; confirm with pharmacy.' },
                     ],
                 },
                 { t: 'p', x: '**Antibiotics** for grade III or perforation. The Italian guideline is reported to start at grade II. [[src|CP34 p. 494]] [[src|SIG20]]' },

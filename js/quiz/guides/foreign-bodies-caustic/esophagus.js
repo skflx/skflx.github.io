@@ -87,7 +87,7 @@ window.__QUIZ_CHAPTER = {
                     k: 'trap',
                     label: 'Source conflict',
                     blocks: [
-                        { t: 'p', x: 'ESGE removes esophageal coins within 24 hours even without symptoms [[src|ESGE17]]; Cummings allows observation [[src|CP34 p. 488]]. They fit together if observation ends inside the 24 hours. The coin trial had only 60 children, with 23% and 30% passing spontaneously, so it cannot show that waiting is as safe. [[src|WALTZ05]]' },
+                        { t: 'p', x: 'ESGE removes esophageal coins within 24 hours even without symptoms [[src|ESGE17]]; Cummings allows observation [[src|CP34 p. 488]]. [[vet|The two rules for coins fit together if observation ends inside the 24 hours.]] The coin trial had only 60 children, with 23% and 30% passing spontaneously, so it cannot show that waiting is as safe. [[src|WALTZ05]]' },
                     ],
                 },
                 { t: 'ul', items: ['**Magnets.** Two or more, or one plus metal, trap bowel between them: perforation, fistula, volvulus. Remove what the scope can reach within 24 hours; involve surgery for the rest. [[src|CP34 p. 484]] [[src|ESGE17]]', '**Food bolus.** Look for eosinophilic esophagitis or a stricture in every case. [[src|CP34 p. 484]] [[src|ESGE17]] In one cohort 40% of children with eosinophilic esophagitis had food impaction. [[src|CP35 p. 500]]', '**Water beads.** Radiolucent, and they swell in the bowel. Ultrasound may help. [[src|FBI26]] [[src|ACR26]]'] },

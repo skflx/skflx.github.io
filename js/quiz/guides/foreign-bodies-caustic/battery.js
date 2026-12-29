@@ -120,7 +120,7 @@ window.__QUIZ_CHAPTER = {
                     k: 'trap',
                     label: 'Over 12 hours',
                     blocks: [
-                        { t: 'p', x: 'ESPGHAN advises **CT and a surgical consult before removal**, because the battery may be plugging a vascular injury. MRI is never done with the battery in place. Honey and sucralfate are avoided, because perforation is likelier. [[src|ESP21]] [[src|NCPC]] The CT step is one expert group\'s advice; the poison center guideline does not list it.' },
+                        { t: 'p', x: 'ESPGHAN advises **CT and a surgical consult before removal**, because the battery may be plugging a vascular injury. MRI is never done with the battery in place. Honey and sucralfate are avoided, because perforation is likelier. [[src|ESP21]] [[src|NCPC]] [[vet|CT before removal is one expert group\'s advice; the poison center guideline does not list it.]]' },
                     ],
                 },
                 {
