@@ -42,6 +42,24 @@ const meta = {
         'Kolk A, et al. Secondary post-traumatic enophthalmos: high-resolution MRI compared with multislice CT in postoperative orbital volume measurement. J Oral Maxillofac Surg 2007;65:1926-34 (doi 10.1016/j.joms.2006.06.269)',
         'Gerbino G, et al. Surgical management of orbital trapdoor fracture in a pediatric population. J Oral Maxillofac Surg 2010;68:1310-6 (doi 10.1016/j.joms.2009.12.037)',
         'Claims marked "added" (canthotomy, the bimanual canthal test, steroid response in Tolosa-Hunt) are standard teaching not stated in the decks; unvetted',
+        'Kunz C. Orbital fractures. In: Principles of Internal Fixation of the Craniomaxillofacial Skeleton. AO Foundation, 2012, Ch. 3.4 [AO 2012]',
+        'Gooris PJJ, Muller BS, Dubois L, et al. Finding the Ledge: Sagittal Analysis of Bony Landmarks of the Orbit. J Oral Maxillofac Surg 2017;75:2613-2627 (PMID 28822724, doi 10.1016/j.joms.2017.07.156; abstract read) [Gooris 2017]',
+        'Kim JH, Lee IG, Lee JS, et al. Restoration of the inferomedial orbital strut using a standardized three-dimensional printing implant. J Anat 2020;236:923-930 (PMID 31852015, doi 10.1111/joa.13136; abstract read) [Kim 2020]',
+        'Blessing NW, Rong AJ, Tse BC, et al. Orbital Bony Reconstruction With Presized and Precontoured Porous Polyethylene-Titanium Implants. Ophthalmic Plast Reconstr Surg 2021;37:284-289 (PMID 32976336, doi 10.1097/IOP.0000000000001829) [Blessing 2021]',
+        'Hwang K. Surgical anatomy of the lower eyelid relating to lower blepharoplasty. Anat Cell Biol 2010;43:15-24 (PMID 21190001, doi 10.5115/acb.2010.43.1.15) [Hwang 2010]',
+        'Coban I, Derin O, Sirinturk S, et al. Anatomical Basis for the Lower Eyelid Rejuvenation. Aesthetic Plast Surg 2023;47:1059-1066 (PMID 36877228, doi 10.1007/s00266-023-03297-z; abstract read) [Coban 2023]',
+        'Yang F, Shan T, Li C, et al. The Origin and Course of the Blood Supply to the Lower Eyelid Orbital Fat: Anatomical Study and Clinical Significance. Aesthetic Plast Surg 2024;48:2042-2049 (PMID 38528126, doi 10.1007/s00266-024-03991-6; abstract read) [Yang 2024]',
+        'Hwang K, Kim JH, Kang YH. Orbital hematoma caused by bleeding from orbital branch of the infraorbital artery after reconstruction of an orbital fracture. J Craniofac Surg 2014;25:375-6 (PMID 24531252, doi 10.1097/SCS.0000000000000637; abstract read) [Hwang 2014]',
+        'Uemura T, Chuman T, Fujii T, et al. Retroseptal Transconjunctival Approach for Blowout Fracture of the Orbital Floor: An Ideal Choice in East-Asian Patients. Plast Reconstr Surg Glob Open 2016;4:e725 (PMID 27579249, doi 10.1097/GOX.0000000000000683) [Uemura 2016]',
+        'Giraddi GB, Syed MK. Preseptal transconjunctival vs. subciliary approach in treatment of infraorbital rim and floor fractures. Ann Maxillofac Surg 2012;2:136-40 (PMID 23482434, doi 10.4103/2231-0746.101338) [Giraddi 2012]',
+        'Scolozzi P. A combined transcaruncular transconjunctival approach to orbital medial wall fractures. Surgical technique. Rev Stomatol Chir Maxillofac 2010;111:302-7 (PMID 21111433, doi 10.1016/j.stomax.2010.10.010; abstract read) [Scolozzi 2010]',
+        'Avashia YJ, Sastry A, Fan KL, et al. Materials used for reconstruction after orbital floor fracture. J Craniofac Surg 2012;23:1991-7 (PMID 23154365, doi 10.1097/SCS.0b013e31825aada1; abstract read) [Avashia 2012]',
+        'Lentskevich MA, Nguyen A, Choudhary A, et al. What Computed Tomography Findings Are Predictive of Posttraumatic Enophthalmos in Orbital Fractures? Plast Reconstr Surg 2025;155:402e-413e (PMID 38967643, doi 10.1097/PRS.0000000000011609; abstract read) [Lentskevich 2025]',
+        'Damgaard OE, Larsen CG, Felding UA, et al. Surgical Timing of the Orbital "Blowout" Fracture: A Systematic Review and Meta-analysis. Otolaryngol Head Neck Surg 2016;155:387-90 (PMID 27165680, doi 10.1177/0194599816647943; abstract read) [Damgaard 2016]',
+        'Latona A, Saad N, Hogden M, et al. Prehospital canthotomy: A sight-saving procedure in case series. Emerg Med Australas 2022;34:428-433 (PMID 35429127, doi 10.1111/1742-6723.13968) [Latona 2022]',
+        'Haubner F, Jägle H, Nunes DP, et al. Orbital compartment: effects of emergent canthotomy and cantholysis. Eur Arch Otorhinolaryngol 2015;272:479-83 (PMID 25115315, doi 10.1007/s00405-014-3238-5; abstract read) [Haubner 2015]',
+        'Weightman J, Latham K, Bowyer MW, et al. Lateral Canthotomy/Cantholysis Performance Gap Analysis and Training Recommendations for Expeditionary Physicians. Mil Med 2024;189:966-972 (PMID 36461685, doi 10.1093/milmed/usac381; abstract read) [Weightman 2024]',
+        'Inferred by this guide from the anatomy it cites; no source read here states it [Reasoning]',
         'Figures: bone rendered from BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified',
     ],
 };
@@ -60,6 +78,9 @@ const CONCEPTS = {
     // anatomy & examination
     'orbital-bones':        { label: 'Orbital Skeleton',             domain: 'anatomy' },
     'orbital-floor-anatomy':{ label: 'Floor, Strut & Medial Wall',   domain: 'anatomy' },
+    'floor-ledge':          { label: 'Posterior Ledge',              domain: 'anatomy' },
+    'floor-vessels':        { label: 'Infraorbital Nerve & Orbital Branch', domain: 'anatomy' },
+    'fat-pads':             { label: 'Lower Lid Fat Pads & Inferior Oblique', domain: 'anatomy' },
     'foramina-distances':   { label: 'Ethmoidal Arteries & Optic Nerve', domain: 'anatomy' },
     'canthal-tendons':      { label: 'Canthal Tendons',              domain: 'anatomy' },
     'lid-layers':           { label: 'Eyelid Layers',                domain: 'anatomy' },
@@ -78,6 +99,9 @@ const CONCEPTS = {
     'retrobulbar-hematoma': { label: 'Retrobulbar Hematoma',         domain: 'repair' },
     'orbital-emergencies':  { label: 'Orbital Emergencies',          domain: 'repair' },
     'lid-approaches':       { label: 'Subciliary vs Transconjunctival', domain: 'repair' },
+    'lid-planes':           { label: 'Preseptal & Retroseptal Planes', domain: 'repair' },
+    'floor-steps':          { label: 'Floor Repair: Critical Steps', domain: 'repair' },
+    'canthotomy':           { label: 'Canthotomy & Cantholysis',     domain: 'repair' },
     'materials':            { label: 'Implant Materials',            domain: 'repair' },
     'repair-complications': { label: 'Repair Complications',         domain: 'repair' },
 
@@ -185,13 +209,53 @@ Lower: skin, orbicularis oculi, septum, retractors, conjunctiva`,
     options: [
         { id: 'a', text: 'The floor is thickest posteromedial to the infraorbital canal, which is why blowouts spare it'  },
         { id: 'b', text: 'The lamina papyracea is the thick transition zone that supports implants'  },
-        { id: 'c', text: 'The floor is thinnest posteromedial to the infraorbital canal, and the thick inferomedial strut behind it is the ledge on which an implant rests'  },
+        { id: 'c', text: 'The floor is thinnest medial to the infraorbital canal, and an implant rests at the back on the posterior ledge, part of the palatine bone'  },
         { id: 'd', text: 'The infraorbital canal marks the thinnest part of the lateral floor'  },
     ],
     correct: 'c',
-    brief: 'Thin floor medial to the canal fractures first; the inferomedial (maxillo-ethmoidal) strut is the thick posterior ledge.',
-    detailed: 'The floor is formed by the orbital plate of the maxilla and is about 0.5 mm thick medial to the infraorbital groove, the typical blowout site, whereas the canal itself is reinforced. The lamina papyracea (ethmoid) is the thin medial wall. The inferomedial strut is the thicker bone where wall and floor meet; an implant seated on it is supported posteriorly instead of hanging into the maxillary sinus. Pearl: an implant that is too short or tilted off the strut leaves the posteromedial bulge uncorrected, the usual cause of residual enophthalmos. Source: AO text; the decks do not discuss the strut.',
+    brief: 'The thin floor medial to the canal fractures first. [[vet|The posterior ledge (palatine bone) supports the back of an implant; the inferomedial strut supports its medial edge.]]',
+    detailed: 'The floor is formed by the orbital plate of the maxilla and is about 0.5 mm thick medial to the infraorbital groove, the typical blowout site, whereas the canal itself is reinforced. The lamina papyracea (ethmoid) is the thin medial wall. Two supports are easy to confuse. [[vet|The inferomedial strut is the bone where the floor meets the medial wall, and it runs front to back]] [Kim 2020]. [[vet|The posterior ledge is the orbital process of the palatine bone at the back of the floor]] [Blessing 2021], about 33 mm behind the rim [Gooris 2017]. [[vet|The back of a floor implant rests on the ledge.]] Pearl: an implant that stops short of the ledge or passes under it leaves the back of the orbit too large, a common cause of remaining enophthalmos.',
     concepts: ['orbital-floor-anatomy', 'orbital-bones'],
+},
+
+{
+    id: 'q38', type: 'mcq', section: 'Orbital Anatomy & Examination',
+    stem: 'During a floor repair you look for the posterior ledge. Which bone forms it, and about how far behind the infraorbital rim is it?',
+    options: [
+        { id: 'a', text: 'The zygoma, about 15 mm'  },
+        { id: 'b', text: 'The palatine bone, about 33 mm'  },
+        { id: 'c', text: 'The ethmoid, about 24 mm'  },
+        { id: 'd', text: 'The sphenoid, about 45 mm'  },
+    ],
+    correct: 'b',
+    brief: 'The posterior ledge is the orbital process of the palatine bone, on average about 33 mm behind the rim.',
+    detailed: 'On 100 CT scans the distance from the rim to the ledge averaged 33.8 mm in men and 32.7 mm in women [Gooris 2017]. It is an average, so use it to judge depth and then find the ledge itself. The 24 mm distance belongs to the anterior ethmoidal artery on the medial wall (q2).\n\nPearl: the ledge lies at the back of the floor. The inferomedial strut runs along its medial edge.',
+    concepts: ['floor-ledge', 'orbital-floor-anatomy'],
+},
+
+{
+    id: 'q39', type: 'mcq', section: 'Orbital Anatomy & Examination',
+    stem: 'You lift fat off the floor beside the infraorbital groove and see brisk bleeding. Which vessel is most likely?',
+    options: [
+        { id: 'a', text: 'Anterior ethmoidal artery at the frontoethmoid suture'  },
+        { id: 'b', text: 'Angular artery beside the nasal root'  },
+        { id: 'c', text: 'Zygomaticofacial artery'  },
+        { id: 'd', text: 'Orbital branch of the infraorbital artery'  },
+    ],
+    correct: 'd',
+    brief: 'The orbital branch of the infraorbital artery passes from the groove into the fat above the floor.',
+    detailed: 'It supplies the inferior oblique, the inferior rectus and nearby fat [Yang 2024], so it is crossed when tissue is lifted off the floor. In one case it bled into the orbit 15 hours after surgery and needed an emergency return to the operating room [Hwang 2014]. That is a single case and gives no rate. The anterior ethmoidal artery is on the medial wall.\n\nPearl: look along the infraorbital groove for bleeding before you place the implant.',
+    concepts: ['floor-vessels'],
+},
+
+{
+    id: 'q40', type: 'recall', section: 'Orbital Anatomy & Examination',
+    stem: 'Name the three lower eyelid fat pads and the structure between each pair.',
+    answer: `• Medial and central pads: separated by the inferior oblique muscle
+• Central and lateral pads: separated by the arcuate expansion, a band from the lower lateral rim to the medial canthal tendon`,
+    brief: 'The inferior oblique separates medial from central. The arcuate expansion separates central from lateral.',
+    detailed: 'Anatomy from a dissection-based review [Hwang 2010]. Three clear pads are the textbook pattern, but only 36% of 50 cadavers had it [Coban 2023]. The inferior oblique starts on the front medial floor, just lateral to the lacrimal sac.\n\nPearl: use the muscle to find your position. The number of pads varies.',
+    concepts: ['fat-pads'],
 },
 
 // ════════════════ ORBITAL FRACTURES ════════════════
@@ -286,6 +350,21 @@ Lower: skin, orbicularis oculi, septum, retractors, conjunctiva`,
     detailed: 'Three milliliters at 0.8 to 1.0 mm per mL predicts about 2.4 to 3 mm, so it crosses the early enophthalmos > 2 mm indication. Caveat: the per-mL value is an empiric average; Kolk et al. (J Oral Maxillofac Surg 2007, doi 10.1016/j.joms.2006.06.269) measured 0.93 mm per cm³ in 36 postoperative enophthalmic orbits, a selected group with failed or incomplete reconstruction, so the slope may not transfer to the acute injury, and it varies with where the volume is added (the posteromedial bulge counts more). Edema masks enophthalmos early. Pearl: volume increase is what you correct with the implant, not the bone defect size alone.',
     concepts: ['enophthalmos', 'surgical-indications'],
     skoto: ['FPRS/Orbital floor blowout fractures with muscle entrapment or significant enophthalmos mandate reconstruction'],
+},
+
+{
+    id: 'q47', type: 'mcq', section: 'Orbital Fractures',
+    stem: 'A report describes a round floor defect 2 cm in diameter. A paper gives a surgical threshold of 2 cm². What is the area of this defect?',
+    options: [
+        { id: 'a', text: 'About 1.0 cm²'  },
+        { id: 'b', text: 'About 2.0 cm²'  },
+        { id: 'c', text: 'About 4.0 cm²'  },
+        { id: 'd', text: 'About 3.1 cm²'  },
+    ],
+    correct: 'd',
+    brief: 'A circle 2 cm across has a radius of 1 cm and an area of about 3.1 cm².',
+    detailed: 'Thresholds are published as a share of the floor, an area, a diameter or a volume, and they are not interchangeable. In pooled data 3.12 cm² predicted 2 mm of enophthalmos, with single-study values from 1.50 to 3.38 cm² [Lentskevich 2025]. About 50% of the floor is the common clinical cutoff, and practices differ.\n\nPearl: ask which measure a threshold uses before you apply it.',
+    concepts: ['surgical-indications', 'enophthalmos'],
 },
 
 // ════════════════ TIMING, APPROACHES & REPAIR ════════════════
@@ -391,6 +470,154 @@ Treatment:
     detailed: 'Elastic pediatric bone springs open and snaps shut on the herniated muscle and periorbita, so the eye is white and quiet but the upgaze is lost, with nausea, vomiting, and possible bradycardia from the oculocardiac reflex. Gerbino et al. (J Oral Maxillofac Surg 2010, doi 10.1016/j.joms.2009.12.037) found residual diplopia in 1 of 12 repaired within 24 hours, 3 of 8 at 24 to 96 hours, and 4 of 4 after 96 hours. Caveat: this is a 24-patient retrospective series without a comparison group, and later presentation may also mark more severe entrapment, so the dose-response is suggestive, not causal. Discrepancy: q11 follows the Pandrangi deck and classes white-eyed entrapment as urgent; the AO text and this series call it an emergency within 24 hours. Treat any nonresolving oculocardiac reflex as emergent in either scheme.',
     concepts: ['trapdoor', 'timing', 'entrapment'],
     skoto: ['FPRS/Pediatric white-eyed blowout fractures cause muscle entrapment requiring emergent surgical release'],
+},
+
+{
+    id: 'q41', type: 'mcq', section: 'Timing, Approaches & Repair',
+    stem: 'In a preseptal transconjunctival approach, what do you cross after cutting conjunctiva just below the tarsal plate, and where do you then travel?',
+    options: [
+        { id: 'a', text: 'Orbital fat, then along the front of the inferior rectus'  },
+        { id: 'b', text: 'Tarsal plate, then between skin and orbicularis'  },
+        { id: 'c', text: 'The fused retractors and septum, then between orbicularis and septum'  },
+        { id: 'd', text: 'Periorbita, then along the floor'  },
+    ],
+    correct: 'c',
+    brief: 'Cross the fused layer of retractors and septum, then go down between orbicularis and the septum to the rim.',
+    detailed: 'Just below the tarsal plate the lower lid retractors and the septum are usually one layer [Hwang 2010]. Once through it you are in front of the septum, and the fat stays behind it. Some lids have no clear fusion, so confirm the plane by the absence of fat.\n\nPearl: yellow fat in the field means you have gone through the septum.',
+    concepts: ['lid-planes', 'lid-layers'],
+},
+
+{
+    id: 'q42', type: 'mcq', section: 'Timing, Approaches & Repair',
+    stem: 'What is the main practical difference when a surgeon chooses the retroseptal plane?',
+    options: [
+        { id: 'a', text: 'The dissection is direct, but fat has to be held back throughout'  },
+        { id: 'b', text: 'The skin has to be cut 2 mm below the lashes'  },
+        { id: 'c', text: 'The septum is divided at the rim and then sewn shut'  },
+        { id: 'd', text: 'The infraorbital nerve is exposed before the rim'  },
+    ],
+    correct: 'a',
+    brief: 'Retroseptal goes straight through fat to the rim, so the fat falls into the field and has to be retracted.',
+    detailed: 'The septum is left uncut in front. One surgeon described this route in 12 patients with no ectropion or entropion [Uemura 2016]. Twelve patients without an event still allow a true rate of up to about 22% [Reasoning]. The skin incision 2 mm below the lashes belongs to the subciliary route [Giraddi 2012].\n\nPearl: comparisons of preseptal and retroseptal routes disagree about which has fewer lid problems.',
+    concepts: ['lid-planes', 'lid-approaches'],
+},
+
+{
+    id: 'q43', type: 'mcq', section: 'Timing, Approaches & Repair',
+    stem: 'You extend a floor exposure onto the medial wall through a transcaruncular incision. Which structure lies between the two exposures?',
+    options: [
+        { id: 'a', text: 'Superior oblique tendon'  },
+        { id: 'b', text: 'Lateral canthal tendon'  },
+        { id: 'c', text: 'Levator aponeurosis'  },
+        { id: 'd', text: 'Origin of the inferior oblique'  },
+    ],
+    correct: 'd',
+    brief: 'The inferior oblique starts on the front medial floor, between the floor and the medial wall exposures.',
+    detailed: 'Surgeons handle it differently. One team keeps it attached and rotates the implant into place around it [Blessing 2021]. Another technique cuts it at the rim to join the two exposures [Scolozzi 2010]. No comparison of the two was found.\n\nPearl: cut the periosteum behind the posterior lacrimal crest, because the lacrimal sac lies in front of it.',
+    concepts: ['fat-pads', 'lid-approaches'],
+},
+
+{
+    id: 'q44', type: 'mcq', section: 'Timing, Approaches & Repair',
+    stem: 'The floor defect runs far back and you see only fat. What is the best way to find the posterior ledge?',
+    options: [
+        { id: 'a', text: 'Push a malleable retractor straight back until it stops'  },
+        { id: 'b', text: 'Follow the back wall of the maxillary sinus upward until it becomes a shelf'  },
+        { id: 'c', text: 'Follow the medial wall back to the posterior ethmoidal artery'  },
+        { id: 'd', text: 'Pull the inferior rectus down and look above it'  },
+    ],
+    correct: 'b',
+    brief: 'Put a fine elevator on the back wall of the sinus and slide it up until it meets a shelf.',
+    detailed: 'This is the maneuver in the AO text [AO 2012]. The shelf lies under the fat, and the inferior rectus is just inside the lowest fat above it. Pushing back without a bony guide puts the orbital apex at risk. In severe defects the ledge itself can be missing [Blessing 2021].\n\nPearl: find solid bone behind the hole before you choose an implant.',
+    explanationImage: 'images/quiz/orbital-floor/op-5.svg',
+    explanationImageAlt: 'Side view of the right orbit: an elevator in the maxillary sinus follows its back wall upward to the posterior ledge while a malleable retractor holds the orbital tissue up (schematic)',
+    concepts: ['floor-steps', 'floor-ledge'],
+},
+
+{
+    id: 'q45', type: 'recall', section: 'Timing, Approaches & Repair',
+    stem: 'When during a floor repair do you test forced duction, and what does each test tell you?',
+    answer: `• Before the incision: the baseline. Compare with the other eye
+• After the tissue is free: shows whether anything is still trapped
+• After the implant is seated: shows whether the implant has caught tissue`,
+    brief: 'Three times: before the incision, after release, and after the implant is in.',
+    detailed: 'AO asks for a final test before closing [AO 2012], and one reconstructive team tests at the start and after the implant [Blessing 2021]. The middle test is a practical addition [Reasoning]. Tell anesthesia before each test, because traction can slow the heart. The test is done in the operating room.\n\nPearl: a test that was free and is now tight means that the implant comes out.',
+    concepts: ['floor-steps', 'entrapment'],
+},
+
+{
+    id: 'q46', type: 'mcq', section: 'Timing, Approaches & Repair',
+    stem: 'A large floor defect has no usable bone at the back. Which implant plan fits best?',
+    options: [
+        { id: 'a', text: 'A thin flexible resorbable sheet laid over the gap'  },
+        { id: 'b', text: 'Fat graft packed into the sinus'  },
+        { id: 'c', text: 'A rigid, shaped plate fixed at the rim side'  },
+        { id: 'd', text: 'No implant, because nothing can support it'  },
+    ],
+    correct: 'c',
+    brief: 'With no support at the back, the implant has to carry the load from the front: rigid, shaped and fixed.',
+    detailed: 'AO reserves rigidly fixed, angulated grafts or preformed plates for defects without posterior support, and names thin flexible sheets across large defects as the main error [AO 2012]. No single material is proven best: 48 studies and 3,475 repairs were not enough to prefer one [Avashia 2012].\n\nPearl: choose by support first, then by material.',
+    concepts: ['materials', 'floor-steps'],
+},
+
+{
+    id: 'q48', type: 'mcq', section: 'Timing, Approaches & Repair',
+    stem: 'A patient has an orbital hematoma with falling vision. You complete a lateral canthotomy, and the lower lid is still tight against the eye. What next?',
+    options: [
+        { id: 'a', text: 'Cut the inferior crus of the lateral canthal tendon'  },
+        { id: 'b', text: 'Send the patient for CT before you do more'  },
+        { id: 'c', text: 'Cut the medial canthal tendon'  },
+        { id: 'd', text: 'Wait 30 minutes and check the vision again'  },
+    ],
+    correct: 'a',
+    brief: 'Canthotomy opens the corner. Cutting the inferior crus releases the lid and lets the orbit expand.',
+    detailed: 'In 8 cadaver orbits, canthotomy gave only partial relief, and inferior cantholysis brought the pressure under 20 mmHg in 7 [Haubner 2015]. If the orbit is still tight after that, cut the superior crus [Latona 2022]. Retina and optic nerve tolerate about 90 to 120 minutes without flow, so CT waits.\n\nPearl: the lower lid should come freely away from the eye. If it does not, the crus is not fully cut.',
+    concepts: ['canthotomy', 'retrobulbar-hematoma'],
+},
+
+{
+    id: 'q49', type: 'recall', section: 'Timing, Approaches & Repair',
+    stem: 'List the steps of a bedside lateral canthotomy and inferior cantholysis, including the one contraindication.',
+    answer: `• Look for a ruptured globe. If you suspect one, stop and call ophthalmology
+• Inject 1% lidocaine with epinephrine at the lateral canthus, needle away from the eye
+• Crush the fold with a straight hemostat from canthus to rim
+• Cut through the full thickness to the bony rim (canthotomy)
+• Pull the lower lid away, feel the tight band, and cut the inferior crus
+• Check that the lid is free, then check vision, pupil and tension
+• If it is still tight, cut the superior crus`,
+    brief: 'Rule out a ruptured globe, inject, crush, cut to the rim, cut the inferior crus, check, and add the superior crus if needed.',
+    detailed: 'Steps and contraindication [Latona 2022]; the crush step [Weightman 2024]. Signs of a ruptured globe are a misshapen pupil, blood in the front chamber, a soft or sunken eye, or exposed dark tissue. The diagnosis of the hematoma is clinical, and imaging follows the release.\n\nPearl: say the seven steps aloud before you need them. There is little time to look them up.',
+    concepts: ['canthotomy', 'orbital-emergencies'],
+},
+
+{
+    id: 'q51', type: 'mcq', section: 'Timing, Approaches & Repair',
+    stem: 'A pooled analysis found more lasting double vision when blowout fractures were repaired after 14 days (odds ratio 3.3). What most limits the conclusion that delay caused it?',
+    options: [
+        { id: 'a', text: 'The result was not statistically significant for double vision'  },
+        { id: 'b', text: 'Patients were not randomized, and later patients may have differed at the start'  },
+        { id: 'c', text: 'Double vision cannot be measured or graded, so the outcome has no meaning'  },
+        { id: 'd', text: 'Enophthalmos was also more common after 14 days'  },
+    ],
+    correct: 'b',
+    brief: 'The studies were observational. Patients operated on late may have been worse or different from the start.',
+    detailed: 'The analysis pooled 5 studies and 442 patients. Double vision differed (P = 0.027) and enophthalmos did not [Damgaard 2016]. This is confounding by indication: a common reason for a late operation is double vision that has not improved. It still supports planning repair within about 2 weeks when surgery is indicated.\n\nPearl: a trapped muscle has its own deadline of 24 hours.',
+    concepts: ['timing'],
+},
+
+{
+    id: 'q52', type: 'mcq', section: 'Timing, Approaches & Repair',
+    stem: 'Forced duction was free before you placed the implant and is restricted after it. What do you do?',
+    options: [
+        { id: 'a', text: 'Accept it, because swelling explains the change'  },
+        { id: 'b', text: 'Add a screw to hold the implant still'  },
+        { id: 'c', text: 'Close, and repeat the test in clinic in 1 week'  },
+        { id: 'd', text: 'Remove the implant, free the caught tissue, and place it again'  },
+    ],
+    correct: 'd',
+    brief: 'A new restriction means that tissue is caught or a muscle is pressed. Take the implant out and look.',
+    detailed: 'AO makes forced duction the last check before closing [AO 2012]. Look at the back edge and along the infraorbital nerve, where fat or muscle slips under an implant most easily [Reasoning]. Then repeat the test. Swelling builds up over hours and does not explain a change over a few minutes [Reasoning].\n\nPearl: do not close with a restriction that was not there before the implant.',
+    concepts: ['floor-steps', 'repair-complications'],
 },
 
 // ════════════════ NASO-ORBITO-ETHMOID FRACTURES ════════════════
@@ -690,15 +917,32 @@ Notes: type II often has nasolacrimal duct injury; types II and III are hard to 
     id: 'q37', type: 'mcq', section: 'Cases',
     stem: '(Same patient.) At surgery through a transconjunctival approach, which implant placement and risk apply?',
     options: [
-        { id: 'a', text: 'Seat the implant posteriorly on the inferomedial strut to restore volume; risk of entropion'  },
+        { id: 'a', text: 'Seat the implant on the posterior ledge and cover the medial defect; risk of entropion'  },
         { id: 'b', text: 'Place the implant only along the anterior floor; risk of ectropion'  },
         { id: 'c', text: 'Leave the medial wall unrepaired; the floor implant restores the volume'  },
         { id: 'd', text: 'Insert a thick block into the maxillary sinus to support the globe'  },
     ],
     correct: 'a',
-    brief: 'Rest the implant on the posterior ledge (inferomedial strut) so the posteromedial bulge is corrected; transconjunctival risk is entropion.',
-    detailed: 'An implant that stops short of the strut leaves the posteromedial volume uncorrected, so enophthalmos persists. The same defect that includes the medial wall needs medial wall coverage, because the volume expansion comes from both. Subciliary approaches risk ectropion instead (q13). Pearl: intraoperative imaging or a forced duction test after placement confirms position and free motion (Baker deck).',
+    brief: '[[vet|Rest the back of the implant on the posterior ledge, and rebuild the medial wall too]], so the volume is restored; the transconjunctival risk is entropion.',
+    detailed: '[[vet|An implant that stops short of the posterior ledge leaves the volume at the back uncorrected, so enophthalmos persists. The ledge (palatine bone) is not the inferomedial strut, which is the edge between floor and medial wall.]] The same defect that includes the medial wall needs medial wall coverage, because the volume expansion comes from both. Subciliary approaches risk ectropion instead (q13). Pearl: intraoperative imaging or a forced duction test after placement confirms position and free motion (Baker deck).',
     concepts: ['case-floor', 'orbital-floor-anatomy', 'lid-approaches'],
+},
+
+{
+    id: 'q50', type: 'mcq', section: 'Cases',
+    stem: 'Six weeks after floor repair a patient still has 3 mm of enophthalmos. Sagittal CT shows the back of the implant below the palatine ledge, touching the back wall of the sinus. What explains the result?',
+    options: [
+        { id: 'a', text: 'The implant is too far medial and presses on the medial rectus'  },
+        { id: 'b', text: 'The implant is in place and the orbital fat has died'  },
+        { id: 'c', text: 'The implant passes under the ledge, so the orbit is still too large'  },
+        { id: 'd', text: 'The infraorbital nerve is caught under the implant'  },
+    ],
+    correct: 'c',
+    brief: 'The implant was never on the ledge. It slopes into the sinus, so the volume was not restored.',
+    detailed: 'The floor normally rises toward the back, and the implant has to rise with it and rest on the ledge [Blessing 2021]. An implant that stops short of the ledge gives the same clinical result. Loss of fat can add to enophthalmos, but here the position explains it.\n\nPearl: read the postoperative sagittal CT for one point first: is the back edge on the ledge?',
+    explanationImage: 'images/quiz/orbital-floor/implant-low.svg',
+    explanationImageAlt: 'Side view of the right orbit: the implant slopes down into the maxillary sinus below the posterior ledge and touches the back wall of the sinus (schematic)',
+    concepts: ['case-floor', 'repair-complications', 'floor-ledge'],
 },
 ];
 

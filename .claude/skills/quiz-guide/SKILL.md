@@ -84,6 +84,8 @@ One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `s
   image that carries its own label needs a look under every step: a later label can cover it.
   Where bone shape matters, render it from the BodyParts3D meshes (CC BY 4.0) instead of drawing it, add the labels, and
   save WebP. Set-up, how to change a figure, and what to improve: `rendered-figures.md` in this folder.
+- **Say what was studied: patients, cadavers or a model.** Read the methods line for it. A draft called 8 cadaver orbits
+  "8 patients" because the note kept only the number.
 - **Look at the book's figures, not only its text and legends, before drawing.** Reading the text alone, a guide drew a
   flap as if its base were cut, left out where the extra skin forms, and missed the graft a lining flap needs. Extracted
   book figures may already be in the owner's Drive. Take the idea and the numbers, name the figure, redraw from scratch.
