@@ -27,6 +27,7 @@ No source: steps tagged `[Reasoning]`. The ones that most need the owner's check
 | 7 | What makes a leak high-flow | An opened cistern or ventricle (Atlas ch. 31). A dural hole over 1 cm² (Zwagerman 2019). Either (Kraimer 2024) | Either |
 | 8 | Free mucosal graft against no repair | Reported as P < 0.05 (Scagnelli 2019, abstract). Fisher's exact test on 2 of 27 against 1 of 122 gives P = 0.08 | The counts, and that they do not settle it |
 | 9 | Distance between medial and lateral opticocarotid recess | 5.6 mm (Nunes 2016, abstract). A 2023 cadaver study reports about 17 mm, so it must measure something else | 5.6 mm |
+| 10 | Which way to enlarge the sphenoid opening first | Upward and outward, to spare the flap artery (Atlas ch. 28, ch. 29). Downward and medially, never upward and outward, because of the carotid and optic nerve (the owner's Wiki). Downward and medially (Atlas ch. 27) | Upward and outward first when the septal flap may be needed, with both rules shown. **Owner to decide** |
 
 ## Misprints in the atlas
 

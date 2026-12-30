@@ -214,7 +214,7 @@ const ITEMS = [
         ],
         correct: 'c',
         brief: 'Up and out. The artery is below.',
-        detailed: 'The posterior septal artery crosses below the opening and above the choana [Atlas ch. 29]. The pedicle sits about midway between them [Atlas ch. 16]. Go down only after the lining has been lifted off the bone with the artery in it.\n\nUpward stops at the skull base and outward at the orbital apex, so punch in 1 to 2 mm bites [Atlas ch. 28].\n\nPearl: lining down first, then bone down.',
+        detailed: 'The posterior septal artery crosses below the opening and above the choana [Atlas ch. 29]. The pedicle sits about midway between them [Atlas ch. 16]. Go down only after the lining has been lifted off the bone with the artery in it.\n\nUpward stops at the skull base and outward at the orbital apex, so punch in 1 to 2 mm bites [Atlas ch. 28].\n\nThe Wiki gives the opposite rule, downward and medially, to stay away from the carotid and optic nerve. The stem asks about the flap, so its artery decides here.\n\nPearl: lining down first, then bone down.',
         concepts: ['way-in', 'open-sphenoid'],
     },
     {

@@ -335,7 +335,7 @@ window.QUIZ_MANIFEST = [
     draft: true,
     desc: 'Choose the corridor, name every neighbor of the sphenoid, run the transsphenoidal steps, extend to planum, pterygoid base and clivus, and repair what leaks. Ends with four cases.',
     data: 'js/quiz/modules/eea-skull-base.js',
-    v: '72e058cc',
+    v: '1000e897',
   },
   {
     slug: 'spa-ligation',
@@ -615,7 +615,7 @@ window.QUIZ_GUIDES = [
     chapters: [
       { id: 'start', short: 'Start here', data: 'js/quiz/guides/eea-skull-base/start.js', v: '63dbc956' },
       { id: 'why', k: 1, short: 'Choose the corridor', min: 15, sections: 3, data: 'js/quiz/guides/eea-skull-base/why.js', v: '73787dd4' },
-      { id: 'anatomy', k: 2, short: 'Anatomy', min: 45, sections: 6, data: 'js/quiz/guides/eea-skull-base/anatomy.js', v: '36f4cd2a' },
+      { id: 'anatomy', k: 2, short: 'Anatomy', min: 45, sections: 6, data: 'js/quiz/guides/eea-skull-base/anatomy.js', v: 'f0449235' },
       { id: 'steps', k: 3, short: 'Transsphenoidal steps', min: 35, sections: 6, data: 'js/quiz/guides/eea-skull-base/steps.js', v: 'dba85391' },
       { id: 'corridors', k: 4, short: 'Extended corridors', min: 25, sections: 4, data: 'js/quiz/guides/eea-skull-base/corridors.js', v: 'da39c4e1' },
       { id: 'backup', k: 5, short: 'Backup plan', min: 25, sections: 4, data: 'js/quiz/guides/eea-skull-base/backup.js', v: '5acd8e63' },

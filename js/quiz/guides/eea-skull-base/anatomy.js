@@ -51,6 +51,10 @@ window.__QUIZ_CHAPTER = {
                 { t: 'h', x: 'The artery to the flap' },
                 { t: 'p', x: 'The **posterior septal artery** is a branch of the sphenopalatine artery. It crosses the front of the sphenoid **below the natural opening and above the arch of the choana**, then divides into an upper and a lower branch on the septum. [[src|Atlas ch. 29]]' },
                 { t: 'p', x: '**What follows from this:** enlarge the opening upward and outward first. Go downward only after that mucosa has been lifted off the bone and moved down with the artery in it. [[src|Atlas ch. 29]]' },
+                {
+                    t: 'call', k: 'hook', label: 'Surgeons differ',
+                    blocks: [{ t: 'p', x: '**Which way first?** To spare the flap artery: upward and outward. [[src|Atlas ch. 28]] [[src|Atlas ch. 29]] To stay away from the carotid and optic nerve behind the side wall: downward and medially, never upward and outward. [[src|sk.oto]] Another atlas chapter also starts downward and medially. [[src|Atlas ch. 27]] The two rules protect different structures. If you go outward, take small bites and see the inside of the sinus before each one. [[src|Reasoning]]' }],
+                },
                 { t: 'check', id: 'c1', q: 'Between which two landmarks does the posterior septal artery cross the sphenoid?', a: 'Below the natural opening of the sphenoid and above the arch of the choana.' },
                 { t: 'check', id: 'c2', q: 'You open an air cell at the back and it is above the level of the maxillary sinus roof. What may it be?', a: 'A posterior ethmoid cell, possibly an Onodi cell with the optic nerve in its wall. Find the true opening from the medial side before going on.' },
                 { t: 'practice', refs: ['eea-skull-base:q7', 'eea-skull-base:q8'] },
