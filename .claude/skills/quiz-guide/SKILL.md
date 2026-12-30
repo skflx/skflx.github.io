@@ -67,7 +67,7 @@ room: predict first, then explain, then check.
 ## 2. Operative guides (Operate)
 
 One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `scalp-reconstruction`,
-`cheek-reconstruction`, `spa-ligation`, `skin-cancer-recon`. What differs from a topic guide:
+`cheek-reconstruction`, `spa-ligation`, `skin-cancer-recon`, `eea-skull-base`. What differs from a topic guide:
 
 - **`group: 'operate'`** on the guide and its module lists both under the hub's Operate section.
 - **The same three chapters after Start**: *Why operate* (the indication and the choice it forces),
@@ -89,6 +89,14 @@ One operation, prepared for the room. Shipped examples: `nasal-valve-repair`, `s
 - **Look at the book's figures, not only its text and legends, before drawing.** Reading the text alone, a guide drew a
   flap as if its base were cut, left out where the extra skin forms, and missed the graft a lining flap needs. Extracted
   book figures may already be in the owner's Drive. Take the idea and the numbers, name the figure, redraw from scratch.
+- **Check the direction of every canal, nerve and vessel against a measurement paper before drawing it.** A draft ran the vidian
+  canal the wrong way (inward going back); two CT studies settled it.
+- **For anatomy in depth, use a `layers` block in `step` mode with a `labels` drawing per step**, so the learner can predict the
+  next layer with the labels off (`eea-skull-base`, section 2.6).
+- **Rebuild a paper's numbers before repeating its P value or criticizing its design.** One abstract's P < 0.05 was 0.08 on its own
+  counts; another printed its two expected rates in the wrong groups, which had first been taught as a flaw of the trial.
+- **Check each drawing against the guide's own sentences about the same structures.** One figure put the sphenoid ostium just under
+  the cribriform plate while the text beside it said, correctly, level with the roof of the maxillary sinus. The owner caught it.
 - **When the operation is a choice among many repairs, use a `chooser` block** and split the steps by region
   (`skin-cancer-recon`: the nose, the malar cheek).
 - **When a source reports two numbers that clash, look for its explanation** before listing them: a review quoted 59%

@@ -1034,6 +1034,15 @@
             return im;
         });
         const step = b.mode === 'step';
+        // A step may carry its own labels drawing; one button shows or hides them all.
+        const tags = layers.map((L) => {
+            if (!step || !L.labels) return null;
+            const im = h('img', 'lr-layers-l');
+            im.src = L.labels; im.alt = '';
+            stage.appendChild(im);
+            return im;
+        });
+        let tagsOn = !b.labelsOff;
         const cumulative = !!b.cumulative;
         const on = (b.on || []).slice();
         let i = 0;
@@ -1042,6 +1051,7 @@
         const visible = (k) => (step ? (cumulative ? k <= i : k === i) : on.indexOf(layers[k].id) !== -1);
         function paint() {
             imgs.forEach((im, k) => { im.hidden = !visible(k); });
+            tags.forEach((im, k) => { if (im) im.hidden = !(tagsOn && k === i); });
             const names = layers.filter((L, k) => visible(k)).map((L) => L.label);
             const text = step ? (layers[i] ? layers[i].label : '') : (names.length ? names.join(' · ') : 'Base only');
             now.replaceChildren(terms(text));
@@ -1055,7 +1065,13 @@
             range.min = '0'; range.max = String(Math.max(0, layers.length - 1)); range.step = '1'; range.value = '0';
             range.setAttribute('aria-label', 'Layer');
             range.addEventListener('input', () => { i = Number(range.value) || 0; paint(); });
-            box.appendChild(h('div', 'lr-layers-ctl', [range]));
+            const ctl = h('div', 'lr-layers-ctl', [range]);
+            if (tags.some(Boolean)) {
+                const c = btn('lr-chipbtn', 'Labels', () => { tagsOn = !tagsOn; c.setAttribute('aria-pressed', String(tagsOn)); paint(); });
+                c.setAttribute('aria-pressed', String(tagsOn));
+                ctl.appendChild(c);
+            }
+            box.appendChild(ctl);
         } else {
             const row = h('div', 'lr-layers-ctl lr-row');
             layers.forEach((L, k) => {

@@ -91,7 +91,7 @@ are permanent within a section.
 | `check` | `id`, `q`, `a` | retrieval prompt |
 | `practice` | `title?`, `refs: ['<module>:<item>'…]` | module questions answered in place |
 | `hotspot` | `id`, `alt`, `label?`, `modes?` (`explore`, `find`), `frames` | tap regions on a figure; graded in find mode |
-| `layers` | `id`, `alt`, `base`, `layers: [{id, label, src}]`, `mode` (`toggle`\|`step`), `on?`, `cumulative?`, `cap?` | stacked overlays; stores nothing |
+| `layers` | `id`, `alt`, `base`, `layers: [{id, label, src, labels?}]`, `mode` (`toggle`\|`step`), `on?`, `cumulative?`, `labelsOff?`, `cap?` | stacked overlays; stores nothing |
 | `neighbors` | `id`, `g`, `dirs?`, `label?` | fill the neighbours of a glossary anchor, then reveal; graded |
 | `sequence` | `id`, `q`, `items` (authored in correct order) | put shuffled items in order; graded |
 
@@ -111,7 +111,8 @@ the flashcard deck.
   from UW label tips (one pointer region per tip, not a segmentation).
   `g` must be a glossary id (`js/quiz/glossary.js`, the one glossary; the skull-base atlas links to it).
 - **`layers`**: one `base` plus ≥ 2 overlays of identical size, each with a
-  unique `id` and a `label` read in an `aria-live` caption.
+  unique `id` and a `label` read in an `aria-live` caption. In `step` mode a layer may name a
+  `labels` drawing; a Labels button then shows or hides them, and `labelsOff` starts with them hidden.
 - **`neighbors`**: `dirs` ⊆ `sup, inf, ant, post, lat, med`; defaults to every
   direction the anchor has a relation in (`rel` plus reverses). Needs ≥ 2
   directions with relations. Reveal lists glossary names per direction.

@@ -300,6 +300,7 @@
 .lr-hs-stage svg { display: block; width: 100%; height: auto; }
 .lr-hs-stage [data-g] { cursor: pointer; }
 .lr-hs-stage [data-g]:focus-visible, .lr-hs-poly:focus-visible { outline: 2px solid var(--ok-accent); outline-offset: 2px; }
+.lr-hs-stage [data-label] { pointer-events: none; }
 .lr-hs-stage.is-find [data-label] { display: none; }
 .lr-hs-stage .is-selected, .lr-hs-stage .is-selected * { stroke: var(--lr-hue) !important; stroke-width: 2.5px; }
 .lr-hs-stage .is-neighbor, .lr-hs-stage .is-neighbor * { stroke-dasharray: 5 3; }

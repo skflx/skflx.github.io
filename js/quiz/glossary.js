@@ -2663,6 +2663,140 @@
         "cricothyroid-mem": {
             "name": "Cricothyroid membrane",
             "note": "Joins the lower border of the thyroid cartilage to the cricoid."
+        },
+        "sella": {
+            "name": "Sella turcica",
+            "note": "Bony cup on the back wall and roof of the sphenoid sinus that holds the pituitary gland. The safe window between the two carotid arteries.",
+            "rel": {
+                "sup": [
+                    "chiasm"
+                ],
+                "ant": [
+                    "tuberculum"
+                ],
+                "post": [
+                    "dorsum-sellae"
+                ],
+                "inf": [
+                    "clival-recess"
+                ],
+                "lat": [
+                    "ica-parasellar"
+                ]
+            }
+        },
+        "chiasm": {
+            "name": "Optic chiasm",
+            "note": "Crossing of the optic nerves, above the diaphragm of the sella. The pituitary stalk passes up behind it."
+        },
+        "dorsum-sellae": {
+            "name": "Dorsum sellae",
+            "note": "Back wall of the sella, continuous below with the clivus."
+        },
+        "tuberculum": {
+            "name": "Tuberculum sellae",
+            "note": "Ridge where the planum meets the front of the sella, about level with the optic nerves. The superior intercavernous sinus runs behind it.",
+            "rel": {
+                "ant": [
+                    "planum"
+                ],
+                "lat": [
+                    "mocr"
+                ]
+            }
+        },
+        "planum": {
+            "name": "Planum sphenoidale",
+            "note": "Flat roof of the sphenoid sinus in front of the tuberculum. The frontal lobes and olfactory tracts lie above it."
+        },
+        "clival-recess": {
+            "name": "Clival recess",
+            "note": "Part of the sphenoid sinus below the sella, in front of the clivus, between the two paraclival carotid arteries. The basilar artery and pons are behind the bone and dura."
+        },
+        "mocr": {
+            "name": "Medial opticocarotid recess",
+            "note": "Teardrop-shaped dent at the inner junction of the optic canal and the carotid canal. Lateral limit of bone removal above the sella.",
+            "rel": {
+                "sup": [
+                    "optic-canal"
+                ],
+                "lat": [
+                    "locr"
+                ]
+            }
+        },
+        "locr": {
+            "name": "Lateral opticocarotid recess",
+            "note": "Pit made by air extending into the optic strut, between the optic canal above and the carotid artery below and medial.",
+            "rel": {
+                "sup": [
+                    "optic-canal"
+                ]
+            }
+        },
+        "optic-canal": {
+            "name": "Optic canal",
+            "note": "Carries the optic nerve and the ophthalmic artery, which usually lies below and lateral to the nerve."
+        },
+        "ica-parasellar": {
+            "name": "Parasellar carotid artery",
+            "note": "Carotid artery beside the sella, inside the cavernous sinus.",
+            "rel": {
+                "inf": [
+                    "ica-paraclival"
+                ]
+            }
+        },
+        "ica-paraclival": {
+            "name": "Paraclival carotid artery",
+            "note": "Vertical carotid artery beside the clival recess, from the foramen lacerum up to the cavernous sinus.",
+            "rel": {
+                "med": [
+                    "clival-recess"
+                ]
+            }
+        },
+        "lat-recess": {
+            "name": "Lateral recess of the sphenoid sinus",
+            "note": "Air space extending into the pterygoid base, between V2 above and lateral and the vidian canal below and medial. Site of spontaneous leaks of cerebrospinal fluid.",
+            "rel": {
+                "sup": [
+                    "v2"
+                ],
+                "med": [
+                    "vidian-canal"
+                ]
+            }
+        },
+        "v2": {
+            "name": "Maxillary nerve (V2) and foramen rotundum",
+            "note": "Leaves the skull through the foramen rotundum into the pterygopalatine fossa, above and lateral to the vidian canal. Feeling of the mid-face."
+        },
+        "vidian-canal": {
+            "name": "Vidian canal",
+            "note": "Carries the vidian nerve and artery through the pterygoid base from the foramen lacerum to the pterygopalatine fossa. Its back end leads to the front bend of the petrous carotid artery.",
+            "rel": {
+                "sup": [
+                    "v2"
+                ],
+                "lat": [
+                    "v2"
+                ],
+                "post": [
+                    "ica-front-bend"
+                ],
+                "med": [
+                    "palatovaginal"
+                ]
+            }
+        },
+        "ica-front-bend": {
+            "name": "Front bend (anterior genu) of the petrous carotid artery",
+            "note": "Where the horizontal petrous carotid turns upward above the foramen lacerum. Usually above and medial to the back end of the vidian canal."
+        },
+        "palatovaginal": {
+            "name": "Palatovaginal canal",
+            "note": "Small canal medial and slightly inferior to the vidian canal, easily mistaken for it. Runs toward the nasopharynx, not the carotid artery."
         }
     };
 
