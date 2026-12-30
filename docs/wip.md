@@ -137,6 +137,11 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   the forehead, jaw, neck, nose, lip and fat, with the anatomy around each cut. Bone figures are rendered from the
   BodyParts3D skull (CC BY 4.0) by `tools/ffs-figures.py` and `tools/jaw-angle-figure.py`. Next: the questions for Dr. Yang
   in the source file. Face and neck lift is not covered.
+- **Endonasal skull base approaches** (`eea-skull-base`, source differences
+  `plans/2026-12-30-eea-skull-base-source-conflicts.md`): operative guide and companion module, both **Draft**, listed under
+  Operate. Corridor choice, anatomy as neighbors, the transsphenoidal steps, the planum, pterygoid, clival and cribriform
+  extensions, and a backup plan with a repair chooser. Keyed to ten atlas chapters; many papers read as abstracts only.
+  Figures come from `tools/eea-figures.py`. Next: the owner's check of the red marks and of the steps tagged Reasoning.
 - **Orbital Floor Repair** (`orbital-floor`, source differences `plans/2026-12-30-orbital-floor-source-conflicts.md`):
   operative guide, **Draft**, listed under Operate. It has no module of its own: its questions are in `orbit-noe-trauma`,
   which stays under Trauma. Five chapters: anatomy, why and when, approaches, critical steps, backup plan with bedside

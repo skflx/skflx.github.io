@@ -136,7 +136,8 @@ const DIRS6 = ['sup', 'inf', 'ant', 'post', 'lat', 'med'];
 const REVERSE_DIR = { sup: 'inf', inf: 'sup', ant: 'post', post: 'ant', med: 'lat', lat: 'med' };
 /* Slugs whose non-SVG files must all be listed in images/quiz/<slug>/ATTRIBUTION.md (rule 8). */
 const ATTRIBUTED = ['ear-anatomy', 'jc-whisking-auditory-cortex', 'iac-anatomy', 'salivary-tumors', 'facial-feminization',
-    'mandible-fractures', 'midface-fractures', 'orbit-noe-trauma', 'orbital-floor'];
+    'mandible-fractures', 'midface-fractures', 'orbit-noe-trauma', 'orbital-floor',
+    'eea-skull-base'];
 /* Graded blocks share the check id key space (rule 1) and store a grade. */
 const GRADED_BLOCKS = new Set(['hotspot', 'neighbors', 'sequence']);
 const NEW_BLOCKS = new Set(['hotspot', 'layers', 'neighbors', 'sequence', 'chooser']);
@@ -229,6 +230,7 @@ function layersProblems(b, env) {
   if (new Set(ids).size !== ids.length) p.push('layer ids must be unique');
   imageProblems(b.base, env, 'base').forEach((m) => p.push(m));
   layers.forEach((l) => imageProblems(l && l.src, env, `layer '${l && l.id}'`).forEach((m) => p.push(m)));
+  layers.forEach((l) => { if (l && l.labels) imageProblems(l.labels, env, `labels of layer '${l.id}'`).forEach((m) => p.push(m)); });
   (Array.isArray(b.on) ? b.on : []).filter((id) => !ids.includes(id)).forEach((id) => p.push(`on: '${id}' is not a layer id`));
   return p;
 }

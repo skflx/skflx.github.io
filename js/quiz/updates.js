@@ -1,6 +1,7 @@
 /* What changed in Quiz, newest first: read by quiz-updates.html. Written by node tools/quiz-update.mjs "One sentence".
    m = module slug with question ids, g = guide slug with chapter ids. */
 window.QUIZ_UPDATES = [
+  {"date":"2026-12-29","text":"New operative guide: endonasal skull base approaches, with anatomy as neighbors and a layered view through the sphenoid","changes":[{"g":"eea-skull-base","isNew":true},{"m":"eea-skull-base","isNew":true}]},
   {"date":"2026-12-29","text":"New Operate guide on orbital floor repair, with 15 new questions; the posterior ledge and the inferomedial strut are now described as two structures","changes":[{"g":"orbital-floor","isNew":true},{"m":"orbit-noe-trauma","added":["q38","q39","q40","q47","q41","q42","q43","q44","q45","q46","q48","q49","q51","q52","q50"],"changed":["q31","q37"]}]},
   {"date":"2026-12-29","text":"Facial feminization: four new chapters on Dr. Yang's steps for the forehead, jaw, neck, nose, lip and fat, with the anatomy around each cut and 19 new questions.","changes":[{"g":"facial-feminization","c":["start","hairline","jaw","neck","soft"]},{"m":"facial-feminization","added":["q25","q26","q27","q28","q29","q30","q31","q32","q33","q34","q35","q36","q37","q38","q39","q40","q41","q42","q43"]}]},
   {"date":"2026-12-29","text":"New draft guide and questions: foreign bodies and caustic ingestion. Red marks show what the owner still has to check.","changes":[{"g":"foreign-bodies-caustic","isNew":true},{"g":"congenital-hearing-loss","c":["start"]},{"m":"foreign-bodies-caustic","isNew":true}]},

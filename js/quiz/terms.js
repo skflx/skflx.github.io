@@ -354,11 +354,16 @@
         'PDS': 'polydioxanone suture (absorbable monofilament)',
 
         /* ---- operative guides ---- */
+        'EEA': 'endoscopic endonasal approach',
         'ESMO': 'European Society for Medical Oncology',
         'NCCN': 'National Comprehensive Cancer Network',
         'NOSE': 'Nasal Obstruction Symptom Evaluation; patient score from 0 to 100, higher is worse',
+        'OHSU': 'Oregon Health & Science University',
+        'SIADH': 'syndrome of inappropriate antidiuretic hormone (water is retained and sodium falls)',
         'SMAS': 'superficial musculoaponeurotic system',
         'SSO': 'Society of Surgical Oncology',
+        'V1': 'ophthalmic division of the trigeminal nerve',
+        'V2': 'maxillary division of the trigeminal nerve',
     };
 
     const PLAIN = new Set([
@@ -389,6 +394,8 @@
         'CPR', 'pH',
         /* sphenopalatine ligation guide: author names */
         'McClurg', 'McDermott',
+        /* skull base guide: packing brand names, words of a memory aid */
+        'NasoPore', 'PosiSep', 'TOM', 'CAT',
     ]);
     /* Roman numerals (Draf IIa, type III), interleukins and their chains by number, figure panels (1A, S4). */
     const PLAIN_RE = /^(?:(?:I{1,3}|IV|VI{0,3}|IX|XI{0,3})[ab]?|IL-\d+[A-F]?|[DE]4|S?\d[A-J]?)$/;

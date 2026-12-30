@@ -62,6 +62,10 @@ files in. Before any change, run it untouched: it should match the files in the 
 
 ## What went wrong, and the fix
 
+- **New figures looked glossy and used extra colours beside the shipped ones.** Before drawing, put `jaw-angle.webp`, `chin-risk.webp`
+  and `larynx.svg` (`images/quiz/facial-feminization/`) on one sheet with the draft: matte shading, white background, and
+  soft colours, which the owner prefers (2026-12-30): artery `#b4574d`, nerve `#d9bb6c`, vein `#a3b1c9`, dura `#dddbd3`. Blue areas mean
+  vein only, and `#941b1b` a cut or limit. Tell routes apart by number, not by colour.
 - **The skull has no frontal sinus and no mandibular canal.** Both were made up from measurements. Check that the space you
   need exists in the mesh before planning the figure.
 - **The canal is drawn twice**, once as a tube and once as a dashed line. Change both or they will disagree.
