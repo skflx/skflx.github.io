@@ -33,9 +33,9 @@ No source: steps tagged `[Reasoning]`. The ones that need the owner's check most
 | 5 | Imaging in or after surgery | 64.8% do not image routinely afterward (Perez 2025). Scan in the room changed the judgment in 8 of 23 (Sharma 2021, abstract) |
 | 6 | Antibiotics after surgery | Given for under a week by 54.1% (Perez 2025). No benefit in pooled data, 377 orbital patients (Delaplain 2020, abstract) |
 | 7 | Forced duction in awake patients | **Owner**: operating room only, and always at the end of the case. The Baker deck lists it in the exam (q5, unchanged) |
+| 8 | Precautions after surgery | **Owner** (2026-12-30): usual sinus precautions. No source read here gives a duration, so the guide says to ask the attending |
 
 ## Open questions for the owner
 
 1. Is the wording for strut and ledge right? It is marked for checking in q31, q37 and chapter 1.
-2. How long should patients avoid nose blowing? No source read here gives a time.
-3. Which of the red-marked steps in chapter 5 match local practice?
+2. Which of the red-marked steps in chapter 5 match local practice?

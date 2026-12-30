@@ -708,7 +708,7 @@ window.QUIZ_GUIDES = [
       { id: 'anatomy', k: 1, short: 'Anatomy', min: 18, sections: 4, data: 'js/quiz/guides/orbital-floor/anatomy.js', v: 'e9f180ec' },
       { id: 'decide', k: 2, short: 'Why and when', min: 16, sections: 4, data: 'js/quiz/guides/orbital-floor/decide.js', v: '040efa95' },
       { id: 'approaches', k: 3, short: 'Approaches', min: 16, sections: 4, data: 'js/quiz/guides/orbital-floor/approaches.js', v: 'f0e2b20b' },
-      { id: 'steps', k: 4, short: 'Critical steps', min: 20, sections: 5, data: 'js/quiz/guides/orbital-floor/steps.js', v: '7a9506fd' },
+      { id: 'steps', k: 4, short: 'Critical steps', min: 20, sections: 5, data: 'js/quiz/guides/orbital-floor/steps.js', v: 'addcc987' },
       { id: 'backup', k: 5, short: 'Backup plan', min: 15, sections: 3, data: 'js/quiz/guides/orbital-floor/backup.js', v: '65f4e330' },
     ],
   },

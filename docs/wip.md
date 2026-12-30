@@ -141,7 +141,7 @@ Interactive learning guides (`docs/authoring-quiz-guide.md`):
   operative guide, **Draft**, listed under Operate. It has no module of its own: its questions are in `orbit-noe-trauma`,
   which stays under Trauma. Five chapters: anatomy, why and when, approaches, critical steps, backup plan with bedside
   canthotomy. Figures from in front and above are rendered by `tools/orbital-floor-figures.py`; the side and coronal
-  sections are drawn by `tools/orbital-floor-sections.py`. Next: the owner's three questions in the source file.
+  sections are drawn by `tools/orbital-floor-sections.py`. Next: the owner's two questions in the source file.
 - **Sphenopalatine artery ligation** (`spa-ligation`, source conflicts `plans/2026-12-23-spa-ligation-source-conflicts.md`,
   decisions #476): the first rhinology operative guide, same shape and companion module, both **Draft**, listed under Operate.
   Keyed to two atlas chapters, with most series and cadaver papers read as abstracts only.
