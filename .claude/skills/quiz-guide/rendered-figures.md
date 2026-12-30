@@ -84,12 +84,21 @@ files in. Before any change, run it untouched: it should match the files in the 
 - Look at every figure on one contact sheet, then in the page at phone width. Labels smaller than 14 units are hard to read
   in a `layers` block on a phone.
 
+## Layers, labels and soft tissue
+
+`tools/orbital-floor-figures.py` and `tools/orbital-floor-sections.py` are the examples.
+
+- Save the bare render as the base, each tissue as its own transparent WebP, and the names as a separate SVG. The reader can
+  then switch names off to test themselves, and the text stays sharp.
+- Split the names by depth. A name whose structure is hidden points at the wrong thing.
+- Shape missing soft tissue (fat, septum, tendons, skin) over the mesh from published descriptions, and mark it `[[vet|…]]`.
+- Cut the mesh before you trust it for a section. The BodyParts3D maxilla is nearly solid, with no real sinus or thin floor,
+  so the orbital sections are drawn by hand over traced outlines of the parts that are right.
+
 ## Worth improving next
 
-- Labels are part of the picture, so they cannot be switched off for self-testing. Save the bare render as the base and
-  the labels as a separate SVG layer; this also keeps text sharp and lets one render serve both.
 - The background is always white, which is bright in dark theme. Try a transparent background.
-- Show soft tissue where it matters (mentalis cuff, pericranial flap, periosteum); only bone, teeth and nerves are drawn.
+- The older figures have labels in the picture and no soft tissue. Redo them the way described under "Layers".
 - Add the variations the guide describes but does not show: burring only, shortening the chin by either method, a
   supraorbital foramen beside a notch.
 - Shape the sinus and canal from an openly licensed CT instead of by hand. The skull-base atlas CT is not cleared for this.

@@ -366,7 +366,7 @@
         'COPD', 'COVID-19', 'COX-1', 'COX-2', 'CPK', 'CRP', 'CSF', 'CT', 'DAMP', 'DC', 'DNA', 'EGPA', 'EM',
         'ENT', 'EoE', 'ESR', 'FDA', 'CDC', 'FEV1', 'FOXP3', 'GERD', 'GI', 'GM-CSF', 'GPA', 'GRADE', 'H1', 'H2',
         'HIV', 'HPA', 'hpf', 'HTN', 'ICS', 'ID', 'IFN-γ', 'IgA', 'IgE', 'IgG', 'IgG4', 'IgM', 'IV', 'LFT',
-        'M2', 'MHC', 'MI', 'mL', 'MRI', 'NEJM', 'NF-κB', 'NGF', 'NK', 'nL', 'NO', 'NPV', 'NSAID', 'OCS', 'OH',
+        'M2', 'MHC', 'MI', 'mL', 'mmHg', 'MRI', 'NEJM', 'NF-κB', 'NGF', 'NK', 'nL', 'NO', 'NPV', 'NSAID', 'OCS', 'OH',
         'OSA', 'OTC', 'P450', 'PAF', 'PCR', 'PDE5', 'PEF', 'PFT', 'PKG', 'PM2', 'PND', 'PPI', 'PPV', 'PR3',
         'QOL', 'RCT', 'RF', 'RR', 'SABA', 'SES', 'sGC', 'SSRI', 't-PA', 'T1', 'T2', 'TCA', 'TGF-β', 'Th1',
         'Th17', 'Th2', 'Treg', 'UK', 'URI', 'URTI', 'US', 'VAS',

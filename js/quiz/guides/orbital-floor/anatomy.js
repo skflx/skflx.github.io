@@ -1,0 +1,208 @@
+/* =============================================================
+   Anatomy, skin to bone
+   Quiz · Interactive learning · orbital-floor · chapter 1
+   Guide data (docs/authoring-quiz-guide.md). Draft: the owner verifies.
+   ============================================================= */
+
+window.__QUIZ_CHAPTER = {
+    id: 'anatomy',
+    title: 'Anatomy, skin to bone',
+    kicker: '1 · Anatomy',
+    review: 'draft',
+    lede: 'Learn the floor first, because the implant has to copy its shape. Then learn what crosses it, and the lower eyelid layers you pass through to reach it.',
+    src: 'AO 2012 · Hwang 2010 · Gooris 2017 · Blessing 2021',
+    tldr: [
+        'The floor dips just behind the rim, then rises behind the eyeball.',
+        'It is thinnest medial to the infraorbital nerve.',
+        'Strut: where the floor meets the medial wall. Ledge: the palatine bone at the back. Two structures.',
+        'The infraorbital nerve runs in an open groove at the back and in a closed canal at the front.',
+        'The orbital septum separates the preseptal plane in front from the orbital fat behind.',
+        'The inferior oblique starts on the front medial floor and lies between the medial and central fat pads.',
+    ],
+    sections: [
+        {
+            id: 'an-floor',
+            n: '1.1',
+            title: 'The floor and its supports',
+            ref: ['FPRS/Orbital floor blowout fractures with muscle entrapment or significant enophthalmos mandate reconstruction'],
+            blocks: [
+                { t: 'p', x: 'The floor is the roof of the maxillary sinus. Most of it is the maxilla. The zygoma forms the front lateral part and the palatine bone forms a small area at the back.' },
+                { t: 'p', x: 'It is not flat. Just behind the rim it dips. Behind the eyeball it rises, and it also rises toward the medial wall. [[src|AO 2012]] One team gives the slope as 18° to 22°. [[src|Blessing 2021]] The raised part behind the eyeball holds the eye forward. If a repair leaves it flat, the orbit stays too large and the eye sinks back.' },
+                {
+                    t: 'layers',
+                    id: 'an-floor-map',
+                    alt: 'The right orbital floor seen from above with the roof removed, front of the face at the bottom. Marked: the thin floor medial to the infraorbital nerve, the inferomedial strut along the medial edge, the posterior ledge at the back, and the inferior orbital fissure at the lateral edge.',
+                    base: 'images/quiz/orbital-floor/floor-bone.webp',
+                    mode: 'toggle',
+                    on: ['zones', 'nerve'],
+                    layers: [
+                        { id: 'zones', label: 'Thin floor (red), strut (blue), ledge (green)', src: 'images/quiz/orbital-floor/floor-zones.svg' },
+                        { id: 'nerve', label: 'Nerve, artery, fissure', src: 'images/quiz/orbital-floor/floor-nerve.svg' },
+                        { id: 'muscles', label: 'Muscles and optic nerve', src: 'images/quiz/orbital-floor/floor-muscles.webp' },
+                        { id: 'distance', label: 'Distance to the ledge', src: 'images/quiz/orbital-floor/floor-distance.svg' },
+                        { id: 'names', label: 'Names: bone and nerve', src: 'images/quiz/orbital-floor/floor-names.svg' },
+                        { id: 'names-muscle', label: 'Names: muscles', src: 'images/quiz/orbital-floor/floor-names-muscle.svg' },
+                    ],
+                    cap: 'Name the marked areas, then switch the names on. [[vet|The colored areas, the nerve groove and canal, and the artery are drawn by hand on the model.]] Bone, muscles and optic nerve: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified.',
+                },
+                {
+                    t: 'table',
+                    head: ['', 'Inferomedial strut', 'Posterior ledge'],
+                    rows: [
+                        ['**What it is**', 'The bone where the floor meets the medial wall [[src|Kim 2020]]', 'The orbital process of the palatine bone, at the back of the floor [[src|Blessing 2021]]'],
+                        ['**Direction**', 'Runs front to back along the medial edge', 'A small shelf at the back'],
+                        ['**What it does for a repair**', 'Supports the medial edge of a floor implant [[src|Reasoning]]', 'Supports the back edge of the implant [[src|AO 2012]]'],
+                        ['**If it is broken**', 'Floor and medial wall have to be rebuilt together, with the angle between them [[src|Reasoning]]', 'The implant has no rest at the back and can drop into the sinus [[src|Blessing 2021]]'],
+                    ],
+                },
+                { t: 'p', x: 'On 100 CT scans the ledge was on average 33.8 mm behind the rim in men and 32.7 mm in women. [[src|Gooris 2017]] Use this to judge depth. It is an average, so find the ledge itself.' },
+                { t: 'check', id: 'c1', q: 'Where does a flat implant fail to match the normal floor?', a: 'Behind the eyeball, where the normal floor rises. A flat implant leaves extra space there and the eye sinks back.' },
+                { t: 'check', id: 'c2', q: 'Which support runs along the medial edge, and which lies at the back?', a: 'The inferomedial strut runs along the medial edge. The posterior ledge, part of the palatine bone, lies at the back.' },
+                { t: 'practice', refs: ['orbit-noe-trauma:q31', 'orbit-noe-trauma:q38'] },
+            ],
+            drill: [{ m: 'orbit-noe-trauma', c: ['orbital-floor-anatomy', 'floor-ledge'] }],
+        },
+        {
+            id: 'an-nerve',
+            n: '1.2',
+            title: 'Nerves and vessels on the floor',
+            blocks: [
+                { t: 'p', x: 'The infraorbital nerve and artery enter through the inferior orbital fissure. They run forward in an open groove, then in a closed canal, and leave through the infraorbital foramen on the cheek.' },
+                {
+                    t: 'table',
+                    head: ['Measurement', 'Average'],
+                    rows: [
+                        ['Length of the open groove', '16.7 mm [[src|Hwang SH 2013]]'],
+                        ['Length of the closed canal', '11.7 mm [[src|Hwang SH 2013]]'],
+                        ['Foramen below the rim', '9.6 mm [[src|Hwang SH 2013]], or 8.3 mm [[src|Ozer 2016]]'],
+                        ['Foramen from the midline', '26.5 mm [[src|Hwang SH 2013]]'],
+                        ['Second foramen present', '20.9% [[src|Ozer 2016]]'],
+                    ],
+                },
+                { t: 'ul', items: [
+                    '**The nerve can be bare.** It has no bony roof in the groove, and the bone around the canal can be incomplete. Dissect over it, and do not pull it up with the trapped tissue.',
+                    '**Orbital branch of the infraorbital artery.** It leaves the groove and enters the fat above the floor. It supplies the inferior oblique, inferior rectus and nearby fat. [[src|Yang 2024]] It is crossed when tissue is lifted off the floor. In one patient it bled into the orbit 15 hours after surgery. [[src|Hwang 2014]]',
+                    '**Nerve to the inferior oblique.** It enters the muscle near its middle. [[src|Shin 2020]] Protect the muscle there, and avoid cautery beside it. [[src|Reasoning]]',
+                    '**Optic nerve.** It lies above and medial at the back. Past the ledge there is no reason to go deeper for a floor repair. [[src|Reasoning]]',
+                ] },
+                {
+                    t: 'layers',
+                    id: 'an-deep',
+                    alt: 'Right orbit from in front. The infraorbital nerve and artery leave the foramen below the rim. The inferior oblique crosses under the eyeball from the front medial floor to the lateral side.',
+                    base: 'images/quiz/orbital-floor/front-bone.webp',
+                    mode: 'toggle',
+                    on: ['nerve', 'muscle'],
+                    layers: [
+                        { id: 'nerve', label: 'Infraorbital nerve and artery', src: 'images/quiz/orbital-floor/front-nerve.webp' },
+                        { id: 'muscle', label: 'Muscles, lacrimal gland and sac', src: 'images/quiz/orbital-floor/front-muscle.webp' },
+                        { id: 'globe', label: 'Eyeball', src: 'images/quiz/orbital-floor/front-globe.webp' },
+                        { id: 'names', label: 'Names', src: 'images/quiz/orbital-floor/front-names-deep.svg' },
+                    ],
+                    cap: 'Right orbit from in front. [[vet|The facial branches of the infraorbital nerve and artery are drawn by hand.]] Bone, muscles and eyeball: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified.',
+                },
+                { t: 'p', x: 'On the medial wall, count back from the anterior lacrimal crest: anterior ethmoidal artery at 24 mm, posterior ethmoidal artery at 36 mm, optic nerve at 42 mm. [[src|sk.oto]] These are averages. They matter once the dissection turns up onto the medial wall.' },
+                { t: 'check', id: 'c1', q: 'You lift fat off the floor beside the groove and meet a small vessel. What is it, and what do you do?', a: 'The orbital branch of the infraorbital artery. Control it before you divide it, and look at the groove again before closing.' },
+                { t: 'check', id: 'c2', q: 'Why is the infraorbital nerve easier to injure at the back of the floor than at the front?', a: 'At the back it lies in an open groove with no bone over it. At the front it is inside a canal.' },
+                { t: 'practice', refs: ['orbit-noe-trauma:q39', 'orbit-noe-trauma:q2'] },
+            ],
+            drill: [{ m: 'orbit-noe-trauma', c: ['floor-vessels', 'foramina-distances'] }],
+        },
+        {
+            id: 'an-lid',
+            n: '1.3',
+            title: 'The lower eyelid, layer by layer',
+            blocks: [
+                { t: 'p', x: 'Step from bone to skin. At each step, say which layer comes next.' },
+                {
+                    t: 'layers',
+                    id: 'an-build',
+                    alt: 'Right orbit from in front, built up in eight steps: bone, infraorbital nerve, eye muscles, eyeball, fat pads, septum with tarsal plates and canthal tendons, orbicularis muscle, and skin.',
+                    base: 'images/quiz/orbital-floor/front-bone.webp',
+                    mode: 'step',
+                    cumulative: true,
+                    layers: [
+                        { id: 'nerve', label: '1. Infraorbital nerve and artery', src: 'images/quiz/orbital-floor/front-nerve.webp' },
+                        { id: 'muscle', label: '2. Eye muscles, lacrimal gland and sac', src: 'images/quiz/orbital-floor/front-muscle.webp' },
+                        { id: 'globe', label: '3. Eyeball', src: 'images/quiz/orbital-floor/front-globe.webp' },
+                        { id: 'fat', label: '4. Lower lid fat pads', src: 'images/quiz/orbital-floor/front-fat.webp' },
+                        { id: 'lid', label: '5. Septum, tarsal plates, canthal tendons', src: 'images/quiz/orbital-floor/front-lid.webp' },
+                        { id: 'orbicularis', label: '6. Orbicularis', src: 'images/quiz/orbital-floor/front-orbicularis.webp' },
+                        { id: 'skin', label: '7. Skin', src: 'images/quiz/orbital-floor/front-skin.webp' },
+                    ],
+                    cap: 'Bone to skin, right side. [[vet|Fat pads, septum, tarsal plates, tendons, orbicularis and skin are shaped by hand over the model and are schematic.]] Bone, muscles and eyeball: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified.',
+                },
+                { t: 'p', x: 'The same lid from the side shows the plane you will work in.' },
+                {
+                    t: 'layers',
+                    id: 'an-side',
+                    alt: 'Side section of the lower eyelid and the front of the orbit, front of the face to the left. From front to back: skin, orbicularis, septum, orbital fat. The tarsal plate and conjunctiva are above, the infraorbital rim below.',
+                    base: 'images/quiz/orbital-floor/lid-base.svg',
+                    mode: 'toggle',
+                    layers: [
+                        { id: 'names', label: 'Names', src: 'images/quiz/orbital-floor/lid-names.svg' },
+                        { id: 'preseptal', label: 'Preseptal route', src: 'images/quiz/orbital-floor/lid-preseptal.svg' },
+                    ],
+                    cap: 'Blue line: septum. Purple: lower lid retractors, split around the inferior oblique. Pink: conjunctiva. Teal: periosteum. [[vet|Schematic. The soft layers are drawn by hand, and gaps between layers are widened to show them.]] Eyeball, muscles and rim traced from BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified.',
+                },
+                {
+                    t: 'table',
+                    head: ['Level', 'Front to back'],
+                    rows: [
+                        ['**Through the tarsal plate**', 'Skin, orbicularis, tarsal plate, conjunctiva'],
+                        ['**Just below the tarsal plate**', 'Skin, orbicularis, one fused layer of septum and retractors, conjunctiva'],
+                        ['**Lower, near the rim**', 'Skin, orbicularis, septum, orbital fat, retractors, conjunctiva'],
+                    ],
+                },
+                { t: 'p', x: 'The **lower lid retractors** are the capsulopalpebral fascia, a sheet from the inferior rectus, and the thin inferior tarsal muscle behind it. The **septum** starts at the rim, where it joins the periosteum, and meets the retractors below the tarsal plate.' },
+                {
+                    t: 'call', k: 'trap', label: 'Source conflict: do the septum and retractors fuse?',
+                    blocks: [
+                        { t: 'p', x: 'One dissection study found fusion 3.7 to 5.4 mm below the tarsal plate, lower toward the lateral side. [[src|Hwang 2010]] Another, of 18 Korean lower lids, found no fusion in 77.8%. [[src|Cho 2011]] Expect variation, and identify the septum by the fat behind it.' },
+                    ],
+                },
+                { t: 'check', id: 'c1', q: 'Your dissection in front of the septum suddenly shows yellow fat. What happened?', a: 'You went through the septum. Orbital fat lies behind it. Find the septum again and stay in front.' },
+                { t: 'check', id: 'c2', q: 'You cut conjunctiva 2 mm below the tarsal plate. Which layer comes next?', a: 'The retractors, usually fused with the septum at this level. In front of that layer is orbicularis.' },
+                { t: 'practice', refs: ['orbit-noe-trauma:q4'] },
+            ],
+            drill: [{ m: 'orbit-noe-trauma', c: ['lid-layers', 'lid-planes'] }],
+        },
+        {
+            id: 'an-fat',
+            n: '1.4',
+            title: 'Fat pads, inferior oblique and canthal tendons',
+            blocks: [
+                {
+                    t: 'layers',
+                    id: 'an-fat-map',
+                    alt: 'Right orbit from in front. The medial and central lower lid fat pads lie on either side of the inferior oblique. A band, the arcuate expansion, runs from the lateral rim up to the medial canthus between the central and lateral pads.',
+                    base: 'images/quiz/orbital-floor/front-deep.webp',
+                    mode: 'toggle',
+                    on: ['fat'],
+                    layers: [
+                        { id: 'fat', label: 'Fat pads and arcuate expansion', src: 'images/quiz/orbital-floor/front-fat.webp' },
+                        { id: 'names-fat', label: 'Names: fat pads', src: 'images/quiz/orbital-floor/front-names-fat.svg' },
+                        { id: 'lid', label: 'Septum, tarsal plates, tendons', src: 'images/quiz/orbital-floor/front-lid.webp' },
+                        { id: 'names-lid', label: 'Names: lid', src: 'images/quiz/orbital-floor/front-names-lid.svg' },
+                    ],
+                    cap: '[[vet|The fat pads, arcuate expansion, septum and tendons are shaped by hand from published descriptions.]] Bone, muscles and eyeball: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, modified.',
+                },
+                {
+                    t: 'table',
+                    head: ['Boundary', 'Separates'],
+                    rows: [
+                        ['**Inferior oblique**', 'Medial pad from central pad [[src|Hwang 2010]]'],
+                        ['**Arcuate expansion**, a band from the lower lateral rim to the medial canthal tendon', 'Central pad from lateral pad [[src|Hwang 2010]]'],
+                    ],
+                },
+                { t: 'p', x: 'Three separate pads are the textbook pattern. In 50 cadavers only 36% had it. [[src|Coban 2023]] Do not count pads to find your position. Look for the muscle.' },
+                { t: 'p', x: '**Inferior oblique.** It starts on the front medial floor, just lateral to the lacrimal sac, and passes back and sideways under the inferior rectus. It is the one eye muscle that starts at the front of the orbit. It crosses the field whenever you go from the floor to the medial wall. Injury causes vertical double vision.' },
+                { t: 'p', x: '**Canthal tendons.** The lateral tendon attaches inside the lateral rim. Its lower limb, the **inferior crus**, holds the lower lid against the eye. Cutting it frees the lid. You do this for exposure and to relieve pressure from a hematoma.' },
+                { t: 'check', id: 'c1', q: 'Which muscle lies between the medial and central fat pads?', a: 'The inferior oblique.' },
+                { t: 'check', id: 'c2', q: 'Why does the inferior oblique get in the way when the defect extends onto the medial wall?', a: 'It starts on the front medial floor, exactly between the floor exposure and the medial wall exposure.' },
+                { t: 'practice', refs: ['orbit-noe-trauma:q40', 'orbit-noe-trauma:q3'] },
+            ],
+            drill: [{ m: 'orbit-noe-trauma', c: ['fat-pads', 'canthal-tendons'] }],
+        },
+    ],
+};
+(window.QUIZ_CHAPTERS = window.QUIZ_CHAPTERS || {})['orbital-floor/anatomy'] = window.__QUIZ_CHAPTER;
